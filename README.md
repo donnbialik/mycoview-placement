@@ -56,4 +56,4 @@ labeled uncalibrated until the genus benchmark exists.
 
 ## License
 
-To be decided (BSD 3-Clause or MIT); see the spec's open decisions.
+BSD 3-Clause. See `LICENSE`.
