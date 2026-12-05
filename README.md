@@ -48,9 +48,10 @@ labeled uncalibrated until the genus benchmark exists.
 ## Credits
 
 - Adjusted identity follows the MycoBLAST approach from Stephen Russell and Mycota Lab.
-  Default output is checked against Josh Walker's
-  [adjusted-identity](https://github.com/joshuaowalker/adjusted-identity).
-- Programs: BLAST+, ITSx, MAFFT, trimAl, IQ-TREE (ModelFinder, UFBoot2), EPA-ng,
+  Our own implementation; default output is identical to Josh Walker's
+  [adjusted-identity](https://github.com/joshuaowalker/adjusted-identity) on the shared
+  test set (see `docs/identity-parity.md`). Alignment uses edlib (Šošić & Šikić 2017).
+- Programs: edlib, BLAST+, ITSx, MAFFT, trimAl, IQ-TREE (ModelFinder, UFBoot2), EPA-ng,
   gappa, ASAP, mPTP — each cited with its exact version in `docs/methods.md`.
 - Data: iNaturalist, GenBank, UNITE.
 
