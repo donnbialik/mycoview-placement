@@ -4,17 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mycoview-placement"
-version = "0.1.0.dev0"
+version = "0.2.0.dev0"
 description = "Place provisional fungal species on curated reference trees and judge whether they match known taxa."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "BSD-3-Clause"
 dependencies = [
   "biopython>=1.84",
+  "edlib>=1.3.9",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "adjusted-identity"]
+dev = ["pytest>=8", "adjusted-identity==0.2.11"]
 
 [project.scripts]
 mycoview-placement = "mycoview_placement.cli:main"

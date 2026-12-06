@@ -1,27 +1,35 @@
-# Methods (rules 0.1.0, draft)
+# Methods (rules 0.2.0, draft)
 
 This page is written for people learning the process as much as for reviewers.
 Every result records the rules version, reference-set version and program versions.
 
 ## Identity
 
-Default: MycoBLAST-style adjusted identity (Stephen Russell, Mycota Lab), checked
-against Josh Walker's adjusted-identity package on a shared set of sequence pairs.
+Default: MycoBLAST-style adjusted identity (Stephen Russell, Mycota Lab), computed by
+our own code and identical to Josh Walker's adjusted-identity 0.2.11 on our shared test
+set (21 Ramaria pairs plus 300 random variants, checked for the default and four options). How each rules 0.1 difference was
+found and closed: `docs/identity-parity.md`.
 
-- Homopolymer length differences are not counted.
-- Ambiguity codes that share a base count as a match; N is left out.
-- A run of gaps counts as one difference.
-- Only the overlap is scored.
+1. Align with edlib (unit-cost edit distance), two-pass semi-global, as adjusted-identity does.
+2. Score only the overlap; terminal overhangs are not differences.
+3. Same base, or an ambiguity code sharing a base with the other symbol (N included), is a match.
+4. Adjacent non-matching columns form one variant range.
+5. Bases that only lengthen the neighbouring repeat (homopolymer or two-base repeat) are
+   peeled off and not counted. This includes a substitution between two homopolymers of
+   its two bases (`CC|T` vs `C|TT`).
+6. What remains counts: one edit per differing base plus one per length difference.
+7. Identity = 1 − edits / scored positions.
 
-Always shown beside it: raw identity (identical columns / overlap columns),
-coverage, and counts of substitutions, homopolymer indels and other indels.
+Always shown beside it: raw identity (identical columns / overlap columns), coverage,
+substituted bases, indel events, repeat-length differences forgiven, and every variant
+range with a plain-language note on how it was scored.
 
-Options, off by default: `platform="sanger"` (no homopolymer forgiveness),
-`indel_cost="length"` (every gapped base counts), `hp_max_len`.
+Options, off by default: `platform="sanger"` (no repeat forgiveness), `indel_cost="length"`
+(every gapped base counts), `repeat_motif_max` (1 = homopolymers only), `ambiguity`,
+`n_policy="ignore"`, `aligner="affine"`, `hp_max_len`.
 
-**Known gap (0.1.0):** default output does not yet match adjusted-identity on most
-test pairs (see `tests/test_identity_compat.py`). Until it does, the adjusted figure
-is labeled "draft".
+Deliberate differences from adjusted-identity (inputs it would mishandle and off-by-default
+options only) are listed in `docs/identity-parity.md`.
 
 ## Placement, delimitation, benchmark
 
@@ -34,4 +42,6 @@ leave-one-out benchmark).
 | --- | --- | --- |
 | IQ-TREE | 3.1.4 | reference trees |
 | MAFFT | to pin | alignment |
+| edlib | 1.3.9 | identity alignment (Šošić & Šikić 2017) |
+| adjusted-identity | 0.2.11 (tests only) | reference for identity parity (Walker 2025) |
 | ITSx, trimAl, EPA-ng, gappa, ASAP, mPTP, BLAST+ | to pin | see spec |
