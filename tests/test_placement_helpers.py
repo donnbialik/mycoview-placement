@@ -1,0 +1,61 @@
+"""Checks for the small tree and verdict helpers in scripts/place_clitocybula_queries.py."""
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("place", ROOT / "scripts" / "place_clitocybula_queries.py")
+place = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(place)
+
+
+def test_parse_keeps_support_and_edge_numbers():
+    root = place.parse_newick("((A:0.1{0},B:0.2{1})90/99:0.3{2},C:0.4{3}){4};")
+    inner = root.children[0]
+    assert inner.label == "90/99" and inner.edge == 2
+    assert sorted(root.tips()) == ["A", "B", "C"]
+
+
+def test_prune_joins_branches():
+    root = place.parse_newick("((A:0.1,B:0.2):0.3,C:0.4);")
+    root = place.prune_tip(root, "A")
+    assert place.to_newick(root) == "(B:0.5,C:0.4)"
+
+
+def test_edge_clades_point_away_from_outgroup():
+    ec = place.edge_clades("((A:1{0},B:1{1}):1{2},OUT:1{3}){4};", "OUT")
+    assert ec[2] == frozenset({"A", "B"})
+    assert ec[3] == frozenset({"A", "B"})      # the outgroup's edge: the other side
+
+
+def _info():
+    def t(name, prov, role="ingroup"):
+        return dict(name=name, provenance=prov, role=role, specimen="")
+    return {"a1": t("Clitocybula oculus", "published"), "a2": t("Clitocybula oculus", "unknown"),
+            "b1": t("Clitocybula abundans", "published"), "p1": t("Clitocybula sp. 'NSW01'", "sequence_derived"),
+            "z1": t("Clitocybula azurea", "unknown")}
+
+
+ROW = dict(far_from_references="no", lands_among="Clitocybula")
+
+
+def test_same_as_needs_both_methods():
+    info = _info()
+    assert place.leaning(ROW, ["a1", "a2"], ["a1"], info).startswith("Same as Clitocybula oculus")
+    assert place.leaning(ROW, ["a1"], [], info).startswith("Unresolved")
+
+
+def test_two_documented_names_is_unresolved():
+    assert place.leaning(ROW, ["a1", "b1"], ["a1", "b1"], _info()).startswith(
+        "Unresolved: its group holds more than one documented species")
+
+
+def test_undocumented_name_never_counts():
+    assert "no Clitocybula azurea reference has independent evidence" in place.leaning(ROW, ["z1"], ["z1"], _info())
+
+
+def test_alone_in_both_is_sister_but_distinct():
+    assert place.leaning(ROW, [], [], _info()).startswith("Sister but distinct")
+
+
+def test_provisional_merge():
+    assert place.leaning(ROW, ["p1"], ["p1"], _info()).startswith("Same as provisional Clitocybula sp. 'NSW01'")

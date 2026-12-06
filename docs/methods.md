@@ -55,10 +55,32 @@ Built by `scripts/build_clitocybula_tree.py`. Each step is explained for learner
 6. Root on the named outgroup (*Clitocybula*: *Megacollybia rodmanii* holotype EU623761.1).
    A root test is built with every outgroup candidate included.
 
-## Placement, delimitation, benchmark
+## Placement and species boundaries
 
-To be written in Phase 2 (EPA-ng + gappa on curated per-genus trees; ASAP and mPTP;
-leave-one-out benchmark).
+Run by `scripts/place_clitocybula_queries.py`; explained for learners, with the first
+results, in `reference-data/clitocybula/placement/README.md`.
+
+1. Fit the query into the reference alignment with MAFFT `--addfragments --keeplength
+   --adjustdirection`, then keep trimAl's columns (column map re-derived and checked).
+2. Re-fit the tree's model (TPM2uf+I+R3) with RAxML-NG `--evaluate`, and place the query
+   with EPA-ng. Report the best branch's likelihood weight ratio, how many branches hold 95%
+   of the weight, EDPL (gappa), pendant length, and the smallest supported clade
+   (SH-aLRT ≥ 80, UFBoot ≥ 95) holding all of them. Pendant length > 0.2 is flagged as
+   "fits nowhere well" (provisional).
+3. Graft the best placement onto the tree (gappa `examine graft`) and run mPTP (ML,
+   multi-rate, minimum branch length from `--minbr_auto`) on the *Clitocybula* part of the
+   tree. Neighbours are removed for this step, because one tip per species breaks mPTP's
+   model; *Clitocybula* groups are the same with or without them.
+4. ASAP (Jukes-Cantor distances, default settings) on the *Clitocybula* sequences plus the
+   query. The best-scoring grouping decides; the second best is shown.
+5. Adjusted identity to every reference, shown with provenance; not used to decide until
+   the benchmark calibrates the genus's range.
+6. Leaning, following the spec's verdict table: Same as a species (both methods group it
+   with exactly one documented species), Same as provisional, Sister but distinct (both keep
+   it alone), Not *Clitocybula*, or Unresolved with the reason.
+
+Leave-one-out (benchmark) so far: 23 hand-picked references hidden and placed back, all
+returned to their own group with both methods. The full benchmark is still to be built.
 
 ## Software (versions pinned in docker/)
 
@@ -70,4 +92,9 @@ leave-one-out benchmark).
 | trimAl | 1.5.1 | alignment trimming (Capella-Gutiérrez et al. 2009) |
 | edlib | 1.3.9 | identity alignment (Šošić & Šikić 2017) |
 | adjusted-identity | 0.2.11 (tests only) | reference for identity parity (Walker 2025) |
-| EPA-ng, gappa, ASAP, mPTP, BLAST+ | to pin | see spec |
+| RAxML-NG | 2.0.4 | model parameters for placement (Kozlov et al. 2019) |
+| EPA-ng | 0.3.8 | placement (Barbera et al. 2019) |
+| gappa | 0.9.0 | grafting, EDPL (Czech et al. 2020) |
+| mPTP | 0.2.4 | species boundaries from the tree (Kapli et al. 2017); placement + PTP as in EPA-PTP (Zhang et al. 2013) |
+| ASAP | command-line C source, iTaxoTools ASAPy commit 7cd38ba | species boundaries from distances (Puillandre et al. 2021); includes BIONJ (Gascuel 1997) |
+| BLAST+ | to pin | see spec |

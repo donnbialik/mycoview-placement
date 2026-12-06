@@ -1,0 +1,768 @@
+#!/usr/bin/env python3
+"""Place test sequences on the Clitocybula reference tree and run species delimitation.
+
+What it does (explained for learners in reference-data/clitocybula/placement/README.md):
+
+Two test sets, chosen because the spec does not yet name the query sequences:
+
+  Set A, "new sequences": every refset row that could not go into the reference tree
+  (too short, partial, or too many uncertain bases), plus the one row a curator kept
+  out (iNat 101267044, a suspected non-Clitocybula). These are the kind of sequence a
+  user will bring: they are not in the tree, so we can place them directly.
+
+  Set B, "hide one and put it back" (leave one out, as the spec's benchmark does): one
+  sequence of every type, every provisional name, and the better-documented described
+  species. Each is removed from the tree and placed back. If the tool works, it should
+  land with its own kind.
+
+For each query:
+  1. Align it to the reference alignment (MAFFT --addfragments --keeplength), then keep
+     only the columns trimAl kept for the tree (same column map, re-derived here).
+  2. Place it with EPA-ng on the reference tree (model parameters re-estimated on the
+     reference tree with RAxML-NG --evaluate, because EPA-ng reads RAxML-NG model files).
+  3. Summarise with gappa (EDPL) and our own reading of the placements: the smallest
+     well-supported clade that holds 95% of the placement weight.
+  4. Adjusted identity to every reference sequence (our identity module, rules 0.3.0).
+  5. Graft the best placement onto the tree (gappa examine graft) and run mPTP on it,
+     as in EPA-PTP (Zhang et al. 2013), to see which species group the query joins.
+  6. ASAP on the aligned sequences (reference + query), if an `asap` binary is given.
+
+Needs mafft, trimal, raxml-ng, epa-ng, gappa and mptp on PATH (or --bin); asap optional.
+
+    python scripts/place_clitocybula_queries.py --threads 4
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
+from mycoview_placement.provenance import Provenance, counts_as_support  # noqa: E402
+
+DATA = ROOT / "reference-data" / "clitocybula"
+TREE = DATA / "tree"
+OUTGROUP = "EU623761.1"
+SEED = "20261206"
+SUPPORT_SH, SUPPORT_UF = 80.0, 95.0      # spec: supported at SH-aLRT >= 80 and UFBoot >= 95
+CUM_LWR = 0.95                           # placements kept until 95% of the weight is covered
+
+
+# ----------------------------------------------------------------------------- io
+
+def read_tsv(path):
+    with open(path, newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def write_tsv(path, rows, fields):
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, delimiter="\t", extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def read_fasta(path):
+    seqs, key = {}, None
+    for line in open(path):
+        line = line.strip()
+        if line.startswith(">"):
+            key = line[1:].split()[0]
+            seqs[key] = []
+        elif key:
+            seqs[key].append(line)
+    return {k: "".join(v) for k, v in seqs.items()}
+
+
+def write_fasta(path, seqs):
+    with open(path, "w") as fh:
+        for k, v in seqs.items():
+            fh.write(f">{k}\n{v}\n")
+
+
+def label(seq_id):
+    s = seq_id.split(":", 1)[1] if seq_id.startswith(("genbank:", "unite:")) else seq_id
+    return re.sub(r"[^A-Za-z0-9._-]", "_", s)
+
+
+def run(cmd, log, cwd=None, stdout=None):
+    log.write("$ " + " ".join(map(str, cmd)) + "\n")
+    log.flush()
+    subprocess.run(list(map(str, cmd)), check=True, cwd=cwd,
+                   stdout=stdout if stdout is not None else log, stderr=log)
+
+
+def first_line(cmd):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        lines = [l.strip() for l in (p.stdout + p.stderr).splitlines() if l.strip()]
+        for l in lines:
+            if re.search(r"\d+\.\d+", l):
+                return l
+        return lines[0] if lines else "?"
+    except FileNotFoundError:
+        return "not found"
+
+
+# ----------------------------------------------------------------------------- newick
+
+class Node:
+    __slots__ = ("name", "length", "label", "edge", "children", "parent")
+
+    def __init__(self):
+        self.name, self.length, self.label, self.edge = "", 0.0, "", None
+        self.children, self.parent = [], None
+
+    def tips(self):
+        if not self.children:
+            return [self.name]
+        out = []
+        for c in self.children:
+            out.extend(c.tips())
+        return out
+
+    def walk(self):
+        yield self
+        for c in self.children:
+            yield from c.walk()
+
+
+def parse_newick(text):
+    """Newick with optional jplace edge numbers ({n}) after branch lengths."""
+    text = text.strip().rstrip(";")
+    pos = 0
+
+    def parse():
+        nonlocal pos
+        n = Node()
+        if text[pos] == "(":
+            pos += 1
+            while True:
+                c = parse()
+                c.parent = n
+                n.children.append(c)
+                if text[pos] == ",":
+                    pos += 1
+                    continue
+                if text[pos] == ")":
+                    pos += 1
+                    break
+        m = re.match(r"([^:,(){};\[\]]*)(?::([0-9.eE+-]+))?(?:\{(\d+)\})?", text[pos:])
+        tok, ln, ed = m.group(1), m.group(2), m.group(3)
+        pos += m.end()
+        if n.children:
+            n.label = tok
+        else:
+            n.name = tok
+        n.length = float(ln) if ln else 0.0
+        n.edge = int(ed) if ed else None
+        return n
+
+    return parse()
+
+
+def to_newick(n):
+    if n.children:
+        s = "(" + ",".join(to_newick(c) for c in n.children) + ")" + (n.label or "")
+    else:
+        s = n.name
+    return s + (f":{n.length:.10g}" if n.parent is not None else "")
+
+
+def prune_tip(root, tip):
+    """Remove a tip; join the two branches its parent leaves behind."""
+    leaf = next(n for n in root.walk() if not n.children and n.name == tip)
+    par = leaf.parent
+    par.children.remove(leaf)
+    if len(par.children) == 1:
+        only = par.children[0]
+        gp = par.parent
+        if gp is None:
+            only.parent = None
+            return only
+        only.length += par.length
+        only.parent = gp
+        gp.children[gp.children.index(par)] = only
+    return root
+
+
+# ----------------------------------------------------------------------------- reference tree facts
+
+class RefTree:
+    """Rooted reference tree with SH-aLRT/UFBoot labels; clades looked up by tip set."""
+
+    def __init__(self, newick_text, exclude=()):
+        root = parse_newick(newick_text)
+        for t in exclude:
+            root = prune_tip(root, t)
+        self.root = root
+        self.all = frozenset(root.tips())
+        self.clades = {}           # frozenset(tips) -> (sh, uf)
+        for n in root.walk():
+            if n.children and n is not root:
+                sh = uf = None
+                if "/" in n.label:
+                    a, b = n.label.split("/")[:2]
+                    sh, uf = float(a), float(b)
+                self.clades[frozenset(n.tips())] = (sh, uf)
+
+    def supported(self, clade):
+        sh, uf = self.clades.get(clade, (None, None))
+        return sh is not None and sh >= SUPPORT_SH and uf >= SUPPORT_UF
+
+
+def edge_clades(jplace_tree_text, outgroup):
+    """jplace edge number -> tips on the side of that edge away from the outgroup."""
+    root = parse_newick(re.sub(r"\[[^\]]*\]", "", jplace_tree_text))
+    all_tips = frozenset(root.tips())
+    out = {}
+    for n in root.walk():
+        if n.edge is None:
+            continue
+        below = frozenset(n.tips())
+        out[n.edge] = below if outgroup not in below else all_tips - below
+    return out
+
+
+# ----------------------------------------------------------------------------- query sets
+
+LOO_EXTRA_SPECIES = ["Clitocybula oculus", "Clitocybula grisella", "Clitocybula abundans",
+                     "Clitocybula familia", "Clitocybula flavoaurantia", "Clitocybula lacerata"]
+LOO_NEIGHBOURS = ["Clitocybula dusenii", "Gerronema microcarpum"]
+PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "expert_unvouchered": 3,
+             "sequence_derived": 4, "unknown": 5}
+
+
+def choose_queries(tips, log_rows, refset):
+    by_id = {r["seq_id"]: r for r in refset}
+    set_a = []
+    for r in log_rows:
+        if r["status"] in ("dropped", "excluded"):
+            set_a.append(dict(query=f"Q_{r['tip_label']}", seq_id=r["seq_id"], set="A",
+                              name=r["name"], provenance=r["provenance"],
+                              specimen=r["specimen"], why_chosen=f"not in the tree: {r['reason']}",
+                              sequence=by_id[r["seq_id"]]["sequence"]))
+    set_b, seen = [], set()
+
+    def add(t, why):
+        if t["tip_label"] in seen:
+            return
+        seen.add(t["tip_label"])
+        set_b.append(dict(query=f"L_{t['tip_label']}", seq_id=t["seq_id"], set="B",
+                          name=t["name"], provenance=t["provenance"], specimen=t["specimen"],
+                          why_chosen=why, tip_label=t["tip_label"]))
+
+    for t in tips:
+        if t["provenance"] == "type" and t["role"] == "ingroup":
+            add(t, "type sequence: hide it and see if it lands with its species")
+    prov_names = sorted({t["name"] for t in tips if "'" in t["name"]})
+    for nm in prov_names:
+        t = min((x for x in tips if x["name"] == nm), key=lambda x: PROV_RANK[x["provenance"]])
+        add(t, "provisional name: hide one and see if it lands with the rest")
+    for nm in LOO_EXTRA_SPECIES:
+        cands = [x for x in tips if x["name"] == nm and x["provenance"] != "type"
+                 and counts_as_support(Provenance(x["provenance"]))]
+        if cands:
+            t = min(cands, key=lambda x: PROV_RANK[x["provenance"]])
+            add(t, "described species with documented name: hide one and put it back")
+    for nm in LOO_NEIGHBOURS:
+        cands = [x for x in tips if x["name"] == nm]
+        if cands:
+            t = min(cands, key=lambda x: PROV_RANK[x["provenance"]])
+            add(t, "neighbour (not Clitocybula): should land outside Clitocybula")
+    return set_a, set_b
+
+
+# ----------------------------------------------------------------------------- summaries
+
+def describe(tipset, tipinfo, limit=4):
+    """Plain summary of who is in a group: names with counts, and how many can count as support."""
+    names = Counter(tipinfo[t]["name"] for t in tipset if t in tipinfo)
+    support = Counter(tipinfo[t]["name"] for t in tipset
+                      if t in tipinfo and counts_as_support(Provenance(tipinfo[t]["provenance"])))
+    parts = []
+    for nm, k in names.most_common(limit):
+        s = support.get(nm, 0)
+        parts.append(f"{nm} ×{k}" + (f" ({s} documented)" if s else " (0 documented)"))
+    more = len(names) - limit
+    if more > 0:
+        parts.append(f"+{more} more names")
+    return "; ".join(parts)
+
+
+FAR_PENDANT = 0.2   # provisional: a query this far (substitutions per site) from its branch fits nowhere well
+
+
+def placement_summary(pq, ec, ref, tipinfo):
+    pl = sorted(pq["p"], key=lambda x: -x[2])     # edge, logL, lwr, distal, pendant
+    best = pl[0]
+    keep, cum = [], 0.0
+    for p in pl:
+        keep.append(p)
+        cum += p[2]
+        if cum >= CUM_LWR:
+            break
+    best_clade = ec[best[0]]
+    # smallest supported clade that strictly contains every kept placement edge
+    union = frozenset().union(*(ec[p[0]] for p in keep))
+    home = None
+    for clade, _ in sorted(ref.clades.items(), key=lambda kv: len(kv[0])):
+        if union <= clade and union != clade and ref.supported(clade):
+            home = clade
+            break
+    if len(best_clade) == 1:
+        t = next(iter(best_clade))
+        where = f"next to {tipinfo.get(t, {}).get('name', '?')} ({t})"
+    else:
+        where = f"on the branch below a group of {len(best_clade)}: " + describe(best_clade, tipinfo)
+    roles = {tipinfo[t]["role"] for t in union if t in tipinfo}
+    if roles <= {"ingroup"}:
+        among = "Clitocybula"
+    elif roles <= {"neighbour_not_clitocybula", "outgroup"}:
+        among = "neighbours (not Clitocybula): " + describe(union, tipinfo, limit=3)
+    else:
+        among = "between Clitocybula and its neighbours"
+    return dict(
+        best_edge=best[0], best_lwr=round(best[2], 4), pendant_length=round(best[4], 5),
+        far_from_references="yes" if best[4] > FAR_PENDANT else "no",
+        placements_for_95pct=len(keep), landing=where, lands_among=among,
+        home_clade_size=len(home) if home else "",
+        home_clade=describe(home, tipinfo) if home else "no supported group holds all likely spots",
+        home_clade_support=("/".join(f"{v:g}" for v in ref.clades[home]) if home else ""),
+        _in_ingroup=(among == "Clitocybula" and best[4] <= FAR_PENDANT),
+    )
+
+
+def firm_name(name):
+    """A described species name: genus + epithet, not sp./cf./aff., no quotes."""
+    w = name.split()
+    return len(w) == 2 and "'" not in name and w[1] not in ("sp.", "cf.", "aff.")
+
+
+def _names(mates, tipinfo):
+    documented = sorted({tipinfo[t]["name"] for t in mates if firm_name(tipinfo[t]["name"])
+                         and counts_as_support(Provenance(tipinfo[t]["provenance"]))})
+    provisional = sorted({tipinfo[t]["name"].replace("sp. QUE01", "sp. 'QUE01'")
+                          for t in mates if "'" in tipinfo[t]["name"] or tipinfo[t]["name"] == "Clitocybula sp. QUE01"})
+    return documented, provisional
+
+
+def _undocumented(mates, tipinfo):
+    """Described names in the group whose references have no independent evidence yet."""
+    names = {tipinfo[t]["name"] for t in mates if firm_name(tipinfo[t]["name"])}
+    return sorted(names - set(_names(mates, tipinfo)[0]))
+
+
+def _say(method, mates, tipinfo):
+    if mates is None:
+        return f"{method} not run"
+    if not mates:
+        return f"{method} keeps it on its own"
+    d, p = _names(mates, tipinfo)
+    bits = []
+    if d:
+        bits.append("documented " + ", ".join(d))
+    if p:
+        bits.append("provisional " + ", ".join(p))
+    u = _undocumented(mates, tipinfo)
+    if u:
+        bits.append("named but not documented " + ", ".join(u))
+    return f"{method} groups it with {len(mates)} references" + (" (" + "; ".join(bits) + ")" if bits else
+                                                                 " (no documented or provisional name)")
+
+
+def leaning(row, m_mates, a_mates, tipinfo):
+    """What the evidence points to, following the spec's verdict table.
+
+    Provisional: the identity range is not calibrated yet (no benchmark), so identity is shown
+    but not used to decide."""
+    if row["far_from_references"] == "yes":
+        return "Unresolved: fits nowhere well in this tree (maybe not Clitocybula, or a faulty sequence)"
+    if row["lands_among"].startswith("neighbours"):
+        return "Not Clitocybula: lands among " + row["lands_among"].split(": ", 1)[1]
+    if row["lands_among"].startswith("between"):
+        return "Unresolved: lands between Clitocybula and its neighbours"
+    if m_mates is None or a_mates is None:
+        return "Unresolved: " + _say("mPTP", m_mates, tipinfo) + "; " + _say("ASAP", a_mates, tipinfo)
+    if not m_mates and not a_mates:
+        return "Sister but distinct: mPTP and ASAP both keep it on its own (candidate new species)"
+    dm, pm = _names(m_mates, tipinfo)
+    da, pa = _names(a_mates, tipinfo)
+    if len(dm) == 1 and dm == da:
+        extra = f" (its group also holds provisional {', '.join(sorted(set(pm) | set(pa)))})" if (pm or pa) else ""
+        return f"Same as {dm[0]}: mPTP and ASAP both group it with documented {dm[0]}{extra}"
+    if not dm and not da and m_mates and a_mates and set(pm) & set(pa):
+        return "Same as provisional " + ", ".join(sorted(set(pm) & set(pa))) + ": mPTP and ASAP agree"
+    um, ua = _undocumented(m_mates, tipinfo), _undocumented(a_mates, tipinfo)
+    if not dm and not da and not (pm or pa) and set(um) & set(ua):
+        nm = ", ".join(sorted(set(um) & set(ua)))
+        return (f"Unresolved: mPTP and ASAP both group it with {nm}, but no {nm} reference has "
+                "independent evidence yet (shown, not counted)")
+    if len(dm) > 1 or len(da) > 1:
+        return ("Unresolved: its group holds more than one documented species. "
+                + _say("mPTP", m_mates, tipinfo) + "; " + _say("ASAP", a_mates, tipinfo))
+    return ("Unresolved: mPTP and ASAP disagree. "
+            + _say("mPTP", m_mates, tipinfo) + "; " + _say("ASAP", a_mates, tipinfo))
+
+
+def identity_hits(qseq, refs, tipinfo, skip_specimen=None, k=3):
+    params = IdentityParams()
+    hits = []
+    for tip, s in refs.items():
+        if skip_specimen and tipinfo[tip]["specimen"] == skip_specimen:
+            continue
+        r = align_and_score(qseq, s, params)
+        hits.append((r.identity, r.coverage_a, tip, r))
+    hits.sort(key=lambda h: (-h[0], -h[1]))
+    out = []
+    for ident, cov, tip, r in hits[:k]:
+        info = tipinfo[tip]
+        out.append(f"{ident:.2%} {info['name']} [{info['provenance']}] {tip} (query covered {cov:.0%})")
+    return out, hits[0] if hits else None
+
+
+def parse_mptp(path):
+    groups, cur = {}, None
+    for line in open(path):
+        line = line.strip()
+        m = re.match(r"Species (\d+):", line)
+        if m:
+            cur = int(m.group(1))
+            continue
+        if cur is not None and line and not line.startswith(("Number", "Null", "Best", "LRT", "MCMC")):
+            groups[line] = cur
+    return groups
+
+
+# ----------------------------------------------------------------------------- main
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", default=str(DATA / "placement"))
+    ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--bin", default="", help="folder holding the programs (default: PATH)")
+    ap.add_argument("--asap", default="", help="path to an ASAP binary (optional)")
+    a = ap.parse_args()
+
+    def B(prog):
+        return str(Path(a.bin) / prog) if a.bin else prog
+
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    work = out / "work"
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir()
+    log = open(out / "run.log", "w")
+
+    refset = (read_tsv(DATA / "refset.tsv") + read_tsv(DATA / "neighbour_lineages.tsv")
+              + read_tsv(DATA / "outgroup_candidates.tsv"))
+    tips = read_tsv(TREE / "tips.tsv")
+    tipinfo = {t["tip_label"]: t for t in tips}
+    neighbours = [t["tip_label"] for t in tips if t["role"] == "neighbour_not_clitocybula"]
+    log_rows = read_tsv(TREE / "tree_input_log.tsv")
+    aln_full = read_fasta(TREE / "alignment.fasta")
+    its = read_fasta(TREE / "its.fasta")
+    tree_text = (TREE / "tree.treefile").read_text()
+
+    # 0. trimAl's column map, re-derived and checked against the committed trimmed alignment
+    run([B("trimal"), "-in", TREE / "alignment.fasta", "-out", work / "check.trimmed.fasta",
+         "-gappyout", "-colnumbering"], log, stdout=open(work / "colmap.txt", "w"))
+    cols = [int(x) for x in open(work / "colmap.txt").read().split("\t", 1)[1].replace(",", " ").split()]
+    trimmed = read_fasta(TREE / "alignment.trimmed.fasta")
+    for k, v in trimmed.items():
+        assert "".join(aln_full[k][c] for c in cols).upper() == v.upper(), f"column map mismatch {k}"
+
+    set_a, set_b = choose_queries(tips, log_rows, refset)
+    queries = set_a + set_b
+    for q in set_b:
+        q["sequence"] = its[q["tip_label"]]
+
+    # 1. align every query onto the untrimmed reference alignment, then apply the column map
+    write_fasta(work / "ref.full.fasta", aln_full)
+    write_fasta(work / "queries.raw.fasta", {q["query"]: q["sequence"] for q in queries})
+    with open(work / "mafft.out", "w") as fh:
+        run([B("mafft"), "--addfragments", work / "queries.raw.fasta", "--keeplength",
+             "--adjustdirection", "--thread", a.threads, work / "ref.full.fasta"], log, stdout=fh)
+    merged = read_fasta(work / "mafft.out")
+    q_aln = {}
+    for k, v in merged.items():
+        name = k[3:] if k.startswith("_R_") else k
+        if name.startswith(("Q_", "L_")):
+            q_aln[name] = "".join(v[c] for c in cols).upper()
+            next(q for q in queries if q["query"] == name)["reversed"] = "yes" if k.startswith("_R_") else "no"
+    for q in queries:
+        q["aligned_bases"] = sum(c not in "-." for c in q_aln[q["query"]])
+    write_fasta(out / "queries.aligned.fasta", {q["query"]: q_aln[q["query"]] for q in queries})
+    write_fasta(out / "queries.raw.fasta", {q["query"]: q["sequence"] for q in queries})
+
+    def place(ref_tree_obj, msa, qfa, wdir):
+        """RAxML-NG evaluate (model for EPA-ng) -> EPA-ng -> gappa graft + EDPL."""
+        wdir.mkdir(parents=True, exist_ok=True)
+        (wdir / "ref.tree").write_text(to_newick(ref_tree_obj.root) + ";\n")
+        write_fasta(wdir / "ref.fasta", msa)
+        run([B("raxml-ng"), "--evaluate", "--msa", wdir / "ref.fasta", "--tree", wdir / "ref.tree",
+             "--model", "TPM2uf+IO+R3", "--prefix", wdir / "ev", "--threads", a.threads,
+             "--seed", SEED, "--redo"], log)
+        run([B("epa-ng"), "--tree", wdir / "ev.raxml.bestTree", "--ref-msa", wdir / "ref.fasta",
+             "--query", qfa, "--model", wdir / "ev.raxml.bestModel", "--outdir", wdir,
+             "--threads", a.threads, "--redo"], log)
+        run([B("gappa"), "examine", "graft", "--jplace-path", wdir / "epa_result.jplace",
+             "--fully-resolve", "--out-dir", wdir, "--allow-file-overwriting"], log)
+        run([B("gappa"), "examine", "edpl", "--jplace-path", wdir / "epa_result.jplace",
+             "--out-dir", wdir, "--allow-file-overwriting"], log)
+        jp = json.load(open(wdir / "epa_result.jplace"))
+        edpl = {}
+        if (wdir / "edpl_list.csv").exists():
+            rows = list(csv.reader(open(wdir / "edpl_list.csv")))
+            for r in rows[1:]:
+                if r:
+                    edpl[r[0]] = float(r[-1])
+        by_name = {}
+        for pq in jp["placements"]:
+            for n in pq.get("n", []) or [x[0] for x in pq.get("nm", [])]:
+                by_name[n] = pq
+        return jp, by_name, edpl, None
+
+    # 2. mPTP, on Clitocybula only. Neighbours are pruned first: with one tip per species
+    #    they break mPTP's assumptions (see README), and their delimitation is not our question.
+    minbr_cache = {}
+
+    def mptp(grafted_newick, drop, prefix):
+        root = parse_newick(grafted_newick)
+        for t in drop:
+            root = prune_tip(root, t)
+        Path(str(prefix) + ".tree").write_text(to_newick(root) + ";\n")
+        if "minbr" not in minbr_cache:
+            # minimum branch length from the reference alignment (Clitocybula + outgroup)
+            keep = {k: v for k, v in trimmed.items() if k not in neighbours}
+            write_fasta(str(prefix) + ".minbr.fasta", keep)
+            with open(str(prefix) + ".minbr.log", "w") as fh:
+                run(["mptp", "--minbr_auto", str(prefix) + ".minbr.fasta", "--tree_file",
+                     str(prefix) + ".tree", "--output_file", str(prefix) + ".minbr",
+                     "--outgroup", OUTGROUP], log, stdout=fh)
+            m = re.findall(r"should be set to ([0-9.eE-]+)", open(str(prefix) + ".minbr.log").read())
+            minbr_cache["minbr"] = m[-1]
+        run(["mptp", "--ml", "--multi", "--tree_file", str(prefix) + ".tree", "--output_file", prefix,
+             "--outgroup", OUTGROUP, "--outgroup_crop", "--minbr", minbr_cache["minbr"],
+             "--seed", SEED], log)
+        return parse_mptp(str(prefix) + ".txt")
+
+    def mates_of(groups, q, exclude_prefix=("Q_", "L_")):
+        g = groups.get(q)
+        return [t for t, gg in groups.items() if gg == g and t != q and not t.startswith(exclude_prefix)]
+
+    ingroup_aln = {k: v for k, v in trimmed.items() if tipinfo[k]["role"] == "ingroup"}
+
+    def asap(extra, wdir, drop=()):
+        """ASAP on Clitocybula sequences (+ one query), Jukes-Cantor distances (ASAP's default).
+        Returns {rank: {tip: group}} for the two best-scoring partitions, or None if ASAP stops."""
+        if not a.asap:
+            return None
+        wdir.mkdir(parents=True, exist_ok=True)
+        seqs = {k: v for k, v in ingroup_aln.items() if k not in drop}
+        seqs.update(extra)
+        write_fasta(wdir / "asap.fasta", seqs)
+        with open(wdir / "asap.log", "w") as fh:
+            p = subprocess.run([a.asap, "-o", str(wdir), str(wdir / "asap.fasta")],
+                               stdout=fh, stderr=subprocess.STDOUT, cwd=wdir)
+        log.write(f"$ {a.asap} -o {wdir} {wdir / 'asap.fasta'}  (exit {p.returncode})\n")
+        out_ = {}
+        for rank in (1, 2):
+            f = wdir / f"asap.fasta.Partition_{rank}.csv"
+            if not f.exists():
+                return None
+            g = {}
+            for line in open(f):
+                parts = [x.strip() for x in line.split(",")]
+                if len(parts) >= 2 and parts[0] in seqs:
+                    g[parts[0]] = parts[1]
+            out_[rank] = g
+        return out_
+
+    def asap_mates(res, q, rank=1):
+        if res is None:
+            return None
+        g = res[rank]
+        return [t for t, gg in g.items() if gg == g.get(q) and t != q]
+
+    def fill_methods(row, m_mates, a_mates, a2):
+        for key, mates, method in (("mptp", m_mates, "mPTP"), ("asap", a_mates, "ASAP"),
+                                   ("asap_second_best", a2, "ASAP")):
+            if mates is None:
+                row[f"{key}_group_size"] = ""
+                row[f"{key}_group"] = ("not run (did not land inside Clitocybula)"
+                                       if not row["_in_ingroup"] else "not run (ASAP stopped; see log)")
+            else:
+                row[f"{key}_group_size"] = len(mates) + 1
+                row[f"{key}_group"] = describe(mates, tipinfo) if mates else "alone (its own species group)"
+
+    results = []
+    ref_full = RefTree(tree_text)
+
+    # ---- baseline: mPTP on the reference tree alone
+    base_dir = work / "baseline"
+    base_dir.mkdir()
+    base_groups = mptp(to_newick(ref_full.root) + ";", neighbours, base_dir / "mptp")
+    shutil.copy(str(base_dir / "mptp.txt"), out / "mptp_reference_only.txt")
+    base_asap = asap({}, base_dir / "asap")
+    if base_asap:
+        for f in ("asap.fasta.Partition_1.csv", "asap.fasta.Partition_2.csv", "asap.fasta.all"):
+            shutil.copy(str(base_dir / "asap" / f), out / f.replace("asap.fasta", "asap_reference_only"))
+        (out / "asap_reference_only.log").write_text(
+            "\n".join(l for l in open(base_dir / "asap" / "asap.log").read().splitlines()
+                      if l.strip() and not l.startswith(("/*", "*/", "\t"))) + "\n")
+
+    # ---- set A: one EPA-ng run with all of them
+    a_dir = work / "setA"
+    write_fasta(work / "setA.query.fasta", {q["query"]: q_aln[q["query"]] for q in set_a})
+    jp, by_name, edpl, _ = place(ref_full, trimmed, work / "setA.query.fasta", a_dir)
+    ec = edge_clades(jp["tree"], OUTGROUP)
+    rows_a = []
+    for q in set_a:
+        row = dict(q)
+        row.update(placement_summary(by_name[q["query"]], ec, ref_full, tipinfo))
+        row["edpl"] = round(edpl.get(q["query"], float("nan")), 5)
+        rows_a.append(row)
+    grafted_a = (a_dir / "epa_result.newick").read_text()
+    for f, g in (("epa_result.jplace", "setA.jplace"), ("epa_result.newick", "setA_grafted.newick")):
+        shutil.copy(str(a_dir / f), out / g)
+    all_q = [r["query"] for r in rows_a]
+    for row in rows_a:
+        q = row["query"]
+        if row["_in_ingroup"]:
+            # one query at a time: the others are pruned so queries cannot group with each other
+            groups = mptp(grafted_a, neighbours + [x for x in all_q if x != q], a_dir / f"mptp_{q}")
+            m_mates = mates_of(groups, q)
+            a_res = asap({q: q_aln[q]}, a_dir / f"asap_{q}")
+            a_mates = asap_mates(a_res, q)
+            a2 = asap_mates(a_res, q, 2)
+        else:
+            m_mates = a_mates = a2 = None
+        fill_methods(row, m_mates, a_mates, a2)
+        hits, top = identity_hits(row["sequence"], its, tipinfo)
+        row["top_identity_hits"] = " | ".join(hits)
+        row["top_identity"] = f"{top[0]:.4f}" if top else ""
+        row["leaning"] = leaning(row, m_mates, a_mates, tipinfo)
+        results.append(row)
+
+    # ---- set B: leave one out, one run each
+    for q in set_b:
+        tip = q["tip_label"]
+        ref_b = RefTree(tree_text, exclude=[tip])
+        bdir = work / f"loo_{tip}"
+        msa = {k: v for k, v in trimmed.items() if k != tip}
+        write_fasta(bdir.with_suffix(".query.fasta"), {q["query"]: q_aln[q["query"]]})
+        jpb, by_b, edpl_b, _ = place(ref_b, msa, bdir.with_suffix(".query.fasta"), bdir)
+        ecb = edge_clades(jpb["tree"], OUTGROUP)
+        row = dict(q)
+        row.update(placement_summary(by_b[q["query"]], ecb, ref_b, tipinfo))
+        row["edpl"] = round(edpl_b.get(q["query"], float("nan")), 5)
+        before_m = {t for t, gg in base_groups.items() if gg == base_groups.get(tip) and t != tip}
+        before_a = set(asap_mates(base_asap, tip) or []) if base_asap else None
+        if row["_in_ingroup"]:
+            groups = mptp((bdir / "epa_result.newick").read_text(),
+                          [n for n in neighbours if n != tip], bdir / "mptp")
+            m_mates = mates_of(groups, q["query"])
+            a_res = asap({q["query"]: q_aln[q["query"]]}, bdir / "asap", drop=[tip])
+            a_mates = asap_mates(a_res, q["query"])
+            a2 = asap_mates(a_res, q["query"], 2)
+        else:
+            m_mates = a_mates = a2 = None
+        fill_methods(row, m_mates, a_mates, a2)
+
+        def back(before, mates):
+            if tip in neighbours:
+                return "n/a (neighbour)"
+            if mates is None:
+                return "no (did not land inside Clitocybula)" if not row["_in_ingroup"] else "not run"
+            if before is None:
+                return "not run"
+            if set(mates) == before:
+                return "yes"
+            return "partly" if before & set(mates) else "no"
+        row["mptp_same_group_as_before"] = back(before_m, m_mates)
+        row["asap_same_group_as_before"] = back(before_a, a_mates)
+        hits, top = identity_hits(q["sequence"], {k: v for k, v in its.items() if k != tip},
+                                  tipinfo, skip_specimen=q["specimen"] or None)
+        row["top_identity_hits"] = " | ".join(hits)
+        row["top_identity"] = f"{top[0]:.4f}" if top else ""
+        row["leaning"] = leaning(row, m_mates, a_mates, tipinfo)
+        # hide-and-put-back check: did it come back to where it was?
+        if tip in neighbours:
+            row["came_back_right"] = "yes" if row["lands_among"].startswith("neighbours") else "no"
+        else:
+            r1, r2 = row["mptp_same_group_as_before"], row["asap_same_group_as_before"]
+            row["came_back_right"] = "yes" if r1 == r2 == "yes" else ("partly" if "yes" in (r1, r2) or "partly" in (r1, r2) else "no")
+        results.append(row)
+
+    asap_note = "not run" if not a.asap else dict(
+        binary=Path(a.asap).name, distance="Jukes-Cantor (ASAP default)", partition_used="rank 1 (best ASAP score)",
+        reference_only_groups=len(set(base_asap[1].values())) if base_asap else None)
+    fields = ["query", "set", "seq_id", "name", "provenance", "specimen", "why_chosen", "leaning",
+              "came_back_right", "reversed", "aligned_bases", "landing", "lands_among", "best_lwr",
+              "placements_for_95pct", "edpl", "pendant_length", "far_from_references",
+              "home_clade", "home_clade_size", "home_clade_support",
+              "mptp_group_size", "mptp_group", "mptp_same_group_as_before",
+              "asap_group_size", "asap_group", "asap_same_group_as_before",
+              "asap_second_best_group_size", "asap_second_best_group",
+              "top_identity", "top_identity_hits"]
+    write_tsv(out / "results.tsv", results, fields)
+    write_tsv(out / "queries.tsv", queries,
+              ["query", "set", "seq_id", "name", "provenance", "specimen", "why_chosen"])
+
+    bg = defaultdict(list)
+    for t, g in base_groups.items():
+        bg[g].append(t)
+    write_tsv(out / "mptp_reference_groups.tsv",
+              [dict(group=i + 1, size=len(m), members=describe(m, tipinfo, limit=6), tips=",".join(sorted(m)))
+               for i, (g, m) in enumerate(sorted(bg.items(), key=lambda kv: (-len(kv[1]), sorted(kv[1]))))],
+              ["group", "size", "members", "tips"])
+
+    info = dict(
+        built=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        set_a=len(set_a), set_b=len(set_b), seed=SEED, alignment_columns=len(cols),
+        mptp_minbr=minbr_cache.get("minbr"), mptp_reference_species=len(bg),
+        far_pendant_threshold=FAR_PENDANT, cumulative_lwr=CUM_LWR,
+        placement_model="TPM2uf+IO+R3, parameters re-estimated by RAxML-NG --evaluate on the reference tree",
+        asap=asap_note,
+        programs=dict(
+            MAFFT=first_line([B("mafft"), "--version"]),
+            trimAl=first_line([B("trimal"), "--version"]),
+            RAxML_NG=first_line([B("raxml-ng"), "--version"]),
+            EPA_ng=first_line([B("epa-ng"), "--version"]),
+            gappa=first_line([B("gappa"), "--version"]),
+            mPTP=first_line(["mptp", "--version"]).split(",")[0],
+        ),
+    )
+    (out / "run_info.json").write_text(json.dumps(info, indent=2) + "\n")
+    if base_asap:
+        ag = defaultdict(list)
+        for t, g in base_asap[1].items():
+            ag[g].append(t)
+        write_tsv(out / "asap_reference_groups.tsv",
+                  [dict(group=i + 1, size=len(m), members=describe(m, tipinfo, limit=6), tips=",".join(sorted(m)))
+                   for i, (g, m) in enumerate(sorted(ag.items(), key=lambda kv: (-len(kv[1]), sorted(kv[1]))))],
+                  ["group", "size", "members", "tips"])
+    log.close()
+    # keep only the commands in run.log (program chatter stays in work/), with paths made relative
+    cmds = [l.replace(str(out) + "/", "placement/").replace(str(ROOT) + "/", "")
+            for l in open(out / "run.log") if l.startswith("$ ")]
+    (out / "run.log").write_text("".join(cmds))
+    if not os.environ.get("KEEP_WORK"):
+        shutil.rmtree(work)
+    print(json.dumps(info, indent=2))
+
+
+if __name__ == "__main__":
+    main()

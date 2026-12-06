@@ -1,0 +1,26 @@
+{
+  "built": "2026-12-06T04:24:13Z",
+  "set_a": 28,
+  "set_b": 23,
+  "seed": "20261206",
+  "alignment_columns": 584,
+  "mptp_minbr": "0.0016941460",
+  "mptp_reference_species": 21,
+  "far_pendant_threshold": 0.2,
+  "cumulative_lwr": 0.95,
+  "placement_model": "TPM2uf+IO+R3, parameters re-estimated by RAxML-NG --evaluate on the reference tree",
+  "asap": {
+    "binary": "asap",
+    "distance": "Jukes-Cantor (ASAP default)",
+    "partition_used": "rank 1 (best ASAP score)",
+    "reference_only_groups": 28
+  },
+  "programs": {
+    "MAFFT": "v7.526 (2024/Apr/26)",
+    "trimAl": "trimAl v1.5.rev1 build[2025-11-25]",
+    "RAxML_NG": "RAxML-NG v. 2.0.4 released on 28.10.2026 by The Exelixis Lab.",
+    "EPA_ng": "EPA-ng v0.3.8",
+    "gappa": "v0.9.0",
+    "mPTP": "mptp 0.2.4_linux_x86_64"
+  }
+}
