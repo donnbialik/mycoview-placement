@@ -275,6 +275,17 @@ as" would be a guess.
 4. **Identity decides together with the methods, from 98.6%.** Set by the benchmark.
 5. Home group = smallest supported group holding 95% of the placement weight.
 
+## Candidate learn-mode cases (proposed overnight, pending Donn's review)
+
+The spec's four starter cases, picked from this run:
+
+| Case | Sequence | Why it fits |
+| --- | --- | --- |
+| A clean match to a type | OP004322.1, *C. ellipsospora* | Both methods group it with the holotype; 100% identical to it |
+| A merge between two provisionals | 'NSW01' and 'NSW02' | 95.7% identical; mPTP calls them one species, ASAP two |
+| A candidate new species | 'AL01' (iNat 183002527) | Both methods keep it alone; closest documented sequence 92.3% |
+| Evidence that conflicts | 'TN01', *C. ellipsospora*, *C. xizangensis* | ASAP's best answer lumps all three, mPTP keeps them apart |
+
 ## Files
 
 | File | What it is |

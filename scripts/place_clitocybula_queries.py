@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import re
@@ -49,6 +50,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
+from mycoview_placement import RULES_VERSION, __version__  # noqa: E402
 from mycoview_placement.provenance import Provenance, counts_as_support  # noqa: E402
 
 DATA = ROOT / "reference-data" / "clitocybula"
@@ -880,6 +882,12 @@ def main():
 
     info = dict(
         built=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        # spec, Rules versioning: every result records its rules, reference-set and program versions
+        rules_version=RULES_VERSION, package_version=__version__,
+        reference_set={f: hashlib.sha256((DATA / f).read_bytes()).hexdigest()[:16]
+                       for f in ("refset.tsv", "name_corrections.tsv", "provenance_corrections.tsv",
+                                 "tree_exclusions.tsv", "tree/tips.tsv", "tree/tree.treefile")
+                       if (DATA / f).exists()},
         set_a=len(set_a), set_b=len(set_b), seed=SEED, alignment_columns=len(cols),
         mptp_minbr=minbr_cache.get("minbr"), mptp_reference_species=len(bg),
         far_pendant_threshold=FAR_PENDANT, cumulative_lwr=CUM_LWR,

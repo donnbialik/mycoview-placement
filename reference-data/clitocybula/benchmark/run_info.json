@@ -1,5 +1,15 @@
 {
-  "built": "2026-12-06T06:33:13Z",
+  "built": "2026-12-06T06:45:17Z",
+  "rules_version": "0.3.0",
+  "package_version": "0.3.0.dev0",
+  "reference_set": {
+    "refset.tsv": "f36b7e4bb507948f",
+    "name_corrections.tsv": "d3817ae9b443b325",
+    "provenance_corrections.tsv": "5207703d191b15ca",
+    "tree_exclusions.tsv": "acd7272f6573dec0",
+    "tree/tips.tsv": "01a16ad154148eed",
+    "tree/tree.treefile": "0c0a6db96637ac81"
+  },
   "set_a": 0,
   "set_b": 77,
   "seed": "20261206",
