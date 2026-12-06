@@ -59,3 +59,10 @@ def test_alone_in_both_is_sister_but_distinct():
 
 def test_provisional_merge():
     assert place.leaning(ROW, ["p1"], ["p1"], _info()).startswith("Same as provisional Clitocybula sp. 'NSW01'")
+
+
+def test_documented_name_with_competing_undocumented_name_is_unresolved():
+    info = _info()
+    info["c1"] = dict(name="Clitocybula abundans", provenance="unknown", role="ingroup", specimen="")
+    out = place.leaning(ROW, ["a1", "c1"], ["a1", "c1"], info)
+    assert out.startswith("Unresolved: mPTP and ASAP group it with documented Clitocybula oculus")

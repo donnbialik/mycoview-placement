@@ -27,16 +27,29 @@ we have not built yet. So identity is shown here but does not decide anything.
 - **Three known problems keep most *Clitocybula* sequences Unresolved.** These are
   questions for a curator. The tool is not failing here: it is showing where the
   reference set disagrees with itself.
-  1. ***C. lacerata* and *C. abundans* cannot be told apart with ITS.** Both methods put
-     18 *lacerata* and 11 *abundans* references into one group.
+  1. ***C. lacerata* and *C. abundans* fall into one group with both methods.** Donn
+     Bialik settled the names on 2026-12-06: *C. lacerata* is Eurasian, *C. abundans* is a
+     western US species, and there is no *C. lacerata* in the US. We applied that in
+     `../name_corrections.tsv` (8 records, see [Names corrected](#names-corrected-by-the-curator)).
+     The tree agrees with him. The western US sequences form their own well-supported
+     branch (SH-aLRT 93.5, UFBoot 100), and the Eurasian ones, with the *C. lacerata*
+     neotype, sit outside it. But at their default settings, both methods still put the
+     two species in one group. So a sequence from either one now reads "Unresolved:
+     groups with documented *C. lacerata*, but the group also holds *C. abundans*". That
+     is better than a wrong "Same as *C. lacerata*" for a western US sample. ASAP's
+     second-best answer does separate them. Two questions remain open:
+     - The *C. abundans* branch also holds 3 New York sequences and 1 from Pennsylvania.
+     - Three Eurasian sequences (two Russian, published as *C. lacerata*, and one
+       Austrian) sit right beside that branch.
   2. **The provisional *C.* sp. 'lacerata-IN01' shares its group** with the type
-     sequences of *C. fuscostriata* and *C. intervenosa*, and with a vouchered
-     *C. lacerata* (KY242501.1). ASAP's second-best answer separates them; its best
-     answer and mPTP do not.
-  3. **One published "*C. abundans*" (LT854020.1, PRM 934963) sits inside the *C. oculus*
-     group.** Because it counts as documented, every *oculus* sequence meets two
-     documented names and stays Unresolved. If it is a misidentification, every
-     *oculus* query here would come out as "Same as *C. oculus*".
+     sequences of *C. fuscostriata* and *C. intervenosa*. ASAP's second-best answer
+     separates them; its best answer and mPTP do not.
+  3. **One published "*C. abundans*" (LT854020.1, PRM 934963, USA) sits inside the
+     *C. oculus* group.** When we hide it and place it back, it comes out "Same as
+     *C. oculus*", and it is 100% identical to published *C. oculus* sequences. Because it
+     counts as documented, every *oculus* sequence meets two documented names and stays
+     Unresolved. If it is a misidentification, every *oculus* query here would come out
+     as "Same as *C. oculus*".
 - **Places where ASAP and mPTP disagree** (all Unresolved, as the spec requires):
   - 'NSW01' and 'NSW02' are 95.7% identical. mPTP calls them one species and ASAP calls them two.
   - The two 'sp. 02' sequences from Ecuador are 93.2% identical. mPTP says one species, ASAP says two.
@@ -177,15 +190,44 @@ are only sequence-derived or unknown are shown but never counted (spec, Name pro
 So *C. azurea* queries stay Unresolved: both methods group them with *C. azurea*, but no
 *azurea* reference is documented yet.
 
-## Choices made in this run, for Donn to confirm
+## Names corrected by the curator
 
-These are not in the spec yet. Each one can change results.
+`../name_corrections.tsv` lists every name this run uses instead of the name a record was
+filed under, with who decided and why. Results show both names (`name`, `name_as_filed`).
+The rule comes from Donn Bialik (2026-12-06): *C. lacerata* is Eurasian, *C. abundans* is
+western US, and there is no *C. lacerata* in the US.
+
+- Four European records filed as *C. abundans* are now *C. lacerata*: LT854014.1 (Czech
+  Republic), LT854015.1 and LT854016.1 (Slovakia), all from Antonín et al. 2019, and
+  MF627833.1 (Germany). All four sit with the *C. lacerata* neotype.
+- Four US records filed as *C. lacerata* are now "*Clitocybula* sp.":
+  - KY242501.1 (Tennessee) and the New York queries MZ955982.1 and PQ773176.1 land in
+    the 'lacerata-IN01' group.
+  - iNat 398992328 (Pennsylvania) sits on the *C. abundans* branch.
+- Records named "cf." or "aff. *lacerata*" are left as they are: those names already say "not
+  quite *lacerata*".
+
+Provenance is unchanged: the evidence behind a record is the same; only the name it
+supports changed. The reference set and tree files are not edited. The next rebuild should
+adopt these corrections.
+
+One rule was added with this change. If a sequence's group holds one documented species
+and both methods also group it with a *different* named species that has no independent
+evidence, the result is Unresolved, not "Same as". Undocumented names still never count as
+support. But they can show that ITS fails to separate two species, and then a "Same as"
+would be a guess.
+
+## Choices confirmed by Donn (2026-12-06)
+
+Donn Bialik accepted these on 2026-12-06 as working settings. The benchmark is to set
+real values for 3 and 4.
 
 1. **mPTP runs on *Clitocybula* only** (neighbours removed). Reason in step 4.
 2. **ASAP's best grouping decides; the second best is shown.**
 3. **"Fits nowhere well" above a pendant length of 0.2.** The three flagged sequences sit
-   at 0.40 to 0.74, and the next highest is 0.11. The benchmark should replace this number.
-4. **Home group** = smallest supported group holding 95% of the placement weight.
+   at 0.40 to 0.74, and the next highest is 0.11. Placeholder until the benchmark.
+4. **Identity is shown but does not decide yet.** Placeholder until the benchmark.
+5. Home group = smallest supported group holding 95% of the placement weight.
 
 ## Files
 

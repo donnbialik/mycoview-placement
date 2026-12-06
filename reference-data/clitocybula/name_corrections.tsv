@@ -1,0 +1,9 @@
+seq_id	name_as_filed	corrected_name	decided_by	date	reason
+genbank:LT854014.1	Clitocybula abundans	Clitocybula lacerata	Donn Bialik (C. abundans is a western US species; C. lacerata is Eurasian)	2026-12-06	Czech Republic collection (PRM 922903, Antonín et al. 2019); sits with the C. lacerata neotype
+genbank:LT854015.1	Clitocybula abundans	Clitocybula lacerata	Donn Bialik (C. abundans is a western US species; C. lacerata is Eurasian)	2026-12-06	Slovakia collection (PRM 899161, Antonín et al. 2019); sits with the C. lacerata neotype
+genbank:LT854016.1	Clitocybula abundans	Clitocybula lacerata	Donn Bialik (C. abundans is a western US species; C. lacerata is Eurasian)	2026-12-06	Slovakia collection (PRM 899168, Antonín et al. 2019); sits with the C. lacerata neotype
+genbank:MF627833.1	Clitocybula abundans	Clitocybula lacerata	Donn Bialik (C. abundans is a western US species; C. lacerata is Eurasian)	2026-12-06	Germany collection (STU:SMNS-B-FU-2017/00898); sits with the C. lacerata neotype
+genbank:KY242501.1	Clitocybula lacerata	Clitocybula sp.	Donn Bialik (there is no C. lacerata in the US)	2026-12-06	Tennessee collection (TENN F-63062); sits in the 'lacerata-IN01' group
+inat:398992328	Clitocybula lacerata	Clitocybula sp.	Donn Bialik (there is no C. lacerata in the US)	2026-12-06	Pennsylvania observation (needs ID); sits on the western US C. abundans branch
+genbank:MZ955982.1	Clitocybula lacerata	Clitocybula sp.	Donn Bialik (there is no C. lacerata in the US)	2026-12-06	New York (Bronx) collection; lands in the 'lacerata-IN01' group
+genbank:PQ773176.1	Clitocybula lacerata	Clitocybula sp.	Donn Bialik (there is no C. lacerata in the US)	2026-12-06	New York (Cold Spring) collection; lands in the 'lacerata-IN01' group

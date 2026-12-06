@@ -249,7 +249,7 @@ def choose_queries(tips, log_rows, refset):
     for r in log_rows:
         if r["status"] in ("dropped", "excluded"):
             set_a.append(dict(query=f"Q_{r['tip_label']}", seq_id=r["seq_id"], set="A",
-                              name=r["name"], provenance=r["provenance"],
+                              name=r["name"], name_as_filed=r.get("name_as_filed", r["name"]), provenance=r["provenance"],
                               specimen=r["specimen"], why_chosen=f"not in the tree: {r['reason']}",
                               sequence=by_id[r["seq_id"]]["sequence"]))
     set_b, seen = [], set()
@@ -259,7 +259,7 @@ def choose_queries(tips, log_rows, refset):
             return
         seen.add(t["tip_label"])
         set_b.append(dict(query=f"L_{t['tip_label']}", seq_id=t["seq_id"], set="B",
-                          name=t["name"], provenance=t["provenance"], specimen=t["specimen"],
+                          name=t["name"], name_as_filed=t.get("name_as_filed", t["name"]), provenance=t["provenance"], specimen=t["specimen"],
                           why_chosen=why, tip_label=t["tip_label"]))
 
     for t in tips:
@@ -398,12 +398,17 @@ def leaning(row, m_mates, a_mates, tipinfo):
         return "Sister but distinct: mPTP and ASAP both keep it on its own (candidate new species)"
     dm, pm = _names(m_mates, tipinfo)
     da, pa = _names(a_mates, tipinfo)
+    um, ua = _undocumented(m_mates, tipinfo), _undocumented(a_mates, tipinfo)
+    if len(dm) == 1 and dm == da and set(um) & set(ua):
+        other = ", ".join(sorted(set(um) & set(ua)))
+        return (f"Unresolved: mPTP and ASAP group it with documented {dm[0]}, but the same group also "
+                f"holds {other}, named without independent evidence. A curator should check whether ITS "
+                f"can separate them")
     if len(dm) == 1 and dm == da:
         extra = f" (its group also holds provisional {', '.join(sorted(set(pm) | set(pa)))})" if (pm or pa) else ""
         return f"Same as {dm[0]}: mPTP and ASAP both group it with documented {dm[0]}{extra}"
     if not dm and not da and m_mates and a_mates and set(pm) & set(pa):
         return "Same as provisional " + ", ".join(sorted(set(pm) & set(pa))) + ": mPTP and ASAP agree"
-    um, ua = _undocumented(m_mates, tipinfo), _undocumented(a_mates, tipinfo)
     if not dm and not da and not (pm or pa) and set(um) & set(ua):
         nm = ", ".join(sorted(set(um) & set(ua)))
         return (f"Unresolved: mPTP and ASAP both group it with {nm}, but no {nm} reference has "
@@ -468,9 +473,15 @@ def main():
     refset = (read_tsv(DATA / "refset.tsv") + read_tsv(DATA / "neighbour_lineages.tsv")
               + read_tsv(DATA / "outgroup_candidates.tsv"))
     tips = read_tsv(TREE / "tips.tsv")
+    log_rows = read_tsv(TREE / "tree_input_log.tsv")
+    # curator name corrections (name_corrections.tsv): used for every name this run shows or counts
+    corr = {r["seq_id"]: r["corrected_name"] for r in read_tsv(DATA / "name_corrections.tsv")} \
+        if (DATA / "name_corrections.tsv").exists() else {}
+    for r in tips + log_rows:
+        r["name_as_filed"] = r["name"]
+        r["name"] = corr.get(r["seq_id"], r["name"])
     tipinfo = {t["tip_label"]: t for t in tips}
     neighbours = [t["tip_label"] for t in tips if t["role"] == "neighbour_not_clitocybula"]
-    log_rows = read_tsv(TREE / "tree_input_log.tsv")
     aln_full = read_fasta(TREE / "alignment.fasta")
     its = read_fasta(TREE / "its.fasta")
     tree_text = (TREE / "tree.treefile").read_text()
@@ -709,7 +720,7 @@ def main():
     asap_note = "not run" if not a.asap else dict(
         binary=Path(a.asap).name, distance="Jukes-Cantor (ASAP default)", partition_used="rank 1 (best ASAP score)",
         reference_only_groups=len(set(base_asap[1].values())) if base_asap else None)
-    fields = ["query", "set", "seq_id", "name", "provenance", "specimen", "why_chosen", "leaning",
+    fields = ["query", "set", "seq_id", "name", "name_as_filed", "provenance", "specimen", "why_chosen", "leaning",
               "came_back_right", "reversed", "aligned_bases", "landing", "lands_among", "best_lwr",
               "placements_for_95pct", "edpl", "pendant_length", "far_from_references",
               "home_clade", "home_clade_size", "home_clade_support",
@@ -719,7 +730,7 @@ def main():
               "top_identity", "top_identity_hits"]
     write_tsv(out / "results.tsv", results, fields)
     write_tsv(out / "queries.tsv", queries,
-              ["query", "set", "seq_id", "name", "provenance", "specimen", "why_chosen"])
+              ["query", "set", "seq_id", "name", "name_as_filed", "provenance", "specimen", "why_chosen"])
 
     bg = defaultdict(list)
     for t, g in base_groups.items():
