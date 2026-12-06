@@ -1,0 +1,703 @@
+IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    vm (AVX512, FMA3, 15 GB RAM)
+Command: iqtree3 -s reference-data/clitocybula/tree-roottest/alignment.trimmed.fasta -m MFP -o EU623761.1,EU623712.1,OP643427.1 -T 4 --seed 20261206 --prefix reference-data/clitocybula/tree-roottest/tree -redo -B 1000 -alrt 1000
+Seed:    20261206 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Sun Dec  6 03:36:25 2026
+Kernel:  AVX+FMA - 4 threads (4 CPU cores detected)
+
+Reading alignment file reference-data/clitocybula/tree-roottest/alignment.trimmed.fasta ... Fasta format detected
+Reading fasta file: done in 0.00135803 secs using 93.15% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.00109911 secs using 445% CPU
+Alignment has 305 sequences with 490 columns, 326 distinct patterns
+250 parsimony-informative, 40 singleton sites, 200 constant sites
+                      Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 5.29289e-05 secs using 413.8% CPU
+   1  EU623712.1              1.43%    passed     56.97%
+   2  DQ192178.1              0.00%    passed     89.19%
+   3  KT695321.1              0.00%    passed     89.19%
+   4  KT695404.1              0.00%    passed     89.19%
+   5  MN906161.1              0.00%    passed     89.19%
+   6  MN906164.1              0.00%    passed     89.19%
+   7  MZ317354.1              0.00%    passed     89.19%
+   8  PX404299.1              0.00%    passed     89.19%
+   9  PX404307.1              0.00%    passed     89.19%
+  10  PZ847561.1              0.00%    passed     89.19%
+  11  QB328279.1              0.00%    passed     89.19%
+  12  inat_111423658          0.00%    passed     89.19%
+  13  inat_141310179          0.00%    passed     89.19%
+  14  inat_17853851           0.00%    passed     89.19%
+  15  inat_184616219          0.00%    passed     89.19%
+  16  inat_194789822          0.00%    passed     89.19%
+  17  inat_234226099          0.00%    passed     89.19%
+  18  inat_239462712          0.00%    passed     89.19%
+  19  inat_242926412_its-2    0.00%    passed     89.19%
+  20  inat_249426474          0.00%    passed     89.19%
+  21  inat_306800712          0.00%    passed     89.19%
+  22  inat_310106911          0.00%    passed     89.19%
+  23  inat_313740245          0.00%    passed     89.19%
+  24  inat_314442375          0.00%    passed     89.19%
+  25  inat_316797337          0.00%    passed     89.19%
+  26  inat_321672397          0.00%    passed     89.19%
+  27  inat_322168499          0.00%    passed     89.19%
+  28  inat_331252178          0.00%    passed     89.19%
+  29  inat_388663450          0.00%    passed     89.19%
+  30  inat_395641497          0.00%    passed     89.19%
+  31  inat_397585497          0.00%    passed     89.19%
+  32  inat_63460259           0.00%    passed     89.19%
+  33  LT854017.1              0.00%    passed     89.19%
+  34  inat_311166116          0.20%    passed     87.93%
+  35  inat_395338616          0.20%    passed     86.92%
+  36  MN906163.1              0.20%    passed     91.53%
+  37  inat_315634434          0.20%    passed     91.53%
+  38  inat_395103507          0.20%    passed     91.53%
+  39  inat_144035905          0.20%    passed     91.53%
+  40  inat_131822107          0.00%    passed     92.30%
+  41  inat_131825977          0.00%    passed     92.30%
+  42  inat_237547316          0.00%    passed     92.30%
+  43  inat_387692460          0.20%    passed     91.53%
+  44  inat_397621168          0.20%    passed     91.53%
+  45  inat_182262492          0.00%    passed     89.19%
+  46  inat_311727007          0.00%    passed     89.19%
+  47  KM406971.1              0.20%    passed     91.53%
+  48  OM972621.1              0.20%    passed     91.53%
+  49  inat_239851725          0.20%    passed     91.53%
+  50  inat_31024342           0.20%    passed     91.53%
+  51  inat_387063795          0.20%    passed     91.53%
+  52  PP849900.1              0.20%    passed     91.53%
+  53  inat_112213930          0.20%    passed     91.53%
+  54  inat_388627021          0.00%    passed     92.30%
+  55  inat_399317564          0.00%    passed     92.30%
+  56  ON534179.1              0.00%    passed     92.30%
+  57  PP383775.1              0.00%    passed     92.30%
+  58  inat_178029395          0.00%    passed     92.30%
+  59  inat_32353727           0.00%    passed     92.30%
+  60  PP923838.1              0.00%    passed     92.30%
+  61  inat_335751019          0.00%    passed     92.30%
+  62  inat_397902112          0.00%    passed     92.30%
+  63  MN906165.1              0.20%    passed     91.53%
+  64  inat_315328637          0.20%    passed     91.53%
+  65  inat_320310874          0.00%    passed     89.19%
+  66  PP573973.1              0.00%    passed     89.19%
+  67  inat_133264158          0.20%    passed     86.92%
+  68  MN906162.1              0.00%    passed     91.06%
+  69  inat_301644077          0.61%    passed     91.56%
+  70  OP743650.1              0.00%    passed     92.30%
+  71  OP642997.1              0.00%    passed     92.30%
+  72  inat_130242661          0.00%    passed     94.05%
+  73  inat_304130435          0.20%    passed     92.39%
+  74  inat_399297940          0.20%    passed     92.39%
+  75  inat_314905644          0.20%    passed     92.39%
+  76  inat_395102376          0.41%    passed     91.72%
+  77  PV939957.1              0.00%    passed     92.30%
+  78  inat_303876872          0.41%    passed     87.54%
+  79  inat_306482156          0.00%    passed     89.77%
+  80  inat_388023795          0.20%    passed     94.13%
+  81  OR813864.1              0.00%    passed     94.05%
+  82  inat_132838503          0.00%    passed     94.05%
+  83  LT854020.1              0.41%    passed     89.43%
+  84  inat_254329862          0.00%    passed     89.19%
+  85  inat_307411550          0.00%    passed     92.30%
+  86  inat_322681841          0.00%    passed     89.19%
+  87  inat_315362437          0.00%    passed     94.05%
+  88  inat_395080581          0.61%    passed     91.72%
+  89  inat_131942388          0.61%    passed     93.75%
+  90  inat_311458662          0.61%    passed     93.75%
+  91  inat_407281883          0.61%    passed     93.75%
+  92  inat_183549468          0.61%    passed     93.75%
+  93  inat_303177669          0.61%    passed     89.71%
+  94  inat_304313859          0.00%    passed     91.06%
+  95  inat_56889795           2.24%    passed     91.39%
+  96  OM809330.1             20.82%    passed     84.85%
+  97  EU623635.1              0.00%    passed     79.09%
+  98  ON943360.1              0.00%    passed     82.55%
+  99  inat_391526747          0.00%    passed     82.55%
+ 100  PZ847607.1              0.20%    passed     79.50%
+ 101  inat_236422488          0.20%    passed     85.61%
+ 102  inat_346991403          0.00%    passed     82.55%
+ 103  OP004320.1              0.00%    passed     62.99%
+ 104  OP004321.1              0.00%    passed     62.99%
+ 105  OP004323.1              0.00%    passed     62.99%
+ 106  EU623637.1              0.61%    passed     93.36%
+ 107  FJ596916.1              0.00%    passed     92.44%
+ 108  KY242502.1              0.00%    passed     92.44%
+ 109  OP643053.1              0.00%    passed     92.44%
+ 110  PX106860.1              0.00%    passed     92.44%
+ 111  PX108796.1              0.00%    passed     92.44%
+ 112  PX925819.1              0.00%    passed     92.44%
+ 113  PZ379580.1              0.00%    passed     92.44%
+ 114  PZ379581.1              0.00%    passed     92.44%
+ 115  inat_133273840          0.00%    passed     92.44%
+ 116  inat_382634655          0.00%    passed     92.44%
+ 117  OM972590.1              0.00%    passed     92.44%
+ 118  PX108794.1              0.00%    passed     92.44%
+ 119  PX108795.1              0.20%    passed     94.74%
+ 120  inat_306884110          0.20%    passed     94.74%
+ 121  OM972530.1              0.20%    passed     94.74%
+ 122  PX108793.1              0.20%    passed     94.74%
+ 123  PX106862.1              0.00%    passed     95.37%
+ 124  PZ379584.1              0.00%    passed     95.37%
+ 125  PP849899.1              0.00%    passed     92.44%
+ 126  inat_393963430          0.00%    passed     95.37%
+ 127  PX108792.1              0.20%    passed     91.63%
+ 128  PZ379583.1              0.41%    passed     90.73%
+ 129  MT259792.1              0.20%    passed     97.05%
+ 130  PX108797.1              0.41%    passed     90.94%
+ 131  PZ379586.1              0.61%    passed     93.51%
+ 132  PX471879.1              0.00%    passed     92.44%
+ 133  KY242501.1              0.00%    passed     88.67%
+ 134  OP455716.1              0.00%    passed     88.67%
+ 135  OM972598.1              0.20%    passed     91.57%
+ 136  PX106858.1              0.00%    passed     92.34%
+ 137  PX106859.1              0.00%    passed     92.44%
+ 138  OP549170.1              0.00%    passed     92.44%
+ 139  PX106861.1              0.00%    passed     92.44%
+ 140  OP749393.1              0.00%    passed     87.86%
+ 141  PZ491504.1              0.00%    passed     94.08%
+ 142  MK782548                0.00%    passed     88.99%
+ 143  OQ147083.1              0.20%    passed     91.47%
+ 144  OR354975.1             13.06%    passed     98.92%
+ 145  PZ278445.1              0.00%    passed     93.78%
+ 146  MZ425984.1              0.41%    passed     85.94%
+ 147  OR238881.1              0.00%    passed     90.16%
+ 148  OR238882.1              0.00%    passed     92.34%
+ 149  OR238883.1              0.20%    passed     93.87%
+ 150  OL617417.1              0.00%    passed     94.23%
+ 151  MH414560.1              0.00%    passed     98.40%
+ 152  MH414561.1              0.00%    passed     98.40%
+ 153  MZ426359.1              0.00%    passed     41.14%
+ 154  PQ680197.1              0.20%    passed     61.96%
+ 155  PQ680198.1              0.20%    passed     59.08%
+ 156  PQ680199.1              0.00%    passed     62.99%
+ 157  PQ680200.1              9.18%    passed     86.81%
+ 158  PZ924049.1              0.00%    passed     72.61%
+ 159  PQ680201.1              0.00%    passed     65.58%
+ 160  PZ924021.1              0.00%    passed     72.61%
+ 161  PZ924022.1              0.00%    passed     68.42%
+ 162  OQ064990.1              0.00%    passed     92.33%
+ 163  inat_18300825           0.00%    passed     92.33%
+ 164  inat_5077055            0.00%    passed     92.33%
+ 165  PP956793.1              0.00%    passed     92.33%
+ 166  inat_18858032           0.00%    passed     92.33%
+ 167  PP956794.1              0.00%    passed     92.33%
+ 168  inat_19653190           0.00%    passed     92.33%
+ 169  OQ878469.1              0.00%    passed     92.85%
+ 170  PZ362588.1              0.00%    passed     94.43%
+ 171  PZ362589.1              0.00%    passed     94.43%
+ 172  UDB03869543             0.00%    passed     76.15%
+ 173  UDB03869545             0.00%    passed     70.44%
+ 174  UDB03869563             0.00%    passed     88.51%
+ 175  UDB03869868             0.00%    passed     88.51%
+ 176  UDB03869880             0.00%    passed     90.35%
+ 177  UDB03869882             0.00%    passed     87.38%
+ 178  inat_183002527          0.00%    passed     87.19%
+ 179  UDB03869111             0.00%    passed     84.22%
+ 180  UDB03869171             0.00%    passed     91.25%
+ 181  UDB03869235             0.00%    passed     85.41%
+ 182  UDB03869238             0.00%    passed     85.41%
+ 183  UDB03869232             0.00%    passed     88.74%
+ 184  UDB03869173             0.00%    passed     92.99%
+ 185  PQ847635.1              0.00%    passed     98.29%
+ 186  PX560969.1              0.00%    passed     99.28%
+ 187  HM191746.1              0.20%    passed     87.98%
+ 188  HM191747.1              0.00%    passed     85.41%
+ 189  LT854053.1              0.00%    passed     85.41%
+ 190  MH557846.1              3.47%    passed     85.30%
+ 191  PZ466569.1              0.00%    passed     81.36%
+ 192  inat_167147108          0.00%    passed     81.36%
+ 193  inat_188972898          0.00%    passed     81.36%
+ 194  inat_289713632          0.00%    passed     81.36%
+ 195  inat_317246325          0.00%    passed     81.36%
+ 196  inat_353195739          0.00%    passed     81.36%
+ 197  PV364404.1              0.00%    passed     81.36%
+ 198  PQ288433.1              0.00%    passed     81.36%
+ 199  inat_321324452          0.00%    passed     81.36%
+ 200  inat_140948625          0.00%    passed     87.38%
+ 201  inat_398992328          0.00%    passed     77.19%
+ 202  HM191748.1              0.00%    passed     79.74%
+ 203  LT854014.1              0.00%    passed     79.74%
+ 204  LT854018.1              0.00%    passed     79.74%
+ 205  MF627833.1              0.00%    passed     79.74%
+ 206  MF908450                4.08%    passed     86.55%
+ 207  MN270413.1              0.00%    passed     79.74%
+ 208  MN532089.1              0.00%    passed     79.74%
+ 209  MN532090.1              0.00%    passed     79.74%
+ 210  PZ492603.1              0.00%    passed     79.74%
+ 211  UDB0802003              0.00%    passed     79.74%
+ 212  MK713541.1              0.00%    passed     79.74%
+ 213  OL639189.1              0.00%    passed     81.27%
+ 214  JF908760.1              0.00%    passed     82.06%
+ 215  LT854015.1              0.20%    passed     80.97%
+ 216  LT854021.1              0.00%    passed     82.06%
+ 217  LT854054.1              0.00%    passed     78.35%
+ 218  OM422757.1              0.00%    passed     86.55%
+ 219  PV121498.1              0.00%    passed     82.06%
+ 220  LT854016.1              0.00%    passed     78.35%
+ 221  PZ491501.1              0.00%    passed     82.06%
+ 222  PZ491502.1              0.00%    passed     82.06%
+ 223  PZ491503.1             16.33%    passed     89.95%
+ 224  JF730327.1              0.00%    passed     99.69%
+ 225  JF730328.1              0.00%    passed     99.69%
+ 226  LN714532.1              0.00%    passed     99.69%
+ 227  MF627834.1              0.00%    passed     99.69%
+ 228  inat_184664888          0.00%    passed     99.16%
+ 229  OQ987850.1              0.00%    passed     99.69%
+ 230  PQ516953.1              0.00%    passed     99.69%
+ 231  PP267068.1              1.02%    passed     99.78%
+ 232  KM406970.1              0.00%    passed     99.16%
+ 233  inat_189343883          0.00%    passed     99.16%
+ 234  inat_239047737          0.00%    passed     99.16%
+ 235  inat_405488966          0.00%    passed     99.16%
+ 236  inat_317283974          0.20%    passed     98.63%
+ 237  inat_224256923          0.00%    passed     99.16%
+ 238  inat_394982892          0.00%    passed     99.16%
+ 239  MH979253.1              0.00%    passed     99.16%
+ 240  PX369527.1             14.29%    passed     91.91%
+ 241  PZ491505.1              0.00%    passed     93.38%
+ 242  PZ491506.1              0.00%    passed     94.80%
+ 243  KX897414.1              0.61%    passed     98.31%
+ 244  PZ484198.1              0.00%    passed     97.48%
+ 245  PZ484200.1              0.00%    passed     97.48%
+ 246  inat_342315017          0.00%    passed     97.48%
+ 247  inat_19446104           0.00%    passed     84.59%
+ 248  inat_9675579            0.00%    passed     84.59%
+ 249  OQ871915.1              0.61%    passed     79.09%
+ 250  OQ211550.1              0.20%    passed     91.08%
+ 251  inat_106629617          0.61%    passed     95.69%
+ 252  OQ708348.1              0.00%    passed     92.48%
+ 253  OQ708350.1              0.00%    passed     92.48%
+ 254  OQ708351.1              0.00%    passed     92.48%
+ 255  OQ708352.1              0.00%    passed     92.48%
+ 256  OQ708353.1              0.00%    passed     92.48%
+ 257  OQ708349.1              0.00%    passed     92.48%
+ 258  EU883592.1              0.00%    passed     89.19%
+ 259  MH016932.1              0.00%    passed     92.20%
+ 260  OR238884.1              0.20%    passed     77.33%
+ 261  UDB03869121             0.41%    passed     75.06%
+ 262  KY462642.1              0.00%    passed     93.04%
+ 263  KY559325.1              0.41%    passed     93.60%
+ 264  KY559333.1              0.20%    passed     92.80%
+ 265  MT259791.1              0.00%    passed     94.82%
+ 266  KY242508.1              1.43%    passed     85.69%
+ 267  LT854045.1              0.61%    passed     88.36%
+ 268  JQ031772.1              0.00%    passed     87.55%
+ 269  JQ031775.1              0.00%    passed     55.80%
+ 270  KU647630.1              0.61%    passed     80.60%
+ 271  MK693727.1              0.00%    passed     87.48%
+ 272  KY242503.1              0.20%    passed     86.58%
+ 273  OL985962.1              0.20%    passed     87.75%
+ 274  OL985973.1              0.00%    passed     84.47%
+ 275  MN102433               10.41%    passed     92.16%
+ 276  OQ147048.1              1.02%    passed     97.76%
+ 277  UDB024521               0.82%    passed     98.13%
+ 278  PP789880.1             13.47%    passed     97.18%
+ 279  MH156555.1              0.00%    passed     77.76%
+ 280  OL985968.1              0.20%    passed     94.13%
+ 281  MH130069.1              0.00%    passed     96.03%
+ 282  MT009482.1              0.41%    passed     95.80%
+ 283  MT009483.1              0.00%    passed     95.84%
+ 284  EU623761.1              0.00%    passed     53.96%
+ 285  DQ672309                0.41%    passed     83.30%
+ 286  UDB03869140             0.41%    passed     85.41%
+ 287  UDB03869858             0.41%    passed     86.92%
+ 288  HM191743.1              0.20%    passed     68.03%
+ 289  HM191745.1              0.20%    passed     68.03%
+ 290  HM191744.1              0.20%    passed     68.03%
+ 291  KR673482.1              0.61%    passed     41.91%
+ 292  PV223812.1              0.00%    passed     54.91%
+ 293  PV330491.1              3.88%    passed     54.37%
+ 294  PZ452024.1              0.41%    passed     50.71%
+ 295  PV818619.1              0.00%    passed     54.91%
+ 296  PZ356922.1              0.00%    passed     54.91%
+ 297  PX843432.1              0.20%    passed     54.40%
+ 298  PZ463355.1              0.20%    passed     54.40%
+ 299  PV940009.1              0.00%    passed     52.71%
+ 300  PX281614.1              2.04%    passed     51.08%
+ 301  UDB03869418             1.63%    passed     87.27%
+ 302  UDB03869428             1.63%    passed     87.19%
+ 303  UDB03869426             1.63%    passed     81.09%
+ 304  OP643427.1              1.43%    passed     44.93%
+ 305  GU222309.1              1.22%    passed     85.47%
+****  TOTAL                   0.50%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+NOTE: KT695321.1 is identical to DQ192178.1 but kept for subsequent analysis
+NOTE: inat_315634434 is identical to MN906163.1 but kept for subsequent analysis
+NOTE: inat_131825977 is identical to inat_131822107 but kept for subsequent analysis
+NOTE: OR813864.1 is identical to inat_130242661 but kept for subsequent analysis
+NOTE: inat_399297940 is identical to inat_304130435 but kept for subsequent analysis
+NOTE: inat_311458662 is identical to inat_131942388 but kept for subsequent analysis
+NOTE: inat_391526747 is identical to ON943360.1 but kept for subsequent analysis
+NOTE: OP004321.1 is identical to OP004320.1 but kept for subsequent analysis
+NOTE: KY242502.1 is identical to FJ596916.1 but kept for subsequent analysis
+NOTE: PX108793.1 is identical to OM972530.1 but kept for subsequent analysis
+NOTE: PZ379584.1 is identical to PX106862.1 but kept for subsequent analysis
+NOTE: OP455716.1 is identical to KY242501.1 but kept for subsequent analysis
+NOTE: MH414561.1 is identical to MH414560.1 but kept for subsequent analysis
+NOTE: inat_18300825 is identical to OQ064990.1 but kept for subsequent analysis
+NOTE: PZ362589.1 is identical to PZ362588.1 but kept for subsequent analysis
+NOTE: UDB03869868 is identical to UDB03869563 but kept for subsequent analysis
+NOTE: UDB03869238 is identical to UDB03869235 but kept for subsequent analysis
+NOTE: LT854053.1 is identical to HM191747.1 but kept for subsequent analysis
+NOTE: inat_167147108 is identical to PZ466569.1 but kept for subsequent analysis
+NOTE: LT854014.1 is identical to HM191748.1 but kept for subsequent analysis
+NOTE: LT854021.1 is identical to JF908760.1 but kept for subsequent analysis
+NOTE: LT854016.1 is identical to LT854054.1 but kept for subsequent analysis
+NOTE: PZ491502.1 is identical to PZ491501.1 but kept for subsequent analysis
+NOTE: JF730328.1 is identical to JF730327.1 but kept for subsequent analysis
+NOTE: KM406970.1 is identical to inat_184664888 but kept for subsequent analysis
+NOTE: PZ484200.1 is identical to PZ484198.1 but kept for subsequent analysis
+NOTE: inat_9675579 is identical to inat_19446104 but kept for subsequent analysis
+NOTE: OQ708350.1 is identical to OQ708348.1 but kept for subsequent analysis
+NOTE: HM191745.1 is identical to HM191743.1 but kept for subsequent analysis
+NOTE: PV818619.1 is identical to PV223812.1 but kept for subsequent analysis
+Checking for duplicate sequences: done in 0.000411987 secs using 318.5% CPU
+Identifying sites to remove: done in 0.000505924 secs using 322.4% CPU
+NOTE: 121 identical sequences (see below) will be ignored for subsequent analysis
+NOTE: KT695404.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: MN906161.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: MN906164.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: MZ317354.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: PX404299.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: PX404307.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: PZ847561.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: QB328279.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_111423658 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_141310179 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_17853851 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_184616219 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_194789822 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_234226099 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_239462712 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_242926412_its-2 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_249426474 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_306800712 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_310106911 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_313740245 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_314442375 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_316797337 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_321672397 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_322168499 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_331252178 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_388663450 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_395641497 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_397585497 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_63460259 (identical to DQ192178.1) is ignored but added at the end
+NOTE: LT854017.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_182262492 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_311727007 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_320310874 (identical to DQ192178.1) is ignored but added at the end
+NOTE: PP573973.1 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_254329862 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_322681841 (identical to DQ192178.1) is ignored but added at the end
+NOTE: inat_395103507 (identical to MN906163.1) is ignored but added at the end
+NOTE: inat_144035905 (identical to MN906163.1) is ignored but added at the end
+NOTE: inat_387692460 (identical to MN906163.1) is ignored but added at the end
+NOTE: inat_397621168 (identical to MN906163.1) is ignored but added at the end
+NOTE: OM972621.1 (identical to MN906163.1) is ignored but added at the end
+NOTE: inat_239851725 (identical to MN906163.1) is ignored but added at the end
+NOTE: inat_31024342 (identical to MN906163.1) is ignored but added at the end
+NOTE: inat_387063795 (identical to MN906163.1) is ignored but added at the end
+NOTE: PP849900.1 (identical to MN906163.1) is ignored but added at the end
+NOTE: inat_112213930 (identical to MN906163.1) is ignored but added at the end
+NOTE: MN906165.1 (identical to MN906163.1) is ignored but added at the end
+NOTE: inat_315328637 (identical to MN906163.1) is ignored but added at the end
+NOTE: inat_237547316 (identical to inat_131822107) is ignored but added at the end
+NOTE: inat_388627021 (identical to inat_131822107) is ignored but added at the end
+NOTE: inat_399317564 (identical to inat_131822107) is ignored but added at the end
+NOTE: ON534179.1 (identical to inat_131822107) is ignored but added at the end
+NOTE: PP383775.1 (identical to inat_131822107) is ignored but added at the end
+NOTE: inat_178029395 (identical to inat_131822107) is ignored but added at the end
+NOTE: inat_32353727 (identical to inat_131822107) is ignored but added at the end
+NOTE: PP923838.1 (identical to inat_131822107) is ignored but added at the end
+NOTE: inat_335751019 (identical to inat_131822107) is ignored but added at the end
+NOTE: inat_397902112 (identical to inat_131822107) is ignored but added at the end
+NOTE: OP743650.1 (identical to inat_131822107) is ignored but added at the end
+NOTE: OP642997.1 (identical to inat_131822107) is ignored but added at the end
+NOTE: inat_307411550 (identical to inat_131822107) is ignored but added at the end
+NOTE: inat_132838503 (identical to inat_130242661) is ignored but added at the end
+NOTE: inat_315362437 (identical to inat_130242661) is ignored but added at the end
+NOTE: inat_314905644 (identical to inat_304130435) is ignored but added at the end
+NOTE: inat_407281883 (identical to inat_131942388) is ignored but added at the end
+NOTE: inat_183549468 (identical to inat_131942388) is ignored but added at the end
+NOTE: inat_346991403 (identical to ON943360.1) is ignored but added at the end
+NOTE: OP004323.1 (identical to OP004320.1) is ignored but added at the end
+NOTE: OP643053.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PX106860.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PX108796.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PX925819.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PZ379580.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PZ379581.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: inat_133273840 (identical to FJ596916.1) is ignored but added at the end
+NOTE: inat_382634655 (identical to FJ596916.1) is ignored but added at the end
+NOTE: OM972590.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PX108794.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PP849899.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PX471879.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PX106859.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: OP549170.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: PX106861.1 (identical to FJ596916.1) is ignored but added at the end
+NOTE: inat_5077055 (identical to OQ064990.1) is ignored but added at the end
+NOTE: PP956793.1 (identical to OQ064990.1) is ignored but added at the end
+NOTE: inat_18858032 (identical to OQ064990.1) is ignored but added at the end
+NOTE: PP956794.1 (identical to OQ064990.1) is ignored but added at the end
+NOTE: inat_19653190 (identical to OQ064990.1) is ignored but added at the end
+NOTE: inat_188972898 (identical to PZ466569.1) is ignored but added at the end
+NOTE: inat_289713632 (identical to PZ466569.1) is ignored but added at the end
+NOTE: inat_317246325 (identical to PZ466569.1) is ignored but added at the end
+NOTE: inat_353195739 (identical to PZ466569.1) is ignored but added at the end
+NOTE: PV364404.1 (identical to PZ466569.1) is ignored but added at the end
+NOTE: PQ288433.1 (identical to PZ466569.1) is ignored but added at the end
+NOTE: inat_321324452 (identical to PZ466569.1) is ignored but added at the end
+NOTE: LT854018.1 (identical to HM191748.1) is ignored but added at the end
+NOTE: MF627833.1 (identical to HM191748.1) is ignored but added at the end
+NOTE: MN270413.1 (identical to HM191748.1) is ignored but added at the end
+NOTE: MN532089.1 (identical to HM191748.1) is ignored but added at the end
+NOTE: MN532090.1 (identical to HM191748.1) is ignored but added at the end
+NOTE: PZ492603.1 (identical to HM191748.1) is ignored but added at the end
+NOTE: UDB0802003 (identical to HM191748.1) is ignored but added at the end
+NOTE: MK713541.1 (identical to HM191748.1) is ignored but added at the end
+NOTE: PV121498.1 (identical to JF908760.1) is ignored but added at the end
+NOTE: LN714532.1 (identical to JF730327.1) is ignored but added at the end
+NOTE: MF627834.1 (identical to JF730327.1) is ignored but added at the end
+NOTE: OQ987850.1 (identical to JF730327.1) is ignored but added at the end
+NOTE: PQ516953.1 (identical to JF730327.1) is ignored but added at the end
+NOTE: inat_189343883 (identical to inat_184664888) is ignored but added at the end
+NOTE: inat_239047737 (identical to inat_184664888) is ignored but added at the end
+NOTE: inat_405488966 (identical to inat_184664888) is ignored but added at the end
+NOTE: inat_224256923 (identical to inat_184664888) is ignored but added at the end
+NOTE: inat_394982892 (identical to inat_184664888) is ignored but added at the end
+NOTE: MH979253.1 (identical to inat_184664888) is ignored but added at the end
+NOTE: inat_342315017 (identical to PZ484198.1) is ignored but added at the end
+NOTE: OQ708351.1 (identical to OQ708348.1) is ignored but added at the end
+NOTE: OQ708352.1 (identical to OQ708348.1) is ignored but added at the end
+NOTE: OQ708353.1 (identical to OQ708348.1) is ignored but added at the end
+NOTE: OQ708349.1 (identical to OQ708348.1) is ignored but added at the end
+NOTE: HM191744.1 (identical to HM191743.1) is ignored but added at the end
+NOTE: PZ356922.1 (identical to PV223812.1) is ignored but added at the end
+Alignment was printed to reference-data/clitocybula/tree-roottest/tree.uniqueseq.phy
+
+For your convenience alignment with unique sequences printed to reference-data/clitocybula/tree-roottest/tree.uniqueseq.phy
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.007 seconds
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -7746.674
+Optimal log-likelihood: -7745.987
+Rate parameters:  A-C: 1.19006  A-G: 4.22045  A-T: 1.19633  C-G: 0.51074  C-T: 3.80961  G-T: 1.00000
+Base frequencies:  A: 0.230  C: 0.219  G: 0.214  T: 0.337
+Proportion of invariable sites: 0.237
+Gamma shape alpha: 0.642
+Parameters optimization took 1 rounds (0.081 sec)
+Time for fast ML tree search: 0.638 seconds
+
+NOTE: ModelFinder requires 21 MB RAM!
+ModelFinder will test up to 968 DNA models (sample size: 490 epsilon: 0.100) ...
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+Akaike Information Criterion:           TVM+F+I+R4
+Corrected Akaike Information Criterion: K2P+I+R3
+Bayesian Information Criterion:         TPM2u+F+I+R3
+Best-fit model: TPM2u+F+I+R3 chosen according to BIC
+
+All model information printed to reference-data/clitocybula/tree-roottest/tree.model.gz
+CPU time for ModelFinder: 54.361 seconds (0h:0m:54s)
+Wall-clock time for ModelFinder: 13.669 seconds (0h:0m:13s)
+Generating 1000 samples for ultrafast bootstrap (seed: 20261206)...
+
+NOTE: 7 MB RAM (0 GB) is required!
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -7725.797
+2. Current log-likelihood: -7725.251
+Optimal log-likelihood: -7725.241
+Rate parameters:  A-C: 1.44162  A-G: 4.98118  A-T: 1.44162  C-G: 1.00000  C-T: 4.98118  G-T: 1.00000
+Base frequencies:  A: 0.230  C: 0.219  G: 0.214  T: 0.337
+Proportion of invariable sites: 0.332
+Site proportion and rates:  (0.348,0.345) (0.276,2.103) (0.044,6.864)
+Parameters optimization took 2 rounds (0.082 sec)
+WARNING: Branch separating outgroup is not found
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.0313971 secs using 396.4% CPU
+Computing ML distances took 0.031501 sec (of wall-clock time) 0.124698 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 0.000430822 secs using 301.5% CPU
+Constructing RapidNJ tree: done in 0.00540113 secs using 345.5% CPU
+Computing RapidNJ tree took 0.006003 sec (of wall-clock time) 0.020455 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -7781.468
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.927 second
+Computing log-likelihood of 98 initial trees ... 0.904 seconds
+Current best score: -7725.241
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -7717.008
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 2: -7712.425
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 4: -7709.746
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 9: -7705.552
+Iteration 10 / LogL: -7709.612 / Time: 0h:0m:20s
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 14: -7703.408
+Iteration 20 / LogL: -7717.481 / Time: 0h:0m:24s
+Finish initializing candidate tree set (20)
+Current best tree score: -7703.408 / CPU time: 10.811
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 23: -7703.052
+Iteration 30 / LogL: -7705.435 / Time: 0h:0m:29s (0h:0m:51s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 34: -7701.858
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 35: -7701.830
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 38: -7701.551
+Iteration 40 / LogL: -7701.589 / Time: 0h:0m:34s (0h:0m:52s left)
+Iteration 50 / LogL: -7710.320 / Time: 0h:0m:39s (0h:0m:46s left)
+Log-likelihood cutoff on original alignment: -7742.610
+Iteration 60 / LogL: -7701.785 / Time: 0h:0m:44s (0h:0m:41s left)
+Iteration 70 / LogL: -7713.055 / Time: 0h:0m:49s (0h:0m:35s left)
+Iteration 80 / LogL: -7701.564 / Time: 0h:0m:54s (0h:0m:29s left)
+Iteration 90 / LogL: -7701.710 / Time: 0h:0m:59s (0h:0m:24s left)
+Iteration 100 / LogL: -7701.863 / Time: 0h:1m:3s (0h:0m:19s left)
+Log-likelihood cutoff on original alignment: -7742.610
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.994
+Iteration 110 / LogL: -7701.715 / Time: 0h:1m:8s (0h:0m:45s left)
+Iteration 120 / LogL: -7702.633 / Time: 0h:1m:13s (0h:0m:40s left)
+Iteration 130 / LogL: -7701.824 / Time: 0h:1m:18s (0h:0m:35s left)
+TREE SEARCH COMPLETED AFTER 139 ITERATIONS / Time: 0h:1m:22s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -7701.551
+Optimal log-likelihood: -7701.550
+Rate parameters:  A-C: 1.44014  A-G: 5.02131  A-T: 1.44014  C-G: 1.00000  C-T: 5.02131  G-T: 1.00000
+Base frequencies:  A: 0.230  C: 0.219  G: 0.214  T: 0.337
+Proportion of invariable sites: 0.322
+Site proportion and rates:  (0.352,0.313) (0.275,2.007) (0.051,6.664)
+Parameters optimization took 1 rounds (0.047 sec)
+BEST SCORE FOUND : -7701.550
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+0.360 sec.
+Creating bootstrap support values...
+Split supports printed to NEXUS file reference-data/clitocybula/tree-roottest/tree.splits.nex
+Total tree length: 4.561
+
+Total number of iterations: 139
+CPU time used for tree search: 271.035 sec (0h:4m:31s)
+Wall-clock time used for tree search: 69.046 sec (0h:1m:9s)
+Total CPU time used: 328.617 sec (0h:5m:28s)
+Total wall-clock time used: 83.575 sec (0h:1m:23s)
+
+Computing bootstrap consensus tree...
+Reading input file reference-data/clitocybula/tree-roottest/tree.splits.nex...
+184 taxa and 2311 splits.
+Consensus tree written to reference-data/clitocybula/tree-roottest/tree.contree
+Reading input trees file reference-data/clitocybula/tree-roottest/tree.contree
+Log-likelihood of consensus tree: -7702.020
+WARNING: Branch separating outgroup is not found
+WARNING: Branch separating outgroup is not found
+
+Analysis results written to: 
+  IQ-TREE report:                reference-data/clitocybula/tree-roottest/tree.iqtree
+  Maximum-likelihood tree:       reference-data/clitocybula/tree-roottest/tree.treefile
+  Likelihood distances:          reference-data/clitocybula/tree-roottest/tree.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          reference-data/clitocybula/tree-roottest/tree.splits.nex
+  Consensus tree:                reference-data/clitocybula/tree-roottest/tree.contree
+  Screen log file:               reference-data/clitocybula/tree-roottest/tree.log
+
+WARNING: Branch separating outgroup is not found
+Date and Time: Sun Dec  6 03:37:49 2026

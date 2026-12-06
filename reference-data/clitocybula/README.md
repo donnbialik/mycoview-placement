@@ -11,6 +11,11 @@ the expert identifiers; the other rows have not been checked by a person. Each r
 | `refset.tsv` | 326 rows, one per physical record, deduplicated (rules below) |
 | `outgroup_candidates.tsv` | the outgroup (EU623761.1, first row) and 2 alternatives for testing the root, same format, provenance `unknown` |
 | `outgroup_screen.tsv` | identity of every refset row to the *C. lacerata* neotype and to each outgroup candidate |
+| `tree/` | the reference tree and everything needed to check it (see `tree/README.md`) |
+| `tree-roottest/` | the same build with all three outgroup candidates, to test the root |
+| `neighbour_lineages.tsv` | 14 *Gerronema* and *Trogia* sequences kept in the tree as neighbours (Donn Bialik, 2026-12-06) |
+| `outside_clitocybula.tsv` | refset rows kept in the tree but marked "not *Clitocybula*", each with who decided and why |
+| `tree_exclusions.tsv` | refset rows left out of the tree entirely, with the reason |
 | `provenance_log.tsv` | every provenance assignment: old value, new value, reason, who set it |
 | `build_summary.json` | counts from the build |
 | `raw/sources_2026-12-06.json.gz` | the raw snapshot the build reads (all three sources; iNat observer logins and coordinates removed, since the repo is public) |
@@ -97,7 +102,12 @@ from the identity screen, not from a tree:
 1. **Names that are no longer *Clitocybula*.** Antonín et al. (2019) moved
    "*C. flavoaurantia*" into *Leucoinocybe taniae* (4 rows here). They also kept only
    *C. lacerata* and *C. familia* in *Clitocybula* s.str. in Europe.
-2. **A group that sits nearer *Megacollybia*.** *C. dusenii* (KY559325, KY559333,
+2. **Decided 2026-12-06: the *C. dusenii* group is not *Clitocybula*.** Donn Bialik placed it
+   in the *Gerronema*/*Trogia* clade, and the reference tree agrees (see `tree/README.md`).
+   The same tree put four Asian "Clitocybula sp." sequences in *Gerronema*, and
+   'FL01'/'GA01' with *Hydropus*; Donn confirmed both. All are listed in
+   `outside_clitocybula.tsv`. The original note follows.
+   **A group that sits nearer *Megacollybia*.** *C. dusenii* (KY559325, KY559333,
    MT259791), *Clitocybula* sp. TENN F-55171 (KY242508), KY462642, MT366682 and
    UDB03869121 are about 91% identical to *Megacollybia*, but only about 87% to the
    *C. lacerata* neotype. They may lie outside *Clitocybula* s.str.
@@ -130,14 +140,16 @@ Reasons:
 
 Caveats:
 
-- **Point 2 above.** If the *dusenii* group stays in the refset, rooting on
-  *Megacollybia* will pull that group to the base of the tree. Decide on those rows first.
+- **Point 2 above (resolved 2026-12-06).** The *dusenii* group is now labelled "not
+  *Clitocybula*". With the *Gerronema*/*Trogia* neighbours in the tree it sits on the
+  *Megacollybia* side of the root, where it belongs, so it no longer distorts rooting.
 - **The closer alternative is weak.** Vizzini et al. (2022) put *Hydropus* s.str. in the
   same lineage as *Clitocybula*, so it is the closer relative. But the only ITS of its
   type species, *H. fuliginarius*, is OP643427.1, an unvouchered iNat Nanopore
   sequence. The *Hydropus* type sequences in GenBank are Neotropical species, which
   may not be *Hydropus* s.str. It is included as an optional candidate for testing
-  the root, not as the main outgroup.
+  the root, not as the main outgroup. The root test (`tree-roottest/`) confirmed this: *H. fuliginarius*
+  falls inside the *Clitocybula* + *Hydropus* group, so it cannot root the tree.
 
 ## Credits
 

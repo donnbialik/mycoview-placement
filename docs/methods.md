@@ -38,6 +38,23 @@ on that forgiveness).
 Deliberate differences from adjusted-identity (inputs it would mishandle and off-by-default
 options only) are listed in `docs/identity-parity.md`.
 
+## Reference trees
+
+Built by `scripts/build_clitocybula_tree.py`. Each step is explained for learners in
+`reference-data/clitocybula/tree/README.md`.
+
+1. Cut out ITS1 + 5.8S + ITS2 with ITSx (fungal profiles, partial regions of at least 50 bp accepted).
+2. Drop sequences that cover less than 80% of the region (the median complete ITS length) or
+   have more than 1% ambiguous bases.
+3. Keep one sequence per specimen: strongest provenance first, then the longest.
+4. Leave out rows in `tree_exclusions.tsv`. Mark rows in `outside_clitocybula.tsv`, and
+   neighbour genera from `neighbour_lineages.tsv`, as "not *Clitocybula*": they stay in the
+   tree so that look-alike samples have somewhere to land, but never count as support.
+5. Align with MAFFT L-INS-i, trim with trimAl `-gappyout`, and infer the tree with IQ-TREE
+   (ModelFinder by BIC, 1,000 SH-aLRT and 1,000 UFBoot replicates, fixed seed).
+6. Root on the named outgroup (*Clitocybula*: *Megacollybia rodmanii* holotype EU623761.1).
+   A root test is built with every outgroup candidate included.
+
 ## Placement, delimitation, benchmark
 
 To be written in Phase 2 (EPA-ng + gappa on curated per-genus trees; ASAP and mPTP;
@@ -47,8 +64,10 @@ leave-one-out benchmark).
 
 | Program | Version | Use |
 | --- | --- | --- |
-| IQ-TREE | 3.1.4 | reference trees |
-| MAFFT | to pin | alignment |
+| IQ-TREE | 3.1.4 | reference trees, with ModelFinder (Kalyaanamoorthy et al. 2017), UFBoot2 (Hoang et al. 2018) and SH-aLRT (Guindon et al. 2010); Wong et al. 2026 |
+| MAFFT | 7.526 | alignment, L-INS-i (Katoh & Standley 2013) |
+| ITSx | 1.1.3 | ITS extraction (Bengtsson-Palme et al. 2013), with HMMER 3.4 |
+| trimAl | 1.5.1 | alignment trimming (Capella-Gutiérrez et al. 2009) |
 | edlib | 1.3.9 | identity alignment (Šošić & Šikić 2017) |
 | adjusted-identity | 0.2.11 (tests only) | reference for identity parity (Walker 2025) |
-| ITSx, trimAl, EPA-ng, gappa, ASAP, mPTP, BLAST+ | to pin | see spec |
+| EPA-ng, gappa, ASAP, mPTP, BLAST+ | to pin | see spec |

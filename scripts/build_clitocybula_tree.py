@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Build the Clitocybula ITS reference tree from refset.tsv.
+
+Steps (each is explained for learners in reference-data/clitocybula/tree/README.md):
+
+1. Cut out the ITS region (ITS1 + 5.8S + ITS2) with ITSx, so that every sequence
+   covers the same stretch of DNA and the bits of SSU/LSU at the ends are dropped.
+2. Drop sequences that cover less than 80% of the region, or that have more than
+   1% ambiguous bases (spec, "Curation").
+3. Keep one sequence per specimen (spec, "Collapse identical sequences from the
+   same collection; keep one per specimen").
+4. Drop rows listed in tree_exclusions.tsv (curator decisions, each with a reason).
+5. Align with MAFFT (L-INS-i), trim with trimAl (-gappyout), infer with IQ-TREE
+   (ModelFinder, 1,000 SH-aLRT and 1,000 UFBoot replicates), root on the outgroup.
+
+Needs ITSx, mafft, trimal and iqtree3 on PATH (versions are written to
+build_info.json). Standard library only otherwise.
+
+    python scripts/build_clitocybula_tree.py --threads 4
+    python scripts/build_clitocybula_tree.py --outgroup genbank:EU623712.1 --out /tmp/roottest
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "reference-data" / "clitocybula"
+DEFAULT_OUTGROUP = "genbank:EU623761.1"  # Megacollybia rodmanii holotype; Donn Bialik, 2026-12-05
+MIN_COVERAGE = 0.80
+MAX_AMBIGUOUS = 0.01
+PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "expert_unvouchered": 3,
+             "sequence_derived": 4, "unknown": 5}
+
+
+def read_tsv(path):
+    with open(path, newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def read_fasta(path):
+    seqs, key = {}, None
+    for line in open(path):
+        line = line.strip()
+        if line.startswith(">"):
+            key = line[1:].split("|")[0].split()[0]
+            seqs[key] = []
+        elif key:
+            seqs[key].append(line)
+    return {k: "".join(v) for k, v in seqs.items()}
+
+
+def label(seq_id):
+    """Tip label safe for Newick and all three programs: genbank:AB123.1 -> AB123.1."""
+    s = seq_id.split(":", 1)[1] if seq_id.startswith(("genbank:", "unite:")) else seq_id
+    return re.sub(r"[^A-Za-z0-9._-]", "_", s)
+
+
+def run(cmd, log, **kw):
+    log.write("$ " + " ".join(map(str, cmd)) + "\n")
+    log.flush()
+    return subprocess.run(cmd, check=True, stdout=kw.pop("stdout", log), stderr=log, **kw)
+
+
+def version(cmd):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        out = (p.stdout + p.stderr).strip().splitlines()
+        hit = [l.strip() for l in out if l.strip().startswith("Version:")]
+        if hit:
+            return hit[0]
+        return next((l.strip() for l in out if re.search(r"\d+\.\d+", l)), out[0] if out else "?")
+    except FileNotFoundError:
+        return "not found"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--refset", default=DATA / "refset.tsv")
+    ap.add_argument("--outgroups-file", default=DATA / "outgroup_candidates.tsv")
+    ap.add_argument("--outgroup", action="append",
+                    help=f"seq_id of an outgroup row (repeatable; default {DEFAULT_OUTGROUP})")
+    ap.add_argument("--exclusions", default=DATA / "tree_exclusions.tsv")
+    ap.add_argument("--outside", default=DATA / "outside_clitocybula.tsv",
+                    help="rows kept in the tree as neighbours but marked as not Clitocybula")
+    ap.add_argument("--neighbours", action="append",
+                    help="TSV(s) in refset format with other genera to include as labelled neighbours "
+                         "(default: neighbour_lineages.tsv, Donn Bialik 2026-12-06); pass --no-neighbours to leave out")
+    ap.add_argument("--no-neighbours", action="store_true")
+    ap.add_argument("--out", default=DATA / "tree")
+    ap.add_argument("--threads", default="4")
+    ap.add_argument("--seed", default="20261206")
+    ap.add_argument("--fast", action="store_true", help="exploratory: skip UFBoot/SH-aLRT")
+    a = ap.parse_args()
+    outgroups = a.outgroup or [DEFAULT_OUTGROUP]
+    a.neighbours = [] if a.no_neighbours else (a.neighbours or [DATA / "neighbour_lineages.tsv"])
+
+    out = Path(a.out)
+    work = out / "work"
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    log = open(out / "build.log", "w")
+
+    refs = read_tsv(a.refset)
+    og_rows = {r["seq_id"]: r for r in read_tsv(a.outgroups_file)}
+    missing = [o for o in outgroups if o not in og_rows]
+    if missing:
+        sys.exit(f"outgroup not in {a.outgroups_file}: {missing}")
+    rows = refs + [dict(og_rows[o], provenance="type" if "TYPE MATERIAL" in og_rows[o]["note"] else "unknown")
+                   for o in outgroups]
+    neighbour_ids = set()
+    for nf in a.neighbours:
+        for r in read_tsv(nf):
+            neighbour_ids.add(r["seq_id"])
+            rows.append(r)
+    by_label = {}
+    for r in rows:
+        lab = label(r["seq_id"])
+        assert lab not in by_label, f"duplicate label {lab}"
+        by_label[lab] = r
+
+    decisions = []  # one line per input row: kept or why dropped
+
+    # 1. ITSx
+    raw = work / "input.fasta"
+    with open(raw, "w") as fh:
+        for lab, r in by_label.items():
+            fh.write(f">{lab}\n{r['sequence'].upper().replace('U', 'T')}\n")
+    run(["ITSx", "-i", raw, "-o", work / "itsx", "-t", "F", "--cpu", a.threads,
+         "--preserve", "T", "--partial", "50", "--save_regions", "all"], log)
+    its = read_fasta(work / "itsx.full_and_partial.fasta")
+    full = read_fasta(work / "itsx.full.fasta")
+    region_len = statistics.median(len(s) for k, s in full.items() if by_label[k]["seq_id"] not in outgroups)
+
+    # 2. coverage and ambiguity
+    passed = {}
+    for lab, r in by_label.items():
+        s = its.get(lab)
+        if s is None:
+            decisions.append((r, "dropped", "ITSx did not find both ITS1 and ITS2 (partial sequence)"))
+            continue
+        cov = len(s) / region_len
+        amb = sum(c not in "ACGT" for c in s) / len(s)
+        if r["seq_id"] in outgroups:
+            passed[lab] = s
+        elif cov < MIN_COVERAGE:
+            decisions.append((r, "dropped", f"covers {cov:.1%} of the ITS region (< 80%)"))
+        elif amb > MAX_AMBIGUOUS:
+            decisions.append((r, "dropped", f"{amb:.1%} ambiguous bases (> 1%)"))
+        else:
+            passed[lab] = s
+
+    # 3. curator exclusions
+    excl = {}
+    if Path(a.exclusions).exists():
+        excl = {e["seq_id"]: e for e in read_tsv(a.exclusions)}
+    for lab in list(passed):
+        r = by_label[lab]
+        if r["seq_id"] in excl and r["seq_id"] not in outgroups:
+            e = excl[r["seq_id"]]
+            decisions.append((r, "excluded", f"{e['reason']} (decided by {e['decided_by']})"))
+            del passed[lab]
+
+    # 4. one per specimen
+    groups = {}
+    for lab in passed:
+        r = by_label[lab]
+        groups.setdefault(r["specimen"] or r["seq_id"], []).append(lab)
+    keep = []
+    for spec, labs in groups.items():
+        labs.sort(key=lambda l: (PROV_RANK.get(by_label[l]["provenance"], 9), -len(passed[l]), l))
+        keep.append(labs[0])
+        for l in labs[1:]:
+            same = "identical" if passed[l] == passed[labs[0]] else "different"
+            decisions.append((by_label[l], "collapsed",
+                              f"same specimen {spec} as {by_label[labs[0]]['seq_id']} ({same} ITS)"))
+    for lab in keep:
+        decisions.append((by_label[lab], "kept", ""))
+    keep.sort(key=lambda l: (by_label[l]["seq_id"] not in outgroups, l))
+
+    with open(out / "tree_input_log.tsv", "w", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["seq_id", "tip_label", "name", "provenance", "specimen", "its_length", "status", "reason"])
+        for r, status, why in sorted(decisions, key=lambda d: (d[1] != "kept", d[0]["seq_id"])):
+            lab = label(r["seq_id"])
+            w.writerow([r["seq_id"], lab, r["name"], r["provenance"], r["specimen"],
+                        len(its[lab]) if lab in its else "", status, why])
+
+    its_fa = out / "its.fasta"
+    with open(its_fa, "w") as fh:
+        for lab in keep:
+            fh.write(f">{lab}\n{passed[lab]}\n")
+
+    # 5. align, trim, infer
+    aln = out / "alignment.fasta"
+    with open(aln, "w") as fh:
+        run(["mafft", "--localpair", "--maxiterate", "1000", "--thread", a.threads, "--reorder", its_fa],
+            log, stdout=fh)
+    trimmed = out / "alignment.trimmed.fasta"
+    run(["trimal", "-in", aln, "-out", trimmed, "-gappyout", "-colnumbering"], log,
+        stdout=open(work / "trimal_columns.txt", "w"))
+    og_labels = [label(o) for o in outgroups]
+    prefix = out / "tree"
+    cmd = ["iqtree3", "-s", trimmed, "-m", "MFP", "-o", ",".join(og_labels), "-T", a.threads,
+           "--seed", a.seed, "--prefix", prefix, "-redo"]
+    if not a.fast:
+        cmd += ["-B", "1000", "-alrt", "1000"]
+    run(cmd, log)
+
+    # tip table: what each tip is and whether it counts as Clitocybula
+    outside = {e["seq_id"]: e for e in read_tsv(a.outside)} if Path(a.outside).exists() else {}
+    with open(out / "tips.tsv", "w", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["tip_label", "seq_id", "name", "provenance", "specimen", "role", "role_reason", "source_url"])
+        for lab in keep:
+            r = by_label[lab]
+            if r["seq_id"] in outgroups:
+                role, why = "outgroup", "root of the tree"
+            elif r["seq_id"] in neighbour_ids:
+                role, why = "neighbour_not_clitocybula", "other genus, added to test placements"
+            elif r["seq_id"] in outside:
+                e = outside[r["seq_id"]]
+                role, why = "neighbour_not_clitocybula", f"{e['reason']} (decided by {e['decided_by']})"
+            else:
+                role, why = "ingroup", ""
+            w.writerow([lab, r["seq_id"], r["name"], r["provenance"], r["specimen"], role, why, r["source_url"]])
+    # same tree with readable tip names, for viewing (FigTree, iTOL)
+    nwk = open(f"{prefix}.treefile").read()
+    def readable(m):
+        r = by_label[m.group(1)]
+        nm = re.sub(r"[^A-Za-z0-9.'-]+", "_", r["name"]).replace("'", "")
+        tag = {"outgroup": "OUTGROUP_"}.get("outgroup" if r["seq_id"] in outgroups else "", "")
+        tag = tag or ("NOT_CLITOCYBULA_" if r["seq_id"] in outside or r["seq_id"] in neighbour_ids else "")
+        return f"{tag}{nm}|{m.group(1)}|{r['provenance']}"
+    named = re.sub(r"(?<=[(,])([A-Za-z0-9._-]+)(?=:)", lambda m: readable(m) if m.group(1) in by_label else m.group(1), nwk)
+    open(out / "tree.named.treefile", "w").write(named)
+
+    aln_seqs = read_fasta(aln)
+    trim_seqs = read_fasta(trimmed)
+    iq = open(f"{prefix}.iqtree").read()
+    model = re.search(r"Best-fit model according to BIC:\s*(\S+)", iq)
+    info = {
+        "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "refset_rows": len(refs),
+        "outgroups": outgroups,
+        "neighbour_files": [os.path.relpath(Path(n).resolve(), ROOT) for n in a.neighbours],
+        "its_region_median_length": region_len,
+        "tips": len(keep),
+        "dropped": sum(d[1] == "dropped" for d in decisions),
+        "excluded": sum(d[1] == "excluded" for d in decisions),
+        "collapsed": sum(d[1] == "collapsed" for d in decisions),
+        "alignment_columns": len(next(iter(aln_seqs.values()))),
+        "trimmed_columns": len(next(iter(trim_seqs.values()))),
+        "best_model_bic": model.group(1) if model else None,
+        "seed": a.seed,
+        "programs": {
+            "ITSx": version(["ITSx", "--help"]).replace("Version:", "").strip(),
+            "HMMER": version(["hmmscan", "-h"]),
+            "MAFFT": version(["mafft", "--version"]),
+            "trimAl": version(["trimal", "--version"]),
+            "IQ-TREE": version(["iqtree3", "--version"]),
+        },
+        "commands": "see build.log",
+    }
+    json.dump(info, open(out / "build_info.json", "w"), indent=2)
+    print(json.dumps(info, indent=2))
+
+
+if __name__ == "__main__":
+    main()

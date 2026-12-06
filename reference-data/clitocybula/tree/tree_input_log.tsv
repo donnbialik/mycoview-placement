@@ -1,0 +1,342 @@
+seq_id	tip_label	name	provenance	specimen	its_length	status	reason
+genbank:DQ192178.1	DQ192178.1	Clitocybula oculus	unknown	PBM 1156 (WTU) New Hampshire	606	kept	
+genbank:EU623635.1	EU623635.1	Clitocybula sp. FCME25069	published	FCME25069	636	kept	
+genbank:EU623637.1	EU623637.1	Clitocybula sp. TENN60306/TFB12058	published	TENN60306/TFB12058	634	kept	
+genbank:EU623761.1	EU623761.1	Megacollybia rodmanii	type	TFB11485/TENN59430	698	kept	
+genbank:EU883592.1	EU883592.1	Gerronema nemorale	unknown	KACC 43599	611	kept	
+genbank:FJ596916.1	FJ596916.1	Clitocybula aff. lacerata GRSM77072	published	GRSM77072	634	kept	
+genbank:GU222309.1	GU222309.1	Clitocybula sp. PDD 89839	unknown	PDD:89839	615	kept	
+genbank:HM191743.1	HM191743.1	Clitocybula flavoaurantia	published	D	602	kept	
+genbank:HM191744.1	HM191744.1	Clitocybula flavoaurantia	published	MCSN<ITA-Genova>:label reads Sardegna, Diga del Liscia, lato Luras, loc. Carana, stazzo Podda (OT), 20.09.2002	602	kept	
+genbank:HM191745.1	HM191745.1	Clitocybula flavoaurantia	published	LE262757	602	kept	
+genbank:HM191746.1	HM191746.1	Clitocybula lacerata	published	LE6639	617	kept	
+genbank:HM191747.1	HM191747.1	Clitocybula lacerata	published	LE262744	617	kept	
+genbank:HM191748.1	HM191748.1	Clitocybula lacerata	published	LE262743	619	kept	
+genbank:JF730327.1	JF730327.1	Clitocybula familia	published	PRM 921866	647	kept	
+genbank:JF730328.1	JF730328.1	Clitocybula familia	published	BRNM 736053	639	kept	
+genbank:JF908760.1	JF908760.1	Clitocybula lacerata	published	16837	619	kept	
+genbank:JQ031772.1	JQ031772.1	Trogia venenata	unknown	KUN_HKAS54710	610	kept	
+genbank:JQ031775.1	JQ031775.1	Trogia infundibuliformis	unknown	KUN_HKAS63661	636	kept	
+genbank:KM406970.1	KM406970.1	Clitocybula familia	unknown		614	kept	
+genbank:KM406971.1	KM406971.1	Clitocybula oculus	unknown		594	kept	
+genbank:KR673482.1	KR673482.1	Clitocybula sp. KA12-0435	sequence_derived	KA12-0435	614	kept	
+genbank:KT695321.1	KT695321.1	Clitocybula oculus	published	BIOUG24046-B03	617	kept	
+genbank:KT695404.1	KT695404.1	Clitocybula oculus	published	BIOUG24046-E05	617	kept	
+genbank:KU647630.1	KU647630.1	Trogia benghalensis	unknown	CUH:AM031	611	kept	
+genbank:KX897414.1	KX897414.1	Clitocybula sp. QUE01	sequence_derived	TENN:071144	626	kept	
+genbank:KY242501.1	KY242501.1	Clitocybula lacerata	expert_vouchered	TENN:F-63062	623	kept	
+genbank:KY242502.1	KY242502.1	Clitocybula aff. lacerata TENN F-61940	expert_vouchered	TENN:F-61940	622	kept	
+genbank:KY242503.1	KY242503.1	Gerronema strombodes	unknown	TFB11947 (clone C2)	650	kept	
+genbank:KY242508.1	KY242508.1	Clitocybula sp. TENN F-55171	expert_vouchered	TENN:F-55171	615	kept	
+genbank:KY462642.1	KY462642.1	Clitocybula sp.	published	MES-2026	630	kept	
+genbank:KY559325.1	KY559325.1	Clitocybula dusenii	expert_vouchered	TENN:055037	610	kept	
+genbank:KY559333.1	KY559333.1	Clitocybula dusenii	expert_vouchered	TENN:054994	610	kept	
+genbank:LN714532.1	LN714532.1	Clitocybula familia	published		647	kept	
+genbank:LT854014.1	LT854014.1	Clitocybula abundans	published	PRM 922903	626	kept	
+genbank:LT854015.1	LT854015.1	Clitocybula abundans	published	PRM 899161	622	kept	
+genbank:LT854016.1	LT854016.1	Clitocybula abundans	published	PRM 899168	624	kept	
+genbank:LT854017.1	LT854017.1	Clitocybula oculus	published	LIP (P.-A. Moreau CAN 13-50, 11 Aug 2013)	606	kept	
+genbank:LT854018.1	LT854018.1	Clitocybula sp.	published	WU 20008	634	kept	
+genbank:LT854020.1	LT854020.1	Clitocybula abundans	published	PRM 934963	614	kept	
+genbank:LT854021.1	LT854021.1	Clitocybula lacerata	published	PRM 933893	622	kept	
+genbank:LT854045.1	LT854045.1	Gerronema wildpretii	unknown	BRNM 788347	601	kept	
+genbank:LT854053.1	LT854053.1	Clitocybula sp.	published	WU 19575	621	kept	
+genbank:LT854054.1	LT854054.1	Clitocybula lacerata	published	PRM 915404	608	kept	
+genbank:MF627833.1	MF627833.1	Clitocybula abundans	unknown	STU:SMNS-B-FU-2017/00898	626	kept	
+genbank:MF627834.1	MF627834.1	Clitocybula familia	unknown	STU:SMNS-B-FU-2017/00926	639	kept	
+genbank:MH016932.1	MH016932.1	Gerronema subclavatum	unknown	FLAS-F-60986	633	kept	
+genbank:MH130069.1	MH130069.1	Clitocybula sp.	unknown	MushroomObserver.org/313300	609	kept	
+genbank:MH156555.1	MH156555.1	Gerronema keralense	unknown	CAL 1666	638	kept	
+genbank:MH414560.1	MH414560.1	Clitocybula intervenosa	unknown	BAP 588 (SFSU)	610	kept	
+genbank:MH414561.1	MH414561.1	Clitocybula intervenosa	type	BAP 613 (Holotype, SFSU)	606	kept	
+genbank:MH557846.1	MH557846.1	Clitocybula cf. lacerata	unknown	Mushroom Observer # 317915	552	kept	
+genbank:MH979253.1	MH979253.1	Clitocybula familia	unknown	NAMA 2017-349	638	kept	
+genbank:MK693727.1	MK693727.1	Gerronema indigoticum	unknown	HMJAU47636	608	kept	
+genbank:MK713541.1	MK713541.1	Clitocybula lacerata	type	PRM:951559 (NEOTYPE)	625	kept	
+genbank:MN270413.1	MN270413.1	Clitocybula lacerata	unknown	STU:SMNS-STU-F-0900965	626	kept	
+genbank:MN532089.1	MN532089.1	Clitocybula lacerata	unknown	STU:SMNS-STU-F-0900102	626	kept	
+genbank:MN532090.1	MN532090.1	Clitocybula lacerata	unknown	STU:SMNS-STU-F-0900103	626	kept	
+genbank:MN906161.1	MN906161.1	Clitocybula oculus	expert_unvouchered	S.D. Russell Mushroom Observer # 107733	622	kept	
+genbank:MN906162.1	MN906162.1	Clitocybula oculus	expert_unvouchered	S.D. Russell iNaturalist # 17812405	623	kept	
+genbank:MN906163.1	MN906163.1	Clitocybula oculus	expert_unvouchered	S.D. Russell Mushroom Observer # 215386	606	kept	
+genbank:MN906164.1	MN906164.1	Clitocybula oculus	expert_unvouchered	S.D. Russell iNaturalist # 8591258	624	kept	
+genbank:MN906165.1	MN906165.1	Clitocybula oculus	expert_unvouchered	S.D. Russell iNaturalist # 8606755	606	kept	
+genbank:MT009482.1	MT009482.1	Clitocybula azurea	unknown	NIV_015	612	kept	
+genbank:MT009483.1	MT009483.1	Clitocybula azurea	unknown	NIV_073	640	kept	
+genbank:MT259791.1	MT259791.1	Clitocybula dusenii	expert_unvouchered		618	kept	
+genbank:MT259792.1	MT259792.1	Clitocybula aff. lacerata	expert_unvouchered		607	kept	
+genbank:MZ317354.1	MZ317354.1	Clitocybula oculus	unknown	F26468	606	kept	
+genbank:MZ425984.1	MZ425984.1	Clitocybula sp.	unknown	HKAS114465	610	kept	
+genbank:MZ426359.1	MZ426359.1	Clitocybula sp.	unknown	HKAS114873	641	kept	
+genbank:OL617417.1	OL617417.1	Clitocybula lacerata	unknown		638	kept	
+genbank:OL639189.1	OL639189.1	Clitocybula sp.	unknown		626	kept	
+genbank:OL985962.1	OL985962.1	Gerronema baishanzuense	unknown	FFAAS0359	629	kept	
+genbank:OL985968.1	OL985968.1	Gerronema microcarpum	unknown	FFAAS0371	607	kept	
+genbank:OL985973.1	OL985973.1	Gerronema microcarpum	unknown	FFAAS0364	639	kept	
+genbank:OM422757.1	OM422757.1	Clitocybula lacerata	published	AMB 18779	621	kept	
+genbank:OM809330.1	OM809330.1	Clitocybula oculus	expert_unvouchered	(157)	486	kept	
+genbank:OM972530.1	OM972530.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	(259)	607	kept	
+genbank:OM972590.1	OM972590.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	(319)	607	kept	
+genbank:OM972598.1	OM972598.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	(327)	608	kept	
+genbank:OM972621.1	OM972621.1	Clitocybula oculus	expert_unvouchered	(350)	606	kept	
+genbank:ON534179.1	ON534179.1	Clitocybula oculus	expert_unvouchered	iNat32353727	606	kept	
+genbank:ON943360.1	ON943360.1	Clitocybula sp.	expert_unvouchered	iNat67731637	607	kept	
+genbank:OP004320.1	OP004320.1	Clitocybula ellipsospora	published	AH41466	628	kept	
+genbank:OP004321.1	OP004321.1	Clitocybula ellipsospora	type	AH52866	628	kept	
+genbank:OP004323.1	OP004323.1	Clitocybula ellipsospora	published	AH52868	628	kept	
+genbank:OP455716.1	OP455716.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	BA176; 01745	608	kept	
+genbank:OP549170.1	OP549170.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	OSF2022-0127	608	kept	
+genbank:OP642997.1	OP642997.1	Clitocybula oculus	expert_unvouchered	BB104	606	kept	
+genbank:OP643053.1	OP643053.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	345B	607	kept	
+genbank:OP743650.1	OP743650.1	Clitocybula oculus	expert_unvouchered	NA22-0284	606	kept	
+genbank:OP749393.1	OP749393.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	HMS22-01048	611	kept	
+genbank:OQ064990.1	OQ064990.1	Clitocybula grisella	unknown	OTA:72192	598	kept	
+genbank:OQ147048.1	OQ147048.1	Clitocybula sp.	unknown	SL1356	585	kept	
+genbank:OQ147083.1	OQ147083.1	Clitocybula sp.	unknown	YL220609	607	kept	
+genbank:OQ211550.1	OQ211550.1	Clitocybula sp.	published	RLC93	627	kept	
+genbank:OQ708348.1	OQ708348.1	Clitocybula sp.	unknown	Clitocybula_sp_FA287	610	kept	
+genbank:OQ708349.1	OQ708349.1	Clitocybula sp.	unknown	Clitocybula_sp_FA132	608	kept	
+genbank:OQ708350.1	OQ708350.1	Clitocybula sp.	unknown	Clitocybula_sp_GB16	610	kept	
+genbank:OQ708351.1	OQ708351.1	Clitocybula sp.	unknown	Clitocybula_sp_GB166	610	kept	
+genbank:OQ708352.1	OQ708352.1	Clitocybula sp.	unknown	Clitocybula_sp_GB21	610	kept	
+genbank:OQ708353.1	OQ708353.1	Clitocybula sp.	unknown	Clitocybula_sp_FBSR27	610	kept	
+genbank:OQ871915.1	OQ871915.1	Clitocybula sp. 'sp. 02'	sequence_derived	Herbario Nacional del Ecuador (QCNE) 244483	617	kept	
+genbank:OQ878469.1	OQ878469.1	Clitocybula sp. 'sp. 02'	sequence_derived	Herbario Nacional del Ecuador (QCNE) 246423	604	kept	
+genbank:OQ987850.1	OQ987850.1	Clitocybula familia	unknown	WTU-F-073478	633	kept	
+genbank:OR238881.1	OR238881.1	Clitocybula fuscostriata	unknown	FFAAS1029	628	kept	
+genbank:OR238882.1	OR238882.1	Clitocybula fuscostriata	type	FFAAS1030	628	kept	
+genbank:OR238883.1	OR238883.1	Clitocybula fuscostriata	unknown	FFAAS1031	614	kept	
+genbank:OR238884.1	OR238884.1	Gerronema brunneosquamulosum	unknown	FFAAS1032	599	kept	
+genbank:OR354975.1	OR354975.1	Clitocybula cf. lacerata	unknown	SL2047	533	kept	
+genbank:OR813864.1	OR813864.1	Clitocybula oculus	unknown		606	kept	
+genbank:PP267068.1	PP267068.1	Clitocybula familia	unknown	JLF12472 RRNF iNat # 195349748	619	kept	
+genbank:PP383775.1	PP383775.1	Clitocybula oculus	unknown	TRTC175562	619	kept	
+genbank:PP573973.1	PP573973.1	Clitocybula oculus	unknown	inat:182736424	606	kept	
+genbank:PP789880.1	PP789880.1	Clitocybula sp.	unknown	P8	507	kept	
+genbank:PP849899.1	PP849899.1	Clitocybula sp.	expert_vouchered	TENN-F-077966	607	kept	
+genbank:PP849900.1	PP849900.1	Clitocybula oculus	expert_vouchered	TENN-F-077931	606	kept	
+genbank:PP923838.1	PP923838.1	Clitocybula oculus	expert_unvouchered	inat:178667533	606	kept	
+genbank:PP956793.1	PP956793.1	Clitocybula grisella	expert_vouchered	PDD:112762	599	kept	
+genbank:PP956794.1	PP956794.1	Clitocybula grisella	expert_vouchered	PDD:112773	599	kept	
+genbank:PQ288433.1	PQ288433.1	Clitocybula sp. 'lacerata-PNW01'	sequence_derived	HAY-F-006534	624	kept	
+genbank:PQ516953.1	PQ516953.1	Clitocybula familia	unknown	iNat180854414	664	kept	
+genbank:PQ680197.1	PQ680197.1	Clitocybula xizangensis	type	HKAS 144481	596	kept	
+genbank:PQ680198.1	PQ680198.1	Clitocybula xizangensis	published	HKAS 144482	592	kept	
+genbank:PQ680199.1	PQ680199.1	Clitocybula xizangensis	published	HKAS 144483	612	kept	
+genbank:PQ680200.1	PQ680200.1	Clitocybula xizangensis	published	HKAS 144485	544	kept	
+genbank:PQ680201.1	PQ680201.1	Clitocybula xizangensis	published	HKAS 144484	617	kept	
+genbank:PQ847635.1	PQ847635.1	Clitocybula sp. 'NSW01'	sequence_derived	inat:192302773	624	kept	
+genbank:PV121498.1	PV121498.1	Clitocybula lacerata	unknown	MNHN-PC-PC0676020	627	kept	
+genbank:PV223812.1	PV223812.1	Clitocybula sp. 'FL01'	sequence_derived	inat:251374224	604	kept	
+genbank:PV330491.1	PV330491.1	Clitocybula sp. 'FL01'	sequence_derived	inat:226054484	556	kept	
+genbank:PV364404.1	PV364404.1	Clitocybula sp. 'lacerata-PNW01'	sequence_derived	FDS-CA-06881	622	kept	
+genbank:PV818619.1	PV818619.1	Clitocybula sp. 'FL01'	sequence_derived	inat:226947291	600	kept	
+genbank:PV939957.1	PV939957.1	Clitocybula oculus	unknown	HF241500	606	kept	
+genbank:PV940009.1	PV940009.1	Clitocybula sp. 'FL01'	sequence_derived	FLAS-F-73463	595	kept	
+genbank:PX106858.1	PX106858.1	Clitocybula abundans	unknown	OSF2022-0487	608	kept	
+genbank:PX106859.1	PX106859.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO 10251	608	kept	
+genbank:PX106860.1	PX106860.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO 10252	607	kept	
+genbank:PX106861.1	PX106861.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO CM23-14594	608	kept	
+genbank:PX106862.1	PX106862.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:106622573	607	kept	
+genbank:PX108792.1	PX108792.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	PUL:PUL00035127	624	kept	
+genbank:PX108793.1	PX108793.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	AR67	616	kept	
+genbank:PX108794.1	PX108794.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	AR55	607	kept	
+genbank:PX108795.1	PX108795.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	AR265; 06118A	607	kept	
+genbank:PX108796.1	PX108796.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO JP23-0389	607	kept	
+genbank:PX108797.1	PX108797.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	PUL:PUL00030839	601	kept	
+genbank:PX281614.1	PX281614.1	Clitocybula sp. 'GA01'	sequence_derived	TENN-F-XXXX	629	kept	
+genbank:PX369527.1	PX369527.1	Clitocybula familia	unknown	MNHN-PC-PC0820195	497	kept	
+genbank:PX404299.1	PX404299.1	Clitocybula oculus	unknown	inat:233264431	606	kept	
+genbank:PX404307.1	PX404307.1	Clitocybula oculus	unknown	inat:233691540	606	kept	
+genbank:PX471879.1	PX471879.1	Clitocybula sp.	unknown	WDV 335	620	kept	
+genbank:PX560969.1	PX560969.1	Clitocybula sp. 'NSW02'	sequence_derived	inat:198282812	612	kept	
+genbank:PX843432.1	PX843432.1	Clitocybula sp. 'FL01'	sequence_derived	inat:287736587	600	kept	
+genbank:PX925819.1	PX925819.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:297380880	607	kept	
+genbank:PZ278445.1	PZ278445.1	Clitocybula fuscostriata	unknown	SL1636	603	kept	
+genbank:PZ356922.1	PZ356922.1	Clitocybula sp. 'FL01'	sequence_derived	inat:229935931	600	kept	
+genbank:PZ362588.1	PZ362588.1	Clitocybula sp. T-79669-1	unknown	P295	594	kept	
+genbank:PZ362589.1	PZ362589.1	Clitocybula sp. T-79669-1	unknown	AR-602	594	kept	
+genbank:PZ379580.1	PZ379580.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	HF250433	607	kept	
+genbank:PZ379581.1	PZ379581.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	HF250437	607	kept	
+genbank:PZ379583.1	PZ379583.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	CM25-13324	607	kept	
+genbank:PZ379584.1	PZ379584.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:301378109	607	kept	
+genbank:PZ379586.1	PZ379586.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:294984497	607	kept	
+genbank:PZ452024.1	PZ452024.1	Clitocybula sp. 'FL01'	sequence_derived	inat:298949328	600	kept	
+genbank:PZ463355.1	PZ463355.1	Clitocybula sp. 'FL01'	sequence_derived	inat:307023263	600	kept	
+genbank:PZ466569.1	PZ466569.1	Clitocybula abundans	unknown	DTL183	620	kept	
+genbank:PZ484198.1	PZ484198.1	Clitocybula sp. 'QUE01'	sequence_derived	inat:311683107	626	kept	
+genbank:PZ484200.1	PZ484200.1	Clitocybula sp. 'QUE01'	sequence_derived	RO26-02026	626	kept	
+genbank:PZ491501.1	PZ491501.1	Clitocybula lacerata	unknown	ZRL20200453	630	kept	
+genbank:PZ491502.1	PZ491502.1	Clitocybula lacerata	unknown	ZRL20200454	630	kept	
+genbank:PZ491503.1	PZ491503.1	Clitocybula lacerata	unknown	ZRL20190952	525	kept	
+genbank:PZ491504.1	PZ491504.1	Clitocybula sp.	unknown	ZRL20231861	606	kept	
+genbank:PZ491505.1	PZ491505.1	Clitocybula sp. T80629-1	unknown	ZRL20191044	638	kept	
+genbank:PZ491506.1	PZ491506.1	Clitocybula sp. T80629-1	unknown	ZRL20221237	636	kept	
+genbank:PZ492603.1	PZ492603.1	Clitocybula lacerata	unknown	SMS:SCH241031G26	626	kept	
+genbank:PZ847561.1	PZ847561.1	Clitocybula oculus	unknown	MQ25a-HRL2425	606	kept	
+genbank:PZ847607.1	PZ847607.1	Clitocybula sp.	unknown	MQ25a-HRL3154	607	kept	
+genbank:PZ924021.1	PZ924021.1	Clitocybula xizangensis	unknown	LTS684	585	kept	
+genbank:PZ924022.1	PZ924022.1	Clitocybula xizangensis	unknown	LTS685	608	kept	
+genbank:PZ924049.1	PZ924049.1	Clitocybula xizangensis	unknown	LTS746	616	kept	
+genbank:QB328279.1	QB328279.1	Clitocybula oculus	unknown	OMDL01556	606	kept	
+inat:106629617	inat_106629617	Clitocybula	unknown	inat:106629617	613	kept	
+inat:111423658	inat_111423658	Clitocybula oculus	unknown	MO 107733	622	kept	
+inat:112213930	inat_112213930	Clitocybula oculus	unknown	inat:112213930	606	kept	
+inat:130242661	inat_130242661	Clitocybula oculus	unknown	FDS00136	606	kept	
+inat:131822107	inat_131822107	Clitocybula oculus	sequence_derived	inat:131822107	606	kept	
+inat:131825977	inat_131825977	Clitocybula oculus	sequence_derived	inat:131825977	606	kept	
+inat:131942388	inat_131942388	Clitocybula oculus	sequence_derived	131942388	603	kept	
+inat:132838503	inat_132838503	Clitocybula oculus	unknown	inat:132838503	606	kept	
+inat:133264158	inat_133264158	Clitocybula oculus	unknown	University of Tennessee Herbarium TENN-F-075992	606	kept	
+inat:133273840	inat_133273840	Clitocybula sp. 'lacerata-IN01'	sequence_derived	University of Tennessee Herbarium TENN-F-076609	607	kept	
+inat:140948625	inat_140948625	Clitocybula	sequence_derived	140948625	617	kept	
+inat:141310179	inat_141310179	Clitocybula oculus	unknown	MYCO-1012281	606	kept	
+inat:144035905	inat_144035905	Clitocybula oculus	unknown	20180928SDR000	606	kept	
+inat:167147108	inat_167147108	Clitocybula abundans	unknown	inat:167147108	620	kept	
+inat:178029395	inat_178029395	Clitocybula oculus	unknown	MYCO CM23-80208; 07895	606	kept	
+inat:17853851	inat_17853851	Clitocybula oculus	unknown	67798	606	kept	
+inat:182262492	inat_182262492	Clitocybula oculus	unknown	N23-1101	606	kept	
+inat:183002527	inat_183002527	Clitocybula sp. 'AL01'	sequence_derived	inat:183002527	607	kept	
+inat:18300825	inat_18300825	Clitocybula grisella	unknown	PDD 87080 https://scd.landcareresearch.co.nz/Specimen/PDD%2087080	598	kept	
+inat:183549468	inat_183549468	Clitocybula oculus	unknown	MYCO CM23-80084	603	kept	
+inat:184616219	inat_184616219	Clitocybula oculus	unknown	HF231548	606	kept	
+inat:184664888	inat_184664888	Clitocybula familia	unknown	HF231570	636	kept	
+inat:18858032	inat_18858032	Clitocybula grisella	unknown	PDD 112762 https://scd.landcareresearch.co.nz/Specimen/PDD%20112762	599	kept	
+inat:188972898	inat_188972898	Clitocybula abundans	unknown	MYCO CM23-26679	620	kept	
+inat:189343883	inat_189343883	Clitocybula familia	unknown	MYCO CM23-15309	638	kept	
+inat:19446104	inat_19446104	Clitocybula	unknown	PDD 112776 https://scd.landcareresearch.co.nz/Specimen/PDD%20112776	588	kept	
+inat:194789822	inat_194789822	Clitocybula oculus	unknown	MYCO N23-1186	606	kept	
+inat:19653190	inat_19653190	Clitocybula grisella	unknown	PDD 112773 https://scd.landcareresearch.co.nz/Specimen/PDD%20112773	599	kept	
+inat:224256923	inat_224256923	Clitocybula familia	sequence_derived	CM24-20928	638	kept	
+inat:234226099	inat_234226099	Clitocybula oculus	unknown	inat:234226099	606	kept	
+inat:236422488	inat_236422488	Clitocybula sp. 'TN01'	sequence_derived	inat:236422488	607	kept	
+inat:237547316	inat_237547316	Clitocybula oculus	sequence_derived	1463	606	kept	
+inat:239047737	inat_239047737	Clitocybula familia	sequence_derived	inat:239047737	638	kept	
+inat:239462712	inat_239462712	Clitocybula oculus	unknown	inat:239462712	606	kept	
+inat:239851725	inat_239851725	Clitocybula oculus	sequence_derived	inat:239851725	606	kept	
+inat:242926412/its-2	inat_242926412_its-2	Clitocybula oculus	sequence_derived	inat:242926412	606	kept	
+inat:249426474	inat_249426474	Clitocybula oculus	sequence_derived	inat 249426474	606	kept	
+inat:254329862	inat_254329862	Clitocybula oculus	unknown	WP24-0387	605	kept	
+inat:289713632	inat_289713632	Clitocybula abundans	unknown	RO25-00685	620	kept	
+inat:301644077	inat_301644077	Clitocybula oculus	sequence_derived	MI25-00815	606	kept	
+inat:303177669	inat_303177669	Clitocybula oculus	sequence_derived	inat:303177669	603	kept	
+inat:303876872	inat_303876872	Clitocybula oculus	sequence_derived	HF251086	606	kept	
+inat:304130435	inat_304130435	Clitocybula oculus	sequence_derived	HF251126	606	kept	
+inat:304313859	inat_304313859	Clitocybula oculus	sequence_derived	HF251149	607	kept	
+inat:306482156	inat_306482156	Clitocybula oculus	sequence_derived	HF251257	606	kept	
+inat:306800712	inat_306800712	Clitocybula oculus	sequence_derived	MYCO CM25-12079	606	kept	
+inat:306884110	inat_306884110	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:306884110	607	kept	
+inat:307411550	inat_307411550	Clitocybula oculus	sequence_derived	CFG-3325-25	607	kept	
+inat:310106911	inat_310106911	Clitocybula oculus	sequence_derived	HF251484	606	kept	
+inat:31024342	inat_31024342	Clitocybula oculus	unknown	AM71; 75348	606	kept	
+inat:311166116	inat_311166116	Clitocybula oculus	sequence_derived	inat:311166116	606	kept	
+inat:311458662	inat_311458662	Clitocybula oculus	sequence_derived	HF251650	603	kept	
+inat:311727007	inat_311727007	Clitocybula oculus	sequence_derived	inat:311727007	606	kept	
+inat:313740245	inat_313740245	Clitocybula oculus	unknown	2025-NAMA-2569	606	kept	
+inat:314442375	inat_314442375	Clitocybula oculus	unknown	inat:314442375	606	kept	
+inat:314905644	inat_314905644	Clitocybula oculus	sequence_derived	inat:314905644	606	kept	
+inat:315328637	inat_315328637	Clitocybula oculus	unknown	NEMF-07072	606	kept	
+inat:315362437	inat_315362437	Clitocybula oculus	sequence_derived	MI25-03746	603	kept	
+inat:315634434	inat_315634434	Clitocybula oculus	sequence_derived	HF252084	606	kept	
+inat:316797337	inat_316797337	Clitocybula oculus	sequence_derived	inat:316797337	606	kept	
+inat:317246325	inat_317246325	Clitocybula abundans	unknown	RO26-02188	620	kept	
+inat:317283974	inat_317283974	Clitocybula familia	sequence_derived	inat:317283974	638	kept	
+inat:320310874	inat_320310874	Clitocybula oculus	unknown	NEMF-05018	606	kept	
+inat:321324452	inat_321324452	Clitocybula abundans	unknown	inat:321324452	628	kept	
+inat:321672397	inat_321672397	Clitocybula oculus	unknown	inat:321672397	606	kept	
+inat:322168499	inat_322168499	Clitocybula oculus	unknown	inat:322168499	606	kept	
+inat:322681841	inat_322681841	Clitocybula oculus	sequence_derived	inat:322681841	608	kept	
+inat:32353727	inat_32353727	Clitocybula oculus	unknown	70933	606	kept	
+inat:331252178	inat_331252178	Clitocybula oculus	unknown	inat:331252178	606	kept	
+inat:335751019	inat_335751019	Clitocybula oculus	unknown	2025-NAMA-0535	606	kept	
+inat:342315017	inat_342315017	Clitocybula sp. 'QUE01'	sequence_derived	CG2615	643	kept	
+inat:346991403	inat_346991403	Clitocybula sp. 'TN01'	sequence_derived	23-016	606	kept	
+inat:353195739	inat_353195739	Clitocybula abundans	unknown	CA24-04524	620	kept	
+inat:382634655	inat_382634655	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:382634655	607	kept	
+inat:387063795	inat_387063795	Clitocybula oculus	sequence_derived	inat:387063795	606	kept	
+inat:387692460	inat_387692460	Clitocybula oculus	unknown	inat:387692460	606	kept	
+inat:388023795	inat_388023795	Clitocybula oculus	unknown	inat:388023795	606	kept	
+inat:388627021	inat_388627021	Clitocybula oculus	unknown	inat:388627021	606	kept	
+inat:388663450	inat_388663450	Clitocybula oculus	sequence_derived	CM26-07705	606	kept	
+inat:391526747	inat_391526747	Clitocybula sp. 'TN01'	sequence_derived	inat:391526747	607	kept	
+inat:393963430	inat_393963430	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:393963430	607	kept	
+inat:394982892	inat_394982892	Clitocybula familia	sequence_derived	2026-NAMA-1154	638	kept	
+inat:395080581	inat_395080581	Clitocybula oculus	sequence_derived	2026-NAMA-2627	607	kept	
+inat:395102376	inat_395102376	Clitocybula oculus	unknown	inat:395102376	606	kept	
+inat:395103507	inat_395103507	Clitocybula oculus	sequence_derived	2026-NAMA-2405	606	kept	
+inat:395338616	inat_395338616	Clitocybula oculus	sequence_derived	inat:395338616	606	kept	
+inat:395641497	inat_395641497	Clitocybula oculus	sequence_derived	2026-NAMA-3731	606	kept	
+inat:397585497	inat_397585497	Clitocybula oculus	sequence_derived	TMC-00207	606	kept	
+inat:397621168	inat_397621168	Clitocybula oculus	sequence_derived	inat:397621168	606	kept	
+inat:397902112	inat_397902112	Clitocybula oculus	sequence_derived	inat:397902112	606	kept	
+inat:398992328	inat_398992328	Clitocybula lacerata	unknown	inat:398992328	612	kept	
+inat:399297940	inat_399297940	Clitocybula oculus	unknown	inat:399297940	606	kept	
+inat:399317564	inat_399317564	Clitocybula oculus	unknown	inat:399317564	606	kept	
+inat:405488966	inat_405488966	Clitocybula familia	sequence_derived	inat:405488966	638	kept	
+inat:407281883	inat_407281883	Clitocybula oculus	sequence_derived	inat:407281883	603	kept	
+inat:5077055	inat_5077055	Clitocybula grisella	unknown	PDD 106713 https://scd.landcareresearch.co.nz/Specimen/PDD%20106713	598	kept	
+inat:56889795	inat_56889795	Clitocybula	unknown	OSF2020-148; 06275	595	kept	
+inat:63460259	inat_63460259	Clitocybula oculus	unknown	OFF2020-036	606	kept	
+inat:9675579	inat_9675579	Clitocybula	unknown	PDD 106848 https://scd.landcareresearch.co.nz/Specimen/PDD%20106848	606	kept	
+unite:DQ672309	DQ672309	Clitocybula	sequence_derived		584	kept	
+unite:MF908450	MF908450	Clitocybula	sequence_derived		573	kept	
+unite:MK782548	MK782548	Clitocybula lacerata	sequence_derived		620	kept	
+unite:MN102433	MN102433	Fungi	sequence_derived		510	kept	
+unite:UDB024521	UDB024521	Agaricales	sequence_derived		585	kept	
+unite:UDB03869111	UDB03869111	Clitocybula	sequence_derived		603	kept	
+unite:UDB03869121	UDB03869121	Clitocybula	sequence_derived		594	kept	
+unite:UDB03869140	UDB03869140	Clitocybula	sequence_derived		586	kept	
+unite:UDB03869171	UDB03869171	Clitocybula	sequence_derived		612	kept	
+unite:UDB03869173	UDB03869173	Clitocybula	sequence_derived		614	kept	
+unite:UDB03869232	UDB03869232	Clitocybula	sequence_derived		613	kept	
+unite:UDB03869235	UDB03869235	Clitocybula	sequence_derived		611	kept	
+unite:UDB03869238	UDB03869238	Clitocybula	sequence_derived		611	kept	
+unite:UDB03869418	UDB03869418	Clitocybula	sequence_derived		592	kept	
+unite:UDB03869426	UDB03869426	Clitocybula	sequence_derived		592	kept	
+unite:UDB03869428	UDB03869428	Clitocybula	sequence_derived		593	kept	
+unite:UDB03869543	UDB03869543	Clitocybula	sequence_derived		596	kept	
+unite:UDB03869545	UDB03869545	Clitocybula	sequence_derived		597	kept	
+unite:UDB03869563	UDB03869563	Clitocybula	sequence_derived		598	kept	
+unite:UDB03869858	UDB03869858	Clitocybula	sequence_derived		585	kept	
+unite:UDB03869868	UDB03869868	Clitocybula	sequence_derived		597	kept	
+unite:UDB03869880	UDB03869880	Clitocybula	sequence_derived		604	kept	
+unite:UDB03869882	UDB03869882	Clitocybula	sequence_derived		604	kept	
+unite:UDB0802003	UDB0802003	Clitocybula lacerata	sequence_derived		626	kept	
+genbank:EU623636.1	EU623636.1	Clitocybula sp. FCME25069	published	FCME25069	634	collapsed	same specimen FCME25069 as genbank:EU623635.1 (different ITS)
+genbank:EU623639.1	EU623639.1	Gerronema strombodes	unknown	DJL05NC72	664	dropped	2.1% ambiguous bases (> 1%)
+genbank:LT854058.1	LT854058.1	Clitocybula flavoaurantia	published	IB (Contu 18 Sept 2002)	607	dropped	1.2% ambiguous bases (> 1%)
+genbank:MN532091.1	MN532091.1	Clitocybula cf. lacerata	unknown	STU:SMNS-STU-F-0900101		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MT366682.1	MT366682.1	Clitocybula sp.	unknown	MVC-556__FLAS-F-65717		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MZ410748.1	MZ410748.1	Clitocybula lacerata	unknown		595	dropped	1.8% ambiguous bases (> 1%)
+genbank:MZ955982.1	MZ955982.1	Clitocybula lacerata	unknown	inat:87046955	451	dropped	covers 74.4% of the ITS region (< 80%)
+genbank:ON543660.1	ON543660.1	Clitocybula sp. KA12-0435	sequence_derived			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OP004322.1	OP004322.1	Clitocybula ellipsospora	published	AH52867		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OQ147063.1	OQ147063.1	Clitocybula sp.	unknown	SL1636	626	dropped	13.4% ambiguous bases (> 1%)
+genbank:PQ411395.1	PQ411395.1	Clitocybula lacerata	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PQ521415.1	PQ521415.1	Clitocybula sp.	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PQ773176.1	PQ773176.1	Clitocybula lacerata	unknown	OMDL01209	483	dropped	covers 79.7% of the ITS region (< 80%)
+genbank:PX108791.1	PX108791.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	PUL:PUL00035264	455	dropped	covers 75.1% of the ITS region (< 80%)
+genbank:PX927828.1	PX927828.1	Clitocybula lacerata	published	KA25-0978	399	dropped	covers 65.8% of the ITS region (< 80%)
+genbank:PX992829.1	PX992829.1	Clitocybula familia	unknown	NY:774720		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ055084.1	PZ055084.1	Clitocybula azurea	unknown	F:C0004064F		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ259512.1	PZ259512.1	Clitocybula oculus	unknown	HF240783		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ349605.1	PZ349605.1	Clitocybula abundans	unknown	NYS:D-7690		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ349606.1	PZ349606.1	Clitocybula abundans	unknown	NYS:D-7685		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ349607.1	PZ349607.1	Clitocybula abundans	unknown	NYS:D-7689		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ377281.1	PZ377281.1	Clitocybula oculus	unknown	NYS:F-2144		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ379579.1	PZ379579.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	HF241676		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ986783.1	PZ986783.1	Clitocybula azurea	unknown	F:C0004063F		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:101267044	inat_101267044	Clitocybula	unknown	Herbario Nacional del Ecuador (QCNE) RLC205	708	excluded	not Clitocybula: about 63% identical to every reference; the GenBank record it cites (OQ871683) names it Porotheleaceae sp. 'sp. 02' (decided by Claude (proposed; curator to confirm))
+inat:112275504	inat_112275504	Clitocybula sp. 'lacerata-IN01'	sequence_derived	University of Tennessee Herbarium TENN-F-077951		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:137221016	inat_137221016	Clitocybula oculus	unknown	NA22-0284	606	collapsed	same specimen NA22-0284 as genbank:OP743650.1 (identical ITS)
+inat:179082516/its-2	inat_179082516_its-2	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO 10252		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:224256923/its-2	inat_224256923_its-2	Clitocybula familia	sequence_derived	CM24-20928		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:242926412	inat_242926412	Clitocybula oculus	sequence_derived	inat:242926412	603	collapsed	same specimen inat:242926412 as inat:242926412/its-2 (different ITS)
+inat:343314004	inat_343314004	Clitocybula sp. 'QUE01'	sequence_derived	CG2615	643	collapsed	same specimen CG2615 as inat:342315017 (identical ITS)
+inat:395080581/variant-A	inat_395080581_variant-A	Clitocybula oculus	sequence_derived	2026-NAMA-2627	606	collapsed	same specimen 2026-NAMA-2627 as inat:395080581 (different ITS)
+inat:395080581/variant-B	inat_395080581_variant-B	Clitocybula oculus	sequence_derived	2026-NAMA-2627	607	collapsed	same specimen 2026-NAMA-2627 as inat:395080581 (different ITS)
+inat:395103507/variant-A	inat_395103507_variant-A	Clitocybula oculus	sequence_derived	2026-NAMA-2405	603	collapsed	same specimen 2026-NAMA-2405 as inat:395103507 (different ITS)
+inat:395103507/variant-B	inat_395103507_variant-B	Clitocybula oculus	sequence_derived	2026-NAMA-2405	606	collapsed	same specimen 2026-NAMA-2405 as inat:395103507 (different ITS)
+inat:395338616/variant-A	inat_395338616_variant-A	Clitocybula oculus	sequence_derived	inat:395338616	606	collapsed	same specimen inat:395338616 as inat:395338616 (different ITS)
+inat:395338616/variant-B	inat_395338616_variant-B	Clitocybula oculus	sequence_derived	inat:395338616	603	collapsed	same specimen inat:395338616 as inat:395338616 (different ITS)
+unite:GU053825	GU053825	Clitocybula	sequence_derived		473	dropped	covers 78.1% of the ITS region (< 80%)
