@@ -1,0 +1,52 @@
+query	set	seq_id	name	name_as_filed	provenance	specimen	why_chosen
+Q_EU623639.1	A	genbank:EU623639.1	Gerronema strombodes	Gerronema strombodes	unknown	DJL05NC72	not in the tree: 2.1% ambiguous bases (> 1%)
+Q_LT854058.1	A	genbank:LT854058.1	Clitocybula flavoaurantia	Clitocybula flavoaurantia	published	IB (Contu 18 Sept 2002)	not in the tree: 1.2% ambiguous bases (> 1%)
+Q_MN532091.1	A	genbank:MN532091.1	Clitocybula cf. lacerata	Clitocybula cf. lacerata	unknown	STU:SMNS-STU-F-0900101	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_MT366682.1	A	genbank:MT366682.1	Clitocybula sp.	Clitocybula sp.	unknown	MVC-556__FLAS-F-65717	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_MZ410748.1	A	genbank:MZ410748.1	Clitocybula lacerata	Clitocybula lacerata	unknown		not in the tree: 1.8% ambiguous bases (> 1%)
+Q_MZ955982.1	A	genbank:MZ955982.1	Clitocybula sp.	Clitocybula lacerata	unknown	inat:87046955	not in the tree: covers 74.4% of the ITS region (< 80%)
+Q_ON543660.1	A	genbank:ON543660.1	Clitocybula sp. KA12-0435	Clitocybula sp. KA12-0435	sequence_derived		not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_OP004322.1	A	genbank:OP004322.1	Clitocybula ellipsospora	Clitocybula ellipsospora	published	AH52867	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_OQ147063.1	A	genbank:OQ147063.1	Clitocybula sp.	Clitocybula sp.	unknown	SL1636	not in the tree: 13.4% ambiguous bases (> 1%)
+Q_PQ411395.1	A	genbank:PQ411395.1	Clitocybula lacerata	Clitocybula lacerata	unknown		not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PQ521415.1	A	genbank:PQ521415.1	Clitocybula sp.	Clitocybula sp.	unknown		not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PQ773176.1	A	genbank:PQ773176.1	Clitocybula sp.	Clitocybula lacerata	unknown	OMDL01209	not in the tree: covers 79.7% of the ITS region (< 80%)
+Q_PX108791.1	A	genbank:PX108791.1	Clitocybula sp. 'lacerata-IN01'	Clitocybula sp. 'lacerata-IN01'	sequence_derived	PUL:PUL00035264	not in the tree: covers 75.1% of the ITS region (< 80%)
+Q_PX927828.1	A	genbank:PX927828.1	Clitocybula lacerata	Clitocybula lacerata	published	KA25-0978	not in the tree: covers 65.8% of the ITS region (< 80%)
+Q_PX992829.1	A	genbank:PX992829.1	Clitocybula familia	Clitocybula familia	unknown	NY:774720	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ055084.1	A	genbank:PZ055084.1	Clitocybula azurea	Clitocybula azurea	unknown	F:C0004064F	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ259512.1	A	genbank:PZ259512.1	Clitocybula oculus	Clitocybula oculus	unknown	HF240783	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ349605.1	A	genbank:PZ349605.1	Clitocybula abundans	Clitocybula abundans	unknown	NYS:D-7690	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ349606.1	A	genbank:PZ349606.1	Clitocybula abundans	Clitocybula abundans	unknown	NYS:D-7685	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ349607.1	A	genbank:PZ349607.1	Clitocybula abundans	Clitocybula abundans	unknown	NYS:D-7689	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ377281.1	A	genbank:PZ377281.1	Clitocybula oculus	Clitocybula oculus	unknown	NYS:F-2144	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ379579.1	A	genbank:PZ379579.1	Clitocybula sp. 'lacerata-IN01'	Clitocybula sp. 'lacerata-IN01'	sequence_derived	HF241676	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ986783.1	A	genbank:PZ986783.1	Clitocybula azurea	Clitocybula azurea	unknown	F:C0004063F	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_inat_101267044	A	inat:101267044	Clitocybula	Clitocybula	unknown	Herbario Nacional del Ecuador (QCNE) RLC205	not in the tree: not Clitocybula: about 63% identical to every reference; the GenBank record it cites (OQ871683) names it Porotheleaceae sp. 'sp. 02' (decided by Claude (proposed; curator to confirm))
+Q_inat_112275504	A	inat:112275504	Clitocybula sp. 'lacerata-IN01'	Clitocybula sp. 'lacerata-IN01'	sequence_derived	University of Tennessee Herbarium TENN-F-077951	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_inat_179082516_its-2	A	inat:179082516/its-2	Clitocybula sp. 'lacerata-IN01'	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO 10252	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_inat_224256923_its-2	A	inat:224256923/its-2	Clitocybula familia	Clitocybula familia	sequence_derived	CM24-20928	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_GU053825	A	unite:GU053825	Clitocybula	Clitocybula	sequence_derived		not in the tree: covers 78.1% of the ITS region (< 80%)
+L_MH414561.1	B	genbank:MH414561.1	Clitocybula intervenosa	Clitocybula intervenosa	type	BAP 613 (Holotype, SFSU)	type sequence: hide it and see if it lands with its species
+L_MK713541.1	B	genbank:MK713541.1	Clitocybula lacerata	Clitocybula lacerata	type	PRM:951559 (NEOTYPE)	type sequence: hide it and see if it lands with its species
+L_OP004321.1	B	genbank:OP004321.1	Clitocybula ellipsospora	Clitocybula ellipsospora	type	AH52866	type sequence: hide it and see if it lands with its species
+L_OR238882.1	B	genbank:OR238882.1	Clitocybula fuscostriata	Clitocybula fuscostriata	type	FFAAS1030	type sequence: hide it and see if it lands with its species
+L_PQ680197.1	B	genbank:PQ680197.1	Clitocybula xizangensis	Clitocybula xizangensis	type	HKAS 144481	type sequence: hide it and see if it lands with its species
+L_inat_183002527	B	inat:183002527	Clitocybula sp. 'AL01'	Clitocybula sp. 'AL01'	sequence_derived	inat:183002527	provisional name: hide one and see if it lands with the rest
+L_PV223812.1	B	genbank:PV223812.1	Clitocybula sp. 'FL01'	Clitocybula sp. 'FL01'	sequence_derived	inat:251374224	provisional name: hide one and see if it lands with the rest
+L_PX281614.1	B	genbank:PX281614.1	Clitocybula sp. 'GA01'	Clitocybula sp. 'GA01'	sequence_derived	TENN-F-XXXX	provisional name: hide one and see if it lands with the rest
+L_PQ847635.1	B	genbank:PQ847635.1	Clitocybula sp. 'NSW01'	Clitocybula sp. 'NSW01'	sequence_derived	inat:192302773	provisional name: hide one and see if it lands with the rest
+L_PX560969.1	B	genbank:PX560969.1	Clitocybula sp. 'NSW02'	Clitocybula sp. 'NSW02'	sequence_derived	inat:198282812	provisional name: hide one and see if it lands with the rest
+L_PZ484198.1	B	genbank:PZ484198.1	Clitocybula sp. 'QUE01'	Clitocybula sp. 'QUE01'	sequence_derived	inat:311683107	provisional name: hide one and see if it lands with the rest
+L_inat_236422488	B	inat:236422488	Clitocybula sp. 'TN01'	Clitocybula sp. 'TN01'	sequence_derived	inat:236422488	provisional name: hide one and see if it lands with the rest
+L_OM972530.1	B	genbank:OM972530.1	Clitocybula sp. 'lacerata-IN01'	Clitocybula sp. 'lacerata-IN01'	sequence_derived	(259)	provisional name: hide one and see if it lands with the rest
+L_PQ288433.1	B	genbank:PQ288433.1	Clitocybula sp. 'lacerata-PNW01'	Clitocybula sp. 'lacerata-PNW01'	sequence_derived	HAY-F-006534	provisional name: hide one and see if it lands with the rest
+L_OQ871915.1	B	genbank:OQ871915.1	Clitocybula sp. 'sp. 02'	Clitocybula sp. 'sp. 02'	sequence_derived	Herbario Nacional del Ecuador (QCNE) 244483	provisional name: hide one and see if it lands with the rest
+L_KT695321.1	B	genbank:KT695321.1	Clitocybula oculus	Clitocybula oculus	published	BIOUG24046-B03	described species with documented name: hide one and put it back
+L_PP956793.1	B	genbank:PP956793.1	Clitocybula grisella	Clitocybula grisella	expert_vouchered	PDD:112762	described species with documented name: hide one and put it back
+L_LT854020.1	B	genbank:LT854020.1	Clitocybula abundans	Clitocybula abundans	published	PRM 934963	described species with documented name: hide one and put it back
+L_JF730327.1	B	genbank:JF730327.1	Clitocybula familia	Clitocybula familia	published	PRM 921866	described species with documented name: hide one and put it back
+L_HM191743.1	B	genbank:HM191743.1	Clitocybula flavoaurantia	Clitocybula flavoaurantia	published	D	described species with documented name: hide one and put it back
+L_HM191746.1	B	genbank:HM191746.1	Clitocybula lacerata	Clitocybula lacerata	published	LE6639	described species with documented name: hide one and put it back
+L_KY559325.1	B	genbank:KY559325.1	Clitocybula dusenii	Clitocybula dusenii	expert_vouchered	TENN:055037	neighbour (not Clitocybula): should land outside Clitocybula
+L_OL985968.1	B	genbank:OL985968.1	Gerronema microcarpum	Gerronema microcarpum	unknown	FFAAS0371	neighbour (not Clitocybula): should land outside Clitocybula
