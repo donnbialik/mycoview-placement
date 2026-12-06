@@ -1,5 +1,7 @@
 """Behaviour tests for identity.py, using small hand-made pairs."""
-from mycoview_placement.identity import align_and_score, IdentityParams, RAW
+import pytest
+
+from mycoview_placement.identity import align_and_score, score_alignment, IdentityParams, RAW
 
 BASE = "TCCGTAGGTGAACCTGCGGAAGGATCATTACCGAGTTTAAAGGCTCATGCCTGATC"
 
@@ -81,3 +83,30 @@ def test_every_range_explained():
     b = BASE[:20] + "T" + BASE[21:]
     for rng in align_and_score(BASE, b).ranges:
         assert rng.note and rng.kind in {"substitution", "indel", "complex", "repeat_length"}
+
+
+# --- substitutions between two repeats (CC|T vs C|TT), rules 0.3.0 --------------
+
+def test_boundary_substitution_forgiven_by_default_and_reported():
+    r = score_alignment("GATCCTGAT", "GATCTTGAT")
+    assert r.identity == 1.0                        # MycoBLAST: two repeat-length shifts
+    assert r.boundary_substitutions_forgiven == 1
+    assert r.repeat_length_forgiven == 0
+    assert r.ranges[0].kind == "repeat_boundary" and r.ranges[0].forgiven
+    assert r.identity_boundary_counted == pytest.approx(1 - 1 / 9)
+    assert "if counted" in r.summary()
+
+
+def test_boundary_substitution_counted_when_option_on():
+    on = IdentityParams(count_boundary_substitutions=True)
+    r = score_alignment("GATCCTGAT", "GATCTTGAT", on)
+    assert r.identity == pytest.approx(1 - 1 / 9)
+    assert r.boundary_substitutions_forgiven == 0 and r.ranges[0].kind == "substitution"
+    assert r.identity_boundary_counted is None
+    assert not on.is_default()
+
+
+def test_plain_substitution_next_to_repeat_is_not_a_boundary_case():
+    r = score_alignment("GATCCAGAT", "GATCGAGAT")   # C vs G: only one side extends a repeat
+    assert r.boundary_substitutions_forgiven == 0 and r.identity_boundary_counted is None
+    assert r.edits == 1

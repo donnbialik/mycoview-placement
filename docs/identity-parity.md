@@ -83,9 +83,14 @@ in adjusted-identity, not a bug: when a C↔T change sits between a C run and a 
 the two sequences can be explained either by one substitution or by two homopolymer
 length shifts, and adjusted-identity picks the explanation with zero edits. For
 Nanopore reads, where homopolymer lengths are unreliable, that is defensible; for
-Sanger data it can hide real substitutions. Every result lists these ranges (kind
-`repeat_length`, no gap columns) so a reader can see them. A future option could count
-them; it would be off by default.
+Sanger data it can hide real substitutions.
+
+Since rules 0.3.0 every result labels these ranges `repeat_boundary`, counts them in
+`boundary_substitutions_forgiven`, and gives `identity_boundary_counted`, the identity if
+they were counted. The option `count_boundary_substitutions=True` counts them outright.
+It is off by default, so the default still matches adjusted-identity. On the 21 Ramaria
+pairs, counting them lowers identity by 0.36 points on average (at most 0.75), from the
+same 46 ranges as in the cause table above.
 
 ## Credits
 
