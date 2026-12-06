@@ -1,0 +1,27 @@
+{
+  "fetched": "2026-12-06T02:07:22.496Z",
+  "sources": {
+    "genbank": "NCBI E-utilities esearch/efetch nucleotide; term: Clitocybula[Organism] AND (ITS OR \"internal transcribed spacer\" OR 5.8S); type flag: sequence_from_type[Filter] and /type_material",
+    "inat": "iNaturalist API v1 observations taxon_id=146743 with observation field DNA Barcode ITS",
+    "unite": "UNITE 10.2 SH search, threshold 1.5%, taxon Clitocybula (UNITE taxon id 122141), SH pages",
+    "note": "iNat observer logins and coordinates removed from this snapshot; see each observation page"
+  },
+  "input": {
+    "genbank": 192,
+    "genbank_refseq_NR": 3,
+    "inat": 172,
+    "unite_sh": 40,
+    "unique_sequences": 289
+  },
+  "output_rows": 326,
+  "rows_by_source": {
+    "genbank": 189,
+    "inat": 112,
+    "unite": 25
+  },
+  "refseq_folded": 3,
+  "inat_folded_into_genbank": 69,
+  "type_material_rows": 5,
+  "rows_with_unite_sh": 132,
+  "rows_with_specimen": 289
+}

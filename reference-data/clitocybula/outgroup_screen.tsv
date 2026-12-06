@@ -1,0 +1,327 @@
+seq_id	name	length	id_lacerata_neotype	id_megacollybia	id_hydropus	closer_to_outgroup	short
+genbank:QB328279.1	Clitocybula oculus	691	0.9237	0.8469	0.8549		
+genbank:PP923838.1	Clitocybula oculus	687	0.9220	0.8411	0.8553		
+genbank:MH414561.1	Clitocybula intervenosa	702	0.9376	0.8471	0.8557		
+genbank:MH414560.1	Clitocybula intervenosa	610	0.9330	0.8459	0.8301		
+genbank:PZ986783.1	Clitocybula azurea	314	0.6683	0.6479	0.6433		yes
+genbank:PZ924049.1	Clitocybula xizangensis	664	0.9470	0.8312	0.8318		
+genbank:PZ924022.1	Clitocybula xizangensis	608	0.9416	0.8303	0.8091		
+genbank:PZ924021.1	Clitocybula xizangensis	585	0.9581	0.8203	0.8104		
+genbank:PQ680201.1	Clitocybula xizangensis	663	0.9488	0.8328	0.8306		
+genbank:PQ680200.1	Clitocybula xizangensis	588	0.9086	0.8017	0.8019		
+genbank:PQ680199.1	Clitocybula xizangensis	651	0.9372	0.8352	0.8080		
+genbank:PQ680198.1	Clitocybula xizangensis	592	0.9372	0.8277	0.7925		
+genbank:PQ680197.1	Clitocybula xizangensis	596	0.9363	0.8289	0.8050		
+genbank:PZ847607.1	Clitocybula sp.	692	0.9430	0.8509	0.8526		
+genbank:PZ847561.1	Clitocybula oculus	691	0.9237	0.8469	0.8549		
+genbank:JF908760.1	Clitocybula lacerata	619	0.9884	0.8270	0.7900		
+genbank:PZ349607.1	Clitocybula abundans	308	0.9890	0.6317	0.6698		yes
+genbank:PZ349606.1	Clitocybula abundans	304	0.9852	0.6276	0.6506		yes
+genbank:PZ349605.1	Clitocybula abundans	304	0.9888	0.6300	0.6491		yes
+genbank:PZ492603.1	Clitocybula lacerata	821	1.0000	0.8331	0.8402		
+genbank:PZ491506.1	Clitocybula sp. T80629-1	704	0.9005	0.8438	0.8386		
+genbank:PZ491505.1	Clitocybula sp. T80629-1	706	0.8946	0.8434	0.8276		
+genbank:PZ491504.1	Clitocybula sp.	666	0.9406	0.8422	0.8160		
+genbank:PZ491503.1	Clitocybula lacerata	525	0.9881	0.7953	0.7733		
+genbank:PZ491502.1	Clitocybula lacerata	668	0.9885	0.8336	0.8182		
+genbank:PZ491501.1	Clitocybula lacerata	668	0.9885	0.8336	0.8182		
+genbank:PZ484200.1	Clitocybula sp. 'QUE01'	705	0.9098	0.8432	0.8278		
+genbank:PZ484198.1	Clitocybula sp. 'QUE01'	705	0.9098	0.8432	0.8278		
+genbank:PZ466569.1	Clitocybula abundans	699	0.9835	0.8300	0.8365		
+genbank:PZ463355.1	Clitocybula sp. 'FL01'	681	0.8458	0.8424	0.8450		
+genbank:PZ452024.1	Clitocybula sp. 'FL01'	705	0.8475	0.8443	0.8493	yes	
+genbank:PX992829.1	Clitocybula familia	365	0.6555	0.6588	0.6695	yes	yes
+genbank:PZ379586.1	Clitocybula sp. 'lacerata-IN01'	692	0.9389	0.8478	0.8395		
+genbank:PZ379584.1	Clitocybula sp. 'lacerata-IN01'	692	0.9405	0.8457	0.8410		
+genbank:PZ379583.1	Clitocybula sp. 'lacerata-IN01'	692	0.9406	0.8473	0.8410		
+genbank:PZ379581.1	Clitocybula sp. 'lacerata-IN01'	688	0.9406	0.8459	0.8401		
+genbank:PZ379580.1	Clitocybula sp. 'lacerata-IN01'	688	0.9406	0.8459	0.8401		
+genbank:PZ379579.1	Clitocybula sp. 'lacerata-IN01'	299	0.6534	0.6403	0.6659	yes	yes
+genbank:PZ377281.1	Clitocybula oculus	293	0.6658	0.6392	0.6715	yes	yes
+genbank:PZ362589.1	Clitocybula sp. T-79669-1	698	0.9241	0.8535	0.8425		
+genbank:PZ362588.1	Clitocybula sp. T-79669-1	698	0.9241	0.8535	0.8425		
+genbank:PZ356922.1	Clitocybula sp. 'FL01'	685	0.8458	0.8424	0.8459	yes	
+genbank:PZ278445.1	Clitocybula fuscostriata	603	0.9264	0.8358	0.7895		
+genbank:PP573973.1	Clitocybula oculus	687	0.9253	0.8453	0.8540		
+genbank:PZ259512.1	Clitocybula oculus	300	0.6701	0.6483	0.6746	yes	yes
+genbank:PZ055084.1	Clitocybula azurea	292	0.6582	0.6383	0.6740	yes	yes
+genbank:PX927828.1	Clitocybula lacerata	399	0.8322	0.7803	0.7618		yes
+genbank:PX925819.1	Clitocybula sp. 'lacerata-IN01'	688	0.9406	0.8459	0.8401		
+genbank:PX843432.1	Clitocybula sp. 'FL01'	685	0.8458	0.8424	0.8459	yes	
+genbank:PV940009.1	Clitocybula sp. 'FL01'	682	0.8482	0.8422	0.8540	yes	
+genbank:PX560969.1	Clitocybula sp. 'NSW02'	713	0.9059	0.8439	0.8442		
+genbank:PX471879.1	Clitocybula sp.	620	0.9379	0.8429	0.8164		
+genbank:PX404307.1	Clitocybula oculus	689	0.9237	0.8469	0.8545		
+genbank:PX404299.1	Clitocybula oculus	687	0.9237	0.8469	0.8540		
+genbank:PX369527.1	Clitocybula familia	497	0.8563	0.8232	0.7821		
+genbank:PX281614.1	Clitocybula sp. 'GA01'	710	0.8432	0.8201	0.8498	yes	
+genbank:PX108797.1	Clitocybula sp. 'lacerata-IN01'	601	0.9359	0.8425	0.8022		
+genbank:PX108796.1	Clitocybula sp. 'lacerata-IN01'	693	0.9406	0.8459	0.8412		
+genbank:PX108795.1	Clitocybula sp. 'lacerata-IN01'	696	0.9406	0.8459	0.8422		
+genbank:PX108794.1	Clitocybula sp. 'lacerata-IN01'	691	0.9406	0.8459	0.8393		
+genbank:PX108793.1	Clitocybula sp. 'lacerata-IN01'	674	0.9406	0.8452	0.8235		
+genbank:PX108792.1	Clitocybula sp. 'lacerata-IN01'	624	0.9406	0.8450	0.8145		
+genbank:PX108791.1	Clitocybula sp. 'lacerata-IN01'	455	0.8918	0.8063	0.7774		
+genbank:PX106862.1	Clitocybula sp. 'lacerata-IN01'	688	0.9405	0.8457	0.8401		
+genbank:PX106861.1	Clitocybula sp. 'lacerata-IN01'	694	0.9406	0.8459	0.8412		
+genbank:PX106860.1	Clitocybula sp. 'lacerata-IN01'	688	0.9406	0.8459	0.8401		
+genbank:PX106859.1	Clitocybula sp. 'lacerata-IN01'	689	0.9406	0.8459	0.8401		
+genbank:PX106858.1	Clitocybula abundans	689	0.9406	0.8475	0.8401		
+genbank:PV939957.1	Clitocybula oculus	687	0.9220	0.8398	0.8528		
+genbank:KY462642.1	Clitocybula sp.	630	0.8658	0.9049	0.8083	yes	
+genbank:PV818619.1	Clitocybula sp. 'FL01'	689	0.8458	0.8424	0.8459	yes	
+genbank:OR813864.1	Clitocybula oculus	692	0.9220	0.8398	0.8524		
+genbank:PQ411395.1	Clitocybula lacerata	150	0.5929	0.6098	0.6173	yes	yes
+genbank:MZ426359.1	Clitocybula sp.	689	0.9146	0.8261	0.8235		
+genbank:MZ425984.1	Clitocybula sp.	704	0.9262	0.8456	0.8417		
+genbank:PQ847635.1	Clitocybula sp. 'NSW01'	705	0.8992	0.8401	0.8399		
+genbank:PV364404.1	Clitocybula sp. 'lacerata-PNW01'	707	0.9835	0.8300	0.8384		
+genbank:PV330491.1	Clitocybula sp. 'FL01'	556	0.8425	0.7869	0.8041		
+genbank:PV223812.1	Clitocybula sp. 'FL01'	685	0.8359	0.8387	0.8440	yes	
+genbank:PV121498.1	Clitocybula lacerata	627	0.9885	0.8287	0.7930		
+genbank:PQ773176.1	Clitocybula lacerata	483	0.8938	0.8112	0.7745		
+genbank:OQ708353.1	Clitocybula sp.	610	0.9038	0.8341	0.8031		
+genbank:OQ708352.1	Clitocybula sp.	610	0.9038	0.8341	0.8031		
+genbank:OQ708351.1	Clitocybula sp.	610	0.9038	0.8341	0.8031		
+genbank:OQ708350.1	Clitocybula sp.	610	0.9038	0.8341	0.8031		
+genbank:OQ708349.1	Clitocybula sp.	608	0.9038	0.8323	0.8016		
+genbank:OQ708348.1	Clitocybula sp.	610	0.9038	0.8341	0.8031		
+genbank:PQ521415.1	Clitocybula sp.	385	0.6290	0.6343	0.6776	yes	yes
+genbank:PQ516953.1	Clitocybula familia	664	0.8992	0.8470	0.8027		
+genbank:PQ288433.1	Clitocybula sp. 'lacerata-PNW01'	710	0.9819	0.8315	0.8374		
+genbank:PP956794.1	Clitocybula grisella	718	0.9314	0.8462	0.8441		
+genbank:PP956793.1	Clitocybula grisella	684	0.9314	0.8464	0.8444		
+genbank:PP849900.1	Clitocybula oculus	734	0.9220	0.8427	0.8563		
+genbank:PP849899.1	Clitocybula sp.	735	0.9406	0.8473	0.8400		
+genbank:PP789880.1	Clitocybula sp.	507	0.8638	0.8384	0.8193		
+genbank:PP383775.1	Clitocybula oculus	619	0.9205	0.8392	0.8124		
+genbank:PP267068.1	Clitocybula familia	619	0.8988	0.8314	0.7894		
+genbank:OR238883.1	Clitocybula fuscostriata	664	0.9259	0.8373	0.8183		
+genbank:OR238882.1	Clitocybula fuscostriata	701	0.9261	0.8458	0.8380		
+genbank:OR238881.1	Clitocybula fuscostriata	701	0.9246	0.8460	0.8363		
+genbank:KX897414.1	Clitocybula sp. QUE01	729	0.9098	0.8432	0.8525		
+genbank:OR354975.1	Clitocybula cf. lacerata	533	0.8967	0.8118	0.7663		
+genbank:MN270413.1	Clitocybula lacerata	711	1.0000	0.8331	0.8400		
+genbank:OQ211550.1	Clitocybula sp.	627	0.9181	0.8441	0.7919		
+genbank:OQ878469.1	Clitocybula sp. 'sp. 02'	697	0.9188	0.8370	0.8469		
+genbank:OQ871915.1	Clitocybula sp. 'sp. 02'	641	0.9188	0.8450	0.8202		
+genbank:ON534179.1	Clitocybula oculus	691	0.9205	0.8427	0.8561		
+genbank:OQ987850.1	Clitocybula familia	680	0.8992	0.8494	0.8275		
+genbank:OQ147083.1	Clitocybula sp.	719	0.9277	0.8527	0.8484		
+genbank:OQ147063.1	Clitocybula sp.	684	0.9284	0.8490	0.8262		
+genbank:OQ147048.1	Clitocybula sp.	691	0.8635	0.8837	0.8414	yes	
+genbank:OP004323.1	Clitocybula ellipsospora	628	0.9449	0.8475	0.7890		
+genbank:OP004322.1	Clitocybula ellipsospora	274	0.7360	0.7092	0.6701		yes
+genbank:OP004321.1	Clitocybula ellipsospora	628	0.9449	0.8475	0.7890		
+genbank:OP004320.1	Clitocybula ellipsospora	628	0.9449	0.8475	0.7890		
+genbank:ON943360.1	Clitocybula sp.	691	0.9430	0.8494	0.8523		
+genbank:OQ064990.1	Clitocybula grisella	683	0.9297	0.8446	0.8422		
+genbank:OP749393.1	Clitocybula sp. 'lacerata-IN01'	692	0.9389	0.8432	0.8374		
+genbank:OP743650.1	Clitocybula oculus	692	0.9205	0.8385	0.8565		
+genbank:OP643053.1	Clitocybula sp. 'lacerata-IN01'	688	0.9406	0.8459	0.8401		
+genbank:OP642997.1	Clitocybula oculus	687	0.9222	0.8388	0.8514		
+genbank:OP549170.1	Clitocybula sp. 'lacerata-IN01'	694	0.9406	0.8459	0.8412		
+genbank:ON543660.1	Clitocybula sp. KA12-0435	258	0.6313	0.6376	0.6285	yes	yes
+genbank:OP455716.1	Clitocybula sp. 'lacerata-IN01'	694	0.9373	0.8462	0.8398		
+genbank:KY242508.1	Clitocybula sp. TENN F-55171	662	0.8651	0.9104	0.8233	yes	
+genbank:KY242502.1	Clitocybula aff. lacerata TENN F-61940	669	0.9406	0.8459	0.8338		
+genbank:KY242501.1	Clitocybula lacerata	670	0.9389	0.8462	0.8323		
+genbank:KR673482.1	Clitocybula sp. KA12-0435	659	0.8530	0.8237	0.8162		
+genbank:OM422757.1	Clitocybula lacerata	621	0.9869	0.8270	0.7933		
+genbank:OM972621.1	Clitocybula oculus	711	0.9222	0.8440	0.8563		
+genbank:OM972598.1	Clitocybula sp. 'lacerata-IN01'	707	0.9389	0.8475	0.8398		
+genbank:OM972590.1	Clitocybula sp. 'lacerata-IN01'	701	0.9406	0.8459	0.8395		
+genbank:OM972530.1	Clitocybula sp. 'lacerata-IN01'	704	0.9406	0.8459	0.8412		
+genbank:OM809330.1	Clitocybula oculus	486	0.9275	0.8223	0.8352		
+genbank:OL639189.1	Clitocybula sp.	819	0.9984	0.8318	0.8402		
+genbank:MN532091.1	Clitocybula cf. lacerata	715	0.9883	0.6453	0.6567		
+genbank:MN532090.1	Clitocybula lacerata	711	1.0000	0.8331	0.8400		
+genbank:MN532089.1	Clitocybula lacerata	711	1.0000	0.8331	0.8400		
+genbank:OL617417.1	Clitocybula lacerata	671	0.9293	0.8516	0.8287		
+genbank:MZ955982.1	Clitocybula lacerata	513	0.9002	0.8187	0.8086		
+genbank:MH130069.1	Clitocybula sp.	881	0.9097	0.8280	0.8145		
+genbank:MZ410748.1	Clitocybula lacerata	637	0.9798	0.8244	0.8067		
+genbank:MZ317354.1	Clitocybula oculus	800	0.9237	0.8469	0.8551		
+genbank:MT366682.1	Clitocybula sp.	408	0.8709	0.9055	0.8056	yes	yes
+genbank:MT259792.1	Clitocybula aff. lacerata	710	0.9373	0.8475	0.8412		
+genbank:MT259791.1	Clitocybula dusenii	659	0.8658	0.9054	0.8139	yes	
+genbank:MT009483.1	Clitocybula azurea	806	0.8946	0.8465	0.8035		
+genbank:MT009482.1	Clitocybula azurea	848	0.8861	0.8422	0.8304		
+genbank:MN906165.1	Clitocybula oculus	695	0.9222	0.8440	0.8547		
+genbank:MN906164.1	Clitocybula oculus	624	0.9237	0.8425	0.8269		
+genbank:MN906163.1	Clitocybula oculus	709	0.9206	0.8440	0.8563		
+genbank:MN906162.1	Clitocybula oculus	664	0.9220	0.8453	0.8473		
+genbank:MN906161.1	Clitocybula oculus	673	0.9237	0.8469	0.8486		
+genbank:MF627834.1	Clitocybula familia	724	0.8992	0.8459	0.8465		
+genbank:MF627833.1	Clitocybula abundans	711	1.0000	0.8331	0.8400		
+genbank:LT854058.1	Clitocybula flavoaurantia	704	0.8438	0.8226	0.8201		
+genbank:LT854054.1	Clitocybula lacerata	659	0.9867	0.8287	0.8241		
+genbank:LT854053.1	Clitocybula sp.	723	0.9820	0.8241	0.8371		
+genbank:LT854021.1	Clitocybula lacerata	1298	0.9885	0.8357	0.8094		
+genbank:LT854020.1	Clitocybula abundans	1287	0.9191	0.8381	0.8358		
+genbank:LT854018.1	Clitocybula sp.	1311	1.0000	0.8313	0.8120		
+genbank:LT854017.1	Clitocybula oculus	1293	0.9237	0.8427	0.8553		
+genbank:LT854016.1	Clitocybula abundans	1301	0.9869	0.8336	0.8111		
+genbank:LT854015.1	Clitocybula abundans	1246	0.9885	0.8357	0.8109		
+genbank:LT854014.1	Clitocybula abundans	1351	1.0000	0.8331	0.8402		
+genbank:MK713541.1	Clitocybula lacerata	625	1.0000	0.8167	0.7908		
+genbank:MH979253.1	Clitocybula familia	727	0.9005	0.8413	0.8545		
+genbank:MH557846.1	Clitocybula cf. lacerata	552	0.9852	0.8017	0.7618		
+genbank:KY559333.1	Clitocybula dusenii	701	0.8674	0.9097	0.8424	yes	
+genbank:KY559325.1	Clitocybula dusenii	693	0.8718	0.9097	0.8405	yes	
+genbank:LN714532.1	Clitocybula familia	693	0.8992	0.8442	0.8224		
+genbank:KT695404.1	Clitocybula oculus	656	0.9237	0.8459	0.8311		
+genbank:KT695321.1	Clitocybula oculus	656	0.9237	0.8459	0.8311		
+genbank:KM406971.1	Clitocybula oculus	640	0.9243	0.8299	0.8262		
+genbank:KM406970.1	Clitocybula familia	661	0.8980	0.8221	0.8205		
+genbank:GU222309.1	Clitocybula sp. PDD 89839	671	0.8232	0.7874	0.7706		
+genbank:HM191748.1	Clitocybula lacerata	658	1.0000	0.8275	0.8153		
+genbank:HM191747.1	Clitocybula lacerata	656	0.9803	0.8100	0.8197		
+genbank:HM191746.1	Clitocybula lacerata	656	0.9803	0.8100	0.8197		
+genbank:HM191745.1	Clitocybula flavoaurantia	641	0.8452	0.8083	0.7867		
+genbank:HM191744.1	Clitocybula flavoaurantia	641	0.8438	0.8099	0.7864		
+genbank:HM191743.1	Clitocybula flavoaurantia	641	0.8435	0.8099	0.7867		
+genbank:JF730328.1	Clitocybula familia	725	0.8992	0.8459	0.8449		
+genbank:JF730327.1	Clitocybula familia	693	0.8992	0.8442	0.8224		
+genbank:EU623637.1	Clitocybula sp. TENN60306/TFB12058	634	0.9388	0.8473	0.8061		
+genbank:EU623636.1	Clitocybula sp. FCME25069	634	0.9430	0.8494	0.8027		
+genbank:EU623635.1	Clitocybula sp. FCME25069	636	0.9381	0.8441	0.7979		
+genbank:FJ596916.1	Clitocybula aff. lacerata GRSM77072	634	0.9406	0.8459	0.8104		
+genbank:DQ192178.1	Clitocybula oculus	719	0.9237	0.8469	0.8551		
+inat:5077055	Clitocybula grisella	683	0.9313	0.8443	0.8429		
+inat:9675579	Clitocybula	643	0.8952	0.8508	0.8392		
+inat:17853851	Clitocybula oculus	675	0.9237	0.8469	0.8508		
+inat:18300825	Clitocybula grisella	683	0.9297	0.8446	0.8417		
+inat:18858032	Clitocybula grisella	684	0.9314	0.8464	0.8444		
+inat:19446104	Clitocybula	707	0.8952	0.8510	0.8492		
+inat:19653190	Clitocybula grisella	718	0.9314	0.8462	0.8441		
+inat:31024342	Clitocybula oculus	695	0.9222	0.8440	0.8559		
+inat:32353727	Clitocybula oculus	691	0.9205	0.8427	0.8561		
+inat:56889795	Clitocybula	681	0.9198	0.8468	0.8605		
+inat:63460259	Clitocybula oculus	710	0.9237	0.8469	0.8551		
+inat:101267044	Clitocybula	708	0.6325	0.6415	0.6386	yes	
+inat:106629617	Clitocybula	667	0.8967	0.8238	0.8271		
+inat:111423658	Clitocybula oculus	673	0.9237	0.8469	0.8486		
+inat:112213930	Clitocybula oculus	735	0.9220	0.8427	0.8563		
+inat:112275504	Clitocybula sp. 'lacerata-IN01'	150	0.6229	0.6041	0.6125		yes
+inat:130242661	Clitocybula oculus	692	0.9222	0.8388	0.8512		
+inat:131822107	Clitocybula oculus	685	0.9222	0.8442	0.8534		
+inat:131825977	Clitocybula oculus	685	0.9222	0.8442	0.8534		
+inat:131942388	Clitocybula oculus	682	0.9220	0.8482	0.8534		
+inat:132838503	Clitocybula oculus	692	0.9220	0.8398	0.8524		
+inat:133264158	Clitocybula oculus	655	0.9222	0.8459	0.8483		
+inat:133273840	Clitocybula sp. 'lacerata-IN01'	715	0.9406	0.8459	0.8412		
+inat:137221016	Clitocybula oculus	692	0.9205	0.8385	0.8565		
+inat:140948625	Clitocybula	688	0.9786	0.8297	0.8316		
+inat:141310179	Clitocybula oculus	692	0.9237	0.8469	0.8551		
+inat:144035905	Clitocybula oculus	723	0.9206	0.8433	0.8561		
+inat:167147108	Clitocybula abundans	706	0.9835	0.8300	0.8381		
+inat:178029395	Clitocybula oculus	692	0.9205	0.8427	0.8563		
+inat:179082516/its-2	Clitocybula sp. 'lacerata-IN01'	299	0.6534	0.6403	0.6659	yes	yes
+inat:182262492	Clitocybula oculus	687	0.9220	0.8453	0.8555		
+inat:183002527	Clitocybula sp. 'AL01'	688	0.9148	0.8576	0.8370		
+inat:183549468	Clitocybula oculus	684	0.9237	0.8480	0.8551		
+inat:184616219	Clitocybula oculus	687	0.9237	0.8469	0.8540		
+inat:184664888	Clitocybula familia	717	0.9005	0.8498	0.8535		
+inat:188972898	Clitocybula abundans	701	0.9835	0.8300	0.8369		
+inat:189343883	Clitocybula familia	724	0.9005	0.8453	0.8547		
+inat:194789822	Clitocybula oculus	687	0.9237	0.8469	0.8540		
+inat:224256923	Clitocybula familia	723	0.9007	0.8407	0.8543		
+inat:224256923/its-2	Clitocybula familia	232	0.6518	0.6796	0.6281	yes	yes
+inat:234226099	Clitocybula oculus	733	0.9237	0.8469	0.8551		
+inat:236422488	Clitocybula sp. 'TN01'	692	0.9413	0.8494	0.8538		
+inat:237547316	Clitocybula oculus	691	0.9222	0.8442	0.8547		
+inat:239047737	Clitocybula familia	717	0.9005	0.8453	0.8533		
+inat:239462712	Clitocybula oculus	687	0.9237	0.8469	0.8540		
+inat:239851725	Clitocybula oculus	685	0.9222	0.8440	0.8549		
+inat:242926412	Clitocybula oculus	688	0.9169	0.8393	0.8516		
+inat:242926412/its-2	Clitocybula oculus	691	0.9237	0.8469	0.8549		
+inat:249426474	Clitocybula oculus	691	0.9237	0.8469	0.8549		
+inat:254329862	Clitocybula oculus	686	0.9237	0.8424	0.8540		
+inat:289713632	Clitocybula abundans	705	0.9835	0.8300	0.8379		
+inat:301644077	Clitocybula oculus	691	0.9206	0.8433	0.8559		
+inat:303177669	Clitocybula oculus	687	0.9220	0.8466	0.8543		
+inat:303876872	Clitocybula oculus	685	0.9205	0.8419	0.8547		
+inat:304130435	Clitocybula oculus	685	0.9236	0.8398	0.8536		
+inat:304313859	Clitocybula oculus	686	0.9220	0.8453	0.8522		
+inat:306482156	Clitocybula oculus	685	0.9186	0.8404	0.8532		
+inat:306800712	Clitocybula oculus	691	0.9237	0.8469	0.8549		
+inat:306884110	Clitocybula sp. 'lacerata-IN01'	686	0.9406	0.8459	0.8396		
+inat:307411550	Clitocybula oculus	686	0.9220	0.8411	0.8549		
+inat:310106911	Clitocybula oculus	690	0.9237	0.8469	0.8545		
+inat:311166116	Clitocybula oculus	691	0.9237	0.8469	0.8563		
+inat:311458662	Clitocybula oculus	682	0.9220	0.8482	0.8534		
+inat:311727007	Clitocybula oculus	691	0.9222	0.8466	0.8563		
+inat:313740245	Clitocybula oculus	733	0.9237	0.8469	0.8549		
+inat:314442375	Clitocybula oculus	733	0.9237	0.8469	0.8551		
+inat:314905644	Clitocybula oculus	685	0.9236	0.8401	0.8522		
+inat:315328637	Clitocybula oculus	733	0.9239	0.8433	0.8576		
+inat:315362437	Clitocybula oculus	682	0.9219	0.8414	0.8483		
+inat:315634434	Clitocybula oculus	685	0.9206	0.8440	0.8549		
+inat:316797337	Clitocybula oculus	687	0.9237	0.8469	0.8538		
+inat:317246325	Clitocybula abundans	705	0.9835	0.8300	0.8369		
+inat:317283974	Clitocybula familia	717	0.8990	0.8469	0.8531		
+inat:320310874	Clitocybula oculus	733	0.9236	0.8438	0.8565		
+inat:321324452	Clitocybula abundans	707	0.9754	0.8292	0.8336		
+inat:321672397	Clitocybula oculus	693	0.9237	0.8466	0.8513		
+inat:322168499	Clitocybula oculus	692	0.9237	0.8466	0.8510		
+inat:322681841	Clitocybula oculus	687	0.9206	0.8445	0.8526		
+inat:331252178	Clitocybula oculus	733	0.9237	0.8469	0.8551		
+inat:335751019	Clitocybula oculus	733	0.9220	0.8411	0.8563		
+inat:342315017	Clitocybula sp. 'QUE01'	666	0.9146	0.8421	0.8212		
+inat:343314004	Clitocybula sp. 'QUE01'	666	0.9146	0.8421	0.8212		
+inat:346991403	Clitocybula sp. 'TN01'	736	0.9380	0.8397	0.8234		
+inat:353195739	Clitocybula abundans	699	0.9835	0.8300	0.8365		
+inat:382634655	Clitocybula sp. 'lacerata-IN01'	686	0.9406	0.8459	0.8396		
+inat:387063795	Clitocybula oculus	685	0.9222	0.8440	0.8549		
+inat:387692460	Clitocybula oculus	685	0.9222	0.8442	0.8534		
+inat:388023795	Clitocybula oculus	685	0.9222	0.8433	0.8547		
+inat:388627021	Clitocybula oculus	685	0.9220	0.8427	0.8549		
+inat:388663450	Clitocybula oculus	685	0.9237	0.8469	0.8536		
+inat:391526747	Clitocybula sp. 'TN01'	688	0.9430	0.8494	0.8515		
+inat:393963430	Clitocybula sp. 'lacerata-IN01'	686	0.9389	0.8432	0.8382		
+inat:394982892	Clitocybula familia	723	0.9007	0.8420	0.8543		
+inat:395080581	Clitocybula oculus	692	0.9237	0.8398	0.8534		
+inat:395080581/variant-A	Clitocybula oculus	691	0.9237	0.8469	0.8549		
+inat:395080581/variant-B	Clitocybula oculus	692	0.9223	0.8385	0.8510		
+inat:395102376	Clitocybula oculus	668	0.9236	0.8427	0.8484		
+inat:395103507	Clitocybula oculus	691	0.9206	0.8440	0.8561		
+inat:395103507/variant-A	Clitocybula oculus	688	0.9220	0.8482	0.8547		
+inat:395103507/variant-B	Clitocybula oculus	691	0.9205	0.8427	0.8561		
+inat:395338616	Clitocybula oculus	677	0.9237	0.8469	0.8519		
+inat:395338616/variant-A	Clitocybula oculus	677	0.9236	0.8469	0.8536		
+inat:395338616/variant-B	Clitocybula oculus	674	0.9220	0.8482	0.8517		
+inat:395641497	Clitocybula oculus	677	0.9237	0.8469	0.8519		
+inat:397585497	Clitocybula oculus	685	0.9237	0.8469	0.8536		
+inat:397621168	Clitocybula oculus	685	0.9222	0.8442	0.8534		
+inat:397902112	Clitocybula oculus	685	0.9220	0.8411	0.8549		
+inat:398992328	Clitocybula lacerata	691	0.9818	0.8307	0.8382		
+inat:399297940	Clitocybula oculus	685	0.9236	0.8398	0.8536		
+inat:399317564	Clitocybula oculus	685	0.9220	0.8427	0.8549		
+inat:405488966	Clitocybula familia	717	0.9005	0.8453	0.8533		
+inat:407281883	Clitocybula oculus	682	0.9220	0.8482	0.8534		
+unite:UDB03869858	Clitocybula	585	0.8432	0.8142	0.7737		
+unite:UDB03869140	Clitocybula	586	0.8432	0.8156	0.7658		
+unite:DQ672309	Clitocybula	584	0.8388	0.8125	0.7655		
+unite:MF908450	Clitocybula	573	1.0000	0.7960	0.7758		
+unite:UDB0802003	Clitocybula lacerata	626	1.0000	0.8157	0.7899		
+unite:GU053825	Clitocybula	473	0.8141	0.7955	0.7688		
+unite:UDB03869418	Clitocybula	592	0.8552	0.8411	0.7650		
+unite:UDB03869426	Clitocybula	592	0.8532	0.8392	0.7631		
+unite:UDB03869428	Clitocybula	593	0.8537	0.8428	0.7641		
+unite:UDB03869121	Clitocybula	594	0.8688	0.9088	0.7872	yes	
+unite:UDB03869111	Clitocybula	603	0.9300	0.8331	0.8009		
+unite:MK782548	Clitocybula lacerata	620	0.9246	0.8423	0.7948		
+unite:UDB03869868	Clitocybula	597	0.9269	0.8358	0.8009		
+unite:UDB03869563	Clitocybula	598	0.9267	0.8342	0.8013		
+unite:UDB03869232	Clitocybula	613	0.9317	0.8368	0.8041		
+unite:UDB03869173	Clitocybula	614	0.9298	0.8352	0.8044		
+unite:UDB03869171	Clitocybula	612	0.9315	0.8409	0.8059		
+unite:UDB03869235	Clitocybula	611	0.9331	0.8360	0.8050		
+unite:UDB03869238	Clitocybula	611	0.9316	0.8377	0.8044		
+unite:UDB03869543	Clitocybula	596	0.9384	0.8496	0.8056		
+unite:UDB03869545	Clitocybula	597	0.9368	0.8482	0.8006		
+unite:UDB03869882	Clitocybula	604	0.9386	0.8379	0.8113		
+unite:UDB03869880	Clitocybula	604	0.9371	0.8355	0.8094		
+unite:UDB024521	Agaricales	585	0.8650	0.8669	0.7936	yes	
+unite:MN102433	Fungi	510	0.8371	0.8455	0.7726	yes	
