@@ -1,0 +1,304 @@
+tip_label	seq_id	name	provenance	specimen	role	role_reason	source_url
+EU623761.1	genbank:EU623761.1	Megacollybia rodmanii	type	TFB11485/TENN59430	outgroup	root of the tree	https://www.ncbi.nlm.nih.gov/nuccore/EU623761.1
+DQ192178.1	genbank:DQ192178.1	Clitocybula oculus	unknown	PBM 1156 (WTU) New Hampshire	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/DQ192178.1
+DQ672309	unite:DQ672309	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0751525.10FU
+EU623635.1	genbank:EU623635.1	Clitocybula sp. FCME25069	published	FCME25069	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623635.1
+EU623637.1	genbank:EU623637.1	Clitocybula sp. TENN60306/TFB12058	published	TENN60306/TFB12058	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623637.1
+EU883592.1	genbank:EU883592.1	Gerronema nemorale	unknown	KACC 43599	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/EU883592.1
+FJ596916.1	genbank:FJ596916.1	Clitocybula aff. lacerata GRSM77072	published	GRSM77072	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/FJ596916.1
+GU222309.1	genbank:GU222309.1	Clitocybula sp. PDD 89839	unknown	PDD:89839	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/GU222309.1
+HM191743.1	genbank:HM191743.1	Clitocybula flavoaurantia	published	D	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/HM191743.1
+HM191744.1	genbank:HM191744.1	Clitocybula flavoaurantia	published	MCSN<ITA-Genova>:label reads Sardegna, Diga del Liscia, lato Luras, loc. Carana, stazzo Podda (OT), 20.09.2002	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/HM191744.1
+HM191745.1	genbank:HM191745.1	Clitocybula flavoaurantia	published	LE262757	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/HM191745.1
+HM191746.1	genbank:HM191746.1	Clitocybula lacerata	published	LE6639	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/HM191746.1
+HM191747.1	genbank:HM191747.1	Clitocybula lacerata	published	LE262744	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/HM191747.1
+HM191748.1	genbank:HM191748.1	Clitocybula lacerata	published	LE262743	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/HM191748.1
+JF730327.1	genbank:JF730327.1	Clitocybula familia	published	PRM 921866	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF730327.1
+JF730328.1	genbank:JF730328.1	Clitocybula familia	published	BRNM 736053	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF730328.1
+JF908760.1	genbank:JF908760.1	Clitocybula lacerata	published	16837	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908760.1
+JQ031772.1	genbank:JQ031772.1	Trogia venenata	unknown	KUN_HKAS54710	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/JQ031772.1
+JQ031775.1	genbank:JQ031775.1	Trogia infundibuliformis	unknown	KUN_HKAS63661	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/JQ031775.1
+KM406970.1	genbank:KM406970.1	Clitocybula familia	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KM406970.1
+KM406971.1	genbank:KM406971.1	Clitocybula oculus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KM406971.1
+KR673482.1	genbank:KR673482.1	Clitocybula sp. KA12-0435	sequence_derived	KA12-0435	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KR673482.1
+KT695321.1	genbank:KT695321.1	Clitocybula oculus	published	BIOUG24046-B03	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KT695321.1
+KT695404.1	genbank:KT695404.1	Clitocybula oculus	published	BIOUG24046-E05	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KT695404.1
+KU647630.1	genbank:KU647630.1	Trogia benghalensis	unknown	CUH:AM031	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/KU647630.1
+KX897414.1	genbank:KX897414.1	Clitocybula sp. QUE01	sequence_derived	TENN:071144	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KX897414.1
+KY242501.1	genbank:KY242501.1	Clitocybula lacerata	expert_vouchered	TENN:F-63062	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KY242501.1
+KY242502.1	genbank:KY242502.1	Clitocybula aff. lacerata TENN F-61940	expert_vouchered	TENN:F-61940	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KY242502.1
+KY242503.1	genbank:KY242503.1	Gerronema strombodes	unknown	TFB11947 (clone C2)	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/KY242503.1
+KY242508.1	genbank:KY242508.1	Clitocybula sp. TENN F-55171	expert_vouchered	TENN:F-55171	neighbour_not_clitocybula	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93) (decided by Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula))	https://www.ncbi.nlm.nih.gov/nuccore/KY242508.1
+KY462642.1	genbank:KY462642.1	Clitocybula sp.	published	MES-2026	neighbour_not_clitocybula	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93) (decided by Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula))	https://www.ncbi.nlm.nih.gov/nuccore/KY462642.1
+KY559325.1	genbank:KY559325.1	Clitocybula dusenii	expert_vouchered	TENN:055037	neighbour_not_clitocybula	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93) (decided by Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula))	https://www.ncbi.nlm.nih.gov/nuccore/KY559325.1
+KY559333.1	genbank:KY559333.1	Clitocybula dusenii	expert_vouchered	TENN:054994	neighbour_not_clitocybula	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93) (decided by Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula))	https://www.ncbi.nlm.nih.gov/nuccore/KY559333.1
+LN714532.1	genbank:LN714532.1	Clitocybula familia	published		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LN714532.1
+LT854014.1	genbank:LT854014.1	Clitocybula abundans	published	PRM 922903	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT854014.1
+LT854015.1	genbank:LT854015.1	Clitocybula abundans	published	PRM 899161	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT854015.1
+LT854016.1	genbank:LT854016.1	Clitocybula abundans	published	PRM 899168	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT854016.1
+LT854017.1	genbank:LT854017.1	Clitocybula oculus	published	LIP (P.-A. Moreau CAN 13-50, 11 Aug 2013)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT854017.1
+LT854018.1	genbank:LT854018.1	Clitocybula sp.	published	WU 20008	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT854018.1
+LT854020.1	genbank:LT854020.1	Clitocybula abundans	published	PRM 934963	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT854020.1
+LT854021.1	genbank:LT854021.1	Clitocybula lacerata	published	PRM 933893	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT854021.1
+LT854045.1	genbank:LT854045.1	Gerronema wildpretii	unknown	BRNM 788347	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/LT854045.1
+LT854053.1	genbank:LT854053.1	Clitocybula sp.	published	WU 19575	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT854053.1
+LT854054.1	genbank:LT854054.1	Clitocybula lacerata	published	PRM 915404	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT854054.1
+MF627833.1	genbank:MF627833.1	Clitocybula abundans	unknown	STU:SMNS-B-FU-2017/00898	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF627833.1
+MF627834.1	genbank:MF627834.1	Clitocybula familia	unknown	STU:SMNS-B-FU-2017/00926	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF627834.1
+MF908450	unite:MF908450	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0755839.10FU
+MH016932.1	genbank:MH016932.1	Gerronema subclavatum	unknown	FLAS-F-60986	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/MH016932.1
+MH130069.1	genbank:MH130069.1	Clitocybula sp.	unknown	MushroomObserver.org/313300	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH130069.1
+MH156555.1	genbank:MH156555.1	Gerronema keralense	unknown	CAL 1666	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/MH156555.1
+MH414560.1	genbank:MH414560.1	Clitocybula intervenosa	unknown	BAP 588 (SFSU)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH414560.1
+MH414561.1	genbank:MH414561.1	Clitocybula intervenosa	type	BAP 613 (Holotype, SFSU)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH414561.1
+MH557846.1	genbank:MH557846.1	Clitocybula cf. lacerata	unknown	Mushroom Observer # 317915	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH557846.1
+MH979253.1	genbank:MH979253.1	Clitocybula familia	unknown	NAMA 2017-349	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH979253.1
+MK693727.1	genbank:MK693727.1	Gerronema indigoticum	unknown	HMJAU47636	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/MK693727.1
+MK713541.1	genbank:MK713541.1	Clitocybula lacerata	type	PRM:951559 (NEOTYPE)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK713541.1
+MK782548	unite:MK782548	Clitocybula lacerata	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930118.10FU
+MN102433	unite:MN102433	Fungi	sequence_derived		neighbour_not_clitocybula	Gerronema, not Clitocybula: in the default tree it groups with Gerronema indigoticum on the Gerronema/Trogia side (SH-aLRT 82.7, UFBoot 56); UNITE SH0934649 (decided by Donn Bialik (confirmed 2026-12-06))	https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0934649.10FU
+MN270413.1	genbank:MN270413.1	Clitocybula lacerata	unknown	STU:SMNS-STU-F-0900965	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN270413.1
+MN532089.1	genbank:MN532089.1	Clitocybula lacerata	unknown	STU:SMNS-STU-F-0900102	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN532089.1
+MN532090.1	genbank:MN532090.1	Clitocybula lacerata	unknown	STU:SMNS-STU-F-0900103	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN532090.1
+MN906161.1	genbank:MN906161.1	Clitocybula oculus	expert_unvouchered	S.D. Russell Mushroom Observer # 107733	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN906161.1
+MN906162.1	genbank:MN906162.1	Clitocybula oculus	expert_unvouchered	S.D. Russell iNaturalist # 17812405	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN906162.1
+MN906163.1	genbank:MN906163.1	Clitocybula oculus	expert_unvouchered	S.D. Russell Mushroom Observer # 215386	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN906163.1
+MN906164.1	genbank:MN906164.1	Clitocybula oculus	expert_unvouchered	S.D. Russell iNaturalist # 8591258	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN906164.1
+MN906165.1	genbank:MN906165.1	Clitocybula oculus	expert_unvouchered	S.D. Russell iNaturalist # 8606755	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN906165.1
+MT009482.1	genbank:MT009482.1	Clitocybula azurea	unknown	NIV_015	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MT009482.1
+MT009483.1	genbank:MT009483.1	Clitocybula azurea	unknown	NIV_073	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MT009483.1
+MT259791.1	genbank:MT259791.1	Clitocybula dusenii	expert_unvouchered		neighbour_not_clitocybula	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93) (decided by Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula))	https://www.ncbi.nlm.nih.gov/nuccore/MT259791.1
+MT259792.1	genbank:MT259792.1	Clitocybula aff. lacerata	expert_unvouchered		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MT259792.1
+MZ317354.1	genbank:MZ317354.1	Clitocybula oculus	unknown	F26468	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ317354.1
+MZ425984.1	genbank:MZ425984.1	Clitocybula sp.	unknown	HKAS114465	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ425984.1
+MZ426359.1	genbank:MZ426359.1	Clitocybula sp.	unknown	HKAS114873	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ426359.1
+OL617417.1	genbank:OL617417.1	Clitocybula lacerata	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OL617417.1
+OL639189.1	genbank:OL639189.1	Clitocybula sp.	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OL639189.1
+OL985962.1	genbank:OL985962.1	Gerronema baishanzuense	unknown	FFAAS0359	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/OL985962.1
+OL985968.1	genbank:OL985968.1	Gerronema microcarpum	unknown	FFAAS0371	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/OL985968.1
+OL985973.1	genbank:OL985973.1	Gerronema microcarpum	unknown	FFAAS0364	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/OL985973.1
+OM422757.1	genbank:OM422757.1	Clitocybula lacerata	published	AMB 18779	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OM422757.1
+OM809330.1	genbank:OM809330.1	Clitocybula oculus	expert_unvouchered	(157)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OM809330.1
+OM972530.1	genbank:OM972530.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	(259)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OM972530.1
+OM972590.1	genbank:OM972590.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	(319)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OM972590.1
+OM972598.1	genbank:OM972598.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	(327)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OM972598.1
+OM972621.1	genbank:OM972621.1	Clitocybula oculus	expert_unvouchered	(350)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OM972621.1
+ON534179.1	genbank:ON534179.1	Clitocybula oculus	expert_unvouchered	iNat32353727	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON534179.1
+ON943360.1	genbank:ON943360.1	Clitocybula sp.	expert_unvouchered	iNat67731637	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON943360.1
+OP004320.1	genbank:OP004320.1	Clitocybula ellipsospora	published	AH41466	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP004320.1
+OP004321.1	genbank:OP004321.1	Clitocybula ellipsospora	type	AH52866	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP004321.1
+OP004323.1	genbank:OP004323.1	Clitocybula ellipsospora	published	AH52868	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP004323.1
+OP455716.1	genbank:OP455716.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	BA176; 01745	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP455716.1
+OP549170.1	genbank:OP549170.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	OSF2022-0127	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP549170.1
+OP642997.1	genbank:OP642997.1	Clitocybula oculus	expert_unvouchered	BB104	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP642997.1
+OP643053.1	genbank:OP643053.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	345B	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP643053.1
+OP743650.1	genbank:OP743650.1	Clitocybula oculus	expert_unvouchered	NA22-0284	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP743650.1
+OP749393.1	genbank:OP749393.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	HMS22-01048	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP749393.1
+OQ064990.1	genbank:OQ064990.1	Clitocybula grisella	unknown	OTA:72192	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ064990.1
+OQ147048.1	genbank:OQ147048.1	Clitocybula sp.	unknown	SL1356	neighbour_not_clitocybula	Gerronema, not Clitocybula: in the default tree it groups with Gerronema indigoticum on the Gerronema/Trogia side (SH-aLRT 82.7, UFBoot 56); UNITE SH0934649 (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/OQ147048.1
+OQ147083.1	genbank:OQ147083.1	Clitocybula sp.	unknown	YL220609	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ147083.1
+OQ211550.1	genbank:OQ211550.1	Clitocybula sp.	published	RLC93	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ211550.1
+OQ708348.1	genbank:OQ708348.1	Clitocybula sp.	unknown	Clitocybula_sp_FA287	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ708348.1
+OQ708349.1	genbank:OQ708349.1	Clitocybula sp.	unknown	Clitocybula_sp_FA132	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ708349.1
+OQ708350.1	genbank:OQ708350.1	Clitocybula sp.	unknown	Clitocybula_sp_GB16	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ708350.1
+OQ708351.1	genbank:OQ708351.1	Clitocybula sp.	unknown	Clitocybula_sp_GB166	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ708351.1
+OQ708352.1	genbank:OQ708352.1	Clitocybula sp.	unknown	Clitocybula_sp_GB21	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ708352.1
+OQ708353.1	genbank:OQ708353.1	Clitocybula sp.	unknown	Clitocybula_sp_FBSR27	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ708353.1
+OQ871915.1	genbank:OQ871915.1	Clitocybula sp. 'sp. 02'	sequence_derived	Herbario Nacional del Ecuador (QCNE) 244483	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ871915.1
+OQ878469.1	genbank:OQ878469.1	Clitocybula sp. 'sp. 02'	sequence_derived	Herbario Nacional del Ecuador (QCNE) 246423	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ878469.1
+OQ987850.1	genbank:OQ987850.1	Clitocybula familia	unknown	WTU-F-073478	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ987850.1
+OR238881.1	genbank:OR238881.1	Clitocybula fuscostriata	unknown	FFAAS1029	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR238881.1
+OR238882.1	genbank:OR238882.1	Clitocybula fuscostriata	type	FFAAS1030	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR238882.1
+OR238883.1	genbank:OR238883.1	Clitocybula fuscostriata	unknown	FFAAS1031	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR238883.1
+OR238884.1	genbank:OR238884.1	Gerronema brunneosquamulosum	unknown	FFAAS1032	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/OR238884.1
+OR354975.1	genbank:OR354975.1	Clitocybula cf. lacerata	unknown	SL2047	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR354975.1
+OR813864.1	genbank:OR813864.1	Clitocybula oculus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR813864.1
+PP267068.1	genbank:PP267068.1	Clitocybula familia	unknown	JLF12472 RRNF iNat # 195349748	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP267068.1
+PP383775.1	genbank:PP383775.1	Clitocybula oculus	unknown	TRTC175562	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP383775.1
+PP573973.1	genbank:PP573973.1	Clitocybula oculus	unknown	inat:182736424	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP573973.1
+PP789880.1	genbank:PP789880.1	Clitocybula sp.	unknown	P8	neighbour_not_clitocybula	Gerronema, not Clitocybula: in the default tree it groups with Gerronema indigoticum on the Gerronema/Trogia side (SH-aLRT 82.7, UFBoot 56); UNITE SH0934649 (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PP789880.1
+PP849899.1	genbank:PP849899.1	Clitocybula sp.	expert_vouchered	TENN-F-077966	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP849899.1
+PP849900.1	genbank:PP849900.1	Clitocybula oculus	expert_vouchered	TENN-F-077931	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP849900.1
+PP923838.1	genbank:PP923838.1	Clitocybula oculus	expert_unvouchered	inat:178667533	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP923838.1
+PP956793.1	genbank:PP956793.1	Clitocybula grisella	expert_vouchered	PDD:112762	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP956793.1
+PP956794.1	genbank:PP956794.1	Clitocybula grisella	expert_vouchered	PDD:112773	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP956794.1
+PQ288433.1	genbank:PQ288433.1	Clitocybula sp. 'lacerata-PNW01'	sequence_derived	HAY-F-006534	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ288433.1
+PQ516953.1	genbank:PQ516953.1	Clitocybula familia	unknown	iNat180854414	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ516953.1
+PQ680197.1	genbank:PQ680197.1	Clitocybula xizangensis	type	HKAS 144481	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ680197.1
+PQ680198.1	genbank:PQ680198.1	Clitocybula xizangensis	published	HKAS 144482	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ680198.1
+PQ680199.1	genbank:PQ680199.1	Clitocybula xizangensis	published	HKAS 144483	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ680199.1
+PQ680200.1	genbank:PQ680200.1	Clitocybula xizangensis	published	HKAS 144485	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ680200.1
+PQ680201.1	genbank:PQ680201.1	Clitocybula xizangensis	published	HKAS 144484	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ680201.1
+PQ847635.1	genbank:PQ847635.1	Clitocybula sp. 'NSW01'	sequence_derived	inat:192302773	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ847635.1
+PV121498.1	genbank:PV121498.1	Clitocybula lacerata	unknown	MNHN-PC-PC0676020	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV121498.1
+PV223812.1	genbank:PV223812.1	Clitocybula sp. 'FL01'	sequence_derived	inat:251374224	neighbour_not_clitocybula	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97) (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PV223812.1
+PV330491.1	genbank:PV330491.1	Clitocybula sp. 'FL01'	sequence_derived	inat:226054484	neighbour_not_clitocybula	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97) (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PV330491.1
+PV364404.1	genbank:PV364404.1	Clitocybula sp. 'lacerata-PNW01'	sequence_derived	FDS-CA-06881	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV364404.1
+PV818619.1	genbank:PV818619.1	Clitocybula sp. 'FL01'	sequence_derived	inat:226947291	neighbour_not_clitocybula	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97) (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PV818619.1
+PV939957.1	genbank:PV939957.1	Clitocybula oculus	unknown	HF241500	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV939957.1
+PV940009.1	genbank:PV940009.1	Clitocybula sp. 'FL01'	sequence_derived	FLAS-F-73463	neighbour_not_clitocybula	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97) (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PV940009.1
+PX106858.1	genbank:PX106858.1	Clitocybula abundans	unknown	OSF2022-0487	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX106858.1
+PX106859.1	genbank:PX106859.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO 10251	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX106859.1
+PX106860.1	genbank:PX106860.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO 10252	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX106860.1
+PX106861.1	genbank:PX106861.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO CM23-14594	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX106861.1
+PX106862.1	genbank:PX106862.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:106622573	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX106862.1
+PX108792.1	genbank:PX108792.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	PUL:PUL00035127	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX108792.1
+PX108793.1	genbank:PX108793.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	AR67	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX108793.1
+PX108794.1	genbank:PX108794.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	AR55	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX108794.1
+PX108795.1	genbank:PX108795.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	AR265; 06118A	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX108795.1
+PX108796.1	genbank:PX108796.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	MYCO JP23-0389	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX108796.1
+PX108797.1	genbank:PX108797.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	PUL:PUL00030839	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX108797.1
+PX281614.1	genbank:PX281614.1	Clitocybula sp. 'GA01'	sequence_derived	TENN-F-XXXX	neighbour_not_clitocybula	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97) (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PX281614.1
+PX369527.1	genbank:PX369527.1	Clitocybula familia	unknown	MNHN-PC-PC0820195	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX369527.1
+PX404299.1	genbank:PX404299.1	Clitocybula oculus	unknown	inat:233264431	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX404299.1
+PX404307.1	genbank:PX404307.1	Clitocybula oculus	unknown	inat:233691540	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX404307.1
+PX471879.1	genbank:PX471879.1	Clitocybula sp.	unknown	WDV 335	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX471879.1
+PX560969.1	genbank:PX560969.1	Clitocybula sp. 'NSW02'	sequence_derived	inat:198282812	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX560969.1
+PX843432.1	genbank:PX843432.1	Clitocybula sp. 'FL01'	sequence_derived	inat:287736587	neighbour_not_clitocybula	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97) (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PX843432.1
+PX925819.1	genbank:PX925819.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:297380880	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX925819.1
+PZ278445.1	genbank:PZ278445.1	Clitocybula fuscostriata	unknown	SL1636	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ278445.1
+PZ356922.1	genbank:PZ356922.1	Clitocybula sp. 'FL01'	sequence_derived	inat:229935931	neighbour_not_clitocybula	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97) (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PZ356922.1
+PZ362588.1	genbank:PZ362588.1	Clitocybula sp. T-79669-1	unknown	P295	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ362588.1
+PZ362589.1	genbank:PZ362589.1	Clitocybula sp. T-79669-1	unknown	AR-602	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ362589.1
+PZ379580.1	genbank:PZ379580.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	HF250433	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ379580.1
+PZ379581.1	genbank:PZ379581.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	HF250437	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ379581.1
+PZ379583.1	genbank:PZ379583.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	CM25-13324	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ379583.1
+PZ379584.1	genbank:PZ379584.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:301378109	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ379584.1
+PZ379586.1	genbank:PZ379586.1	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:294984497	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ379586.1
+PZ452024.1	genbank:PZ452024.1	Clitocybula sp. 'FL01'	sequence_derived	inat:298949328	neighbour_not_clitocybula	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97) (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PZ452024.1
+PZ463355.1	genbank:PZ463355.1	Clitocybula sp. 'FL01'	sequence_derived	inat:307023263	neighbour_not_clitocybula	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97) (decided by Donn Bialik (confirmed 2026-12-06))	https://www.ncbi.nlm.nih.gov/nuccore/PZ463355.1
+PZ466569.1	genbank:PZ466569.1	Clitocybula abundans	unknown	DTL183	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ466569.1
+PZ484198.1	genbank:PZ484198.1	Clitocybula sp. 'QUE01'	sequence_derived	inat:311683107	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ484198.1
+PZ484200.1	genbank:PZ484200.1	Clitocybula sp. 'QUE01'	sequence_derived	RO26-02026	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ484200.1
+PZ491501.1	genbank:PZ491501.1	Clitocybula lacerata	unknown	ZRL20200453	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ491501.1
+PZ491502.1	genbank:PZ491502.1	Clitocybula lacerata	unknown	ZRL20200454	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ491502.1
+PZ491503.1	genbank:PZ491503.1	Clitocybula lacerata	unknown	ZRL20190952	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ491503.1
+PZ491504.1	genbank:PZ491504.1	Clitocybula sp.	unknown	ZRL20231861	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ491504.1
+PZ491505.1	genbank:PZ491505.1	Clitocybula sp. T80629-1	unknown	ZRL20191044	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ491505.1
+PZ491506.1	genbank:PZ491506.1	Clitocybula sp. T80629-1	unknown	ZRL20221237	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ491506.1
+PZ492603.1	genbank:PZ492603.1	Clitocybula lacerata	unknown	SMS:SCH241031G26	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ492603.1
+PZ847561.1	genbank:PZ847561.1	Clitocybula oculus	unknown	MQ25a-HRL2425	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ847561.1
+PZ847607.1	genbank:PZ847607.1	Clitocybula sp.	unknown	MQ25a-HRL3154	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ847607.1
+PZ924021.1	genbank:PZ924021.1	Clitocybula xizangensis	unknown	LTS684	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ924021.1
+PZ924022.1	genbank:PZ924022.1	Clitocybula xizangensis	unknown	LTS685	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ924022.1
+PZ924049.1	genbank:PZ924049.1	Clitocybula xizangensis	unknown	LTS746	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ924049.1
+QB328279.1	genbank:QB328279.1	Clitocybula oculus	unknown	OMDL01556	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB328279.1
+UDB024521	unite:UDB024521	Agaricales	sequence_derived		neighbour_not_clitocybula	Gerronema, not Clitocybula: in the default tree it groups with Gerronema indigoticum on the Gerronema/Trogia side (SH-aLRT 82.7, UFBoot 56); UNITE SH0934649 (decided by Donn Bialik (confirmed 2026-12-06))	https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0934649.10FU
+UDB03869111	unite:UDB03869111	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930117.10FU
+UDB03869121	unite:UDB03869121	Clitocybula	sequence_derived		neighbour_not_clitocybula	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93) (decided by Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula))	https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0736308.10FU
+UDB03869140	unite:UDB03869140	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0751525.10FU
+UDB03869171	unite:UDB03869171	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930128.10FU
+UDB03869173	unite:UDB03869173	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930128.10FU
+UDB03869232	unite:UDB03869232	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930128.10FU
+UDB03869235	unite:UDB03869235	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930128.10FU
+UDB03869238	unite:UDB03869238	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930128.10FU
+UDB03869418	unite:UDB03869418	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0866692.10FU
+UDB03869426	unite:UDB03869426	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0866692.10FU
+UDB03869428	unite:UDB03869428	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0866692.10FU
+UDB03869543	unite:UDB03869543	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930131.10FU
+UDB03869545	unite:UDB03869545	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930131.10FU
+UDB03869563	unite:UDB03869563	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930122.10FU
+UDB03869858	unite:UDB03869858	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0751520.10FU
+UDB03869868	unite:UDB03869868	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930122.10FU
+UDB03869880	unite:UDB03869880	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930132.10FU
+UDB03869882	unite:UDB03869882	Clitocybula	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0930132.10FU
+UDB0802003	unite:UDB0802003	Clitocybula lacerata	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0755839.10FU
+inat_106629617	inat:106629617	Clitocybula	unknown	inat:106629617	ingroup		https://www.inaturalist.org/observations/106629617
+inat_111423658	inat:111423658	Clitocybula oculus	unknown	MO 107733	ingroup		https://www.inaturalist.org/observations/111423658
+inat_112213930	inat:112213930	Clitocybula oculus	unknown	inat:112213930	ingroup		https://www.inaturalist.org/observations/112213930
+inat_130242661	inat:130242661	Clitocybula oculus	unknown	FDS00136	ingroup		https://www.inaturalist.org/observations/130242661
+inat_131822107	inat:131822107	Clitocybula oculus	sequence_derived	inat:131822107	ingroup		https://www.inaturalist.org/observations/131822107
+inat_131825977	inat:131825977	Clitocybula oculus	sequence_derived	inat:131825977	ingroup		https://www.inaturalist.org/observations/131825977
+inat_131942388	inat:131942388	Clitocybula oculus	sequence_derived	131942388	ingroup		https://www.inaturalist.org/observations/131942388
+inat_132838503	inat:132838503	Clitocybula oculus	unknown	inat:132838503	ingroup		https://www.inaturalist.org/observations/132838503
+inat_133264158	inat:133264158	Clitocybula oculus	unknown	University of Tennessee Herbarium TENN-F-075992	ingroup		https://www.inaturalist.org/observations/133264158
+inat_133273840	inat:133273840	Clitocybula sp. 'lacerata-IN01'	sequence_derived	University of Tennessee Herbarium TENN-F-076609	ingroup		https://www.inaturalist.org/observations/133273840
+inat_140948625	inat:140948625	Clitocybula	sequence_derived	140948625	ingroup		https://www.inaturalist.org/observations/140948625
+inat_141310179	inat:141310179	Clitocybula oculus	unknown	MYCO-1012281	ingroup		https://www.inaturalist.org/observations/141310179
+inat_144035905	inat:144035905	Clitocybula oculus	unknown	20180928SDR000	ingroup		https://www.inaturalist.org/observations/144035905
+inat_167147108	inat:167147108	Clitocybula abundans	unknown	inat:167147108	ingroup		https://www.inaturalist.org/observations/167147108
+inat_178029395	inat:178029395	Clitocybula oculus	unknown	MYCO CM23-80208; 07895	ingroup		https://www.inaturalist.org/observations/178029395
+inat_17853851	inat:17853851	Clitocybula oculus	unknown	67798	ingroup		https://www.inaturalist.org/observations/17853851
+inat_182262492	inat:182262492	Clitocybula oculus	unknown	N23-1101	ingroup		https://www.inaturalist.org/observations/182262492
+inat_183002527	inat:183002527	Clitocybula sp. 'AL01'	sequence_derived	inat:183002527	ingroup		https://www.inaturalist.org/observations/183002527
+inat_18300825	inat:18300825	Clitocybula grisella	unknown	PDD 87080 https://scd.landcareresearch.co.nz/Specimen/PDD%2087080	ingroup		https://www.inaturalist.org/observations/18300825
+inat_183549468	inat:183549468	Clitocybula oculus	unknown	MYCO CM23-80084	ingroup		https://www.inaturalist.org/observations/183549468
+inat_184616219	inat:184616219	Clitocybula oculus	unknown	HF231548	ingroup		https://www.inaturalist.org/observations/184616219
+inat_184664888	inat:184664888	Clitocybula familia	unknown	HF231570	ingroup		https://www.inaturalist.org/observations/184664888
+inat_18858032	inat:18858032	Clitocybula grisella	unknown	PDD 112762 https://scd.landcareresearch.co.nz/Specimen/PDD%20112762	ingroup		https://www.inaturalist.org/observations/18858032
+inat_188972898	inat:188972898	Clitocybula abundans	unknown	MYCO CM23-26679	ingroup		https://www.inaturalist.org/observations/188972898
+inat_189343883	inat:189343883	Clitocybula familia	unknown	MYCO CM23-15309	ingroup		https://www.inaturalist.org/observations/189343883
+inat_19446104	inat:19446104	Clitocybula	unknown	PDD 112776 https://scd.landcareresearch.co.nz/Specimen/PDD%20112776	ingroup		https://www.inaturalist.org/observations/19446104
+inat_194789822	inat:194789822	Clitocybula oculus	unknown	MYCO N23-1186	ingroup		https://www.inaturalist.org/observations/194789822
+inat_19653190	inat:19653190	Clitocybula grisella	unknown	PDD 112773 https://scd.landcareresearch.co.nz/Specimen/PDD%20112773	ingroup		https://www.inaturalist.org/observations/19653190
+inat_224256923	inat:224256923	Clitocybula familia	sequence_derived	CM24-20928	ingroup		https://www.inaturalist.org/observations/224256923
+inat_234226099	inat:234226099	Clitocybula oculus	unknown	inat:234226099	ingroup		https://www.inaturalist.org/observations/234226099
+inat_236422488	inat:236422488	Clitocybula sp. 'TN01'	sequence_derived	inat:236422488	ingroup		https://www.inaturalist.org/observations/236422488
+inat_237547316	inat:237547316	Clitocybula oculus	sequence_derived	1463	ingroup		https://www.inaturalist.org/observations/237547316
+inat_239047737	inat:239047737	Clitocybula familia	sequence_derived	inat:239047737	ingroup		https://www.inaturalist.org/observations/239047737
+inat_239462712	inat:239462712	Clitocybula oculus	unknown	inat:239462712	ingroup		https://www.inaturalist.org/observations/239462712
+inat_239851725	inat:239851725	Clitocybula oculus	sequence_derived	inat:239851725	ingroup		https://www.inaturalist.org/observations/239851725
+inat_242926412_its-2	inat:242926412/its-2	Clitocybula oculus	sequence_derived	inat:242926412	ingroup		https://www.inaturalist.org/observations/242926412
+inat_249426474	inat:249426474	Clitocybula oculus	sequence_derived	inat 249426474	ingroup		https://www.inaturalist.org/observations/249426474
+inat_254329862	inat:254329862	Clitocybula oculus	unknown	WP24-0387	ingroup		https://www.inaturalist.org/observations/254329862
+inat_289713632	inat:289713632	Clitocybula abundans	unknown	RO25-00685	ingroup		https://www.inaturalist.org/observations/289713632
+inat_301644077	inat:301644077	Clitocybula oculus	sequence_derived	MI25-00815	ingroup		https://www.inaturalist.org/observations/301644077
+inat_303177669	inat:303177669	Clitocybula oculus	sequence_derived	inat:303177669	ingroup		https://www.inaturalist.org/observations/303177669
+inat_303876872	inat:303876872	Clitocybula oculus	sequence_derived	HF251086	ingroup		https://www.inaturalist.org/observations/303876872
+inat_304130435	inat:304130435	Clitocybula oculus	sequence_derived	HF251126	ingroup		https://www.inaturalist.org/observations/304130435
+inat_304313859	inat:304313859	Clitocybula oculus	sequence_derived	HF251149	ingroup		https://www.inaturalist.org/observations/304313859
+inat_306482156	inat:306482156	Clitocybula oculus	sequence_derived	HF251257	ingroup		https://www.inaturalist.org/observations/306482156
+inat_306800712	inat:306800712	Clitocybula oculus	sequence_derived	MYCO CM25-12079	ingroup		https://www.inaturalist.org/observations/306800712
+inat_306884110	inat:306884110	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:306884110	ingroup		https://www.inaturalist.org/observations/306884110
+inat_307411550	inat:307411550	Clitocybula oculus	sequence_derived	CFG-3325-25	ingroup		https://www.inaturalist.org/observations/307411550
+inat_310106911	inat:310106911	Clitocybula oculus	sequence_derived	HF251484	ingroup		https://www.inaturalist.org/observations/310106911
+inat_31024342	inat:31024342	Clitocybula oculus	unknown	AM71; 75348	ingroup		https://www.inaturalist.org/observations/31024342
+inat_311166116	inat:311166116	Clitocybula oculus	sequence_derived	inat:311166116	ingroup		https://www.inaturalist.org/observations/311166116
+inat_311458662	inat:311458662	Clitocybula oculus	sequence_derived	HF251650	ingroup		https://www.inaturalist.org/observations/311458662
+inat_311727007	inat:311727007	Clitocybula oculus	sequence_derived	inat:311727007	ingroup		https://www.inaturalist.org/observations/311727007
+inat_313740245	inat:313740245	Clitocybula oculus	unknown	2025-NAMA-2569	ingroup		https://www.inaturalist.org/observations/313740245
+inat_314442375	inat:314442375	Clitocybula oculus	unknown	inat:314442375	ingroup		https://www.inaturalist.org/observations/314442375
+inat_314905644	inat:314905644	Clitocybula oculus	sequence_derived	inat:314905644	ingroup		https://www.inaturalist.org/observations/314905644
+inat_315328637	inat:315328637	Clitocybula oculus	unknown	NEMF-07072	ingroup		https://www.inaturalist.org/observations/315328637
+inat_315362437	inat:315362437	Clitocybula oculus	sequence_derived	MI25-03746	ingroup		https://www.inaturalist.org/observations/315362437
+inat_315634434	inat:315634434	Clitocybula oculus	sequence_derived	HF252084	ingroup		https://www.inaturalist.org/observations/315634434
+inat_316797337	inat:316797337	Clitocybula oculus	sequence_derived	inat:316797337	ingroup		https://www.inaturalist.org/observations/316797337
+inat_317246325	inat:317246325	Clitocybula abundans	unknown	RO26-02188	ingroup		https://www.inaturalist.org/observations/317246325
+inat_317283974	inat:317283974	Clitocybula familia	sequence_derived	inat:317283974	ingroup		https://www.inaturalist.org/observations/317283974
+inat_320310874	inat:320310874	Clitocybula oculus	unknown	NEMF-05018	ingroup		https://www.inaturalist.org/observations/320310874
+inat_321324452	inat:321324452	Clitocybula abundans	unknown	inat:321324452	ingroup		https://www.inaturalist.org/observations/321324452
+inat_321672397	inat:321672397	Clitocybula oculus	unknown	inat:321672397	ingroup		https://www.inaturalist.org/observations/321672397
+inat_322168499	inat:322168499	Clitocybula oculus	unknown	inat:322168499	ingroup		https://www.inaturalist.org/observations/322168499
+inat_322681841	inat:322681841	Clitocybula oculus	sequence_derived	inat:322681841	ingroup		https://www.inaturalist.org/observations/322681841
+inat_32353727	inat:32353727	Clitocybula oculus	unknown	70933	ingroup		https://www.inaturalist.org/observations/32353727
+inat_331252178	inat:331252178	Clitocybula oculus	unknown	inat:331252178	ingroup		https://www.inaturalist.org/observations/331252178
+inat_335751019	inat:335751019	Clitocybula oculus	unknown	2025-NAMA-0535	ingroup		https://www.inaturalist.org/observations/335751019
+inat_342315017	inat:342315017	Clitocybula sp. 'QUE01'	sequence_derived	CG2615	ingroup		https://www.inaturalist.org/observations/342315017
+inat_346991403	inat:346991403	Clitocybula sp. 'TN01'	sequence_derived	23-016	ingroup		https://www.inaturalist.org/observations/346991403
+inat_353195739	inat:353195739	Clitocybula abundans	unknown	CA24-04524	ingroup		https://www.inaturalist.org/observations/353195739
+inat_382634655	inat:382634655	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:382634655	ingroup		https://www.inaturalist.org/observations/382634655
+inat_387063795	inat:387063795	Clitocybula oculus	sequence_derived	inat:387063795	ingroup		https://www.inaturalist.org/observations/387063795
+inat_387692460	inat:387692460	Clitocybula oculus	unknown	inat:387692460	ingroup		https://www.inaturalist.org/observations/387692460
+inat_388023795	inat:388023795	Clitocybula oculus	unknown	inat:388023795	ingroup		https://www.inaturalist.org/observations/388023795
+inat_388627021	inat:388627021	Clitocybula oculus	unknown	inat:388627021	ingroup		https://www.inaturalist.org/observations/388627021
+inat_388663450	inat:388663450	Clitocybula oculus	sequence_derived	CM26-07705	ingroup		https://www.inaturalist.org/observations/388663450
+inat_391526747	inat:391526747	Clitocybula sp. 'TN01'	sequence_derived	inat:391526747	ingroup		https://www.inaturalist.org/observations/391526747
+inat_393963430	inat:393963430	Clitocybula sp. 'lacerata-IN01'	sequence_derived	inat:393963430	ingroup		https://www.inaturalist.org/observations/393963430
+inat_394982892	inat:394982892	Clitocybula familia	sequence_derived	2026-NAMA-1154	ingroup		https://www.inaturalist.org/observations/394982892
+inat_395080581	inat:395080581	Clitocybula oculus	sequence_derived	2026-NAMA-2627	ingroup		https://www.inaturalist.org/observations/395080581
+inat_395102376	inat:395102376	Clitocybula oculus	unknown	inat:395102376	ingroup		https://www.inaturalist.org/observations/395102376
+inat_395103507	inat:395103507	Clitocybula oculus	sequence_derived	2026-NAMA-2405	ingroup		https://www.inaturalist.org/observations/395103507
+inat_395338616	inat:395338616	Clitocybula oculus	sequence_derived	inat:395338616	ingroup		https://www.inaturalist.org/observations/395338616
+inat_395641497	inat:395641497	Clitocybula oculus	sequence_derived	2026-NAMA-3731	ingroup		https://www.inaturalist.org/observations/395641497
+inat_397585497	inat:397585497	Clitocybula oculus	sequence_derived	TMC-00207	ingroup		https://www.inaturalist.org/observations/397585497
+inat_397621168	inat:397621168	Clitocybula oculus	sequence_derived	inat:397621168	ingroup		https://www.inaturalist.org/observations/397621168
+inat_397902112	inat:397902112	Clitocybula oculus	sequence_derived	inat:397902112	ingroup		https://www.inaturalist.org/observations/397902112
+inat_398992328	inat:398992328	Clitocybula lacerata	unknown	inat:398992328	ingroup		https://www.inaturalist.org/observations/398992328
+inat_399297940	inat:399297940	Clitocybula oculus	unknown	inat:399297940	ingroup		https://www.inaturalist.org/observations/399297940
+inat_399317564	inat:399317564	Clitocybula oculus	unknown	inat:399317564	ingroup		https://www.inaturalist.org/observations/399317564
+inat_405488966	inat:405488966	Clitocybula familia	sequence_derived	inat:405488966	ingroup		https://www.inaturalist.org/observations/405488966
+inat_407281883	inat:407281883	Clitocybula oculus	sequence_derived	inat:407281883	ingroup		https://www.inaturalist.org/observations/407281883
+inat_5077055	inat:5077055	Clitocybula grisella	unknown	PDD 106713 https://scd.landcareresearch.co.nz/Specimen/PDD%20106713	ingroup		https://www.inaturalist.org/observations/5077055
+inat_56889795	inat:56889795	Clitocybula	unknown	OSF2020-148; 06275	ingroup		https://www.inaturalist.org/observations/56889795
+inat_63460259	inat:63460259	Clitocybula oculus	unknown	OFF2020-036	ingroup		https://www.inaturalist.org/observations/63460259
+inat_9675579	inat:9675579	Clitocybula	unknown	PDD 106848 https://scd.landcareresearch.co.nz/Specimen/PDD%20106848	ingroup		https://www.inaturalist.org/observations/9675579

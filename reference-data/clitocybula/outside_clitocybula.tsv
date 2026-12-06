@@ -1,0 +1,21 @@
+seq_id	decided_by	date	reason
+genbank:KY559325.1	Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula)	2026-12-06	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93)
+genbank:KY559333.1	Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula)	2026-12-06	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93)
+genbank:MT259791.1	Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula)	2026-12-06	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93)
+genbank:KY242508.1	Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula)	2026-12-06	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93)
+genbank:KY462642.1	Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula)	2026-12-06	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93)
+unite:UDB03869121	Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula)	2026-12-06	C. dusenii group: in the default tree it sits among Gerronema species inside the Gerronema/Trogia clade (SH-aLRT 90.6, UFBoot 93)
+genbank:MT366682.1	Donn Bialik (C. dusenii is in the Gerronema/Trogia clade, not Clitocybula)	2026-12-06	C. dusenii group by identity (91% to Megacollybia, 87% to the C. lacerata neotype); too short for the tree
+genbank:OQ147048.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Gerronema, not Clitocybula: in the default tree it groups with Gerronema indigoticum on the Gerronema/Trogia side (SH-aLRT 82.7, UFBoot 56); UNITE SH0934649
+unite:UDB024521	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Gerronema, not Clitocybula: in the default tree it groups with Gerronema indigoticum on the Gerronema/Trogia side (SH-aLRT 82.7, UFBoot 56); UNITE SH0934649
+unite:MN102433	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Gerronema, not Clitocybula: in the default tree it groups with Gerronema indigoticum on the Gerronema/Trogia side (SH-aLRT 82.7, UFBoot 56); UNITE SH0934649
+genbank:PP789880.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Gerronema, not Clitocybula: in the default tree it groups with Gerronema indigoticum on the Gerronema/Trogia side (SH-aLRT 82.7, UFBoot 56); UNITE SH0934649
+genbank:PZ463355.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97)
+genbank:PZ452024.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97)
+genbank:PZ356922.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97)
+genbank:PX843432.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97)
+genbank:PV940009.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97)
+genbank:PX281614.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97)
+genbank:PV818619.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97)
+genbank:PV330491.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97)
+genbank:PV223812.1	Donn Bialik (confirmed 2026-12-06)	2026-12-06	Hydropus, not Clitocybula: groups with Hydropus fuliginarius (type species of Hydropus) in the root-test tree (SH-aLRT 94.8, UFBoot 97)

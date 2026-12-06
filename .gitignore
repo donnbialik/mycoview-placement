@@ -7,3 +7,7 @@ dist/
 # pipeline scratch
 work/
 *.ckp.gz
+*.mldist
+*.bionj
+*.uniqueseq.phy
+*.model.gz
