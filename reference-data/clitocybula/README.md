@@ -2,18 +2,22 @@
 
 `refset.tsv` holds every Clitocybula ITS sequence gathered from GenBank, iNaturalist
 and UNITE on 2026-12-06, in the format described in `src/mycoview_placement/refset.py`.
-**Every row has provenance `unknown` and an empty `curator`.** Nothing here has been
-reviewed yet; until a curator sets provenance, no row counts as support.
+**Provenance was set by rule on 2026-12-05, at Donn Bialik's request.** He confirmed
+the expert identifiers; the other rows have not been checked by a person. Each row's note starts with `provenance:` and the reason, and
+`provenance_log.tsv` records every assignment. See [Provenance](#provenance) below.
 
 | File | What it is |
 | --- | --- |
 | `refset.tsv` | 326 rows, one per physical record, deduplicated (rules below) |
 | `outgroup_candidates.tsv` | the outgroup (EU623761.1, first row) and 2 alternatives for testing the root, same format, provenance `unknown` |
 | `outgroup_screen.tsv` | identity of every refset row to the *C. lacerata* neotype and to each outgroup candidate |
+| `provenance_log.tsv` | every provenance assignment: old value, new value, reason, who set it |
 | `build_summary.json` | counts from the build |
 | `raw/sources_2026-12-06.json.gz` | the raw snapshot the build reads (all three sources; iNat observer logins and coordinates removed, since the repo is public) |
 
-Rebuild: `python scripts/build_clitocybula_refset.py` (standard library only).
+Rebuild: `python scripts/build_clitocybula_refset.py`, then
+`python scripts/assign_provenance_clitocybula.py` (standard library only). The build
+resets provenance to `unknown`, so always run both.
 Screen: `python scripts/screen_clitocybula_outgroups.py` (needs identity rules 0.2.0 from PR #1).
 
 ## What went in
@@ -38,7 +42,7 @@ Screen: `python scripts/screen_clitocybula_outgroups.py` (needs identity rules 0
 - **UNITE.** SH membership is attached by accession, and otherwise by identical
   sequence (132 rows carry an SH). UNITE-only sequences (mostly UDB) become
   `unite:<acc>` rows (25).
-- **Type material** is flagged at the start of the note (5 rows):
+- **Type material** is flagged in the note (5 rows):
   *C. intervenosa* holotype MH414561, *C. xizangensis* holotype PQ680197,
   *C. fuscostriata* holotype OR238882 (= NR_202346), *C. ellipsospora* holotype
   OP004321 (= NR_187064), and the neotype of *Agaricus laceratus* MK713541 (= NR_182455),
@@ -50,6 +54,40 @@ Screen: `python scripts/screen_clitocybula_outgroups.py` (needs identity rules 0
 - **`specimen`** is the voucher, culture or herbarium number when one is given.
   Otherwise it is `inat:<id>`, so that sequences from one collection are not counted twice.
   37 rows have no specimen.
+
+## Provenance
+
+Provenance records what each row's name is based on. The tool only counts a name as
+support when it is based on independent evidence: a type, an expert's identification of
+a kept specimen, or a published study. The rules are in
+`scripts/assign_provenance_clitocybula.py` and apply in this order; the first that fits wins.
+
+| Provenance | Rule | Rows | Counts as support? |
+| --- | --- | --- | --- |
+| `type` | GenBank `/type_material` names the specimen as a type | 5 | yes |
+| `published` | GenBank cites a journal article (not "Unpublished", not a sequencing-program report) | 37 | yes |
+| `expert_vouchered` | GenBank names the identifier and gives a herbarium voucher | 9 | yes |
+| `expert_unvouchered` | GenBank names the identifier, no herbarium voucher | 14 | half weight |
+| `sequence_derived` | provisional name (57); iNat "Species Name Override" (48); UNITE-only sequence (25) | 130 | no |
+| `unknown` | nothing in the record says (mostly iNat community IDs made from photos) | 131 | no |
+
+What to check, in order of how much it matters:
+
+1. **"Expert" means a person is named as identifier on the GenBank record.** The 23
+   expert rows name eight people: S.D. Russell (9 rows), R.H. Petersen (4),
+   P.B. Matheny, J.A. Cooper, J. Kalichman and B.A. Roy (2 each), and D.J. Lodge and
+   S. Culliton (1 each). Donn Bialik confirmed all eight as experts on 2026-12-05.
+2. **Provisional names are counted as sequence-derived.** They are defined by DNA, so no
+   specimen can support one by morphology. This is the right reading of the spec, but it
+   means a provisional never has support of its own. Its verdicts rest on placement and
+   delimitation.
+3. **"Species Name Override" is treated as sequence-derived.** That iNat field is filled
+   after sequencing, often with the same name the observation already had. Those 48 rows
+   would count for nothing either way, but some may be morphological IDs the barcode
+   only confirmed.
+4. **131 rows stay `unknown`.** They are mostly iNat community IDs and direct
+   submissions with no identifier. They never count, so leaving them costs nothing. Raise
+   one only if you know the collection.
 
 ## For the curator
 
