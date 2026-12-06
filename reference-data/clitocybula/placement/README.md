@@ -23,11 +23,10 @@ species" needs at least 98.6% adjusted identity to a documented sequence of that
     sequence from its own specimen (KA12-0435). It is probably a faulty record.
   - 2 land among the *Gerronema* neighbours. One of them, MT366682.1, is filed as
     "*Clitocybula* sp." but is 98.5% identical to *Gerronema brunneosquamulosum*.
-  - 9 get a clear "Same as": *C. flavoaurantia*, *C. ellipsospora*, *C. familia*, two
-    *C. oculus*, two *C. lacerata* (Poland and China), one unnamed sequence that comes
-    out as *C. fuscostriata* (OQ147063.1, 99.0%), and one 'lacerata-IN01' sequence that
-    comes out as *C. intervenosa* (PX108791.1, 98.7%, just inside the range; see problem 2).
-  - 14 stay Unresolved, each with its reason spelled out.
+  - 8 get a clear "Same as": *C. flavoaurantia*, *C. ellipsospora*, *C. familia*, two
+    *C. oculus*, two *C. lacerata* (Poland and China), and one unnamed sequence that comes
+    out as *C. fuscostriata* (OQ147063.1, 99.0%).
+  - 15 stay Unresolved, each with its reason spelled out.
 - ***C. abundans* type sequences.** PZ349605–07 are sequences from Peck's *C. abundans*
   type collections from New York (confirmed by Donn Bialik, 2026-12-06), now marked as type
   material. They cover only ITS2 (about 305 bases), so they are not in the tree and can't yet
@@ -44,9 +43,13 @@ species" needs at least 98.6% adjusted identity to a documented sequence of that
   2. **The provisional *C.* sp. 'lacerata-IN01' shares its group** with the type
      sequences of *C. fuscostriata* and *C. intervenosa*, and is 98.7–99.6% identical to
      them. ASAP's second-best answer separates them; its best answer and mPTP do not.
-     One 'lacerata-IN01' query (PX108791.1) now comes out "Same as *C. intervenosa*" at
-     98.7%, while others from the same provisional stay Unresolved. Whether 'lacerata-IN01'
-     is *C. intervenosa*, *C. fuscostriata*, or its own species is a curator question.
+     Donn Bialik settled this on 2026-12-06: *C. intervenosa* and *C. fuscostriata* are
+     distinct sister species, and 'lacerata-IN01' is a third, closely related species. The
+     genus-wide range can't tell them apart (they are 98.7–99.6% identical), so a provisional
+     species in a query's group that is also inside the range now blocks "Same as", like a
+     second described species would. Provisional names still never count as support. Example:
+     PX108791.1 ('lacerata-IN01') is 100% to 'lacerata-IN01' and 98.7% to the
+     *C. intervenosa* type, so it is Unresolved, not "Same as *C. intervenosa*".
   3. ***C. azurea* and *C. familia*** have no documented reference left once one is hidden,
      so their queries can't be anchored.
 - **Places where ASAP and mPTP disagree** (all Unresolved, as the spec requires):
@@ -182,7 +185,7 @@ This follows the spec's verdict table:
 | Same as provisional | Both group it with the same provisional name and no documented species |
 | Sister but distinct | Both keep it on its own, and it is below 98.6% to every documented sequence |
 | Not *Clitocybula* | Lands among the neighbours |
-| Unresolved | Anything else: it fits nowhere well, the methods disagree, identity is below the range, or it is inside the range of more than one name. The reason is spelled out. |
+| Unresolved | A provisional species in its group is also inside the range (it never counts as support, but it does compete); or anything else: it fits nowhere well, the methods disagree, identity is below the range, or it is inside the range of more than one name. The reason is spelled out. |
 
 "Documented" means the reference's name rests on independent evidence: a type, a
 vouchered expert, a published study, or (counted lower) an unvouchered expert. Names that

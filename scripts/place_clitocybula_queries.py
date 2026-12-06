@@ -459,6 +459,13 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
     shared = sorted(set(dm) & set(da))
     within = [n for n in shared if ident["doc"].get(n, 0.0) >= cut]
     rivals = sorted(n for n in named - set(within) if ident["any"].get(n, 0.0) >= cut)
+    # A provisional species in its group that is also inside the range blocks "Same as": provisional
+    # names never count as support, but each stands for a species hypothesis, and for close sister
+    # species (C. intervenosa, C. fuscostriata and 'lacerata-IN01', distinct per the curator,
+    # 2026-12-06) the genus-wide range can't tell them apart.
+    prov_named = {tipinfo[t]["name"] for t in list(m_mates) + list(a_mates) if "'" in tipinfo[t]["name"]}
+    if within:
+        rivals += sorted(n for n in prov_named if ident["any"].get(n, 0.0) >= cut)
     if len(within) == 1 and not rivals and partial:
         x = within[0]
         wide = sorted((n for n, v in ident["any"].items()
@@ -479,7 +486,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         close = sorted(set(within) | set(rivals), key=lambda n: -ident["any"].get(n, 0.0))
         listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in close)
         if len(close) == 1:
-            return (f"Unresolved: its closest match is {listed}, but no documented {close[0]} reference "
+            return (f"Unresolved: its closest described species is {listed}, but no documented {close[0]} reference "
                     f"is left in its group to anchor the name")
         return "Unresolved: within the calibrated identity range of more than one species (" + listed + ")"
     if shared:
