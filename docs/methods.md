@@ -77,7 +77,9 @@ results, in `reference-data/clitocybula/placement/README.md`.
    (`benchmark/calibration.json`) it takes part in the verdict.
 6. Leaning, following the spec's verdict table: Same as *X* (both methods group it with
    documented *X*, identity to a documented *X* is inside the calibrated range, and no other
-   named species in its group is inside the range), Same as provisional, Sister but distinct
+   named species, and no provisional species, in its group is inside the range; provisional
+   names never count as support but do compete, as decided for the close sisters *C. intervenosa*,
+   *C. fuscostriata* and 'lacerata-IN01'), Same as provisional, Sister but distinct
    (both keep it alone and identity to every documented reference is below the range), Not
    *Clitocybula*, or Unresolved with the reason. A query shorter than 60% of the median
    reference ITS is "partial": any other named species inside the range, in its group or

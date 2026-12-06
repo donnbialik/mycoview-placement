@@ -105,3 +105,22 @@ def test_partial_query_close_to_a_species_outside_its_group_is_unresolved():
     assert full.startswith("Same as Clitocybula abundans")
     short = place.leaning(ROW, ["b1"], ["b1"], _info(), ident, 0.986, partial=(230, 620))
     assert short.startswith("Unresolved: it covers only part of ITS") and "Clitocybula lacerata 98.9%" in short
+
+
+def test_provisional_sister_inside_range_blocks_same_as():
+    info = _info()
+    info["i1"] = dict(name="Clitocybula sp. 'lacerata-IN01'", provenance="sequence_derived", role="ingroup", specimen="")
+    ident = _ident({"Clitocybula oculus": 0.987},
+                   {"Clitocybula oculus": 0.987, "Clitocybula sp. 'lacerata-IN01'": 1.0})
+    out = place.leaning(ROW, ["a1", "i1"], ["a1", "i1"], info, ident, 0.986)
+    assert out.startswith("Unresolved: within the calibrated identity range of more than one species")
+    assert "lacerata-IN01" in out
+    # far from the provisional: the documented name stands
+    ident = _ident({"Clitocybula oculus": 0.999},
+                   {"Clitocybula oculus": 0.999, "Clitocybula sp. 'lacerata-IN01'": 0.95})
+    assert place.leaning(ROW, ["a1", "i1"], ["a1", "i1"], info, ident, 0.986).startswith("Same as Clitocybula oculus")
+
+
+def test_provisional_only_group_still_same_as_provisional():
+    ident = _ident({}, {"Clitocybula sp. 'NSW01'": 1.0})
+    assert place.leaning(ROW, ["p1"], ["p1"], _info(), ident, 0.986).startswith("Same as provisional")
