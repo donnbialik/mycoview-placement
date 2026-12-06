@@ -1,0 +1,78 @@
+query	set	seq_id	name	name_as_filed	provenance	specimen	why_chosen
+L_EU883592.1	B	genbank:EU883592.1	Gerronema nemorale	Gerronema nemorale	unknown	KACC 43599	truth set: neighbour (not Clitocybula)
+L_HM191743.1	B	genbank:HM191743.1	Clitocybula flavoaurantia	Clitocybula flavoaurantia	published	D	truth set: documented described species
+L_HM191744.1	B	genbank:HM191744.1	Clitocybula flavoaurantia	Clitocybula flavoaurantia	published	MCSN<ITA-Genova>:label reads Sardegna, Diga del Liscia, lato Luras, loc. Carana, stazzo Podda (OT), 20.09.2002	truth set: documented described species
+L_HM191745.1	B	genbank:HM191745.1	Clitocybula flavoaurantia	Clitocybula flavoaurantia	published	LE262757	truth set: documented described species
+L_HM191746.1	B	genbank:HM191746.1	Clitocybula lacerata	Clitocybula lacerata	published	LE6639	truth set: documented described species
+L_HM191747.1	B	genbank:HM191747.1	Clitocybula lacerata	Clitocybula lacerata	published	LE262744	truth set: documented described species
+L_HM191748.1	B	genbank:HM191748.1	Clitocybula lacerata	Clitocybula lacerata	published	LE262743	truth set: documented described species
+L_JF730327.1	B	genbank:JF730327.1	Clitocybula familia	Clitocybula familia	published	PRM 921866	truth set: documented described species
+L_JF730328.1	B	genbank:JF730328.1	Clitocybula familia	Clitocybula familia	published	BRNM 736053	truth set: documented described species
+L_JF908760.1	B	genbank:JF908760.1	Clitocybula lacerata	Clitocybula lacerata	published	16837	truth set: documented described species
+L_JQ031772.1	B	genbank:JQ031772.1	Trogia venenata	Trogia venenata	unknown	KUN_HKAS54710	truth set: neighbour (not Clitocybula)
+L_JQ031775.1	B	genbank:JQ031775.1	Trogia infundibuliformis	Trogia infundibuliformis	unknown	KUN_HKAS63661	truth set: neighbour (not Clitocybula)
+L_KT695321.1	B	genbank:KT695321.1	Clitocybula oculus	Clitocybula oculus	published	BIOUG24046-B03	truth set: documented described species
+L_KT695404.1	B	genbank:KT695404.1	Clitocybula oculus	Clitocybula oculus	published	BIOUG24046-E05	truth set: documented described species
+L_KU647630.1	B	genbank:KU647630.1	Trogia benghalensis	Trogia benghalensis	unknown	CUH:AM031	truth set: neighbour (not Clitocybula)
+L_KY242503.1	B	genbank:KY242503.1	Gerronema strombodes	Gerronema strombodes	unknown	TFB11947 (clone C2)	truth set: neighbour (not Clitocybula)
+L_KY242508.1	B	genbank:KY242508.1	Clitocybula sp. TENN F-55171	Clitocybula sp. TENN F-55171	expert_vouchered	TENN:F-55171	truth set: neighbour (not Clitocybula)
+L_KY462642.1	B	genbank:KY462642.1	Clitocybula sp.	Clitocybula sp.	published	MES-2026	truth set: neighbour (not Clitocybula)
+L_KY559325.1	B	genbank:KY559325.1	Clitocybula dusenii	Clitocybula dusenii	expert_vouchered	TENN:055037	truth set: neighbour (not Clitocybula)
+L_KY559333.1	B	genbank:KY559333.1	Clitocybula dusenii	Clitocybula dusenii	expert_vouchered	TENN:054994	truth set: neighbour (not Clitocybula)
+L_LN714532.1	B	genbank:LN714532.1	Clitocybula familia	Clitocybula familia	published		truth set: documented described species
+L_LT854014.1	B	genbank:LT854014.1	Clitocybula lacerata	Clitocybula abundans	published	PRM 922903	truth set: documented described species
+L_LT854015.1	B	genbank:LT854015.1	Clitocybula lacerata	Clitocybula abundans	published	PRM 899161	truth set: documented described species
+L_LT854016.1	B	genbank:LT854016.1	Clitocybula lacerata	Clitocybula abundans	published	PRM 899168	truth set: documented described species
+L_LT854017.1	B	genbank:LT854017.1	Clitocybula oculus	Clitocybula oculus	published	LIP (P.-A. Moreau CAN 13-50, 11 Aug 2013)	truth set: documented described species
+L_LT854020.1	B	genbank:LT854020.1	Clitocybula oculus	Clitocybula abundans	published	PRM 934963	truth set: documented described species
+L_LT854021.1	B	genbank:LT854021.1	Clitocybula lacerata	Clitocybula lacerata	published	PRM 933893	truth set: documented described species
+L_LT854045.1	B	genbank:LT854045.1	Gerronema wildpretii	Gerronema wildpretii	unknown	BRNM 788347	truth set: neighbour (not Clitocybula)
+L_LT854054.1	B	genbank:LT854054.1	Clitocybula lacerata	Clitocybula lacerata	published	PRM 915404	truth set: documented described species
+L_MH016932.1	B	genbank:MH016932.1	Gerronema subclavatum	Gerronema subclavatum	unknown	FLAS-F-60986	truth set: neighbour (not Clitocybula)
+L_MH156555.1	B	genbank:MH156555.1	Gerronema keralense	Gerronema keralense	unknown	CAL 1666	truth set: neighbour (not Clitocybula)
+L_MH414561.1	B	genbank:MH414561.1	Clitocybula intervenosa	Clitocybula intervenosa	type	BAP 613 (Holotype, SFSU)	truth set: documented described species
+L_MK693727.1	B	genbank:MK693727.1	Gerronema indigoticum	Gerronema indigoticum	unknown	HMJAU47636	truth set: neighbour (not Clitocybula)
+L_MK713541.1	B	genbank:MK713541.1	Clitocybula lacerata	Clitocybula lacerata	type	PRM:951559 (NEOTYPE)	truth set: documented described species
+L_MN102433	B	unite:MN102433	Fungi	Fungi	sequence_derived		truth set: neighbour (not Clitocybula)
+L_MN906161.1	B	genbank:MN906161.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	S.D. Russell Mushroom Observer # 107733	truth set: documented described species
+L_MN906162.1	B	genbank:MN906162.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	S.D. Russell iNaturalist # 17812405	truth set: documented described species
+L_MN906163.1	B	genbank:MN906163.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	S.D. Russell Mushroom Observer # 215386	truth set: documented described species
+L_MN906164.1	B	genbank:MN906164.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	S.D. Russell iNaturalist # 8591258	truth set: documented described species
+L_MN906165.1	B	genbank:MN906165.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	S.D. Russell iNaturalist # 8606755	truth set: documented described species
+L_MT259791.1	B	genbank:MT259791.1	Clitocybula dusenii	Clitocybula dusenii	expert_unvouchered		truth set: neighbour (not Clitocybula)
+L_OL985962.1	B	genbank:OL985962.1	Gerronema baishanzuense	Gerronema baishanzuense	unknown	FFAAS0359	truth set: neighbour (not Clitocybula)
+L_OL985968.1	B	genbank:OL985968.1	Gerronema microcarpum	Gerronema microcarpum	unknown	FFAAS0371	truth set: neighbour (not Clitocybula)
+L_OL985973.1	B	genbank:OL985973.1	Gerronema microcarpum	Gerronema microcarpum	unknown	FFAAS0364	truth set: neighbour (not Clitocybula)
+L_OM422757.1	B	genbank:OM422757.1	Clitocybula lacerata	Clitocybula lacerata	published	AMB 18779	truth set: documented described species
+L_OM809330.1	B	genbank:OM809330.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	(157)	truth set: documented described species
+L_OM972621.1	B	genbank:OM972621.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	(350)	truth set: documented described species
+L_ON534179.1	B	genbank:ON534179.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	iNat32353727	truth set: documented described species
+L_OP004320.1	B	genbank:OP004320.1	Clitocybula ellipsospora	Clitocybula ellipsospora	published	AH41466	truth set: documented described species
+L_OP004321.1	B	genbank:OP004321.1	Clitocybula ellipsospora	Clitocybula ellipsospora	type	AH52866	truth set: documented described species
+L_OP004323.1	B	genbank:OP004323.1	Clitocybula ellipsospora	Clitocybula ellipsospora	published	AH52868	truth set: documented described species
+L_OP642997.1	B	genbank:OP642997.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	BB104	truth set: documented described species
+L_OP743650.1	B	genbank:OP743650.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	NA22-0284	truth set: documented described species
+L_OQ147048.1	B	genbank:OQ147048.1	Clitocybula sp.	Clitocybula sp.	unknown	SL1356	truth set: neighbour (not Clitocybula)
+L_OR238882.1	B	genbank:OR238882.1	Clitocybula fuscostriata	Clitocybula fuscostriata	type	FFAAS1030	truth set: documented described species
+L_OR238884.1	B	genbank:OR238884.1	Gerronema brunneosquamulosum	Gerronema brunneosquamulosum	unknown	FFAAS1032	truth set: neighbour (not Clitocybula)
+L_PP789880.1	B	genbank:PP789880.1	Clitocybula sp.	Clitocybula sp.	unknown	P8	truth set: neighbour (not Clitocybula)
+L_PP849900.1	B	genbank:PP849900.1	Clitocybula oculus	Clitocybula oculus	expert_vouchered	TENN-F-077931	truth set: documented described species
+L_PP923838.1	B	genbank:PP923838.1	Clitocybula oculus	Clitocybula oculus	expert_unvouchered	inat:178667533	truth set: documented described species
+L_PP956793.1	B	genbank:PP956793.1	Clitocybula grisella	Clitocybula grisella	expert_vouchered	PDD:112762	truth set: documented described species
+L_PP956794.1	B	genbank:PP956794.1	Clitocybula grisella	Clitocybula grisella	expert_vouchered	PDD:112773	truth set: documented described species
+L_PQ680197.1	B	genbank:PQ680197.1	Clitocybula xizangensis	Clitocybula xizangensis	type	HKAS 144481	truth set: documented described species
+L_PQ680198.1	B	genbank:PQ680198.1	Clitocybula xizangensis	Clitocybula xizangensis	published	HKAS 144482	truth set: documented described species
+L_PQ680199.1	B	genbank:PQ680199.1	Clitocybula xizangensis	Clitocybula xizangensis	published	HKAS 144483	truth set: documented described species
+L_PQ680200.1	B	genbank:PQ680200.1	Clitocybula xizangensis	Clitocybula xizangensis	published	HKAS 144485	truth set: documented described species
+L_PQ680201.1	B	genbank:PQ680201.1	Clitocybula xizangensis	Clitocybula xizangensis	published	HKAS 144484	truth set: documented described species
+L_PV223812.1	B	genbank:PV223812.1	Clitocybula sp. 'FL01'	Clitocybula sp. 'FL01'	sequence_derived	inat:251374224	truth set: neighbour (not Clitocybula)
+L_PV330491.1	B	genbank:PV330491.1	Clitocybula sp. 'FL01'	Clitocybula sp. 'FL01'	sequence_derived	inat:226054484	truth set: neighbour (not Clitocybula)
+L_PV818619.1	B	genbank:PV818619.1	Clitocybula sp. 'FL01'	Clitocybula sp. 'FL01'	sequence_derived	inat:226947291	truth set: neighbour (not Clitocybula)
+L_PV940009.1	B	genbank:PV940009.1	Clitocybula sp. 'FL01'	Clitocybula sp. 'FL01'	sequence_derived	FLAS-F-73463	truth set: neighbour (not Clitocybula)
+L_PX281614.1	B	genbank:PX281614.1	Clitocybula sp. 'GA01'	Clitocybula sp. 'GA01'	sequence_derived	TENN-F-XXXX	truth set: neighbour (not Clitocybula)
+L_PX843432.1	B	genbank:PX843432.1	Clitocybula sp. 'FL01'	Clitocybula sp. 'FL01'	sequence_derived	inat:287736587	truth set: neighbour (not Clitocybula)
+L_PZ356922.1	B	genbank:PZ356922.1	Clitocybula sp. 'FL01'	Clitocybula sp. 'FL01'	sequence_derived	inat:229935931	truth set: neighbour (not Clitocybula)
+L_PZ452024.1	B	genbank:PZ452024.1	Clitocybula sp. 'FL01'	Clitocybula sp. 'FL01'	sequence_derived	inat:298949328	truth set: neighbour (not Clitocybula)
+L_PZ463355.1	B	genbank:PZ463355.1	Clitocybula sp. 'FL01'	Clitocybula sp. 'FL01'	sequence_derived	inat:307023263	truth set: neighbour (not Clitocybula)
+L_UDB024521	B	unite:UDB024521	Agaricales	Agaricales	sequence_derived		truth set: neighbour (not Clitocybula)
+L_UDB03869121	B	unite:UDB03869121	Clitocybula	Clitocybula	sequence_derived		truth set: neighbour (not Clitocybula)

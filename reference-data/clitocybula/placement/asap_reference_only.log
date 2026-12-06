@@ -8,20 +8,20 @@ End of matrix distance
 > 10 Best asap scores (probabilities evaluated with seq length:584)
   distance  #species   #spec w/rec  p-value pente asap-score
 *  0.0387       28            28  1.000e-05 7.516491e-03 	3.000000 
+*  0.0172       38            38  9.293e-03 9.563659e-03 	4.000000 
    0.0505       26            27  4.000e-05 5.564204e-03 	5.000000 
-*  0.0154       39            39  1.011e-02 6.275216e-03 	5.000000 
-*  0.0172       38            38  1.393e-02 9.563659e-03 	5.000000 
-*  0.0123       40            40  4.215e-02 2.181248e-02 	5.000000 
-*  0.0468       27            28  1.528e-03 5.324095e-03 	7.500000 
-   0.0525       25            27  6.598e-02 6.141764e-03 	9.000000 
-*  0.0238       36            36  1.891e-02 4.371082e-03 	10.500000 
-*  0.0086       43            43  9.980e-02 5.352690e-03 	11.500000 
-*  0.0086       42            42  5.110e-01 5.352690e-03 	15.500000 
+*  0.0123       40            40  4.236e-02 2.181248e-02 	5.000000 
+*  0.0154       39            39  1.066e-02 6.275216e-03 	6.000000 
+*  0.0468       27            28  1.691e-03 5.324095e-03 	7.500000 
+   0.0525       25            27  9.222e-02 6.141764e-03 	9.000000 
+*  0.0238       36            36  1.486e-02 4.371082e-03 	10.500000 
+*  0.0086       43            43  1.008e-01 5.352690e-03 	11.500000 
+*  0.0254       34            34  2.176e-01 2.638702e-03 	16.500000 
 > asap is creating text and graphical output
 > results were write 
   partition results are logged in: 
 > asap computation times were:
    0m  0s to read file and compute distance
-   0m  4s to compute and test all partitions
+   0m  5s to compute and test all partitions
   --------------
-   0m  4s total
+   0m  5s total

@@ -66,3 +66,42 @@ def test_documented_name_with_competing_undocumented_name_is_unresolved():
     info["c1"] = dict(name="Clitocybula abundans", provenance="unknown", role="ingroup", specimen="")
     out = place.leaning(ROW, ["a1", "c1"], ["a1", "c1"], info)
     assert out.startswith("Unresolved: mPTP and ASAP group it with documented Clitocybula oculus")
+
+
+def _ident(doc, anyp=None):
+    return dict(doc=doc, any=anyp or dict(doc))
+
+
+def test_identity_resolves_a_lumped_group():
+    info = _info()
+    info["c1"] = dict(name="Clitocybula abundans", provenance="unknown", role="ingroup", specimen="")
+    ident = _ident({"Clitocybula oculus": 0.999}, {"Clitocybula oculus": 0.999, "Clitocybula abundans": 0.97})
+    out = place.leaning(ROW, ["a1", "c1"], ["a1", "c1"], info, ident, 0.986)
+    assert out.startswith("Same as Clitocybula oculus")
+
+
+def test_identity_below_range_blocks_same_as():
+    ident = _ident({"Clitocybula oculus": 0.95})
+    out = place.leaning(ROW, ["a1"], ["a1"], _info(), ident, 0.986)
+    assert out.startswith("Unresolved") and "below the calibrated range" in out
+
+
+def test_close_to_two_species_is_unresolved():
+    ident = _ident({"Clitocybula oculus": 0.995, "Clitocybula abundans": 0.99})
+    out = place.leaning(ROW, ["a1", "b1"], ["a1", "b1"], _info(), ident, 0.986)
+    assert out.startswith("Unresolved: within the calibrated identity range of more than one species")
+
+
+def test_alone_but_close_to_documented_is_unresolved():
+    out = place.leaning(ROW, [], [], _info(), _ident({"Clitocybula oculus": 0.995}), 0.986)
+    assert out.startswith("Unresolved")
+    out = place.leaning(ROW, [], [], _info(), _ident({"Clitocybula oculus": 0.95}), 0.986)
+    assert out.startswith("Sister but distinct")
+
+
+def test_partial_query_close_to_a_species_outside_its_group_is_unresolved():
+    ident = _ident({"Clitocybula abundans": 1.0}, {"Clitocybula abundans": 1.0, "Clitocybula lacerata": 0.989})
+    full = place.leaning(ROW, ["b1"], ["b1"], _info(), ident, 0.986)
+    assert full.startswith("Same as Clitocybula abundans")
+    short = place.leaning(ROW, ["b1"], ["b1"], _info(), ident, 0.986, partial=(230, 620))
+    assert short.startswith("Unresolved: it covers only part of ITS") and "Clitocybula lacerata 98.9%" in short

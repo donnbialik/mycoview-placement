@@ -38,6 +38,7 @@ import csv
 import json
 import os
 import re
+import statistics
 import shutil
 import subprocess
 import sys
@@ -283,6 +284,26 @@ def choose_queries(tips, log_rows, refset):
     return set_a, set_b
 
 
+def choose_truth_set(tips):
+    """Benchmark truth set (spec, Benchmark step 1): every Clitocybula reference whose name rests on
+    independent evidence (type, vouchered or unvouchered expert, published study) and is a described
+    species, plus every neighbour, to test that non-Clitocybula samples are recognised."""
+    out = []
+    for t in tips:
+        if t["role"] == "ingroup":
+            if not (firm_name(t["name"]) and counts_as_support(Provenance(t["provenance"]))):
+                continue
+            why = "truth set: documented described species"
+        elif t["role"] == "neighbour_not_clitocybula":
+            why = "truth set: neighbour (not Clitocybula)"
+        else:
+            continue
+        out.append(dict(query=f"L_{t['tip_label']}", seq_id=t["seq_id"], set="B", name=t["name"],
+                        name_as_filed=t.get("name_as_filed", t["name"]), provenance=t["provenance"],
+                        specimen=t["specimen"], why_chosen=why, tip_label=t["tip_label"]))
+    return out
+
+
 # ----------------------------------------------------------------------------- summaries
 
 def describe(tipset, tipinfo, limit=4):
@@ -300,7 +321,19 @@ def describe(tipset, tipinfo, limit=4):
     return "; ".join(parts)
 
 
-FAR_PENDANT = 0.2   # provisional: a query this far (substitutions per site) from its branch fits nowhere well
+FAR_PENDANT = 0.2   # placeholder until a benchmark calibration exists (see load_calibration)
+CAL = {}            # {"cut": identity range lower bound, "far": pendant cut-off}, from the benchmark
+
+
+def load_calibration(path):
+    """Read benchmark/calibration.json: the "fits nowhere" cut-off and the identity range."""
+    global FAR_PENDANT
+    if not path or not Path(path).exists():
+        return {}
+    c = json.load(open(path))
+    FAR_PENDANT = c["pendant"]["cutoff"]
+    CAL.update(cut=c["identity"]["range_lower_bound"], far=FAR_PENDANT, file=str(Path(path).name))
+    return CAL
 
 
 def placement_summary(pq, ec, ref, tipinfo):
@@ -381,11 +414,87 @@ def _say(method, mates, tipinfo):
                                                                  " (no documented or provisional name)")
 
 
-def leaning(row, m_mates, a_mates, tipinfo):
+def name_identity(hits, tipinfo):
+    """Best adjusted identity per species name: to documented references, and to any reference."""
+    doc, anyp = {}, {}
+    for ident, _cov, tip, _r in hits:
+        t = tipinfo[tip]
+        nm = t["name"]
+        anyp[nm] = max(anyp.get(nm, 0.0), ident)
+        if counts_as_support(Provenance(t["provenance"])):
+            doc[nm] = max(doc.get(nm, 0.0), ident)
+    return dict(doc=doc, any=anyp)
+
+
+def _pct(x):
+    return f"{100 * x:.1f}%"
+
+
+PARTIAL_FRACTION = 0.6   # a query shorter than 60% of the median reference ITS counts as partial
+
+
+def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
+    """Spec verdict table with all three lines of evidence: placement + mPTP + ASAP + identity
+    within the calibrated range (cut, from the benchmark).
+
+    partial = (query length, median reference length) when the query covers only part of ITS.
+    The calibration comes from full-length references; on a short stretch two species can look
+    closer than they are (C. abundans and C. lacerata reach 99.5% on ITS2 alone, 98.5% on full ITS).
+    So for a partial query any other named species within range, inside its group or not, blocks
+    "Same as"."""
+    best_doc = max(ident["doc"].items(), key=lambda kv: kv[1], default=(None, 0.0))
+    if not m_mates and not a_mates:
+        if best_doc[1] >= cut:
+            return (f"Unresolved: mPTP and ASAP keep it on its own, but it is {_pct(best_doc[1])} identical "
+                    f"to documented {best_doc[0]}, inside the calibrated range (>= {_pct(cut)})")
+        return (f"Sister but distinct: mPTP and ASAP both keep it on its own, and its closest documented "
+                f"reference ({best_doc[0] or 'none'}, {_pct(best_doc[1])}) is below the calibrated range "
+                f"(>= {_pct(cut)}): candidate new species")
+    dm, pm = _names(m_mates, tipinfo)
+    da, pa = _names(a_mates, tipinfo)
+    named = {tipinfo[t]["name"] for t in list(m_mates) + list(a_mates)
+             if firm_name(tipinfo[t]["name"])}
+    shared = sorted(set(dm) & set(da))
+    within = [n for n in shared if ident["doc"].get(n, 0.0) >= cut]
+    rivals = sorted(n for n in named - set(within) if ident["any"].get(n, 0.0) >= cut)
+    if len(within) == 1 and not rivals and partial:
+        x = within[0]
+        wide = sorted((n for n, v in ident["any"].items()
+                       if v >= cut and n != x and firm_name(n)), key=lambda n: -ident["any"][n])
+        if wide:
+            listed = ", ".join(f"{n} {_pct(ident['any'][n])}" for n in wide)
+            return (f"Unresolved: it covers only part of ITS ({partial[0]} of about {partial[1]} bases). "
+                    f"It is {_pct(ident['doc'][x])} identical to documented {x}, but on that stretch it "
+                    f"is also within range of {listed}, and the identity range was set on full-length ITS")
+    if len(within) == 1 and not rivals:
+        x = within[0]
+        others = sorted(named - {x})
+        note = (f"; its group also holds {', '.join(others)}, but identity to those is below the range"
+                if others else "")
+        return (f"Same as {x}: mPTP and ASAP both group it with documented {x}, and it is "
+                f"{_pct(ident['doc'][x])} identical to a documented {x} (calibrated range >= {_pct(cut)}){note}")
+    if len(within) > 1 or rivals:
+        close = sorted(set(within) | set(rivals), key=lambda n: -ident["any"].get(n, 0.0))
+        listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in close)
+        if len(close) == 1:
+            return (f"Unresolved: its closest match is {listed}, but no documented {close[0]} reference "
+                    f"is left in its group to anchor the name")
+        return "Unresolved: within the calibrated identity range of more than one species (" + listed + ")"
+    if shared:
+        x = max(shared, key=lambda n: ident["doc"].get(n, 0.0))
+        return (f"Unresolved: mPTP and ASAP group it with documented {x}, but identity to it is only "
+                f"{_pct(ident['doc'].get(x, 0.0))}, below the calibrated range (>= {_pct(cut)})")
+    pshared = sorted(set(pm) & set(pa))
+    if not dm and not da and pshared:
+        return "Same as provisional " + ", ".join(pshared) + ": mPTP and ASAP agree"
+    return None   # fall back to the method-only reading
+
+
+def leaning(row, m_mates, a_mates, tipinfo, ident=None, cut=None, partial=None):
     """What the evidence points to, following the spec's verdict table.
 
-    Provisional: the identity range is not calibrated yet (no benchmark), so identity is shown
-    but not used to decide."""
+    With a calibration (cut = identity range from the benchmark) identity takes part in the
+    verdict; without one it is shown only."""
     if row["far_from_references"] == "yes":
         return "Unresolved: fits nowhere well in this tree (maybe not Clitocybula, or a faulty sequence)"
     if row["lands_among"].startswith("neighbours"):
@@ -394,6 +503,10 @@ def leaning(row, m_mates, a_mates, tipinfo):
         return "Unresolved: lands between Clitocybula and its neighbours"
     if m_mates is None or a_mates is None:
         return "Unresolved: " + _say("mPTP", m_mates, tipinfo) + "; " + _say("ASAP", a_mates, tipinfo)
+    if ident is not None and cut is not None:
+        out = leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial)
+        if out:
+            return out
     if not m_mates and not a_mates:
         return "Sister but distinct: mPTP and ASAP both keep it on its own (candidate new species)"
     dm, pm = _names(m_mates, tipinfo)
@@ -433,7 +546,7 @@ def identity_hits(qseq, refs, tipinfo, skip_specimen=None, k=3):
     for ident, cov, tip, r in hits[:k]:
         info = tipinfo[tip]
         out.append(f"{ident:.2%} {info['name']} [{info['provenance']}] {tip} (query covered {cov:.0%})")
-    return out, hits[0] if hits else None
+    return out, hits[0] if hits else None, hits
 
 
 def parse_mptp(path):
@@ -457,7 +570,15 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--bin", default="", help="folder holding the programs (default: PATH)")
     ap.add_argument("--asap", default="", help="path to an ASAP binary (optional)")
+    ap.add_argument("--benchmark", action="store_true",
+                    help="leave-one-out over the truth set (documented Clitocybula references and all "
+                         "neighbours) instead of the pilot test sets; default output reference-data/clitocybula/benchmark")
+    ap.add_argument("--calibration", default=str(DATA / "benchmark" / "calibration.json"),
+                    help="benchmark calibration to use (pass '' for none)")
     a = ap.parse_args()
+    load_calibration(a.calibration)
+    if a.benchmark and a.out == str(DATA / "placement"):
+        a.out = str(DATA / "benchmark")
 
     def B(prog):
         return str(Path(a.bin) / prog) if a.bin else prog
@@ -480,10 +601,20 @@ def main():
     for r in tips + log_rows:
         r["name_as_filed"] = r["name"]
         r["name"] = corr.get(r["seq_id"], r["name"])
+    # provenance comes from refset.tsv, which carries curator decisions (provenance_corrections.tsv)
+    # made after the tree was built
+    prov_now = {r["seq_id"]: r["provenance"] for r in read_tsv(DATA / "refset.tsv")}
+    for r in tips + log_rows:
+        r["provenance"] = prov_now.get(r["seq_id"], r["provenance"])
     tipinfo = {t["tip_label"]: t for t in tips}
     neighbours = [t["tip_label"] for t in tips if t["role"] == "neighbour_not_clitocybula"]
     aln_full = read_fasta(TREE / "alignment.fasta")
     its = read_fasta(TREE / "its.fasta")
+    ref_len = int(statistics.median(len(v) for v in its.values()))
+
+    def partial_of(seq):
+        n = len(seq.replace("-", ""))
+        return (n, ref_len) if n < PARTIAL_FRACTION * ref_len else None
     tree_text = (TREE / "tree.treefile").read_text()
 
     # 0. trimAl's column map, re-derived and checked against the committed trimmed alignment
@@ -495,6 +626,8 @@ def main():
         assert "".join(aln_full[k][c] for c in cols).upper() == v.upper(), f"column map mismatch {k}"
 
     set_a, set_b = choose_queries(tips, log_rows, refset)
+    if a.benchmark:
+        set_a, set_b = [], choose_truth_set(tips)
     queries = set_a + set_b
     for q in set_b:
         q["sequence"] = its[q["tip_label"]]
@@ -636,36 +769,39 @@ def main():
 
     # ---- set A: one EPA-ng run with all of them
     a_dir = work / "setA"
-    write_fasta(work / "setA.query.fasta", {q["query"]: q_aln[q["query"]] for q in set_a})
-    jp, by_name, edpl, _ = place(ref_full, trimmed, work / "setA.query.fasta", a_dir)
-    ec = edge_clades(jp["tree"], OUTGROUP)
-    rows_a = []
-    for q in set_a:
-        row = dict(q)
-        row.update(placement_summary(by_name[q["query"]], ec, ref_full, tipinfo))
-        row["edpl"] = round(edpl.get(q["query"], float("nan")), 5)
-        rows_a.append(row)
-    grafted_a = (a_dir / "epa_result.newick").read_text()
-    for f, g in (("epa_result.jplace", "setA.jplace"), ("epa_result.newick", "setA_grafted.newick")):
-        shutil.copy(str(a_dir / f), out / g)
-    all_q = [r["query"] for r in rows_a]
-    for row in rows_a:
-        q = row["query"]
-        if row["_in_ingroup"]:
-            # one query at a time: the others are pruned so queries cannot group with each other
-            groups = mptp(grafted_a, neighbours + [x for x in all_q if x != q], a_dir / f"mptp_{q}")
-            m_mates = mates_of(groups, q)
-            a_res = asap({q: q_aln[q]}, a_dir / f"asap_{q}")
-            a_mates = asap_mates(a_res, q)
-            a2 = asap_mates(a_res, q, 2)
-        else:
-            m_mates = a_mates = a2 = None
-        fill_methods(row, m_mates, a_mates, a2)
-        hits, top = identity_hits(row["sequence"], its, tipinfo)
-        row["top_identity_hits"] = " | ".join(hits)
-        row["top_identity"] = f"{top[0]:.4f}" if top else ""
-        row["leaning"] = leaning(row, m_mates, a_mates, tipinfo)
-        results.append(row)
+    if set_a:
+        write_fasta(work / "setA.query.fasta", {q["query"]: q_aln[q["query"]] for q in set_a})
+        jp, by_name, edpl, _ = place(ref_full, trimmed, work / "setA.query.fasta", a_dir)
+        ec = edge_clades(jp["tree"], OUTGROUP)
+        rows_a = []
+        for q in set_a:
+            row = dict(q)
+            row.update(placement_summary(by_name[q["query"]], ec, ref_full, tipinfo))
+            row["edpl"] = round(edpl.get(q["query"], float("nan")), 5)
+            rows_a.append(row)
+        grafted_a = (a_dir / "epa_result.newick").read_text()
+        for f, g in (("epa_result.jplace", "setA.jplace"), ("epa_result.newick", "setA_grafted.newick")):
+            shutil.copy(str(a_dir / f), out / g)
+        all_q = [r["query"] for r in rows_a]
+        for row in rows_a:
+            q = row["query"]
+            if row["_in_ingroup"]:
+                # one query at a time: the others are pruned so queries cannot group with each other
+                groups = mptp(grafted_a, neighbours + [x for x in all_q if x != q], a_dir / f"mptp_{q}")
+                m_mates = mates_of(groups, q)
+                a_res = asap({q: q_aln[q]}, a_dir / f"asap_{q}")
+                a_mates = asap_mates(a_res, q)
+                a2 = asap_mates(a_res, q, 2)
+            else:
+                m_mates = a_mates = a2 = None
+            fill_methods(row, m_mates, a_mates, a2)
+            hits, top, allhits = identity_hits(row["sequence"], its, tipinfo)
+            row["top_identity_hits"] = " | ".join(hits)
+            row["top_identity"] = f"{top[0]:.4f}" if top else ""
+            row["leaning"] = leaning(row, m_mates, a_mates, tipinfo,
+                                     name_identity(allhits, tipinfo) if CAL else None, CAL.get("cut"),
+                                     partial_of(row["sequence"]))
+            results.append(row)
 
     # ---- set B: leave one out, one run each
     for q in set_b:
@@ -704,11 +840,13 @@ def main():
             return "partly" if before & set(mates) else "no"
         row["mptp_same_group_as_before"] = back(before_m, m_mates)
         row["asap_same_group_as_before"] = back(before_a, a_mates)
-        hits, top = identity_hits(q["sequence"], {k: v for k, v in its.items() if k != tip},
+        hits, top, allhits = identity_hits(q["sequence"], {k: v for k, v in its.items() if k != tip},
                                   tipinfo, skip_specimen=q["specimen"] or None)
         row["top_identity_hits"] = " | ".join(hits)
         row["top_identity"] = f"{top[0]:.4f}" if top else ""
-        row["leaning"] = leaning(row, m_mates, a_mates, tipinfo)
+        row["leaning"] = leaning(row, m_mates, a_mates, tipinfo,
+                                 name_identity(allhits, tipinfo) if CAL else None, CAL.get("cut"),
+                                 partial_of(q["sequence"]))
         # hide-and-put-back check: did it come back to where it was?
         if tip in neighbours:
             row["came_back_right"] = "yes" if row["lands_among"].startswith("neighbours") else "no"
@@ -745,6 +883,7 @@ def main():
         set_a=len(set_a), set_b=len(set_b), seed=SEED, alignment_columns=len(cols),
         mptp_minbr=minbr_cache.get("minbr"), mptp_reference_species=len(bg),
         far_pendant_threshold=FAR_PENDANT, cumulative_lwr=CUM_LWR,
+        calibration=dict(CAL) or "none (identity shown, not used)",
         placement_model="TPM2uf+IO+R3, parameters re-estimated by RAxML-NG --evaluate on the reference tree",
         asap=asap_note,
         programs=dict(
