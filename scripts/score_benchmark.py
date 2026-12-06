@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Score the Clitocybula leave-one-out benchmark and calibrate two numbers from it.
+"""Score a genus's leave-one-out benchmark and calibrate two numbers from it.
 
-Reads reference-data/clitocybula/benchmark/results.tsv (made by
-`place_clitocybula_queries.py --benchmark`) and writes, in the same folder:
+Reads reference-data/<genus>/benchmark/results.tsv (made by
+`place_queries.py --genus <genus> --benchmark`) and writes, in the same folder:
 
   scores.tsv        each hidden sequence: what the right answer was, what the tool said,
                     and whether that was right, wrong or Unresolved
@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import json
+import argparse
 import math
 import sys
 from collections import Counter, defaultdict
@@ -27,9 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
 from mycoview_placement.provenance import Provenance, counts_as_support  # noqa: E402
-
-DATA = ROOT / "reference-data" / "clitocybula"
-BENCH = DATA / "benchmark"
+from mycoview_placement.genus import load_genus  # noqa: E402
 
 
 def read_tsv(path):
@@ -65,9 +64,12 @@ def wilson(k, n, z=1.96):
     return (round(100 * (c - h), 1), round(100 * (c + h), 1))
 
 
-def main():
+def main(genus="clitocybula"):
+    G = load_genus(genus)
+    DATA, BENCH = G.dir, G.dir / "benchmark"
     tips = read_tsv(DATA / "tree" / "tips.tsv")
-    corr = {r["seq_id"]: r["corrected_name"] for r in read_tsv(DATA / "name_corrections.tsv")}
+    corr = ({r["seq_id"]: r["corrected_name"] for r in read_tsv(DATA / "name_corrections.tsv")}
+            if (DATA / "name_corrections.tsv").exists() else {})
     for t in tips:
         t["name"] = corr.get(t["seq_id"], t["name"])
     info = {t["tip_label"]: t for t in tips}
@@ -121,8 +123,8 @@ def main():
         t = info[tip]
         lean = r["leaning"]
         if t["role"] != "ingroup":
-            expected = "Not Clitocybula"
-            outcome = ("right" if lean.startswith("Not Clitocybula") else
+            expected = f"Not {G.name}"
+            outcome = ("right" if lean.startswith(expected) else
                        "wrong" if lean.startswith(("Same as", "Sister")) else "unresolved")
         else:
             others = [k for k, d in documented.items() if d["name"] == t["name"] and k != tip
@@ -165,19 +167,21 @@ def main():
     cutoff = math.ceil(highest * 1.25 * 100) / 100     # 25% above the longest seen in sequences that belong
 
     calib = dict(
-        truth_set=dict(documented_clitocybula=sum(1 for s in scores if s["role"] == "ingroup"),
-                       neighbours=sum(1 for s in scores if s["role"] != "ingroup")),
+        genus=G.name,
+        truth_set=dict(**{f"documented_{G.slug}": sum(1 for s in scores if s["role"] == "ingroup"),
+                       "neighbours": sum(1 for s in scores if s["role"] != "ingroup")}),
         outcomes=dict(Counter(s["outcome"] for s in scores)),
         outcomes_documented=dict(Counter(s["outcome"] for s in scores if s["role"] == "ingroup")),
         outcomes_neighbours=dict(Counter(s["outcome"] for s in scores if s["role"] != "ingroup")),
         accuracy_by_verdict=verdicts,
         pendant=dict(
             rule="cut-off = longest pendant length seen for a sequence that belongs in the tree, plus 25%, rounded up",
-            longest_documented_clitocybula=max(pend_members), longest_neighbour=max(pend_neigh),
-            median_documented_clitocybula=pend_members[len(pend_members) // 2],
+            **{f"longest_documented_{G.slug}": max(pend_members),
+               "longest_neighbour": max(pend_neigh) if pend_neigh else None,
+               f"median_documented_{G.slug}": pend_members[len(pend_members) // 2]},
             cutoff=cutoff,
             previous_placeholder=0.2,
-            known_misfits_from_pilot={"ON543660.1": 0.74452, "GU053825": 0.44945, "inat_101267044": 0.3967},
+            **({"known_misfits_from_pilot": G.known_misfits} if G.known_misfits else {}),
         ),
         identity=dict(
             pairs_same_species=len(same_vals), pairs_other_species=len(diff_vals),
@@ -198,4 +202,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--genus", default="clitocybula")
+    main(ap.parse_args().genus)

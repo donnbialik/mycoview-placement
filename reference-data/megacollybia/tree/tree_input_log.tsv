@@ -1,0 +1,484 @@
+seq_id	tip_label	name	provenance	specimen	its_length	status	reason
+genbank:AF498289.1	AF498289.1	Megacollybia platyphylla	unknown	TENN 593058 11447-3	630	kept	
+genbank:AY805612.1	AY805612.1	Megacollybia platyphylla	published	R.Vasiliauskas olrim422 (Dept. For. Myc. Path. SUAS)	645	kept	
+genbank:DQ249275.1	DQ249275.1	Megacollybia platyphylla	unknown	TENN59432	676	kept	
+genbank:EU623643.1	EU623643.1	Megacollybia clitocyboidea	published	11868	629	kept	
+genbank:EU623644.1	EU623644.1	Megacollybia clitocyboidea	published	TFB11893/TENN60774	631	kept	
+genbank:EU623645.1	EU623645.1	Megacollybia clitocyboidea	published	TFB11887/TENN60768	630	kept	
+genbank:EU623648.1	EU623648.1	Megacollybia clitocyboidea	published	TFB11832/TENN60717	629	kept	
+genbank:EU623649.1	EU623649.1	Megacollybia clitocyboidea	published	TFB11864/TENN60748	629	kept	
+genbank:EU623650.1	EU623650.1	Megacollybia clitocyboidea	published	TFB11868/TENN60747	629	kept	
+genbank:EU623655.1	EU623655.1	Megacollybia clitocyboidea	published	TFB11884/TENN60766	630	kept	
+genbank:EU623659.1	EU623659.1	Megacollybia clitocyboidea	published	EN07-27	631	kept	
+genbank:EU623660.1	EU623660.1	Megacollybia clitocyboidea	published	EN-237	631	kept	
+genbank:EU623664.1	EU623664.1	Megacollybia clitocyboidea	type	TENN62231	629	kept	
+genbank:EU623665.1	EU623665.1	Megacollybia clitocyboidea	published	Bau5343/TENN62229	631	kept	
+genbank:EU623672.1	EU623672.1	Megacollybia clitocyboidea	published	HMJAU4024/TENN62230	630	kept	
+genbank:EU623675.1	EU623675.1	Megacollybia clitocyboidea	published	TENN62233	629	kept	
+genbank:EU623676.1	EU623676.1	Megacollybia clitocyboidea	published	TENN62232	629	kept	
+genbank:EU623681.1	EU623681.1	Megacollybia marginata	published	TENN60743	647	kept	
+genbank:EU623682.1	EU623682.1	Megacollybia marginata	published	TENN60744	647	kept	
+genbank:EU623683.1	EU623683.1	Megacollybia marginata	published	TENN60745	646	kept	
+genbank:EU623684.1	EU623684.1	Megacollybia marginata	published	TENN60746	646	kept	
+genbank:EU623685.1	EU623685.1	Megacollybia marginata	type	TENN60752	646	kept	
+genbank:EU623686.1	EU623686.1	Megacollybia marginata	published	TFB11888h1/TENN60769	645	kept	
+genbank:EU623687.1	EU623687.1	Megacollybia marginata	published	TENN60769	646	kept	
+genbank:EU623688.1	EU623688.1	Megacollybia marginata	published	LE202274	644	kept	
+genbank:EU623689.1	EU623689.1	Megacollybia marginata	published	TFB7206/TENN58493	642	kept	
+genbank:EU623690.1	EU623690.1	Megacollybia platyphylla	published	A.Hervas1647	653	kept	
+genbank:EU623691.1	EU623691.1	Megacollybia platyphylla	published	TFB11569/TENN59541	651	kept	
+genbank:EU623692.1	EU623692.1	Megacollybia platyphylla	published	LE212075	657	kept	
+genbank:EU623693.1	EU623693.1	Megacollybia platyphylla	published	LE212073	656	kept	
+genbank:EU623694.1	EU623694.1	Megacollybia platyphylla	published	TFB12163/TENN60102	657	kept	
+genbank:EU623698.1	EU623698.1	Megacollybia platyphylla	published	LE212070	657	kept	
+genbank:EU623699.1	EU623699.1	Megacollybia platyphylla	published	LE212071	657	kept	
+genbank:EU623700.1	EU623700.1	Megacollybia platyphylla	published	LE212076	656	kept	
+genbank:EU623701.1	EU623701.1	Megacollybia platyphylla	published	TFB12210/TENN60147	657	kept	
+genbank:EU623702.1	EU623702.1	Megacollybia platyphylla	published	TFB12147/TENN60086	657	kept	
+genbank:EU623703.1	EU623703.1	Megacollybia platyphylla	published	TFB11447/TENN59308	657	kept	
+genbank:EU623704.1	EU623704.1	Megacollybia platyphylla	published	TFB10315/TENN57963	657	kept	
+genbank:EU623705.1	EU623705.1	Megacollybia platyphylla	published	TFB10512/TENN57742	659	kept	
+genbank:EU623706.1	EU623706.1	Megacollybia platyphylla	published	TFB11570/TENN59524	657	kept	
+genbank:EU623707.1	EU623707.1	Megacollybia platyphylla	published	TFB10819/TENN58227	657	kept	
+genbank:EU623708.1	EU623708.1	Megacollybia platyphylla	published	TFB11627/TENN59520	657	kept	
+genbank:EU623709.1	EU623709.1	Megacollybia platyphylla	published	TFB11617/TENN59580	657	kept	
+genbank:EU623710.1	EU623710.1	Megacollybia platyphylla	published	TFB11685/LE226527	657	kept	
+genbank:EU623711.1	EU623711.1	Megacollybia platyphylla	published	TFB11684	658	kept	
+genbank:EU623712.1	EU623712.1	Megacollybia platyphylla	published	TFB11572/TENN59523	657	kept	
+genbank:EU623713.1	EU623713.1	Megacollybia platyphylla	published	LE 256-2004	657	kept	
+genbank:EU623714.1	EU623714.1	Megacollybia fallax	published	MICH 45002	693	kept	
+genbank:EU623715.1	EU623715.1	Megacollybia fallax	published	AN11591	692	kept	
+genbank:EU623720.1	EU623720.1	Megacollybia fallax	published	AN11587	692	kept	
+genbank:EU623721.1	EU623721.1	Megacollybia fallax	published	TFB11560/TENN59446	693	kept	
+genbank:EU623722.1	EU623722.1	Megacollybia fallax	published	MICH45432	693	kept	
+genbank:EU623723.1	EU623723.1	Megacollybia fallax	published	TFB11561/TENN59447	693	kept	
+genbank:EU623724.1	EU623724.1	Megacollybia fallax	published	DAOM208710	693	kept	
+genbank:EU623728.1	EU623728.1	Megacollybia texensis	published	DPL7405/TENN62058	706	kept	
+genbank:EU623732.1	EU623732.1	Megacollybia texensis	published	DPL7682/TENN62059	709	kept	
+genbank:EU623735.1	EU623735.1	Megacollybia texensis	published	TFB11676/TENN59935	709	kept	
+genbank:EU623739.1	EU623739.1	Megacollybia fusca	published	MCA1179	745	kept	
+genbank:EU623743.1	EU623743.1	Megacollybia fusca	published	NY AEFM1012	775	kept	
+genbank:EU623744.1	EU623744.1	Megacollybia subfurfuracea	type	TFB11075/TENN59558	707	kept	
+genbank:EU623747.1	EU623747.1	Megacollybia rodmanii	published	TFB12264/TENN60861	700	kept	
+genbank:EU623749.1	EU623749.1	Megacollybia subfurfuracea	published	TFB12095	705	kept	
+genbank:EU623751.1	EU623751.1	Megacollybia subfurfuracea	published	NY REH8897	704	kept	
+genbank:EU623752.1	EU623752.1	Megacollybia sp. TENN53803	published	TFB7903/TENN53803	701	kept	
+genbank:EU623754.1	EU623754.1	Megacollybia rodmanii	published	NY REH8293	700	kept	
+genbank:EU623755.1	EU623755.1	Megacollybia rodmanii	published	NY REH7947	700	kept	
+genbank:EU623756.1	EU623756.1	Megacollybia rodmanii	published	TFB10989/FCME19183	700	kept	
+genbank:EU623757.1	EU623757.1	Megacollybia rodmanii	published	FCME19183	700	kept	
+genbank:EU623758.1	EU623758.1	Megacollybia rodmanii	published	FCME13275	700	kept	
+genbank:EU623759.1	EU623759.1	Megacollybia rodmanii	published	TFB13160/TENN61269	698	kept	
+genbank:EU623760.1	EU623760.1	Megacollybia rodmanii	published	TFB13170/TENN61248	698	kept	
+genbank:EU623761.1	EU623761.1	Megacollybia rodmanii	type	TFB11485/TENN59430	698	kept	
+genbank:EU623762.1	EU623762.1	Megacollybia rodmanii	published	JLM1597/TENN61956	698	kept	
+genbank:EU623763.1	EU623763.1	Megacollybia rodmanii	published	CIF2004-19/FCME25056	698	kept	
+genbank:EU623764.1	EU623764.1	Megacollybia rodmanii	published	TFB11688	701	kept	
+genbank:EU623765.1	EU623765.1	Megacollybia rodmanii	published	TFB11484/TENN59429	698	kept	
+genbank:EU623766.1	EU623766.1	Megacollybia rodmanii	published	TFB11764/TENN59878	698	kept	
+genbank:EU623768.1	EU623768.1	Megacollybia rodmanii	published	CIF2004-31/FCME25068	699	kept	
+genbank:EU623769.1	EU623769.1	Megacollybia rodmanii	published	A.Voltic 1	698	kept	
+genbank:EU623770.1	EU623770.1	Megacollybia rodmanii	published	CIU PBM2431	699	kept	
+genbank:EU623771.1	EU623771.1	Megacollybia rodmanii	published	DOAM195782	698	kept	
+genbank:EU623772.1	EU623772.1	Megacollybia rodmanii	published	REH5346(NY)	699	kept	
+genbank:EU623775.1	EU623775.1	Megacollybia rodmanii	published	DAOM215618	697	kept	
+genbank:EU623777.1	EU623777.1	Megacollybia rodmanii	published	AEFM1333B (NY)	702	kept	
+genbank:EU623780.1	EU623780.1	Megacollybia rodmanii	published	Avoltic2	699	kept	
+genbank:EU623781.1	EU623781.1	Megacollybia rodmanii	published	CIF2004-71/FCME25109	699	kept	
+genbank:EU623786.1	EU623786.1	Megacollybia rodmanii	published	Cif2004-71/FCME25056	700	kept	
+genbank:EU623788.1	EU623788.1	Megacollybia rodmanii	published	TFB11487/TENN59432	702	kept	
+genbank:EU623789.1	EU623789.1	Megacollybia rodmanii	published	TFB11083/TENN56566	702	kept	
+genbank:EU623791.1	EU623791.1	Megacollybia rodmanii	published	Avoltic1	700	kept	
+genbank:EU623792.1	EU623792.1	Megacollybia rodmanii	published	TFB11784/TENN60013	699	kept	
+genbank:EU883592.1	EU883592.1	Gerronema nemorale	unknown	KACC 43599	611	kept	
+genbank:GQ397989.1	GQ397989.1	Megacollybia rodmanii	unknown	BHS2009-06	662	kept	
+genbank:HM191743.1	HM191743.1	Clitocybula flavoaurantia	published	D	602	kept	
+genbank:JF730327.1	JF730327.1	Clitocybula familia	published	PRM 921866	647	kept	
+genbank:JF908499.1	JF908499.1	Megacollybia platyphylla	published	10164	641	kept	
+genbank:JQ031772.1	JQ031772.1	Trogia venenata	unknown	KUN_HKAS54710	610	kept	
+genbank:JQ031775.1	JQ031775.1	Trogia infundibuliformis	unknown	KUN_HKAS63661	636	kept	
+genbank:KF576320.1	KF576320.1	Megacollybia clitocyboidea	published	KA12-0211	629	kept	
+genbank:KF576321.1	KF576321.1	Megacollybia clitocyboidea	published	KA12-0459	629	kept	
+genbank:KF576322.1	KF576322.1	Megacollybia clitocyboidea	published	KA12-0596	630	kept	
+genbank:KF576323.1	KF576323.1	Megacollybia marginata	published	KA12-0113	651	kept	
+genbank:KF576324.1	KF576324.1	Megacollybia marginata	published	KA12-0146	653	kept	
+genbank:KF576325.1	KF576325.1	Megacollybia marginata	published	KA12-1329	656	kept	
+genbank:KM373244.1	KM373244.1	Megacollybia rodmanii	unknown		666	kept	
+genbank:KT695321.1	KT695321.1	Clitocybula oculus	published	BIOUG24046-B03	617	kept	
+genbank:KU647630.1	KU647630.1	Trogia benghalensis	unknown	CUH:AM031	611	kept	
+genbank:KY242503.1	KY242503.1	Gerronema strombodes	unknown	TFB11947 (clone C2)	650	kept	
+genbank:LC098739.1	LC098739.1	Megacollybia marginata	unknown	STDS-1-24	619	kept	
+genbank:LN714569.1	LN714569.1	Megacollybia platyphylla	published		635	kept	
+genbank:LT716049.1	LT716049.1	Megacollybia marginata	unknown	ZRL20151245	620	kept	
+genbank:LT854019.1	LT854019.1	Megacollybia platyphylla	published	PRM 924408	640	kept	
+genbank:LT854022.1	LT854022.1	Megacollybia marginata	published	PRM 860926	625	kept	
+genbank:LT854044.1	LT854044.1	Megacollybia platyphylla	published	BRNM 788384	638	kept	
+genbank:LT854045.1	LT854045.1	Gerronema wildpretii	unknown	BRNM 788347	601	kept	
+genbank:LT854046.1	LT854046.1	Megacollybia marginata	published	PRM 859785	623	kept	
+genbank:LT854047.1	LT854047.1	Megacollybia marginata	published	HR 90203	623	kept	
+genbank:LT854048.1	LT854048.1	Megacollybia platyphylla	published	BRNM 737654	638	kept	
+genbank:LT854049.1	LT854049.1	Megacollybia platyphylla	published	BRNM 766972	630	kept	
+genbank:LT854050.1	LT854050.1	Megacollybia marginata	published	HR 91624	624	kept	
+genbank:LT854051.1	LT854051.1	Megacollybia marginata	published	HR 91607	616	kept	
+genbank:LT854055.1	LT854055.1	Megacollybia sp. BRNM 747514	published	BRNM 747514	614	kept	
+genbank:MG734826.1	MG734826.1	Megacollybia platyphylla	expert_unvouchered	LE-BIN 3863	636	kept	
+genbank:MH016932.1	MH016932.1	Gerronema subclavatum	unknown	FLAS-F-60986	633	kept	
+genbank:MH156555.1	MH156555.1	Gerronema keralense	unknown	CAL 1666	638	kept	
+genbank:MH211757.1	MH211757.1	Megacollybia texensis	unknown	FLAS-F-61120	645	kept	
+genbank:MH211865.1	MH211865.1	Megacollybia texensis	unknown	FLAS-F-61293	676	kept	
+genbank:MH211940.1	MH211940.1	Megacollybia texensis	unknown	FLAS-F-61511	701	kept	
+genbank:MH212061.1	MH212061.1	Megacollybia texensis	unknown	FLAS-F-61709	617	kept	
+genbank:MH414561.1	MH414561.1	Clitocybula intervenosa	type	BAP 613 (Holotype, SFSU)	606	kept	
+genbank:MH930920.1	MH930920.1	Megacollybia platyphylla	unknown		637	kept	
+genbank:MK250933.1	MK250933.1	Megacollybia clitocyboidea	unknown	MHHNU 7254	604	kept	
+genbank:MK693727.1	MK693727.1	Gerronema indigoticum	unknown	HMJAU47636	608	kept	
+genbank:MK713541.1	MK713541.1	Clitocybula lacerata	type	PRM:951559 (NEOTYPE)	625	kept	
+genbank:MN176984.1	MN176984.1	Megacollybia fallax	unknown	Mushroom Observer 291302	631	kept	
+genbank:MT437075.1	MT437075.1	Megacollybia fallax	unknown	Mushroom Observer 286893	682	kept	
+genbank:MT535698.1	MT535698.1	Megacollybia platyphylla	expert_unvouchered	Ghobad-Nejhad 4148	626	kept	
+genbank:MW448576.1	MW448576.1	Megacollybia rodmanii	expert_vouchered	PUL F27039	671	kept	
+genbank:MW448628.1	MW448628.1	Megacollybia rodmanii	expert_vouchered	PUL F27014	671	kept	
+genbank:MW899386.1	MW899386.1	Megacollybia subfurfuracea	unknown		671	kept	
+genbank:MZ158259.1	MZ158259.1	Megacollybia subfurfuracea	unknown	TENN-F-076620	671	kept	
+genbank:MZ159693.1	MZ159693.1	Megacollybia platyphylla	unknown	K(M):250215	607	kept	
+genbank:MZ410673.1	MZ410673.1	Megacollybia platyphylla	unknown		617	kept	
+genbank:MZ508971.1	MZ508971.1	Megacollybia sp.	unknown	HKAS109348	602	kept	
+genbank:MZ823593.1	MZ823593.1	Megacollybia marginata	unknown	dcy3249(HGASMF01-13940)	622	kept	
+genbank:MZ951158.1	MZ951158.1	Megacollybia clitocyboidea	unknown	DCY3325(HGASMF01-15046)	624	kept	
+genbank:OK584443.1	OK584443.1	Megacollybia sp.	unknown		618	kept	
+genbank:OL616176.1	OL616176.1	Megacollybia marginata	unknown		652	kept	
+genbank:OL616178.1	OL616178.1	Megacollybia marginata	unknown		619	kept	
+genbank:OL616181.1	OL616181.1	Megacollybia marginata	unknown		650	kept	
+genbank:OL764900.1	OL764900.1	Megacollybia clitocyboidea	expert_unvouchered	LE-BIN 4664	629	kept	
+genbank:OL764903.1	OL764903.1	Megacollybia clitocyboidea	expert_unvouchered	LE-BIN 4668	630	kept	
+genbank:OL764914.1	OL764914.1	Megacollybia clitocyboidea	expert_unvouchered	LE-BIN 4686	602	kept	
+genbank:OL985962.1	OL985962.1	Gerronema baishanzuense	unknown	FFAAS0359	629	kept	
+genbank:OL985968.1	OL985968.1	Gerronema microcarpum	unknown	FFAAS0371	607	kept	
+genbank:OL985973.1	OL985973.1	Gerronema microcarpum	unknown	FFAAS0364	639	kept	
+genbank:OM773595.1	OM773595.1	Megacollybia rodmanii	unknown		563	kept	
+genbank:OM996025.1	OM996025.1	Megacollybia platyphylla	unknown		590	kept	
+genbank:ON129188.1	ON129188.1	Megacollybia texensis	expert_vouchered	MO294246	699	kept	
+genbank:ON412793.1	ON412793.1	Megacollybia rodmanii	expert_vouchered	ACAD21122F mushroomobserver.org/488877	650	kept	
+genbank:ON453672.1	ON453672.1	Megacollybia platyphylla	unknown	HMUT M1753	628	kept	
+genbank:ON561467.1	ON561467.1	Megacollybia rodmanii	expert_unvouchered	(43)	674	kept	
+genbank:ON561533.1	ON561533.1	Megacollybia rodmanii	expert_unvouchered	(109)	697	kept	
+genbank:ON561635.1	ON561635.1	Megacollybia rodmanii	expert_vouchered	PUL:PUL00031189	671	kept	
+genbank:ON561636.1	ON561636.1	Megacollybia rodmanii	expert_unvouchered	(141)	696	kept	
+genbank:ON561637.1	ON561637.1	Megacollybia subfurfuracea	expert_vouchered	PUL:PUL00037678	706	kept	
+genbank:OP004321.1	OP004321.1	Clitocybula ellipsospora	type	AH52866	628	kept	
+genbank:OP024284.1	OP024284.1	Megacollybia fallax	unknown	iNaturalist # 36224629	665	kept	
+genbank:OP643371.1	OP643371.1	Megacollybia rodmanii	expert_unvouchered	362B	671	kept	
+genbank:OR236979.1	OR236979.1	Megacollybia clitocyboidea	unknown	HMAS 281750	607	kept	
+genbank:OR238882.1	OR238882.1	Clitocybula fuscostriata	type	FFAAS1030	628	kept	
+genbank:OR238884.1	OR238884.1	Gerronema brunneosquamulosum	unknown	FFAAS1032	599	kept	
+genbank:OR468676.1	OR468676.1	Megacollybia marginata	unknown	HMJAU59629	619	kept	
+genbank:OR785905.1	OR785905.1	Megacollybia rodmanii	expert_unvouchered	OMDL00537	673	kept	
+genbank:OR813865.1	OR813865.1	Megacollybia rodmanii	unknown	OMDL00710	673	kept	
+genbank:OR813866.1	OR813866.1	Megacollybia rodmanii	unknown	UNCA00179	674	kept	
+genbank:OR825580.1	OR825580.1	Megacollybia rodmanii	expert_unvouchered	OMDL00622	671	kept	
+genbank:OR852478.1	OR852478.1	Megacollybia marginata	unknown	JBRI-M23-026	619	kept	
+genbank:OR987177.1	OR987177.1	Megacollybia subfurfuracea	unknown	inat:190581939	677	kept	
+genbank:PP152354.1	PP152354.1	Megacollybia platyphylla	unknown		646	kept	
+genbank:PP156840.1	PP156840.1	Megacollybia rodmanii	unknown		671	kept	
+genbank:PP467909.1	PP467909.1	Megacollybia subfurfuracea	expert_unvouchered	OMDL02076	675	kept	
+genbank:PP956793.1	PP956793.1	Clitocybula grisella	expert_vouchered	PDD:112762	599	kept	
+genbank:PP992245.1	PP992245.1	Megacollybia fallax	unknown	JLF9611 iNat # 103350830	666	kept	
+genbank:PP992246.1	PP992246.1	Megacollybia fallax	unknown	JLF12156	665	kept	
+genbank:PP992247.1	PP992247.1	Megacollybia fallax	unknown	JLF12157	665	kept	
+genbank:PQ161050.1	PQ161050.1	Megacollybia fallax	unknown	HAY-F-005395	666	kept	
+genbank:PQ287867.1	PQ287867.1	Megacollybia subfurfuracea	unknown	inat:189782497	676	kept	
+genbank:PQ613370.1	PQ613370.1	Megacollybia clitocyboidea	unknown	JBRI-M21-054	602	kept	
+genbank:PQ639167.1	PQ639167.1	Megacollybia platyphylla	unknown		643	kept	
+genbank:PQ652672.1	PQ652672.1	Megacollybia platyphylla	unknown		643	kept	
+genbank:PQ680197.1	PQ680197.1	Clitocybula xizangensis	type	HKAS 144481	596	kept	
+genbank:PQ889618.1	PQ889618.1	Megacollybia clitocyboidea	unknown	Liu 1208	629	kept	
+genbank:PQ892311.1	PQ892311.1	Megacollybia texensis	unknown	FLAS-F-60933	680	kept	
+genbank:PV009767.1	PV009767.1	Megacollybia fallax	unknown	MO558973	675	kept	
+genbank:PV101300.1	PV101300.1	Megacollybia rodmanii	unknown	inat:121320395	672	kept	
+genbank:PV107955.1	PV107955.1	Megacollybia platyphylla	unknown	CIRM-CF:575	637	kept	
+genbank:PV263487.1	PV263487.1	Megacollybia rodmanii	unknown	inat:219470719	674	kept	
+genbank:PV706677.1	PV706677.1	Megacollybia clitocyboidea	unknown	HKAS 133826	601	kept	
+genbank:PV818630.1	PV818630.1	Megacollybia texensis	unknown	inat:229310725	678	kept	
+genbank:PV920909.1	PV920909.1	Megacollybia rodmanii	unknown	MYCO MO24-03320	673	kept	
+genbank:PV938798.1	PV938798.1	Megacollybia clitocyboidea	unknown	YU0836	541	kept	
+genbank:PX139647.1	PX139647.1	Megacollybia rodmanii	unknown	inat:227223487	671	kept	
+genbank:PX374983.1	PX374983.1	Megacollybia rodmanii	unknown		671	kept	
+genbank:PX375172.1	PX375172.1	Megacollybia rodmanii	unknown	523	671	kept	
+genbank:PX404346.1	PX404346.1	Megacollybia rodmanii	unknown	inat:232103868	674	kept	
+genbank:PX411696.1	PX411696.1	Megacollybia marginata	unknown	HMJAU59814	619	kept	
+genbank:PX684769.1	PX684769.1	Megacollybia rodmanii	unknown	UMN iNat#179028239 v1	672	kept	
+genbank:PX687397.1	PX687397.1	Megacollybia rodmanii	unknown	inat:219911708	676	kept	
+genbank:PX687437.1	PX687437.1	Megacollybia rodmanii	unknown	inat:223204550	677	kept	
+genbank:PX702318.1	PX702318.1	Megacollybia rodmanii	unknown	UMN iNat#179028239 v2	671	kept	
+genbank:PX833516.1	PX833516.1	Megacollybia clitocyboidea	unknown	A1	592	kept	
+genbank:PZ129865.1	PZ129865.1	Megacollybia fallax	unknown	JLF11855 AZ iNaturalist # 341310166	644	kept	
+genbank:PZ330491.1	PZ330491.1	Megacollybia marginata	published	20190809-37a	642	kept	
+genbank:PZ330790.1	PZ330790.1	Megacollybia clitocyboidea	published	20190816-35b	605	kept	
+genbank:PZ331600.1	PZ331600.1	Megacollybia sp.	published	20200923-13b	604	kept	
+genbank:PZ331634.1	PZ331634.1	Megacollybia clitocyboidea	published	20200923-5a	620	kept	
+genbank:PZ356350.1	PZ356350.1	Megacollybia fallax	unknown	MICH:174287	641	kept	
+genbank:PZ356352.1	PZ356352.1	Megacollybia fallax	unknown	MICH:186846	671	kept	
+genbank:PZ444398.1	PZ444398.1	Megacollybia platyphylla	unknown		644	kept	
+genbank:PZ675453.1	PZ675453.1	Megacollybia clitocyboidea	published	HUIF50690	615	kept	
+genbank:PZ675454.1	PZ675454.1	Megacollybia clitocyboidea	published	HUIF50705	604	kept	
+genbank:PZ675455.1	PZ675455.1	Megacollybia clitocyboidea	published	HUIF50706	606	kept	
+genbank:PZ996882.1	PZ996882.1	Megacollybia platyphylla	unknown	MNHN-PC-PC0714889	601	kept	
+genbank:QB185235.1	QB185235.1	Megacollybia clitocyboidea	unknown	NTUEFH 26-008	616	kept	
+genbank:QB185251.1	QB185251.1	Megacollybia clitocyboidea	unknown	NTUEFH 26-030	634	kept	
+genbank:QB238515.1	QB238515.1	Megacollybia clitocyboidea	unknown	SS259	558	kept	
+genbank:QB287293.1	QB287293.1	Megacollybia platyphylla	unknown	GZUIFR_ZY51	592	kept	
+genbank:QB287421.1	QB287421.1	Megacollybia clitocyboidea	unknown	GZUIFR_ZY179	595	kept	
+genbank:QB316883.1	QB316883.1	Megacollybia rodmanii	unknown	inat:221628896	676	kept	
+inat:109348792	inat_109348792	Megacollybia fallax	unknown	inat:109348792	665	kept	
+inat:117357222	inat_117357222	Megacollybia rodmanii	unknown	AY31; 1847	676	kept	
+inat:117931996	inat_117931996	Megacollybia rodmanii	unknown	AZ60; 1868	674	kept	
+inat:118984434	inat_118984434	Megacollybia subfurfuracea	unknown	1896	677	kept	
+inat:128902308	inat_128902308	Megacollybia rodmanii	sequence_derived	inat:128902308	671	kept	
+inat:130684051	inat_130684051	Megacollybia rodmanii	unknown	02571	674	kept	
+inat:130829945	inat_130829945	Megacollybia rodmanii	unknown	HMS22-01431	676	kept	
+inat:130865776	inat_130865776	Megacollybia subfurfuracea	unknown	2545	679	kept	
+inat:131498321	inat_131498321	Megacollybia rodmanii	unknown	4624	671	kept	
+inat:131934312	inat_131934312	Megacollybia subfurfuracea	unknown	University of Tennessee Herbarium (TENN) TENN-F-077705	682	kept	
+inat:140831061	inat_140831061	Megacollybia rodmanii	unknown	inat:140831061	671	kept	
+inat:142841551	inat_142841551	Megacollybia rodmanii	unknown	PUL 20160611SDR009	686	kept	
+inat:143166947	inat_143166947	Megacollybia rodmanii	unknown	PUL 20160924SDR048	665	kept	
+inat:143924134	inat_143924134	Megacollybia rodmanii	unknown	PUL 20170717FMK000	685	kept	
+inat:162361843	inat_162361843	Megacollybia subfurfuracea	unknown	MYCO 2549	677	kept	
+inat:165185068	inat_165185068	Megacollybia rodmanii	unknown	MYCO 2572	680	kept	
+inat:166330070	inat_166330070	Megacollybia subfurfuracea	unknown	MYCO CM23-00066	674	kept	
+inat:166353455	inat_166353455	Megacollybia rodmanii	unknown	60	698	kept	
+inat:167760048	inat_167760048	Megacollybia rodmanii	unknown	inat:167760048	676	kept	
+inat:168418435	inat_168418435	Megacollybia fallax	unknown	MYCO-1017076	666	kept	
+inat:170306071	inat_170306071	Megacollybia rodmanii	sequence_derived	inat:170306071	675	kept	
+inat:171299660	inat_171299660	Megacollybia rodmanii	unknown	inat:171299660	671	kept	
+inat:171562710	inat_171562710	Megacollybia subfurfuracea	unknown	MYCO 2720	676	kept	
+inat:171611855	inat_171611855	Megacollybia subfurfuracea	unknown	MYCO 3488	678	kept	
+inat:171829364	inat_171829364	Megacollybia rodmanii	unknown	3480	672	kept	
+inat:172256346	inat_172256346	Megacollybia fallax	unknown	MYCO-1016790	666	kept	
+inat:173350454	inat_173350454	Megacollybia rodmanii	unknown	CM23-23150	672	kept	
+inat:174408370	inat_174408370	Megacollybia rodmanii	unknown	CM23-23205	671	kept	
+inat:176019394	inat_176019394	Megacollybia subfurfuracea	unknown	MYCO 3645	679	kept	
+inat:177526932	inat_177526932	Megacollybia rodmanii	unknown	MYCO Mycofest23-WV-0721	671	kept	
+inat:178310861	inat_178310861	Megacollybia rodmanii	unknown	MYCO 3864	672	kept	
+inat:179246069	inat_179246069	Megacollybia subfurfuracea	unknown	inat:179246069	671	kept	
+inat:183005773	inat_183005773	Megacollybia rodmanii	sequence_derived	183005773	671	kept	
+inat:183139475	inat_183139475	Megacollybia rodmanii	unknown	MYCO 386	675	kept	
+inat:183937941	inat_183937941	Megacollybia rodmanii	unknown	MYCO N23-0167	674	kept	
+inat:184967351	inat_184967351	Megacollybia rodmanii	unknown	inat:184967351	671	kept	
+inat:193309975	inat_193309975	Megacollybia rodmanii	unknown	inat:193309975	671	kept	
+inat:214801545	inat_214801545	Megacollybia subfurfuracea	sequence_derived	inat:214801545	676	kept	
+inat:215960649	inat_215960649	Megacollybia subfurfuracea	unknown	4	676	kept	
+inat:215961152	inat_215961152	Megacollybia subfurfuracea	unknown	3	681	kept	
+inat:216003451	inat_216003451	Megacollybia subfurfuracea	unknown	BH-3349	679	kept	
+inat:216457563	inat_216457563	Megacollybia rodmanii	sequence_derived	inat:216457563	672	kept	
+inat:217849297	inat_217849297	Megacollybia rodmanii	unknown	inat:217849297	675	kept	
+inat:220259074	inat_220259074	Megacollybia rodmanii	unknown	inat:220259074	672	kept	
+inat:222421450	inat_222421450	Megacollybia rodmanii	unknown	185	671	kept	
+inat:224932658	inat_224932658	Megacollybia rodmanii	unknown	CM24-06668	674	kept	
+inat:225349695	inat_225349695	Megacollybia rodmanii	sequence_derived	inat:225349695	672	kept	
+inat:227288096	inat_227288096	Megacollybia rodmanii	unknown	CM24-06672	674	kept	
+inat:227670901	inat_227670901	Megacollybia rodmanii	unknown	MYCO MO24-01371	671	kept	
+inat:228110380	inat_228110380	Megacollybia rodmanii	sequence_derived	inat:228110380	672	kept	
+inat:229686686/its-2	inat_229686686_its-2	Megacollybia rodmanii	unknown	inat:229686686	674	kept	
+inat:230307687	inat_230307687	Megacollybia rodmanii	unknown	AC24-00933	671	kept	
+inat:230614244	inat_230614244	Megacollybia rodmanii	unknown	AC24-00147	671	kept	
+inat:230983678/its-2	inat_230983678_its-2	Megacollybia rodmanii	unknown	inat:230983678	675	kept	
+inat:232393136	inat_232393136	Megacollybia rodmanii	unknown	CM24-06809	674	kept	
+inat:236138290	inat_236138290	Megacollybia rodmanii	unknown	inat:236138290	671	kept	
+inat:237044628	inat_237044628	Megacollybia rodmanii	unknown	inat:237044628	671	kept	
+inat:239446685	inat_239446685	Megacollybia fallax	unknown	MYCO-1014969	665	kept	
+inat:244819686	inat_244819686	Megacollybia rodmanii	unknown	MYCO Sm24-058	671	kept	
+inat:246916895	inat_246916895	Megacollybia rodmanii	unknown	CM24-06194	675	kept	
+inat:252091045	inat_252091045	Megacollybia rodmanii	unknown	CM24-12778	674	kept	
+inat:255460785	inat_255460785	Megacollybia rodmanii	unknown	inat:255460785	671	kept	
+inat:261856686	inat_261856686	Megacollybia rodmanii	unknown	AC24-00207	672	kept	
+inat:262058082	inat_262058082	Megacollybia rodmanii	unknown	AC24-00218	671	kept	
+inat:281299863/its-2	inat_281299863_its-2	Megacollybia rodmanii	unknown	MO25-00385	678	kept	
+inat:284638047	inat_284638047	Megacollybia rodmanii	unknown	MO25-00571	671	kept	
+inat:284983837	inat_284983837	Megacollybia rodmanii	unknown	CM25-13084	675	kept	
+inat:285802655	inat_285802655	Megacollybia subfurfuracea	unknown	IN25-00448	676	kept	
+inat:286717418	inat_286717418	Megacollybia rodmanii	unknown	MO25-00772	676	kept	
+inat:286718941/its-2	inat_286718941_its-2	Megacollybia rodmanii	unknown	MO25-00776	675	kept	
+inat:291053097	inat_291053097	Megacollybia rodmanii	sequence_derived	MYCO MI25-00238	671	kept	
+inat:292896021	inat_292896021	Megacollybia rodmanii	unknown	IN25-00821	672	kept	
+inat:293430689	inat_293430689	Megacollybia rodmanii	unknown	IN25-00732	671	kept	
+inat:295039598	inat_295039598	Megacollybia fallax	unknown	LSR-206	666	kept	
+inat:295492044	inat_295492044	Megacollybia rodmanii	sequence_derived	MYCO MI25-00291	676	kept	
+inat:296414474	inat_296414474	Megacollybia rodmanii	sequence_derived	00180	672	kept	
+inat:296947052	inat_296947052	Megacollybia fallax	sequence_derived	BC25-06128	666	kept	
+inat:299067544	inat_299067544	Megacollybia rodmanii	sequence_derived	MI25-00453	671	kept	
+inat:301029326	inat_301029326	Megacollybia rodmanii	unknown	IN25-01403	671	kept	
+inat:303050412	inat_303050412	Megacollybia fallax	unknown	inat:303050412	667	kept	
+inat:303174166	inat_303174166	Megacollybia rodmanii	unknown	WV25-01975	671	kept	
+inat:304831868	inat_304831868	Megacollybia fallax	sequence_derived	JLF13245	665	kept	
+inat:306302134	inat_306302134	Megacollybia rodmanii	unknown	IN25-02950	672	kept	
+inat:307215563	inat_307215563	Megacollybia rodmanii	sequence_derived	CM25-12677	672	kept	
+inat:313444773	inat_313444773	Megacollybia platyphylla	unknown	inat:313444773	630	kept	
+inat:319629443	inat_319629443	Megacollybia rodmanii	sequence_derived	inat:319629443	672	kept	
+inat:320582590	inat_320582590	Megacollybia fallax	sequence_derived	01001	666	kept	
+inat:32202863	inat_32202863	Megacollybia fallax	unknown	inat:32202863	665	kept	
+inat:324643352	inat_324643352	Megacollybia rodmanii	sequence_derived	TP-Test-5	675	kept	
+inat:336656873	inat_336656873	Megacollybia fallax	sequence_derived	LSR-984	666	kept	
+inat:336659692	inat_336659692	Megacollybia rodmanii	unknown	2025-NAMA-2679	672	kept	
+inat:338350570	inat_338350570	Megacollybia rodmanii	sequence_derived	inat:338350570	671	kept	
+inat:354927089	inat_354927089	Megacollybia rodmanii	sequence_derived	WPMC26-03843	670	kept	
+inat:364811503	inat_364811503	Megacollybia subfurfuracea	sequence_derived	inat:364811503	681	kept	
+inat:366742065	inat_366742065	Megacollybia rodmanii	sequence_derived	inat:366742065	675	kept	
+inat:366769004	inat_366769004	Megacollybia subfurfuracea	sequence_derived	inat:366769004	677	kept	
+inat:367141166	inat_367141166	Megacollybia rodmanii	sequence_derived	inat:367141166	674	kept	
+inat:367192687	inat_367192687	Megacollybia rodmanii	sequence_derived	MO26-03758	671	kept	
+inat:367192705	inat_367192705	Megacollybia rodmanii	sequence_derived	MO26-03788	671	kept	
+inat:368382699	inat_368382699	Megacollybia subfurfuracea	sequence_derived	inat:368382699	676	kept	
+inat:368527402	inat_368527402	Megacollybia rodmanii	sequence_derived	inat:368527402	677	kept	
+inat:370634269	inat_370634269	Megacollybia rodmanii	sequence_derived	2025-NAMA-8927	671	kept	
+inat:370698414	inat_370698414	Megacollybia rodmanii	sequence_derived	inat:370698414	671	kept	
+inat:371039001	inat_371039001	Megacollybia fallax	sequence_derived	RD26-0104	666	kept	
+inat:371123542	inat_371123542	Megacollybia fallax	sequence_derived	IN26-0007	666	kept	
+inat:372938960	inat_372938960	Megacollybia rodmanii	sequence_derived	05-07-23/01	671	kept	
+inat:372986490	inat_372986490	Megacollybia rodmanii	sequence_derived	07-07-23/01	671	kept	
+inat:374709331	inat_374709331	Megacollybia rodmanii	sequence_derived	CM26-05103	671	kept	
+inat:376262239	inat_376262239	Megacollybia fallax	sequence_derived	LSR-1300	666	kept	
+inat:376923540	inat_376923540	Megacollybia rodmanii	sequence_derived	VMS-06528	671	kept	
+inat:376924146	inat_376924146	Megacollybia rodmanii	sequence_derived	VMS-00172	671	kept	
+inat:377934535	inat_377934535	Megacollybia fallax	sequence_derived	BC26-23224	666	kept	
+inat:378876507	inat_378876507	Megacollybia fallax	sequence_derived	inat:378876507	666	kept	
+inat:385105712	inat_385105712	Megacollybia fallax	sequence_derived	inat:385105712	665	kept	
+inat:388334053	inat_388334053	Megacollybia rodmanii	sequence_derived	inat:388334053	675	kept	
+inat:390768681	inat_390768681	Megacollybia rodmanii	sequence_derived	inat:390768681	672	kept	
+inat:395286465	inat_395286465	Megacollybia rodmanii	sequence_derived	2026-NAMA-4113	672	kept	
+inat:397204682	inat_397204682	Megacollybia rodmanii	sequence_derived	inat:397204682	674	kept	
+inat:397459812	inat_397459812	Megacollybia rodmanii	sequence_derived	inat:397459812	674	kept	
+inat:397502124	inat_397502124	Megacollybia rodmanii	sequence_derived	inat:397502124	671	kept	
+inat:397949951	inat_397949951	Megacollybia rodmanii	sequence_derived	inat:397949951	671	kept	
+unite:EU218887	EU218887	Fungi	sequence_derived		666	kept	
+unite:FM999555	FM999555	Megacollybia	sequence_derived		654	kept	
+unite:FM999663	FM999663	Megacollybia	sequence_derived		671	kept	
+unite:JX860469	JX860469	Megacollybia	sequence_derived		638	kept	
+unite:KF823625	KF823625	Megacollybia	sequence_derived		632	kept	
+unite:KF823626	KF823626	Megacollybia	sequence_derived		632	kept	
+unite:KM374449	KM374449	Megacollybia	sequence_derived		596	kept	
+unite:UDB011396	UDB011396	Megacollybia platyphylla	sequence_derived		630	kept	
+unite:UDB023626	UDB023626	Megacollybia platyphylla	sequence_derived		630	kept	
+unite:UDB031631	UDB031631	Megacollybia platyphylla	sequence_derived		630	kept	
+unite:UDB036573	UDB036573	Megacollybia platyphylla	sequence_derived		627	kept	
+unite:UDB03671065	UDB03671065	Megacollybia	sequence_derived		633	kept	
+unite:UDB03671252	UDB03671252	Megacollybia	sequence_derived		629	kept	
+unite:UDB03671348	UDB03671348	Megacollybia	sequence_derived		629	kept	
+unite:UDB03671350	UDB03671350	Megacollybia	sequence_derived		629	kept	
+unite:UDB03671359	UDB03671359	Megacollybia	sequence_derived		631	kept	
+unite:UDB03671361	UDB03671361	Megacollybia	sequence_derived		631	kept	
+unite:UDB03671850	UDB03671850	Megacollybia	sequence_derived		630	kept	
+unite:UDB03671892	UDB03671892	Megacollybia	sequence_derived		629	kept	
+unite:UDB03671894	UDB03671894	Megacollybia	sequence_derived		622	kept	
+unite:UDB03671896	UDB03671896	Megacollybia	sequence_derived		627	kept	
+unite:UDB03671898	UDB03671898	Megacollybia	sequence_derived		627	kept	
+unite:UDB03672046	UDB03672046	Megacollybia	sequence_derived		629	kept	
+unite:UDB03672084	UDB03672084	Megacollybia	sequence_derived		622	kept	
+unite:UDB036877	UDB036877	Megacollybia platyphylla	sequence_derived		642	kept	
+unite:UDB0449043	UDB0449043	Megacollybia	sequence_derived		631	kept	
+unite:UDB0720174	UDB0720174	Megacollybia	sequence_derived		630	kept	
+unite:UDB0802520	UDB0802520	Megacollybia platyphylla	sequence_derived		630	kept	
+unite:UDB091082	UDB091082	Megacollybia	sequence_derived		629	kept	
+genbank:EU623639.1	EU623639.1	Gerronema strombodes	unknown	DJL05NC72	664	dropped	2.1% ambiguous bases (> 1%)
+genbank:EU623646.1	EU623646.1	Megacollybia clitocyboidea	published	TFB11887/TENN60768	630	collapsed	same specimen TFB11887/TENN60768 as genbank:EU623645.1 (identical ITS)
+genbank:EU623647.1	EU623647.1	Megacollybia clitocyboidea	published	TFB11887/TENN60768	629	collapsed	same specimen TFB11887/TENN60768 as genbank:EU623645.1 (different ITS)
+genbank:EU623651.1	EU623651.1	Megacollybia clitocyboidea	published	TFB11868/TENN60747	629	collapsed	same specimen TFB11868/TENN60747 as genbank:EU623650.1 (different ITS)
+genbank:EU623652.1	EU623652.1	Megacollybia clitocyboidea	published	TFB11893/TENN60774	630	collapsed	same specimen TFB11893/TENN60774 as genbank:EU623644.1 (different ITS)
+genbank:EU623653.1	EU623653.1	Megacollybia clitocyboidea	published	TFB11893/TENN60774	629	collapsed	same specimen TFB11893/TENN60774 as genbank:EU623644.1 (different ITS)
+genbank:EU623654.1	EU623654.1	Megacollybia clitocyboidea	published	TFB11893/TENN60774	629	collapsed	same specimen TFB11893/TENN60774 as genbank:EU623644.1 (different ITS)
+genbank:EU623656.1	EU623656.1	Megacollybia clitocyboidea	published	TFB11884/TENN60766	630	collapsed	same specimen TFB11884/TENN60766 as genbank:EU623655.1 (different ITS)
+genbank:EU623657.1	EU623657.1	Megacollybia clitocyboidea	published	TFB11884/TENN60766	629	collapsed	same specimen TFB11884/TENN60766 as genbank:EU623655.1 (different ITS)
+genbank:EU623658.1	EU623658.1	Megacollybia clitocyboidea	published	TFB11884/TENN60766	629	collapsed	same specimen TFB11884/TENN60766 as genbank:EU623655.1 (different ITS)
+genbank:EU623661.1	EU623661.1	Megacollybia clitocyboidea	published	EN-237	630	collapsed	same specimen EN-237 as genbank:EU623660.1 (different ITS)
+genbank:EU623662.1	EU623662.1	Megacollybia clitocyboidea	published	EN-237	629	collapsed	same specimen EN-237 as genbank:EU623660.1 (different ITS)
+genbank:EU623663.1	EU623663.1	Megacollybia clitocyboidea	published	EN-237	630	collapsed	same specimen EN-237 as genbank:EU623660.1 (different ITS)
+genbank:EU623666.1	EU623666.1	Megacollybia clitocyboidea	published	Bau5343/TENN62229	629	collapsed	same specimen Bau5343/TENN62229 as genbank:EU623665.1 (different ITS)
+genbank:EU623667.1	EU623667.1	Megacollybia clitocyboidea	published	Bau5343/TENN62229	629	collapsed	same specimen Bau5343/TENN62229 as genbank:EU623665.1 (different ITS)
+genbank:EU623668.1	EU623668.1	Megacollybia clitocyboidea	published	Bau5343/TENN62229	631	collapsed	same specimen Bau5343/TENN62229 as genbank:EU623665.1 (identical ITS)
+genbank:EU623669.1	EU623669.1	Megacollybia clitocyboidea	published	Bau5343/TENN62229	629	collapsed	same specimen Bau5343/TENN62229 as genbank:EU623665.1 (different ITS)
+genbank:EU623670.1	EU623670.1	Megacollybia clitocyboidea	published	HMJAU4024/TENN62230	629	collapsed	same specimen HMJAU4024/TENN62230 as genbank:EU623672.1 (different ITS)
+genbank:EU623671.1	EU623671.1	Megacollybia clitocyboidea	published	HMJAU4024/TENN62230	629	collapsed	same specimen HMJAU4024/TENN62230 as genbank:EU623672.1 (different ITS)
+genbank:EU623673.1	EU623673.1	Megacollybia clitocyboidea	published	HMJAU4024/TENN62230	630	collapsed	same specimen HMJAU4024/TENN62230 as genbank:EU623672.1 (identical ITS)
+genbank:EU623674.1	EU623674.1	Megacollybia clitocyboidea	published	HMJAU4024/TENN62230	629	collapsed	same specimen HMJAU4024/TENN62230 as genbank:EU623672.1 (different ITS)
+genbank:EU623677.1	EU623677.1	Megacollybia clitocyboidea	published	TENN62232	629	collapsed	same specimen TENN62232 as genbank:EU623676.1 (identical ITS)
+genbank:EU623678.1	EU623678.1	Megacollybia clitocyboidea	published	TENN62232	629	collapsed	same specimen TENN62232 as genbank:EU623676.1 (different ITS)
+genbank:EU623679.1	EU623679.1	Megacollybia clitocyboidea	published	TENN62232	623	collapsed	same specimen TENN62232 as genbank:EU623676.1 (different ITS)
+genbank:EU623680.1	EU623680.1	Megacollybia clitocyboidea	published	TENN62232	623	collapsed	same specimen TENN62232 as genbank:EU623676.1 (different ITS)
+genbank:EU623695.1	EU623695.1	Megacollybia platyphylla	published	TFB12163/TENN60102	655	collapsed	same specimen TFB12163/TENN60102 as genbank:EU623694.1 (different ITS)
+genbank:EU623696.1	EU623696.1	Megacollybia platyphylla	published	TFB12163/TENN60102	657	collapsed	same specimen TFB12163/TENN60102 as genbank:EU623694.1 (different ITS)
+genbank:EU623697.1	EU623697.1	Megacollybia platyphylla	published	TFB12163/TENN60102	655	collapsed	same specimen TFB12163/TENN60102 as genbank:EU623694.1 (different ITS)
+genbank:EU623716.1	EU623716.1	Megacollybia fallax	published	AN11591	692	collapsed	same specimen AN11591 as genbank:EU623715.1 (different ITS)
+genbank:EU623717.1	EU623717.1	Megacollybia fallax	published	AN11591	692	collapsed	same specimen AN11591 as genbank:EU623715.1 (different ITS)
+genbank:EU623718.1	EU623718.1	Megacollybia fallax	published	AN11591	692	collapsed	same specimen AN11591 as genbank:EU623715.1 (different ITS)
+genbank:EU623719.1	EU623719.1	Megacollybia fallax	published	AN11591	692	collapsed	same specimen AN11591 as genbank:EU623715.1 (different ITS)
+genbank:EU623725.1	EU623725.1	Megacollybia texensis	published	DPL7405/TENN62058	705	collapsed	same specimen DPL7405/TENN62058 as genbank:EU623728.1 (different ITS)
+genbank:EU623726.1	EU623726.1	Megacollybia texensis	published	DPL7405/TENN62058	705	collapsed	same specimen DPL7405/TENN62058 as genbank:EU623728.1 (different ITS)
+genbank:EU623727.1	EU623727.1	Megacollybia texensis	published	DPL7405/TENN62058	705	collapsed	same specimen DPL7405/TENN62058 as genbank:EU623728.1 (different ITS)
+genbank:EU623729.1	EU623729.1	Megacollybia texensis	published	DPL7405/TENN62058	706	collapsed	same specimen DPL7405/TENN62058 as genbank:EU623728.1 (different ITS)
+genbank:EU623730.1	EU623730.1	Megacollybia texensis	published	DPL7682/TENN62059	708	collapsed	same specimen DPL7682/TENN62059 as genbank:EU623732.1 (different ITS)
+genbank:EU623731.1	EU623731.1	Megacollybia texensis	published	DPL7682/TENN62059	708	collapsed	same specimen DPL7682/TENN62059 as genbank:EU623732.1 (different ITS)
+genbank:EU623733.1	EU623733.1	Megacollybia texensis	published	DPL7682/TENN62059	707	collapsed	same specimen DPL7682/TENN62059 as genbank:EU623732.1 (different ITS)
+genbank:EU623734.1	EU623734.1	Megacollybia texensis	published	DPL7682/TENN62059	709	collapsed	same specimen DPL7682/TENN62059 as genbank:EU623732.1 (different ITS)
+genbank:EU623736.1	EU623736.1	Megacollybia texensis	published	TFB11676/TENN59935	705	collapsed	same specimen TFB11676/TENN59935 as genbank:EU623735.1 (different ITS)
+genbank:EU623737.1	EU623737.1	Megacollybia texensis	published	TFB11676/TENN59935	707	collapsed	same specimen TFB11676/TENN59935 as genbank:EU623735.1 (different ITS)
+genbank:EU623738.1	EU623738.1	Megacollybia texensis	published	TFB11676/TENN59935	705	collapsed	same specimen TFB11676/TENN59935 as genbank:EU623735.1 (different ITS)
+genbank:EU623740.1	EU623740.1	Megacollybia fusca	published	MCA1179	745	collapsed	same specimen MCA1179 as genbank:EU623739.1 (different ITS)
+genbank:EU623741.1	EU623741.1	Megacollybia fusca	published	NY AEFM1012	767	dropped	1.4% ambiguous bases (> 1%)
+genbank:EU623742.1	EU623742.1	Megacollybia fusca	published	NY AEFM1012	774	collapsed	same specimen NY AEFM1012 as genbank:EU623743.1 (different ITS)
+genbank:EU623745.1	EU623745.1	Megacollybia subfurfuracea	published	TFB11075/TENN59558	707	collapsed	same specimen TFB11075/TENN59558 as genbank:EU623744.1 (different ITS)
+genbank:EU623746.1	EU623746.1	Megacollybia subfurfuracea	type	TFB11075/TENN59558	707	collapsed	same specimen TFB11075/TENN59558 as genbank:EU623744.1 (different ITS)
+genbank:EU623748.1	EU623748.1	Megacollybia subfurfuracea	type	TFB11075/TENN59558	706	collapsed	same specimen TFB11075/TENN59558 as genbank:EU623744.1 (different ITS)
+genbank:EU623750.1	EU623750.1	Megacollybia subfurfuracea	published	TFB12095	704	collapsed	same specimen TFB12095 as genbank:EU623749.1 (different ITS)
+genbank:EU623753.1	EU623753.1	Megacollybia sp. TENN53803	published	TFB7903/TENN53803	700	collapsed	same specimen TFB7903/TENN53803 as genbank:EU623752.1 (different ITS)
+genbank:EU623767.1	EU623767.1	Megacollybia rodmanii	published	TFB12264/TENN60861	698	collapsed	same specimen TFB12264/TENN60861 as genbank:EU623747.1 (different ITS)
+genbank:EU623773.1	EU623773.1	Megacollybia rodmanii	published	REH5346(NY)	699	collapsed	same specimen REH5346(NY) as genbank:EU623772.1 (different ITS)
+genbank:EU623774.1	EU623774.1	Megacollybia rodmanii	published	REH5346(NY)	699	collapsed	same specimen REH5346(NY) as genbank:EU623772.1 (different ITS)
+genbank:EU623776.1	EU623776.1	Megacollybia rodmanii	published	Avoltic1	697	collapsed	same specimen Avoltic1 as genbank:EU623791.1 (different ITS)
+genbank:EU623778.1	EU623778.1	Megacollybia rodmanii	published	AEFM1333B (NY)	702	collapsed	same specimen AEFM1333B (NY) as genbank:EU623777.1 (different ITS)
+genbank:EU623779.1	EU623779.1	Megacollybia rodmanii	published	AEFM1333B (NY)	700	collapsed	same specimen AEFM1333B (NY) as genbank:EU623777.1 (different ITS)
+genbank:EU623782.1	EU623782.1	Megacollybia rodmanii	published	CIF2004-71/FCME25109	699	collapsed	same specimen CIF2004-71/FCME25109 as genbank:EU623781.1 (different ITS)
+genbank:EU623783.1	EU623783.1	Megacollybia rodmanii	published	CIF2004-71/FCME25109	698	collapsed	same specimen CIF2004-71/FCME25109 as genbank:EU623781.1 (different ITS)
+genbank:EU623784.1	EU623784.1	Megacollybia rodmanii	published	CIF2004-71/FCME25109	698	collapsed	same specimen CIF2004-71/FCME25109 as genbank:EU623781.1 (different ITS)
+genbank:EU623785.1	EU623785.1	Megacollybia rodmanii	published	CIF2004-71/FCME25109	699	collapsed	same specimen CIF2004-71/FCME25109 as genbank:EU623781.1 (different ITS)
+genbank:EU623787.1	EU623787.1	Megacollybia rodmanii	published	TFB11083/TENN56566	701	collapsed	same specimen TFB11083/TENN56566 as genbank:EU623789.1 (different ITS)
+genbank:EU623790.1	EU623790.1	Megacollybia rodmanii	published	TFB11083/TENN56566	702	collapsed	same specimen TFB11083/TENN56566 as genbank:EU623789.1 (different ITS)
+genbank:MH211758.1	MH211758.1	Megacollybia texensis	unknown	FLAS-F-61121	706	dropped	8.1% ambiguous bases (> 1%)
+genbank:MK564570.1	MK564570.1	Megacollybia sp.	expert_unvouchered	S.D. Russell MycoMap 6681		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OL473599.1	OL473599.1	Megacollybia clitocyboidea	unknown	Dai 22432	526	dropped	covers 78.4% of the ITS region (< 80%)
+genbank:OL764897.1	OL764897.1	Megacollybia clitocyboidea	expert_unvouchered	LE-BIN 4695	494	dropped	covers 73.6% of the ITS region (< 80%)
+genbank:OM773594.1	OM773594.1	Megacollybia rodmanii	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OM993295.1	OM993295.1	Megacollybia platyphylla	unknown		452	dropped	covers 67.4% of the ITS region (< 80%)
+genbank:ON209230.1	ON209230.1	Megacollybia rodmanii	unknown	PUL:PUL00030640		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:ON245354.1	ON245354.1	Megacollybia subfurfuracea	expert_unvouchered	(86)	678	dropped	7.1% ambiguous bases (> 1%)
+genbank:OR164591.1	OR164591.1	Megacollybia sp.	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PP977106.1	PP977106.1	Megacollybia rodmanii	expert_vouchered	UNCA00027	423	dropped	covers 63.0% of the ITS region (< 80%)
+genbank:PQ613738.1	PQ613738.1	Megacollybia sp.	unknown	VE002	451	dropped	covers 67.2% of the ITS region (< 80%)
+genbank:PV248465.1	PV248465.1	Megacollybia rodmanii	unknown	ACAD 21641F		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PX411607.1	PX411607.1	Megacollybia marginata	unknown	HMJAU59629	619	collapsed	same specimen HMJAU59629 as genbank:OR468676.1 (identical ITS)
+genbank:PX688999.1	PX688999.1	Megacollybia sp.	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PX927870.1	PX927870.1	Megacollybia platyphylla	published	KA25-1028		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ356348.1	PZ356348.1	Megacollybia fallax	unknown	MICH:167654		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ356349.1	PZ356349.1	Megacollybia fallax	unknown	MICH:174096		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ356351.1	PZ356351.1	Megacollybia fallax	unknown	MICH:186859		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:QB022969.1	QB022969.1	Megacollybia platyphylla	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:QB287276.1	QB287276.1	Megacollybia marginata	unknown	GZUIFR_ZY32	435	dropped	covers 64.8% of the ITS region (< 80%)
+inat:108298283	inat_108298283	Megacollybia subfurfuracea	unknown	inat:108298283		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:111552446	inat_111552446	Megacollybia rodmanii	unknown	207877		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:143846556	inat_143846556	Megacollybia rodmanii	unknown	PUL 20170519SDR002		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:143846556/its-2	inat_143846556_its-2	Megacollybia rodmanii	unknown	PUL 20170519SDR002		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:143852872	inat_143852872	Megacollybia rodmanii	unknown	PUL 20170531SDR014		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:143852872/its-2	inat_143852872_its-2	Megacollybia rodmanii	unknown	PUL 20170531SDR014		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:143899646	inat_143899646	Megacollybia rodmanii	unknown	PUL 20170802TEMP029	535	dropped	covers 79.7% of the ITS region (< 80%)
+inat:165185068/its-2	inat_165185068_its-2	Megacollybia rodmanii	unknown	MYCO 2572		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:171611855/its-2	inat_171611855_its-2	Megacollybia subfurfuracea	unknown	MYCO 3488	674	collapsed	same specimen MYCO 3488 as inat:171611855 (different ITS)
+inat:171829364/its-2	inat_171829364_its-2	Megacollybia rodmanii	unknown	3480	671	collapsed	same specimen 3480 as inat:171829364 (different ITS)
+inat:176019394/its-2	inat_176019394_its-2	Megacollybia subfurfuracea	unknown	MYCO 3645	310	dropped	covers 46.2% of the ITS region (< 80%)
+inat:179028239/its-2	inat_179028239_its-2	Megacollybia rodmanii	unknown	UMN iNat#179028239 v1	671	collapsed	same specimen UMN iNat#179028239 v1 as genbank:PX684769.1 (different ITS)
+inat:216003451/its-2	inat_216003451_its-2	Megacollybia subfurfuracea	unknown	BH-3349		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:229686686	inat_229686686	Megacollybia rodmanii	unknown	inat:229686686	671	collapsed	same specimen inat:229686686 as inat:229686686/its-2 (different ITS)
+inat:230983678	inat_230983678	Megacollybia rodmanii	unknown	inat:230983678	672	collapsed	same specimen inat:230983678 as inat:230983678/its-2 (different ITS)
+inat:281299863	inat_281299863	Megacollybia rodmanii	unknown	MO25-00385	659	collapsed	same specimen MO25-00385 as inat:281299863/its-2 (different ITS)
+inat:286718941	inat_286718941	Megacollybia rodmanii	unknown	MO25-00776	671	collapsed	same specimen MO25-00776 as inat:286718941/its-2 (different ITS)
+inat:30288825	inat_30288825	Megacollybia rodmanii	unknown	AM98; 80649		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:30288825/its-2	inat_30288825_its-2	Megacollybia rodmanii	unknown	AM98; 80649	494	dropped	covers 73.6% of the ITS region (< 80%)
+unite:OL471392	OL471392	Steccherinum murashkinskyi	sequence_derived		526	dropped	covers 78.4% of the ITS region (< 80%)

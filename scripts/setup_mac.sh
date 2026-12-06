@@ -27,7 +27,7 @@ check() {
   mycoview-placement version
   echo
   echo "Optional full check (about 4 minutes): reruns the Clitocybula pilot."
-  echo "  cd $REPO && PATH=$ENV/bin:\$PATH python scripts/place_clitocybula_queries.py --asap $ENV/bin/asap --out /tmp/mycoview-pilot"
+  echo "  cd $REPO && PATH=$ENV/bin:\$PATH python scripts/place_queries.py --genus clitocybula --asap $ENV/bin/asap --out /tmp/mycoview-pilot"
 }
 
 if [[ "${1:-}" == "--check" ]]; then check; exit 0; fi

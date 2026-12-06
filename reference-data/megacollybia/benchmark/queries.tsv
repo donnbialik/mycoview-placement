@@ -1,0 +1,151 @@
+query	set	seq_id	name	name_as_filed	provenance	specimen	why_chosen
+L_AY805612.1	B	genbank:AY805612.1	Megacollybia platyphylla	Megacollybia platyphylla	published	R.Vasiliauskas olrim422 (Dept. For. Myc. Path. SUAS)	truth set: documented described species
+L_EU623643.1	B	genbank:EU623643.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	11868	truth set: documented described species
+L_EU623644.1	B	genbank:EU623644.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	TFB11893/TENN60774	truth set: documented described species
+L_EU623645.1	B	genbank:EU623645.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	TFB11887/TENN60768	truth set: documented described species
+L_EU623648.1	B	genbank:EU623648.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	TFB11832/TENN60717	truth set: documented described species
+L_EU623649.1	B	genbank:EU623649.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	TFB11864/TENN60748	truth set: documented described species
+L_EU623650.1	B	genbank:EU623650.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	TFB11868/TENN60747	truth set: documented described species
+L_EU623655.1	B	genbank:EU623655.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	TFB11884/TENN60766	truth set: documented described species
+L_EU623659.1	B	genbank:EU623659.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	EN07-27	truth set: documented described species
+L_EU623660.1	B	genbank:EU623660.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	EN-237	truth set: documented described species
+L_EU623664.1	B	genbank:EU623664.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	type	TENN62231	truth set: documented described species
+L_EU623665.1	B	genbank:EU623665.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	Bau5343/TENN62229	truth set: documented described species
+L_EU623672.1	B	genbank:EU623672.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	HMJAU4024/TENN62230	truth set: documented described species
+L_EU623675.1	B	genbank:EU623675.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	TENN62233	truth set: documented described species
+L_EU623676.1	B	genbank:EU623676.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	TENN62232	truth set: documented described species
+L_EU623681.1	B	genbank:EU623681.1	Megacollybia marginata	Megacollybia marginata	published	TENN60743	truth set: documented described species
+L_EU623682.1	B	genbank:EU623682.1	Megacollybia marginata	Megacollybia marginata	published	TENN60744	truth set: documented described species
+L_EU623683.1	B	genbank:EU623683.1	Megacollybia marginata	Megacollybia marginata	published	TENN60745	truth set: documented described species
+L_EU623684.1	B	genbank:EU623684.1	Megacollybia marginata	Megacollybia marginata	published	TENN60746	truth set: documented described species
+L_EU623685.1	B	genbank:EU623685.1	Megacollybia marginata	Megacollybia marginata	type	TENN60752	truth set: documented described species
+L_EU623686.1	B	genbank:EU623686.1	Megacollybia marginata	Megacollybia marginata	published	TFB11888h1/TENN60769	truth set: documented described species
+L_EU623687.1	B	genbank:EU623687.1	Megacollybia marginata	Megacollybia marginata	published	TENN60769	truth set: documented described species
+L_EU623688.1	B	genbank:EU623688.1	Megacollybia marginata	Megacollybia marginata	published	LE202274	truth set: documented described species
+L_EU623689.1	B	genbank:EU623689.1	Megacollybia marginata	Megacollybia marginata	published	TFB7206/TENN58493	truth set: documented described species
+L_EU623690.1	B	genbank:EU623690.1	Megacollybia platyphylla	Megacollybia platyphylla	published	A.Hervas1647	truth set: documented described species
+L_EU623691.1	B	genbank:EU623691.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB11569/TENN59541	truth set: documented described species
+L_EU623692.1	B	genbank:EU623692.1	Megacollybia platyphylla	Megacollybia platyphylla	published	LE212075	truth set: documented described species
+L_EU623693.1	B	genbank:EU623693.1	Megacollybia platyphylla	Megacollybia platyphylla	published	LE212073	truth set: documented described species
+L_EU623694.1	B	genbank:EU623694.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB12163/TENN60102	truth set: documented described species
+L_EU623698.1	B	genbank:EU623698.1	Megacollybia platyphylla	Megacollybia platyphylla	published	LE212070	truth set: documented described species
+L_EU623699.1	B	genbank:EU623699.1	Megacollybia platyphylla	Megacollybia platyphylla	published	LE212071	truth set: documented described species
+L_EU623700.1	B	genbank:EU623700.1	Megacollybia platyphylla	Megacollybia platyphylla	published	LE212076	truth set: documented described species
+L_EU623701.1	B	genbank:EU623701.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB12210/TENN60147	truth set: documented described species
+L_EU623702.1	B	genbank:EU623702.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB12147/TENN60086	truth set: documented described species
+L_EU623703.1	B	genbank:EU623703.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB11447/TENN59308	truth set: documented described species
+L_EU623704.1	B	genbank:EU623704.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB10315/TENN57963	truth set: documented described species
+L_EU623705.1	B	genbank:EU623705.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB10512/TENN57742	truth set: documented described species
+L_EU623706.1	B	genbank:EU623706.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB11570/TENN59524	truth set: documented described species
+L_EU623707.1	B	genbank:EU623707.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB10819/TENN58227	truth set: documented described species
+L_EU623708.1	B	genbank:EU623708.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB11627/TENN59520	truth set: documented described species
+L_EU623709.1	B	genbank:EU623709.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB11617/TENN59580	truth set: documented described species
+L_EU623710.1	B	genbank:EU623710.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB11685/LE226527	truth set: documented described species
+L_EU623711.1	B	genbank:EU623711.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB11684	truth set: documented described species
+L_EU623712.1	B	genbank:EU623712.1	Megacollybia platyphylla	Megacollybia platyphylla	published	TFB11572/TENN59523	truth set: documented described species
+L_EU623713.1	B	genbank:EU623713.1	Megacollybia platyphylla	Megacollybia platyphylla	published	LE 256-2004	truth set: documented described species
+L_EU623714.1	B	genbank:EU623714.1	Megacollybia fallax	Megacollybia fallax	published	MICH 45002	truth set: documented described species
+L_EU623715.1	B	genbank:EU623715.1	Megacollybia fallax	Megacollybia fallax	published	AN11591	truth set: documented described species
+L_EU623720.1	B	genbank:EU623720.1	Megacollybia fallax	Megacollybia fallax	published	AN11587	truth set: documented described species
+L_EU623721.1	B	genbank:EU623721.1	Megacollybia fallax	Megacollybia fallax	published	TFB11560/TENN59446	truth set: documented described species
+L_EU623722.1	B	genbank:EU623722.1	Megacollybia fallax	Megacollybia fallax	published	MICH45432	truth set: documented described species
+L_EU623723.1	B	genbank:EU623723.1	Megacollybia fallax	Megacollybia fallax	published	TFB11561/TENN59447	truth set: documented described species
+L_EU623724.1	B	genbank:EU623724.1	Megacollybia fallax	Megacollybia fallax	published	DAOM208710	truth set: documented described species
+L_EU623728.1	B	genbank:EU623728.1	Megacollybia texensis	Megacollybia texensis	published	DPL7405/TENN62058	truth set: documented described species
+L_EU623732.1	B	genbank:EU623732.1	Megacollybia texensis	Megacollybia texensis	published	DPL7682/TENN62059	truth set: documented described species
+L_EU623735.1	B	genbank:EU623735.1	Megacollybia texensis	Megacollybia texensis	published	TFB11676/TENN59935	truth set: documented described species
+L_EU623739.1	B	genbank:EU623739.1	Megacollybia fusca	Megacollybia fusca	published	MCA1179	truth set: documented described species
+L_EU623743.1	B	genbank:EU623743.1	Megacollybia fusca	Megacollybia fusca	published	NY AEFM1012	truth set: documented described species
+L_EU623744.1	B	genbank:EU623744.1	Megacollybia subfurfuracea	Megacollybia subfurfuracea	type	TFB11075/TENN59558	truth set: documented described species
+L_EU623747.1	B	genbank:EU623747.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB12264/TENN60861	truth set: documented described species
+L_EU623749.1	B	genbank:EU623749.1	Megacollybia subfurfuracea	Megacollybia subfurfuracea	published	TFB12095	truth set: documented described species
+L_EU623751.1	B	genbank:EU623751.1	Megacollybia subfurfuracea	Megacollybia subfurfuracea	published	NY REH8897	truth set: documented described species
+L_EU623754.1	B	genbank:EU623754.1	Megacollybia rodmanii	Megacollybia rodmanii	published	NY REH8293	truth set: documented described species
+L_EU623755.1	B	genbank:EU623755.1	Megacollybia rodmanii	Megacollybia rodmanii	published	NY REH7947	truth set: documented described species
+L_EU623756.1	B	genbank:EU623756.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB10989/FCME19183	truth set: documented described species
+L_EU623757.1	B	genbank:EU623757.1	Megacollybia rodmanii	Megacollybia rodmanii	published	FCME19183	truth set: documented described species
+L_EU623758.1	B	genbank:EU623758.1	Megacollybia rodmanii	Megacollybia rodmanii	published	FCME13275	truth set: documented described species
+L_EU623759.1	B	genbank:EU623759.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB13160/TENN61269	truth set: documented described species
+L_EU623760.1	B	genbank:EU623760.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB13170/TENN61248	truth set: documented described species
+L_EU623761.1	B	genbank:EU623761.1	Megacollybia rodmanii	Megacollybia rodmanii	type	TFB11485/TENN59430	truth set: documented described species
+L_EU623762.1	B	genbank:EU623762.1	Megacollybia rodmanii	Megacollybia rodmanii	published	JLM1597/TENN61956	truth set: documented described species
+L_EU623763.1	B	genbank:EU623763.1	Megacollybia rodmanii	Megacollybia rodmanii	published	CIF2004-19/FCME25056	truth set: documented described species
+L_EU623764.1	B	genbank:EU623764.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB11688	truth set: documented described species
+L_EU623765.1	B	genbank:EU623765.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB11484/TENN59429	truth set: documented described species
+L_EU623766.1	B	genbank:EU623766.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB11764/TENN59878	truth set: documented described species
+L_EU623768.1	B	genbank:EU623768.1	Megacollybia rodmanii	Megacollybia rodmanii	published	CIF2004-31/FCME25068	truth set: documented described species
+L_EU623769.1	B	genbank:EU623769.1	Megacollybia rodmanii	Megacollybia rodmanii	published	A.Voltic 1	truth set: documented described species
+L_EU623770.1	B	genbank:EU623770.1	Megacollybia rodmanii	Megacollybia rodmanii	published	CIU PBM2431	truth set: documented described species
+L_EU623771.1	B	genbank:EU623771.1	Megacollybia rodmanii	Megacollybia rodmanii	published	DOAM195782	truth set: documented described species
+L_EU623772.1	B	genbank:EU623772.1	Megacollybia rodmanii	Megacollybia rodmanii	published	REH5346(NY)	truth set: documented described species
+L_EU623775.1	B	genbank:EU623775.1	Megacollybia rodmanii	Megacollybia rodmanii	published	DAOM215618	truth set: documented described species
+L_EU623777.1	B	genbank:EU623777.1	Megacollybia rodmanii	Megacollybia rodmanii	published	AEFM1333B (NY)	truth set: documented described species
+L_EU623780.1	B	genbank:EU623780.1	Megacollybia rodmanii	Megacollybia rodmanii	published	Avoltic2	truth set: documented described species
+L_EU623781.1	B	genbank:EU623781.1	Megacollybia rodmanii	Megacollybia rodmanii	published	CIF2004-71/FCME25109	truth set: documented described species
+L_EU623786.1	B	genbank:EU623786.1	Megacollybia rodmanii	Megacollybia rodmanii	published	Cif2004-71/FCME25056	truth set: documented described species
+L_EU623788.1	B	genbank:EU623788.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB11487/TENN59432	truth set: documented described species
+L_EU623789.1	B	genbank:EU623789.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB11083/TENN56566	truth set: documented described species
+L_EU623791.1	B	genbank:EU623791.1	Megacollybia rodmanii	Megacollybia rodmanii	published	Avoltic1	truth set: documented described species
+L_EU623792.1	B	genbank:EU623792.1	Megacollybia rodmanii	Megacollybia rodmanii	published	TFB11784/TENN60013	truth set: documented described species
+L_EU883592.1	B	genbank:EU883592.1	Gerronema nemorale	Gerronema nemorale	unknown	KACC 43599	truth set: neighbour (not Megacollybia)
+L_HM191743.1	B	genbank:HM191743.1	Clitocybula flavoaurantia	Clitocybula flavoaurantia	published	D	truth set: neighbour (not Megacollybia)
+L_JF730327.1	B	genbank:JF730327.1	Clitocybula familia	Clitocybula familia	published	PRM 921866	truth set: neighbour (not Megacollybia)
+L_JF908499.1	B	genbank:JF908499.1	Megacollybia platyphylla	Megacollybia platyphylla	published	10164	truth set: documented described species
+L_JQ031772.1	B	genbank:JQ031772.1	Trogia venenata	Trogia venenata	unknown	KUN_HKAS54710	truth set: neighbour (not Megacollybia)
+L_JQ031775.1	B	genbank:JQ031775.1	Trogia infundibuliformis	Trogia infundibuliformis	unknown	KUN_HKAS63661	truth set: neighbour (not Megacollybia)
+L_KF576320.1	B	genbank:KF576320.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	KA12-0211	truth set: documented described species
+L_KF576321.1	B	genbank:KF576321.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	KA12-0459	truth set: documented described species
+L_KF576322.1	B	genbank:KF576322.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	KA12-0596	truth set: documented described species
+L_KF576323.1	B	genbank:KF576323.1	Megacollybia marginata	Megacollybia marginata	published	KA12-0113	truth set: documented described species
+L_KF576324.1	B	genbank:KF576324.1	Megacollybia marginata	Megacollybia marginata	published	KA12-0146	truth set: documented described species
+L_KF576325.1	B	genbank:KF576325.1	Megacollybia marginata	Megacollybia marginata	published	KA12-1329	truth set: documented described species
+L_KT695321.1	B	genbank:KT695321.1	Clitocybula oculus	Clitocybula oculus	published	BIOUG24046-B03	truth set: neighbour (not Megacollybia)
+L_KU647630.1	B	genbank:KU647630.1	Trogia benghalensis	Trogia benghalensis	unknown	CUH:AM031	truth set: neighbour (not Megacollybia)
+L_KY242503.1	B	genbank:KY242503.1	Gerronema strombodes	Gerronema strombodes	unknown	TFB11947 (clone C2)	truth set: neighbour (not Megacollybia)
+L_LN714569.1	B	genbank:LN714569.1	Megacollybia platyphylla	Megacollybia platyphylla	published		truth set: documented described species
+L_LT854019.1	B	genbank:LT854019.1	Megacollybia platyphylla	Megacollybia platyphylla	published	PRM 924408	truth set: documented described species
+L_LT854022.1	B	genbank:LT854022.1	Megacollybia marginata	Megacollybia marginata	published	PRM 860926	truth set: documented described species
+L_LT854044.1	B	genbank:LT854044.1	Megacollybia platyphylla	Megacollybia platyphylla	published	BRNM 788384	truth set: documented described species
+L_LT854045.1	B	genbank:LT854045.1	Gerronema wildpretii	Gerronema wildpretii	unknown	BRNM 788347	truth set: neighbour (not Megacollybia)
+L_LT854046.1	B	genbank:LT854046.1	Megacollybia marginata	Megacollybia marginata	published	PRM 859785	truth set: documented described species
+L_LT854047.1	B	genbank:LT854047.1	Megacollybia marginata	Megacollybia marginata	published	HR 90203	truth set: documented described species
+L_LT854048.1	B	genbank:LT854048.1	Megacollybia platyphylla	Megacollybia platyphylla	published	BRNM 737654	truth set: documented described species
+L_LT854049.1	B	genbank:LT854049.1	Megacollybia platyphylla	Megacollybia platyphylla	published	BRNM 766972	truth set: documented described species
+L_LT854050.1	B	genbank:LT854050.1	Megacollybia marginata	Megacollybia marginata	published	HR 91624	truth set: documented described species
+L_LT854051.1	B	genbank:LT854051.1	Megacollybia marginata	Megacollybia marginata	published	HR 91607	truth set: documented described species
+L_MG734826.1	B	genbank:MG734826.1	Megacollybia platyphylla	Megacollybia platyphylla	expert_unvouchered	LE-BIN 3863	truth set: documented described species
+L_MH016932.1	B	genbank:MH016932.1	Gerronema subclavatum	Gerronema subclavatum	unknown	FLAS-F-60986	truth set: neighbour (not Megacollybia)
+L_MH156555.1	B	genbank:MH156555.1	Gerronema keralense	Gerronema keralense	unknown	CAL 1666	truth set: neighbour (not Megacollybia)
+L_MH414561.1	B	genbank:MH414561.1	Clitocybula intervenosa	Clitocybula intervenosa	type	BAP 613 (Holotype, SFSU)	truth set: neighbour (not Megacollybia)
+L_MK693727.1	B	genbank:MK693727.1	Gerronema indigoticum	Gerronema indigoticum	unknown	HMJAU47636	truth set: neighbour (not Megacollybia)
+L_MT535698.1	B	genbank:MT535698.1	Megacollybia platyphylla	Megacollybia platyphylla	expert_unvouchered	Ghobad-Nejhad 4148	truth set: documented described species
+L_MW448576.1	B	genbank:MW448576.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_vouchered	PUL F27039	truth set: documented described species
+L_MW448628.1	B	genbank:MW448628.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_vouchered	PUL F27014	truth set: documented described species
+L_OL764900.1	B	genbank:OL764900.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	expert_unvouchered	LE-BIN 4664	truth set: documented described species
+L_OL764903.1	B	genbank:OL764903.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	expert_unvouchered	LE-BIN 4668	truth set: documented described species
+L_OL764914.1	B	genbank:OL764914.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	expert_unvouchered	LE-BIN 4686	truth set: documented described species
+L_OL985962.1	B	genbank:OL985962.1	Gerronema baishanzuense	Gerronema baishanzuense	unknown	FFAAS0359	truth set: neighbour (not Megacollybia)
+L_OL985968.1	B	genbank:OL985968.1	Gerronema microcarpum	Gerronema microcarpum	unknown	FFAAS0371	truth set: neighbour (not Megacollybia)
+L_OL985973.1	B	genbank:OL985973.1	Gerronema microcarpum	Gerronema microcarpum	unknown	FFAAS0364	truth set: neighbour (not Megacollybia)
+L_ON129188.1	B	genbank:ON129188.1	Megacollybia texensis	Megacollybia texensis	expert_vouchered	MO294246	truth set: documented described species
+L_ON412793.1	B	genbank:ON412793.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_vouchered	ACAD21122F mushroomobserver.org/488877	truth set: documented described species
+L_ON561467.1	B	genbank:ON561467.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_unvouchered	(43)	truth set: documented described species
+L_ON561533.1	B	genbank:ON561533.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_unvouchered	(109)	truth set: documented described species
+L_ON561635.1	B	genbank:ON561635.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_vouchered	PUL:PUL00031189	truth set: documented described species
+L_ON561636.1	B	genbank:ON561636.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_unvouchered	(141)	truth set: documented described species
+L_ON561637.1	B	genbank:ON561637.1	Megacollybia subfurfuracea	Megacollybia subfurfuracea	expert_vouchered	PUL:PUL00037678	truth set: documented described species
+L_OP004321.1	B	genbank:OP004321.1	Clitocybula ellipsospora	Clitocybula ellipsospora	type	AH52866	truth set: neighbour (not Megacollybia)
+L_OP643371.1	B	genbank:OP643371.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_unvouchered	362B	truth set: documented described species
+L_OR238882.1	B	genbank:OR238882.1	Clitocybula fuscostriata	Clitocybula fuscostriata	type	FFAAS1030	truth set: neighbour (not Megacollybia)
+L_OR238884.1	B	genbank:OR238884.1	Gerronema brunneosquamulosum	Gerronema brunneosquamulosum	unknown	FFAAS1032	truth set: neighbour (not Megacollybia)
+L_OR785905.1	B	genbank:OR785905.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_unvouchered	OMDL00537	truth set: documented described species
+L_OR825580.1	B	genbank:OR825580.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_unvouchered	OMDL00622	truth set: documented described species
+L_PP467909.1	B	genbank:PP467909.1	Megacollybia subfurfuracea	Megacollybia subfurfuracea	expert_unvouchered	OMDL02076	truth set: documented described species
+L_PP956793.1	B	genbank:PP956793.1	Clitocybula grisella	Clitocybula grisella	expert_vouchered	PDD:112762	truth set: neighbour (not Megacollybia)
+L_PQ680197.1	B	genbank:PQ680197.1	Clitocybula xizangensis	Clitocybula xizangensis	type	HKAS 144481	truth set: neighbour (not Megacollybia)
+L_PZ330491.1	B	genbank:PZ330491.1	Megacollybia marginata	Megacollybia marginata	published	20190809-37a	truth set: documented described species
+L_PZ330790.1	B	genbank:PZ330790.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	20190816-35b	truth set: documented described species
+L_PZ331634.1	B	genbank:PZ331634.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	20200923-5a	truth set: documented described species
+L_PZ675453.1	B	genbank:PZ675453.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	HUIF50690	truth set: documented described species
+L_PZ675454.1	B	genbank:PZ675454.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	HUIF50705	truth set: documented described species
+L_PZ675455.1	B	genbank:PZ675455.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	published	HUIF50706	truth set: documented described species

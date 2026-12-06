@@ -1,0 +1,27 @@
+> asap is reading the fasta file and computing the distance matrix
+done read
+done mat
+End of matrix distance
+  358 input sequences
+> asap is building and testing all partitions
+  > asap has finished building and testing all partitions
+> 10 Best asap scores (probabilities evaluated with seq length:799)
+  distance  #species   #spec w/rec  p-value pente asap-score
+   0.0520        4             4  1.033e-02 2.237912e-03 	2.000000 
+*  0.0326        7             7  1.425e-02 7.866033e-04 	4.000000 
+   0.0932        3             3  8.995e-02 8.275172e-04 	5.000000 
+   0.2638        2             2  1.437e-01 3.009146e-02 	5.500000 
+*  0.0352        6             6  3.582e-03 4.403407e-04 	7.000000 
+*  0.0128       12            12  8.763e-02 4.654140e-04 	8.500000 
+*  0.0066       19            19  1.776e-01 5.053043e-04 	11.000000 
+*  0.0068       18            18  1.497e-01 2.730268e-04 	13.500000 
+   0.0049       25            25  2.036e-01 3.517601e-04 	14.500000 
+   0.0045       26            26  1.038e-01 1.704842e-04 	17.500000 
+> asap is creating text and graphical output
+> results were write 
+  partition results are logged in: 
+> asap computation times were:
+   0m  0s to read file and compute distance
+   0m  1s to compute and test all partitions
+  --------------
+   0m  1s total

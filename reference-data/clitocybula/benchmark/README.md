@@ -2,8 +2,8 @@
 
 The spec asks every genus for a benchmark, so that a verdict comes with a measured record
 of how often that verdict has been right. This is *Clitocybula*'s first. It is
-made by `scripts/place_clitocybula_queries.py --benchmark` and scored by
-`scripts/score_clitocybula_benchmark.py`.
+made by `scripts/place_queries.py --genus clitocybula --benchmark` and scored by
+`scripts/score_benchmark.py`.
 
 ## In short
 
@@ -153,8 +153,8 @@ shown but not used.
 ## Re-running
 
 ```
-python scripts/place_clitocybula_queries.py --benchmark --asap /path/to/asap   # ~8 min on 4 cores
-python scripts/score_clitocybula_benchmark.py
+python scripts/place_queries.py --genus clitocybula --benchmark --asap /path/to/asap   # ~8 min on 4 cores
+python scripts/score_benchmark.py --genus clitocybula
 ```
 
 Re-run whenever the reference set, the tree or the name corrections change, and before

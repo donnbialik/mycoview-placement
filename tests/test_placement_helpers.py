@@ -1,9 +1,9 @@
-"""Checks for the small tree and verdict helpers in scripts/place_clitocybula_queries.py."""
+"""Checks for the small tree and verdict helpers in scripts/place_queries.py."""
 import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-_spec = importlib.util.spec_from_file_location("place", ROOT / "scripts" / "place_clitocybula_queries.py")
+_spec = importlib.util.spec_from_file_location("place", ROOT / "scripts" / "place_queries.py")
 place = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(place)
 

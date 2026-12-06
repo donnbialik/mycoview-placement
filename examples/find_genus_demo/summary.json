@@ -1,0 +1,38 @@
+{
+  "PZ349605.1__Clitocybula_abundans": {
+    "genus": "Clitocybula",
+    "verdict": "Unresolved: within the calibrated identity range of more than one species (Clitocybula abundans 100.0%, Clitocybula lacerata 98.9%)"
+  },
+  "PX927828.1__Clitocybula_lacerata": {
+    "genus": "Clitocybula",
+    "verdict": "Unresolved: mPTP and ASAP disagree. mPTP groups it with 2 references (no documented or provisional name); ASAP keeps it on its own"
+  },
+  "MZ410748.1__Clitocybula_lacerata": {
+    "genus": "Clitocybula",
+    "verdict": "Same as Clitocybula lacerata: mPTP and ASAP both group it with documented Clitocybula lacerata, and it is 99.0% identical to a documented Clitocybula lacerata (calibrated range >= 98.6%); its group also holds Clitocybula abundans, but identity to those is below the range"
+  },
+  "LT854058.1__Clitocybula_flavoaurantia": {
+    "genus": "Clitocybula",
+    "verdict": "Same as Clitocybula flavoaurantia: mPTP and ASAP both group it with documented Clitocybula flavoaurantia, and it is 100.0% identical to a documented Clitocybula flavoaurantia (calibrated range >= 98.6%)"
+  },
+  "EU623741.1__Megacollybia_fusca": {
+    "genus": "Megacollybia",
+    "verdict": "Same as Megacollybia fusca: mPTP and ASAP both group it with documented Megacollybia fusca, and it is 99.7% identical to a documented Megacollybia fusca (calibrated range >= 99.5%); its group also holds Megacollybia platyphylla, Megacollybia rodmanii, Megacollybia subfurfuracea, Megacollybia texensis, but identity to those is below the range"
+  },
+  "OL473599.1__Megacollybia_clitocyboidea": {
+    "genus": "Megacollybia",
+    "verdict": "Same as Megacollybia clitocyboidea: mPTP and ASAP both group it with documented Megacollybia clitocyboidea, and it is 99.8% identical to a documented Megacollybia clitocyboidea (calibrated range >= 99.5%); its group also holds Megacollybia fallax, Megacollybia marginata, Megacollybia platyphylla, but identity to those is below the range"
+  },
+  "MH211758.1__Megacollybia_texensis": {
+    "genus": "Megacollybia",
+    "verdict": "Same as Megacollybia texensis: mPTP and ASAP both group it with documented Megacollybia texensis, and it is 99.9% identical to a documented Megacollybia texensis (calibrated range >= 99.5%); its group also holds Megacollybia fusca, Megacollybia platyphylla, Megacollybia rodmanii, Megacollybia subfurfuracea, but identity to those is below the range"
+  },
+  "MK564570.1__Megacollybia_sp.": {
+    "genus": "Megacollybia",
+    "verdict": "Unresolved: within the calibrated identity range of more than one species (Megacollybia platyphylla 100.0%, Megacollybia rodmanii 100.0%, Megacollybia subfurfuracea 100.0%)"
+  },
+  "EU623639.1__Gerronema_strombodes": {
+    "genus": "Megacollybia",
+    "verdict": "Not Megacollybia: lands among Gerronema strombodes \u00d71 (0 documented)"
+  }
+}
