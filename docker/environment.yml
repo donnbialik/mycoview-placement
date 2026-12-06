@@ -1,0 +1,19 @@
+# Exact program versions used for the Clitocybula pilot (2026-12-06).
+# Channels: conda-forge and bioconda. Build strings are the ones we ran.
+name: mycoview
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - itsx=1.1.3=hdfd78af_1
+  - hmmer=3.4=h503566f_3
+  - mafft=7.526=h4bc722e_0
+  - trimal=1.5.1=h9948957_0
+  - iqtree=3.1.4=h8471819_0
+  - raxml-ng=2.0.4=h870a6a7_0
+  - epa-ng=0.3.8=h077b44d_7
+  - gappa=0.9.0=h077b44d_0
+  - pip
+  - pip:
+      - edlib==1.3.9.post1

@@ -1,2 +1,2 @@
 seq_id	decided_by	date	reason
-inat:101267044	Claude (proposed; curator to confirm)	2026-12-06	not Clitocybula: about 63% identical to every reference; the GenBank record it cites (OQ871683) names it Porotheleaceae sp. 'sp. 02'
+inat:101267044	Claude, decided overnight, pending Donn's review	2026-12-06	not Clitocybula: about 63% identical to every reference; the GenBank record it cites (OQ871683) names it Porotheleaceae sp. 'sp. 02'; the placement pilot agrees: it fits nowhere on the tree (branch 0.40, the cut-off is 0.15)
