@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Place test sequences on the Clitocybula reference tree and run species delimitation.
+"""Place test sequences on a genus's reference tree and run species delimitation.
 
 What it does (explained for learners in reference-data/clitocybula/placement/README.md):
 
@@ -27,9 +27,14 @@ For each query:
      as in EPA-PTP (Zhang et al. 2013), to see which species group the query joins.
   6. ASAP on the aligned sequences (reference + query), if an `asap` binary is given.
 
+Other modes: --benchmark (leave one out over the whole truth set, see score_benchmark.py)
+and --query FILE --out DIR (place submitted sequences; find_genus.py calls this after it
+has picked the genus).
+
 Needs mafft, trimal, raxml-ng, epa-ng, gappa and mptp on PATH (or --bin); asap optional.
 
-    python scripts/place_clitocybula_queries.py --threads 4
+    python scripts/place_queries.py --genus clitocybula --threads 4
+    python scripts/place_queries.py --genus clitocybula --query my.fasta --out results/ --asap /path/asap
 """
 from __future__ import annotations
 
@@ -52,10 +57,21 @@ sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
 from mycoview_placement import RULES_VERSION, __version__  # noqa: E402
 from mycoview_placement.provenance import Provenance, counts_as_support  # noqa: E402
+from mycoview_placement.genus import load_genus, iqtree_to_raxml  # noqa: E402
 
-DATA = ROOT / "reference-data" / "clitocybula"
-TREE = DATA / "tree"
-OUTGROUP = "EU623761.1"
+# genus settings (reference-data/<genus>/genus.json); main() switches them with --genus
+G = DATA = TREE = OUTGROUP = None
+
+
+def set_genus(slug):
+    global G, DATA, TREE, OUTGROUP
+    G = load_genus(slug)
+    DATA, TREE = G.dir, G.dir / "tree"
+    OUTGROUP = G.outgroup_labels[0]
+    return G
+
+
+set_genus("clitocybula")
 SEED = "20261206"
 SUPPORT_SH, SUPPORT_UF = 80.0, 95.0      # spec: supported at SH-aLRT >= 80 and UFBoot >= 95
 CUM_LWR = 0.95                           # placements kept until 95% of the weight is covered
@@ -239,9 +255,6 @@ def edge_clades(jplace_tree_text, outgroup):
 
 # ----------------------------------------------------------------------------- query sets
 
-LOO_EXTRA_SPECIES = ["Clitocybula oculus", "Clitocybula grisella", "Clitocybula abundans",
-                     "Clitocybula familia", "Clitocybula flavoaurantia", "Clitocybula lacerata"]
-LOO_NEIGHBOURS = ["Clitocybula dusenii", "Gerronema microcarpum"]
 PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "expert_unvouchered": 3,
              "sequence_derived": 4, "unknown": 5}
 
@@ -272,32 +285,32 @@ def choose_queries(tips, log_rows, refset):
     for nm in prov_names:
         t = min((x for x in tips if x["name"] == nm), key=lambda x: PROV_RANK[x["provenance"]])
         add(t, "provisional name: hide one and see if it lands with the rest")
-    for nm in LOO_EXTRA_SPECIES:
+    for nm in G.pilot_extra_species:
         cands = [x for x in tips if x["name"] == nm and x["provenance"] != "type"
                  and counts_as_support(Provenance(x["provenance"]))]
         if cands:
             t = min(cands, key=lambda x: PROV_RANK[x["provenance"]])
             add(t, "described species with documented name: hide one and put it back")
-    for nm in LOO_NEIGHBOURS:
+    for nm in G.pilot_neighbours:
         cands = [x for x in tips if x["name"] == nm]
         if cands:
             t = min(cands, key=lambda x: PROV_RANK[x["provenance"]])
-            add(t, "neighbour (not Clitocybula): should land outside Clitocybula")
+            add(t, f"neighbour (not {G.name}): should land outside {G.name}")
     return set_a, set_b
 
 
 def choose_truth_set(tips):
-    """Benchmark truth set (spec, Benchmark step 1): every Clitocybula reference whose name rests on
+    """Benchmark truth set (spec, Benchmark step 1): every reference of the genus whose name rests on
     independent evidence (type, vouchered or unvouchered expert, published study) and is a described
-    species, plus every neighbour, to test that non-Clitocybula samples are recognised."""
+    species, plus every neighbour, to test that samples from other genera are recognised."""
     out = []
     for t in tips:
         if t["role"] == "ingroup":
             if not (firm_name(t["name"]) and counts_as_support(Provenance(t["provenance"]))):
                 continue
             why = "truth set: documented described species"
-        elif t["role"] == "neighbour_not_clitocybula":
-            why = "truth set: neighbour (not Clitocybula)"
+        elif t["role"] == G.neighbour_role:
+            why = f"truth set: neighbour (not {G.name})"
         else:
             continue
         out.append(dict(query=f"L_{t['tip_label']}", seq_id=t["seq_id"], set="B", name=t["name"],
@@ -314,7 +327,8 @@ def describe(tipset, tipinfo, limit=4):
     support = Counter(tipinfo[t]["name"] for t in tipset
                       if t in tipinfo and counts_as_support(Provenance(tipinfo[t]["provenance"])))
     parts = []
-    for nm, k in names.most_common(limit):
+    # ties in count are listed alphabetically, so the same group is always described the same way
+    for nm, k in sorted(names.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]:
         s = support.get(nm, 0)
         parts.append(f"{nm} ×{k}" + (f" ({s} documented)" if s else " (0 documented)"))
     more = len(names) - limit
@@ -339,7 +353,7 @@ def load_calibration(path):
 
 
 def placement_summary(pq, ec, ref, tipinfo):
-    pl = sorted(pq["p"], key=lambda x: -x[2])     # edge, logL, lwr, distal, pendant
+    pl = sorted(pq["p"], key=lambda x: (-x[2], x[0]))     # edge, logL, lwr, distal, pendant; ties by edge
     best = pl[0]
     keep, cum = [], 0.0
     for p in pl:
@@ -362,11 +376,11 @@ def placement_summary(pq, ec, ref, tipinfo):
         where = f"on the branch below a group of {len(best_clade)}: " + describe(best_clade, tipinfo)
     roles = {tipinfo[t]["role"] for t in union if t in tipinfo}
     if roles <= {"ingroup"}:
-        among = "Clitocybula"
-    elif roles <= {"neighbour_not_clitocybula", "outgroup"}:
-        among = "neighbours (not Clitocybula): " + describe(union, tipinfo, limit=3)
+        among = G.name
+    elif roles <= {G.neighbour_role, "outgroup"}:
+        among = f"neighbours (not {G.name}): " + describe(union, tipinfo, limit=3)
     else:
-        among = "between Clitocybula and its neighbours"
+        among = f"between {G.name} and its neighbours"
     return dict(
         best_edge=best[0], best_lwr=round(best[2], 4), pendant_length=round(best[4], 5),
         far_from_references="yes" if best[4] > FAR_PENDANT else "no",
@@ -374,7 +388,7 @@ def placement_summary(pq, ec, ref, tipinfo):
         home_clade_size=len(home) if home else "",
         home_clade=describe(home, tipinfo) if home else "no supported group holds all likely spots",
         home_clade_support=("/".join(f"{v:g}" for v in ref.clades[home]) if home else ""),
-        _in_ingroup=(among == "Clitocybula" and best[4] <= FAR_PENDANT),
+        _in_ingroup=(among == G.name and best[4] <= FAR_PENDANT),
     )
 
 
@@ -384,11 +398,14 @@ def firm_name(name):
     return len(w) == 2 and "'" not in name and w[1] not in ("sp.", "cf.", "aff.")
 
 
+CODED_SP = re.compile(r"\bsp\. ([A-Z]{2,4}\d{2})\b")   # a coded provisional name written without quotes (sp. QUE01)
+
+
 def _names(mates, tipinfo):
     documented = sorted({tipinfo[t]["name"] for t in mates if firm_name(tipinfo[t]["name"])
                          and counts_as_support(Provenance(tipinfo[t]["provenance"]))})
-    provisional = sorted({tipinfo[t]["name"].replace("sp. QUE01", "sp. 'QUE01'")
-                          for t in mates if "'" in tipinfo[t]["name"] or tipinfo[t]["name"] == "Clitocybula sp. QUE01"})
+    provisional = sorted({CODED_SP.sub(r"sp. '\1'", tipinfo[t]["name"])
+                          for t in mates if "'" in tipinfo[t]["name"] or CODED_SP.search(tipinfo[t]["name"])})
     return documented, provisional
 
 
@@ -505,11 +522,11 @@ def leaning(row, m_mates, a_mates, tipinfo, ident=None, cut=None, partial=None):
     With a calibration (cut = identity range from the benchmark) identity takes part in the
     verdict; without one it is shown only."""
     if row["far_from_references"] == "yes":
-        return "Unresolved: fits nowhere well in this tree (maybe not Clitocybula, or a faulty sequence)"
+        return f"Unresolved: fits nowhere well in this tree (maybe not {G.name}, or a faulty sequence)"
     if row["lands_among"].startswith("neighbours"):
-        return "Not Clitocybula: lands among " + row["lands_among"].split(": ", 1)[1]
+        return f"Not {G.name}: lands among " + row["lands_among"].split(": ", 1)[1]
     if row["lands_among"].startswith("between"):
-        return "Unresolved: lands between Clitocybula and its neighbours"
+        return f"Unresolved: lands between {G.name} and its neighbours"
     if m_mates is None or a_mates is None:
         return "Unresolved: " + _say("mPTP", m_mates, tipinfo) + "; " + _say("ASAP", a_mates, tipinfo)
     if ident is not None and cut is not None:
@@ -575,19 +592,28 @@ def parse_mptp(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=str(DATA / "placement"))
+    ap.add_argument("--genus", default="clitocybula", help="folder under reference-data (default clitocybula)")
+    ap.add_argument("--out", default="")
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--bin", default="", help="folder holding the programs (default: PATH)")
     ap.add_argument("--asap", default="", help="path to an ASAP binary (optional)")
+    ap.add_argument("--query", default="",
+                    help="FASTA of submitted sequences to place (instead of the pilot sets); needs --out")
     ap.add_argument("--benchmark", action="store_true",
-                    help="leave-one-out over the truth set (documented Clitocybula references and all "
-                         "neighbours) instead of the pilot test sets; default output reference-data/clitocybula/benchmark")
-    ap.add_argument("--calibration", default=str(DATA / "benchmark" / "calibration.json"),
-                    help="benchmark calibration to use (pass '' for none)")
+                    help="leave-one-out over the truth set (documented references of the genus and all "
+                         "neighbours) instead of the pilot test sets; default output reference-data/<genus>/benchmark")
+    ap.add_argument("--calibration", default=None,
+                    help="benchmark calibration to use (default reference-data/<genus>/benchmark/calibration.json; "
+                         "pass '' for none)")
     a = ap.parse_args()
+    set_genus(a.genus)
+    if a.calibration is None:
+        a.calibration = str(DATA / "benchmark" / "calibration.json")
     load_calibration(a.calibration)
-    if a.benchmark and a.out == str(DATA / "placement"):
-        a.out = str(DATA / "benchmark")
+    if a.query and not a.out:
+        sys.exit("--query needs --out (a folder for this run's results)")
+    if not a.out:
+        a.out = str(DATA / ("benchmark" if a.benchmark else "placement"))
 
     def B(prog):
         return str(Path(a.bin) / prog) if a.bin else prog
@@ -600,8 +626,11 @@ def main():
     work.mkdir()
     log = open(out / "run.log", "w")
 
-    refset = (read_tsv(DATA / "refset.tsv") + read_tsv(DATA / "neighbour_lineages.tsv")
+    refset = (read_tsv(DATA / "refset.tsv") + [r for f in G.neighbour_paths() for r in read_tsv(f)]
               + read_tsv(DATA / "outgroup_candidates.tsv"))
+    # model for EPA-ng: genus.json, else the tree's own best-fit model converted to RAxML-NG syntax
+    tree_model = json.load(open(TREE / "build_info.json")).get("best_model_bic", "")
+    placement_model = G.placement_model or iqtree_to_raxml(tree_model)
     tips = read_tsv(TREE / "tips.tsv")
     log_rows = read_tsv(TREE / "tree_input_log.tsv")
     # curator name corrections (name_corrections.tsv): used for every name this run shows or counts
@@ -616,7 +645,7 @@ def main():
     for r in tips + log_rows:
         r["provenance"] = prov_now.get(r["seq_id"], r["provenance"])
     tipinfo = {t["tip_label"]: t for t in tips}
-    neighbours = [t["tip_label"] for t in tips if t["role"] == "neighbour_not_clitocybula"]
+    neighbours = [t["tip_label"] for t in tips if t["role"] == G.neighbour_role]
     aln_full = read_fasta(TREE / "alignment.fasta")
     its = read_fasta(TREE / "its.fasta")
     ref_len = int(statistics.median(len(v) for v in its.values()))
@@ -637,6 +666,12 @@ def main():
     set_a, set_b = choose_queries(tips, log_rows, refset)
     if a.benchmark:
         set_a, set_b = [], choose_truth_set(tips)
+    if a.query:
+        set_a, set_b = [], []
+        for n, (k, v) in enumerate(read_fasta(a.query).items(), 1):
+            set_a.append(dict(query=f"Q_{n}_" + re.sub(r"[^A-Za-z0-9._-]", "_", k)[:40], seq_id=f"query:{k}",
+                              set="query", name="(submitted)", name_as_filed="", provenance="", specimen="",
+                              why_chosen="submitted sequence", sequence=v.replace("-", "").upper()))
     queries = set_a + set_b
     for q in set_b:
         q["sequence"] = its[q["tip_label"]]
@@ -665,7 +700,7 @@ def main():
         (wdir / "ref.tree").write_text(to_newick(ref_tree_obj.root) + ";\n")
         write_fasta(wdir / "ref.fasta", msa)
         run([B("raxml-ng"), "--evaluate", "--msa", wdir / "ref.fasta", "--tree", wdir / "ref.tree",
-             "--model", "TPM2uf+IO+R3", "--prefix", wdir / "ev", "--threads", a.threads,
+             "--model", placement_model, "--prefix", wdir / "ev", "--threads", a.threads,
              "--seed", SEED, "--redo"], log)
         run([B("epa-ng"), "--tree", wdir / "ev.raxml.bestTree", "--ref-msa", wdir / "ref.fasta",
              "--query", qfa, "--model", wdir / "ev.raxml.bestModel", "--outdir", wdir,
@@ -687,7 +722,7 @@ def main():
                 by_name[n] = pq
         return jp, by_name, edpl, None
 
-    # 2. mPTP, on Clitocybula only. Neighbours are pruned first: with one tip per species
+    # 2. mPTP, on the genus only. Neighbours are pruned first: with one tip per species
     #    they break mPTP's assumptions (see README), and their delimitation is not our question.
     minbr_cache = {}
 
@@ -697,7 +732,7 @@ def main():
             root = prune_tip(root, t)
         Path(str(prefix) + ".tree").write_text(to_newick(root) + ";\n")
         if "minbr" not in minbr_cache:
-            # minimum branch length from the reference alignment (Clitocybula + outgroup)
+            # minimum branch length from the reference alignment (the genus + outgroup)
             keep = {k: v for k, v in trimmed.items() if k not in neighbours}
             write_fasta(str(prefix) + ".minbr.fasta", keep)
             with open(str(prefix) + ".minbr.log", "w") as fh:
@@ -718,7 +753,7 @@ def main():
     ingroup_aln = {k: v for k, v in trimmed.items() if tipinfo[k]["role"] == "ingroup"}
 
     def asap(extra, wdir, drop=()):
-        """ASAP on Clitocybula sequences (+ one query), Jukes-Cantor distances (ASAP's default).
+        """ASAP on the genus's sequences (+ one query), Jukes-Cantor distances (ASAP's default).
         Returns {rank: {tip: group}} for the two best-scoring partitions, or None if ASAP stops."""
         if not a.asap:
             return None
@@ -754,7 +789,7 @@ def main():
                                    ("asap_second_best", a2, "ASAP")):
             if mates is None:
                 row[f"{key}_group_size"] = ""
-                row[f"{key}_group"] = ("not run (did not land inside Clitocybula)"
+                row[f"{key}_group"] = (f"not run (did not land inside {G.name})"
                                        if not row["_in_ingroup"] else "not run (ASAP stopped; see log)")
             else:
                 row[f"{key}_group_size"] = len(mates) + 1
@@ -841,7 +876,7 @@ def main():
             if tip in neighbours:
                 return "n/a (neighbour)"
             if mates is None:
-                return "no (did not land inside Clitocybula)" if not row["_in_ingroup"] else "not run"
+                return f"no (did not land inside {G.name})" if not row["_in_ingroup"] else "not run"
             if before is None:
                 return "not run"
             if set(mates) == before:
@@ -890,7 +925,7 @@ def main():
     info = dict(
         built=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         # spec, Rules versioning: every result records its rules, reference-set and program versions
-        rules_version=RULES_VERSION, package_version=__version__,
+        genus=G.name, rules_version=RULES_VERSION, package_version=__version__,
         reference_set={f: hashlib.sha256((DATA / f).read_bytes()).hexdigest()[:16]
                        for f in ("refset.tsv", "name_corrections.tsv", "provenance_corrections.tsv",
                                  "tree_exclusions.tsv", "tree/tips.tsv", "tree/tree.treefile")
@@ -899,7 +934,8 @@ def main():
         mptp_minbr=minbr_cache.get("minbr"), mptp_reference_species=len(bg),
         far_pendant_threshold=FAR_PENDANT, cumulative_lwr=CUM_LWR,
         calibration=dict(CAL) or "none (identity shown, not used)",
-        placement_model="TPM2uf+IO+R3, parameters re-estimated by RAxML-NG --evaluate on the reference tree",
+        placement_model=(f"{placement_model}" + (f" (from the tree's {tree_model})" if not G.placement_model else "")
+                         + ", parameters re-estimated by RAxML-NG --evaluate on the reference tree"),
         asap=asap_note,
         programs=dict(
             MAFFT=first_line([B("mafft"), "--version"]),

@@ -1,8 +1,8 @@
-"""Build reference-data/clitocybula/refset.tsv from the raw source snapshot.
+"""Build reference-data/<genus>/refset.tsv from the genus's raw source snapshot.
 
-Input: reference-data/clitocybula/raw/sources_2026-12-06.json.gz, fetched on
-2026-12-06 from NCBI GenBank (E-utilities), iNaturalist (API v1) and UNITE 10.2
-(SH pages). Every sequence is stored once in `seqs`; records point to it by index.
+Input: reference-data/<genus>/raw/sources_<date>.json.gz (genus.json can pin one),
+fetched from NCBI GenBank (E-utilities), iNaturalist (API v1) and UNITE
+(SH pages) by scripts/fetch/fetch_sources.js and packed by scripts/pack_raw_snapshot.py. Every sequence is stored once in `seqs`; records point to it by index.
 
 Rules (written down so a curator can check them):
 - One row per physical record. NCBI RefSeq copies (NR_...) are folded into the
@@ -22,11 +22,13 @@ Rules (written down so a curator can check them):
 - `name` is the name as recorded by the source (GenBank organism, iNat taxon,
   UNITE name). Other names seen for the same record are listed in the note.
 
-Run: python scripts/build_clitocybula_refset.py
+Run: python scripts/build_refset.py --genus clitocybula
 """
 from __future__ import annotations
 
+import argparse
 import csv
+import sys
 import gzip
 import json
 import re
@@ -34,9 +36,9 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "reference-data/clitocybula/raw/sources_2026-12-06.json.gz"
-OUT = ROOT / "reference-data/clitocybula/refset.tsv"
-SUMMARY = ROOT / "reference-data/clitocybula/build_summary.json"
+sys.path.insert(0, str(ROOT / "src"))
+from mycoview_placement.genus import load_genus  # noqa: E402
+
 COLUMNS = ["seq_id", "name", "provenance", "specimen", "source_url", "curator", "note", "sequence"]
 
 INAT_GB_FIELDS = ("Genbank Accession Number", "GenBank number (URL)", "GenBank URL (ITS)", "Accession Number")
@@ -57,11 +59,31 @@ def base_acc(acc: str) -> str:
     return acc.split(".")[0]
 
 
+def vkey(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]", "", str(s)).upper()
+
+
+def same_voucher(refseq_v: str, insd_v: str) -> bool:
+    """RefSeq and INSD write the same voucher differently: "AH:52866" / "AH52866",
+    "TENN:059430" / "TFB11485/TENN59430". Same if equal on letters and digits, or if the
+    RefSeq herbarium code and number (leading zeros dropped) both appear in the INSD voucher."""
+    if vkey(refseq_v) and vkey(refseq_v) == vkey(insd_v):
+        return True
+    m = re.fullmatch(r"\s*([A-Za-z]+)\s*[:\s-]?\s*0*(\d+)\s*", str(refseq_v))
+    if not m:
+        return False
+    code, num = m.group(1).upper(), m.group(2)
+    return any(c.upper() == code and n.lstrip("0") == num
+               for c, n in re.findall(r"([A-Za-z]+)\s*[:\s-]?\s*(\d+)", str(insd_v)))
+
+
 def clean(s: str) -> str:
     return " ".join(str(s).replace("\t", " ").split())
 
 
-def main() -> dict:
+def main(genus: str = "clitocybula") -> dict:
+    g_ = load_genus(genus)
+    RAW, OUT, SUMMARY = g_.raw_path(), g_.path("refset.tsv"), g_.path("build_summary.json")
     d = json.loads(gzip.decompress(RAW.read_bytes()))
     S = d["seqs"]
 
@@ -87,10 +109,16 @@ def main() -> dict:
     nr_into: dict[str, list[str]] = defaultdict(list)
     kept_nr = []
     for g in refseq:
-        twins = [t for t in by_seq_insd.get(g["seq"], []) if clean(t["voucher"]) == clean(g["voucher"])] \
-            or by_seq_insd.get(g["seq"], [])
+        # same sequence and same voucher (compared on letters and digits only: "AH:52866" = "AH52866")
+        same_v = [t for t in by_seq_insd.get(g["seq"], []) if same_voucher(g["voucher"], t["voucher"])]
+        twins = same_v or by_seq_insd.get(g["seq"], [])
         if twins:
             nr_into[twins[0]["acc"]].append(g["acc"])
+            # NCBI often flags the type on the RefSeq copy only: the INSD twin of the same
+            # voucher inherits it (never a twin matched on sequence alone)
+            if same_v and (g["type_material"] or g["ncbi_type_filter"]) and not twins[0]["type_material"]:
+                twins[0]["type_material"] = (g["type_material"] or "type") + f" (from RefSeq copy {g['acc']})"
+                twins[0]["ncbi_type_filter"] = twins[0]["ncbi_type_filter"] or g["ncbi_type_filter"]
         else:
             kept_nr.append(g)
     gb_rows = insd + kept_nr
@@ -276,4 +304,6 @@ def main() -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(main(), indent=2))
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--genus", default="clitocybula", help="folder under reference-data (default clitocybula)")
+    print(json.dumps(main(ap.parse_args().genus), indent=2))

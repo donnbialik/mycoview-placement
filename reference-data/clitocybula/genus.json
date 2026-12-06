@@ -1,0 +1,14 @@
+{
+  "_comment": "Settings for this genus; keys explained in src/mycoview_placement/genus.py",
+  "genus": "Clitocybula",
+  "outgroup": ["genbank:EU623761.1"],
+  "outgroup_decided_by": "Donn Bialik, 2026-12-05 (Megacollybia rodmanii holotype)",
+  "neighbour_files": ["neighbour_lineages.tsv"],
+  "outside_file": "outside_clitocybula.tsv",
+  "provenance_rules_date": "2026-12-05",
+  "pilot_extra_species": ["Clitocybula oculus", "Clitocybula grisella", "Clitocybula abundans",
+                          "Clitocybula familia", "Clitocybula flavoaurantia", "Clitocybula lacerata"],
+  "pilot_neighbours": ["Clitocybula dusenii", "Gerronema microcarpum"],
+  "known_misfits": {"ON543660.1": 0.74452, "GU053825": 0.44945, "inat_101267044": 0.3967},
+  "raw_snapshot": "raw/sources_2026-12-06.json.gz"
+}
