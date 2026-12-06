@@ -21,6 +21,9 @@ How the default works, step by step
 5. **Forgive repeat-length differences.** Inside each range, bases that only extend
    the repeat next to it (a homopolymer like AAA->AAAA, or a dinucleotide repeat
    like ATAT->ATATAT) are peeled off as "extensions". What is left is the core.
+   A substitution between two repeats (CC|T vs C|TT) peels away completely: it is
+   read as each repeat being one base longer. Such ranges are labelled
+   "repeat_boundary" and the result also gives the identity if they were counted.
 6. **Count edits per range.** If neither side has a core: 0 edits. If one side has
    a core: 1 edit (any length, indel normalization). If both do: one edit per
    differing base in the overlap of the two cores plus 1 for any length difference.
@@ -35,6 +38,8 @@ Options, all OFF by default and reported separately so users never see two
 * ``hp_max_len``           only forgive homopolymer differences in runs up to this length
 * ``n_policy="ignore"``    leave N columns out of the score instead of counting them as matches
 * ``aligner="affine"``     Biopython affine-gap alignment instead of edlib unit cost
+* ``count_boundary_substitutions=True``  a substitution between two repeats counts
+                           as one difference instead of being forgiven (rules 0.3.0)
 
 Raw identity, coverage and a list of every variant range (with why it was or was
 not counted) are always returned, because the adjusted number alone can hide real
@@ -46,7 +51,7 @@ input is upper-cased, whitespace removed and U read as T before alignment
 and with repeat forgiveness turned off we still compare cores base by base,
 where adjusted-identity counts any non-empty range as one edit.
 
-TODO (rules 0.3): ITS1/5.8S/ITS2 breakdown via ITSx coordinates.
+TODO (rules 0.4): ITS1/5.8S/ITS2 breakdown via ITSx coordinates.
 """
 from __future__ import annotations
 
@@ -83,6 +88,11 @@ class IdentityParams:
     n_policy: str = "match"            # "match" (adjusted-identity) or "ignore"
     aligner: str = "edlib"             # "edlib" (adjusted-identity) or "affine"
     platform: str | None = None        # None, "ont" or "sanger"
+    count_boundary_substitutions: bool = False
+                                       # False (adjusted-identity): a substitution between
+                                       #   two repeats (CC|T vs C|TT) is read as two
+                                       #   repeat-length shifts and forgiven
+                                       # True: it counts as a substitution
 
     def effective(self) -> "IdentityParams":
         p = IdentityParams(**asdict(self))
@@ -108,7 +118,8 @@ class VariantRange:
     core_b: str
     edits: int
     scored: int
-    kind: str                  # "substitution", "indel", "repeat_length", "complex"
+    kind: str                  # "substitution", "indel", "repeat_length", "complex",
+                               # "repeat_boundary" (a substitution between two repeats, forgiven)
     note: str                  # plain-language reason, for learners
 
     @property
@@ -133,10 +144,18 @@ class IdentityResult:
     aligned_a: str = ""
     aligned_b: str = ""
     params: dict = field(default_factory=dict)
+    identity_boundary_counted: float | None = None
+                                     # identity if substitutions between repeats were
+                                     # counted; None when none were forgiven
 
     @property
     def repeat_length_forgiven(self) -> int:
         return sum(r.kind == "repeat_length" for r in self.ranges)
+
+    @property
+    def boundary_substitutions_forgiven(self) -> int:
+        """Substitutions between two repeats that were forgiven (CC|T vs C|TT)."""
+        return sum(r.kind == "repeat_boundary" for r in self.ranges)
 
     @property
     def indel_events(self) -> int:
@@ -156,10 +175,14 @@ class IdentityResult:
         return self.indel_events
 
     def summary(self) -> str:
-        return (f"adjusted {self.identity:.2%} ({self.edits} edits / {self.scored_positions} positions) · "
-                f"raw {self.raw_identity:.2%} · {self.substitutions} substituted bases, "
-                f"{self.indel_events} indel events, {self.repeat_length_forgiven} repeat-length "
-                f"differences forgiven · overlap {self.overlap} bp")
+        out = (f"adjusted {self.identity:.2%} ({self.edits} edits / {self.scored_positions} positions) · "
+               f"raw {self.raw_identity:.2%} · {self.substitutions} substituted bases, "
+               f"{self.indel_events} indel events, {self.repeat_length_forgiven} repeat-length "
+               f"differences forgiven · overlap {self.overlap} bp")
+        if self.boundary_substitutions_forgiven:
+            out += (f" · {self.boundary_substitutions_forgiven} substitution(s) between repeats forgiven"
+                    f" ({self.identity_boundary_counted:.2%} if counted)")
+        return out
 
 
 # --------------------------------------------------------------------------- input
@@ -348,6 +371,16 @@ def _hp_run_len(row: str, s: int, e: int, base: str) -> int:
             + len(right) - len(right.lstrip(base)))
 
 
+def _score_core(core_a: str, core_b: str, shape: str, events: bool,
+                ambiguity: bool | str) -> tuple[int, int]:
+    """Edits and scored positions for two unpeeled cores that both hold bases."""
+    short, long_ = sorted((core_a, core_b), key=len)
+    ns = sum(not _equivalent(x, y, ambiguity) for x, y in zip(core_a, core_b))
+    d = len(long_) - len(short)
+    ind = (1 if d else 0) if events else d
+    return ns + ind, len(short) + ind
+
+
 def score_alignment(a: str, b: str, params: IdentityParams | None = None,
                     len_a: int | None = None, len_b: int | None = None) -> IdentityResult:
     """Score two aligned rows of equal length ('-' for gaps)."""
@@ -372,6 +405,7 @@ def score_alignment(a: str, b: str, params: IdentityParams | None = None,
 
     ranges: list[VariantRange] = []
     edits = scored = subs = 0
+    alt_edits = alt_scored = 0       # the same, with boundary substitutions counted
     i = lo
     first_match = next((j for j in range(lo, hi + 1) if cls[j] in _MATCHLIKE), hi + 1)
     while i <= hi:
@@ -401,7 +435,21 @@ def score_alignment(a: str, b: str, params: IdentityParams | None = None,
         shape = ("substitution" if cols <= {MISMATCH} else
                  "indel" if MISMATCH not in cols else "complex")
         subs += cls[s:e + 1].count(MISMATCH)
-        if not core_a and not core_b:
+        # Both sides fully peeled although they hold different bases: a substitution
+        # read as two repeat-length shifts (CC|T vs C|TT).
+        boundary = bool(al_a and al_b and not core_a and not core_b and MISMATCH in cols)
+        if boundary:
+            ced, csc = _score_core(al_a, al_b, shape, events, p.ambiguity)
+            alt_edits += ced
+            alt_scored += csc
+            if p.count_boundary_substitutions:
+                core_a, core_b = al_a, al_b
+        if boundary and not p.count_boundary_substitutions:
+            ed, sc, kind, note = 0, 0, "repeat_boundary", (
+                f"{al_a} vs {al_b} sits between two repeats, so it can be read as each repeat "
+                "being one base longer, which is a common sequencing error. Not counted "
+                "(MycoBLAST's rule). If it is a real substitution, it would count as one difference.")
+        elif not core_a and not core_b:
             ed, sc, kind, note = 0, 0, "repeat_length", (
                 "Only the length of a repeat differs (e.g. AAA vs AAAA); not counted.")
         elif not core_a or not core_b:
@@ -421,17 +469,25 @@ def score_alignment(a: str, b: str, params: IdentityParams | None = None,
             short, long_ = sorted((core_a, core_b), key=len)
             ns = sum(not _equivalent(x, y, p.ambiguity) for x, y in zip(core_a, core_b))
             d = len(long_) - len(short)
-            ind = (1 if d else 0) if events else d
-            ed, sc = ns + ind, len(short) + ind
+            ed, sc = _score_core(core_a, core_b, shape, events, p.ambiguity)
             kind = shape
             note = (f"{ns} differing base(s)" + (f" plus a {d}-base length difference" if d else "")
                     + "; counted.")
+            if boundary:
+                note += " (A substitution between two repeats, counted because the option is on.)"
         edits += ed
         scored += sc
+        if not boundary:
+            alt_edits += ed
+            alt_scored += sc
         ranges.append(VariantRange(s, e, al_a, al_b, core_a, core_b, ed, sc, kind, note))
 
     scored += matches
+    alt_scored += matches
     identity = 1.0 - edits / scored if scored else 1.0
+    n_boundary = sum(r.kind == "repeat_boundary" for r in ranges)
+    identity_boundary_counted = ((1.0 - alt_edits / alt_scored if alt_scored else 1.0)
+                                 if n_boundary else None)
     region_a, region_b = a[lo:hi + 1], b[lo:hi + 1]
     overlap = hi - lo + 1 if both else 0
     ident = sum(1 for x, y in zip(region_a, region_b) if x == y and x in STANDARD)
@@ -444,6 +500,7 @@ def score_alignment(a: str, b: str, params: IdentityParams | None = None,
         overlap=overlap, edits=edits, scored_positions=scored, matches=matches,
         substitutions=subs, ambiguity_matches=amb, n_ignored=n_ignored, ranges=ranges,
         aligned_a=a, aligned_b=b, params=asdict(p),
+        identity_boundary_counted=identity_boundary_counted,
     )
 
 

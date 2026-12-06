@@ -1,4 +1,4 @@
-# Methods (rules 0.2.0, draft)
+# Methods (rules 0.3.0, draft)
 
 This page is written for people learning the process as much as for reviewers.
 Every result records the rules version, reference-set version and program versions.
@@ -16,17 +16,24 @@ found and closed: `docs/identity-parity.md`.
 4. Adjacent non-matching columns form one variant range.
 5. Bases that only lengthen the neighbouring repeat (homopolymer or two-base repeat) are
    peeled off and not counted. This includes a substitution between two homopolymers of
-   its two bases (`CC|T` vs `C|TT`).
+   its two bases (`CC|T` vs `C|TT`), which MycoBLAST reads as two repeat-length shifts.
+   Results label these ranges `repeat_boundary` and report what the identity would be
+   if they were counted (see below).
 6. What remains counts: one edit per differing base plus one per length difference.
 7. Identity = 1 − edits / scored positions.
 
 Always shown beside it: raw identity (identical columns / overlap columns), coverage,
-substituted bases, indel events, repeat-length differences forgiven, and every variant
-range with a plain-language note on how it was scored.
+substituted bases, indel events, repeat-length differences forgiven, substitutions
+between repeats forgiven with the identity they would give if counted
+(`identity_boundary_counted`), and every variant range with a plain-language note on
+how it was scored.
 
 Options, off by default: `platform="sanger"` (no repeat forgiveness), `indel_cost="length"`
 (every gapped base counts), `repeat_motif_max` (1 = homopolymers only), `ambiguity`,
-`n_policy="ignore"`, `aligner="affine"`, `hp_max_len`.
+`n_policy="ignore"`, `aligner="affine"`, `hp_max_len`, `count_boundary_substitutions`
+(a substitution between two repeats counts as one difference instead of being forgiven;
+added in rules 0.3.0 at Donn Bialik's request so learners can see when a match depends
+on that forgiveness).
 
 Deliberate differences from adjusted-identity (inputs it would mishandle and off-by-default
 options only) are listed in `docs/identity-parity.md`.
