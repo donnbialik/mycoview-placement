@@ -23,10 +23,11 @@ species" needs at least 98.6% adjusted identity to a documented sequence of that
     sequence from its own specimen (KA12-0435). It is probably a faulty record.
   - 2 land among the *Gerronema* neighbours. One of them, MT366682.1, is filed as
     "*Clitocybula* sp." but is 98.5% identical to *Gerronema brunneosquamulosum*.
-  - 8 get a clear "Same as": *C. flavoaurantia*, *C. ellipsospora*, *C. familia*, two
-    *C. oculus*, two *C. lacerata* (Poland and China), and one unnamed sequence that comes
-    out as *C. fuscostriata* (OQ147063.1, 99.0%).
-  - 15 stay Unresolved, each with its reason spelled out.
+  - 9 get a clear "Same as": *C. flavoaurantia*, *C. ellipsospora*, *C. familia*, two
+    *C. oculus*, two *C. lacerata* (Poland and China), one unnamed sequence that comes
+    out as *C. fuscostriata* (OQ147063.1, 99.0%), and one 'lacerata-IN01' sequence that
+    comes out as *C. intervenosa* (PX108791.1, 98.7%, just inside the range; see problem 2).
+  - 14 stay Unresolved, each with its reason spelled out.
 - ***C. abundans* type sequences.** PZ349605–07 are sequences from Peck's *C. abundans*
   type collections from New York (confirmed by Donn Bialik, 2026-12-06), now marked as type
   material. They cover only ITS2 (about 305 bases), so they are not in the tree and can't yet
@@ -43,6 +44,9 @@ species" needs at least 98.6% adjusted identity to a documented sequence of that
   2. **The provisional *C.* sp. 'lacerata-IN01' shares its group** with the type
      sequences of *C. fuscostriata* and *C. intervenosa*, and is 98.7–99.6% identical to
      them. ASAP's second-best answer separates them; its best answer and mPTP do not.
+     One 'lacerata-IN01' query (PX108791.1) now comes out "Same as *C. intervenosa*" at
+     98.7%, while others from the same provisional stay Unresolved. Whether 'lacerata-IN01'
+     is *C. intervenosa*, *C. fuscostriata*, or its own species is a curator question.
   3. ***C. azurea* and *C. familia*** have no documented reference left once one is hidden,
      so their queries can't be anchored.
 - **Places where ASAP and mPTP disagree** (all Unresolved, as the spec requires):
@@ -243,6 +247,11 @@ and otherwise "go by what the data is telling you".
   a UNITE species hypothesis, its own iNat observation gives 'lacerata-IN01', and it is 100%
   identical to that group and sits inside it. This one follows Donn's "go by the data" and is
   marked for curator review.
+- OL617417.1 and MK782548, filed as *C. lacerata*, are now "*Clitocybula* sp.". Both sit in
+  the 'lacerata-IN01' / *C. fuscostriata* / *C. intervenosa* group, not with the *C. lacerata*
+  neotype; MK782548 is in UNITE's *C. fuscostriata* species hypothesis and 99.4% to its
+  holotype. Decided overnight on 2026-12-06 with a deliberately non-committal name, for
+  curator review.
 - Records named "cf." or "aff. *lacerata*" are left as they are.
 
 Provenance is unchanged by a name correction: the evidence behind a record is the same; only

@@ -80,11 +80,10 @@ The 2 Unresolved:
 
 - ***C. intervenosa* type (MH414561.1):** its closest match is the other *intervenosa*
   sequence (100%), but that one is not documented, so nothing can anchor the name.
-- ***C. fuscostriata* type (OR238882.1):** it is 99.8% identical to another
-  *fuscostriata* sequence, which is not documented, and 99.4% to a sequence filed as
-  "*C. lacerata*" (MK782548, a UNITE sequence with no evidence behind its name). So it sits
-  inside the range of two names. That "*lacerata*" record probably needs a curator look. The rule that there is no *C. lacerata* in the US
-  doesn't touch it, because it is not a US record.
+- ***C. fuscostriata* type (OR238882.1):** its closest match is another *fuscostriata*
+  sequence (99.8%), which is not documented. Before the overnight rename it was also 99.4%
+  to a sequence filed as "*C. lacerata*" (MK782548); that record sits in UNITE's
+  *C. fuscostriata* species hypothesis and is now "*Clitocybula* sp." pending curator review.
 
 ## The two calibrated numbers (`calibration.json`)
 
