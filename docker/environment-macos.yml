@@ -1,0 +1,28 @@
+# Same program versions as docker/environment.yml, for Apple Silicon Macs (osx-arm64).
+# Build strings differ by platform, so only versions are pinned here.
+# mPTP and ASAP have no Mac package; scripts/setup_mac.sh builds them from source.
+name: mycoview
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - itsx=1.1.3
+  - hmmer=3.4
+  - mafft=7.526
+  - trimal=1.5.1
+  - iqtree=3.1.4
+  - raxml-ng=2.0.4
+  - epa-ng=0.3.8
+  - gappa=0.9.0
+  # to build mPTP 0.2.4
+  - bison
+  - flex
+  - autoconf
+  - automake
+  - make
+  - gsl
+  - git
+  - pip
+  - pip:
+      - edlib==1.3.9.post1
