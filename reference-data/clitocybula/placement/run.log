@@ -127,12 +127,6 @@ $ gappa examine graft --jplace-path placement/work/loo_OM972530.1/epa_result.jpl
 $ gappa examine edpl --jplace-path placement/work/loo_OM972530.1/epa_result.jplace --out-dir placement/work/loo_OM972530.1 --allow-file-overwriting
 $ mptp --ml --multi --tree_file placement/work/loo_OM972530.1/mptp.tree --output_file placement/work/loo_OM972530.1/mptp --outgroup EU623761.1 --outgroup_crop --minbr 0.0016941460 --seed 20261206
 $ /opt/asap-src/asap -o placement/work/loo_OM972530.1/asap placement/work/loo_OM972530.1/asap/asap.fasta  (exit 0)
-$ raxml-ng --evaluate --msa placement/work/loo_PQ288433.1/ref.fasta --tree placement/work/loo_PQ288433.1/ref.tree --model TPM2uf+IO+R3 --prefix placement/work/loo_PQ288433.1/ev --threads 4 --seed 20261206 --redo
-$ epa-ng --tree placement/work/loo_PQ288433.1/ev.raxml.bestTree --ref-msa placement/work/loo_PQ288433.1/ref.fasta --query placement/work/loo_PQ288433.query.fasta --model placement/work/loo_PQ288433.1/ev.raxml.bestModel --outdir placement/work/loo_PQ288433.1 --threads 4 --redo
-$ gappa examine graft --jplace-path placement/work/loo_PQ288433.1/epa_result.jplace --fully-resolve --out-dir placement/work/loo_PQ288433.1 --allow-file-overwriting
-$ gappa examine edpl --jplace-path placement/work/loo_PQ288433.1/epa_result.jplace --out-dir placement/work/loo_PQ288433.1 --allow-file-overwriting
-$ mptp --ml --multi --tree_file placement/work/loo_PQ288433.1/mptp.tree --output_file placement/work/loo_PQ288433.1/mptp --outgroup EU623761.1 --outgroup_crop --minbr 0.0016941460 --seed 20261206
-$ /opt/asap-src/asap -o placement/work/loo_PQ288433.1/asap placement/work/loo_PQ288433.1/asap/asap.fasta  (exit 0)
 $ raxml-ng --evaluate --msa placement/work/loo_OQ871915.1/ref.fasta --tree placement/work/loo_OQ871915.1/ref.tree --model TPM2uf+IO+R3 --prefix placement/work/loo_OQ871915.1/ev --threads 4 --seed 20261206 --redo
 $ epa-ng --tree placement/work/loo_OQ871915.1/ev.raxml.bestTree --ref-msa placement/work/loo_OQ871915.1/ref.fasta --query placement/work/loo_OQ871915.query.fasta --model placement/work/loo_OQ871915.1/ev.raxml.bestModel --outdir placement/work/loo_OQ871915.1 --threads 4 --redo
 $ gappa examine graft --jplace-path placement/work/loo_OQ871915.1/epa_result.jplace --fully-resolve --out-dir placement/work/loo_OQ871915.1 --allow-file-overwriting
@@ -151,12 +145,6 @@ $ gappa examine graft --jplace-path placement/work/loo_PP956793.1/epa_result.jpl
 $ gappa examine edpl --jplace-path placement/work/loo_PP956793.1/epa_result.jplace --out-dir placement/work/loo_PP956793.1 --allow-file-overwriting
 $ mptp --ml --multi --tree_file placement/work/loo_PP956793.1/mptp.tree --output_file placement/work/loo_PP956793.1/mptp --outgroup EU623761.1 --outgroup_crop --minbr 0.0016941460 --seed 20261206
 $ /opt/asap-src/asap -o placement/work/loo_PP956793.1/asap placement/work/loo_PP956793.1/asap/asap.fasta  (exit 0)
-$ raxml-ng --evaluate --msa placement/work/loo_LT854020.1/ref.fasta --tree placement/work/loo_LT854020.1/ref.tree --model TPM2uf+IO+R3 --prefix placement/work/loo_LT854020.1/ev --threads 4 --seed 20261206 --redo
-$ epa-ng --tree placement/work/loo_LT854020.1/ev.raxml.bestTree --ref-msa placement/work/loo_LT854020.1/ref.fasta --query placement/work/loo_LT854020.query.fasta --model placement/work/loo_LT854020.1/ev.raxml.bestModel --outdir placement/work/loo_LT854020.1 --threads 4 --redo
-$ gappa examine graft --jplace-path placement/work/loo_LT854020.1/epa_result.jplace --fully-resolve --out-dir placement/work/loo_LT854020.1 --allow-file-overwriting
-$ gappa examine edpl --jplace-path placement/work/loo_LT854020.1/epa_result.jplace --out-dir placement/work/loo_LT854020.1 --allow-file-overwriting
-$ mptp --ml --multi --tree_file placement/work/loo_LT854020.1/mptp.tree --output_file placement/work/loo_LT854020.1/mptp --outgroup EU623761.1 --outgroup_crop --minbr 0.0016941460 --seed 20261206
-$ /opt/asap-src/asap -o placement/work/loo_LT854020.1/asap placement/work/loo_LT854020.1/asap/asap.fasta  (exit 0)
 $ raxml-ng --evaluate --msa placement/work/loo_JF730327.1/ref.fasta --tree placement/work/loo_JF730327.1/ref.tree --model TPM2uf+IO+R3 --prefix placement/work/loo_JF730327.1/ev --threads 4 --seed 20261206 --redo
 $ epa-ng --tree placement/work/loo_JF730327.1/ev.raxml.bestTree --ref-msa placement/work/loo_JF730327.1/ref.fasta --query placement/work/loo_JF730327.query.fasta --model placement/work/loo_JF730327.1/ev.raxml.bestModel --outdir placement/work/loo_JF730327.1 --threads 4 --redo
 $ gappa examine graft --jplace-path placement/work/loo_JF730327.1/epa_result.jplace --fully-resolve --out-dir placement/work/loo_JF730327.1 --allow-file-overwriting

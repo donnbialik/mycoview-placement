@@ -1,13 +1,18 @@
 {
-  "built": "2026-12-06T05:11:14Z",
+  "built": "2026-12-06T06:13:22Z",
   "set_a": 28,
-  "set_b": 23,
+  "set_b": 21,
   "seed": "20261206",
   "alignment_columns": 584,
   "mptp_minbr": "0.0016941460",
   "mptp_reference_species": 21,
-  "far_pendant_threshold": 0.2,
+  "far_pendant_threshold": 0.15,
   "cumulative_lwr": 0.95,
+  "calibration": {
+    "cut": 0.986,
+    "far": 0.15,
+    "file": "calibration.json"
+  },
   "placement_model": "TPM2uf+IO+R3, parameters re-estimated by RAxML-NG --evaluate on the reference tree",
   "asap": {
     "binary": "asap",

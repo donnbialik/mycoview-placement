@@ -16,9 +16,9 @@ Q_PX927828.1	A	genbank:PX927828.1	Clitocybula lacerata	Clitocybula lacerata	publ
 Q_PX992829.1	A	genbank:PX992829.1	Clitocybula familia	Clitocybula familia	unknown	NY:774720	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
 Q_PZ055084.1	A	genbank:PZ055084.1	Clitocybula azurea	Clitocybula azurea	unknown	F:C0004064F	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
 Q_PZ259512.1	A	genbank:PZ259512.1	Clitocybula oculus	Clitocybula oculus	unknown	HF240783	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
-Q_PZ349605.1	A	genbank:PZ349605.1	Clitocybula abundans	Clitocybula abundans	unknown	NYS:D-7690	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
-Q_PZ349606.1	A	genbank:PZ349606.1	Clitocybula abundans	Clitocybula abundans	unknown	NYS:D-7685	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
-Q_PZ349607.1	A	genbank:PZ349607.1	Clitocybula abundans	Clitocybula abundans	unknown	NYS:D-7689	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ349605.1	A	genbank:PZ349605.1	Clitocybula abundans	Clitocybula abundans	type	NYS:D-7690	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ349606.1	A	genbank:PZ349606.1	Clitocybula abundans	Clitocybula abundans	type	NYS:D-7685	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
+Q_PZ349607.1	A	genbank:PZ349607.1	Clitocybula abundans	Clitocybula abundans	type	NYS:D-7689	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
 Q_PZ377281.1	A	genbank:PZ377281.1	Clitocybula oculus	Clitocybula oculus	unknown	NYS:F-2144	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
 Q_PZ379579.1	A	genbank:PZ379579.1	Clitocybula sp. 'lacerata-IN01'	Clitocybula sp. 'lacerata-IN01'	sequence_derived	HF241676	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
 Q_PZ986783.1	A	genbank:PZ986783.1	Clitocybula azurea	Clitocybula azurea	unknown	F:C0004063F	not in the tree: ITSx did not find both ITS1 and ITS2 (partial sequence)
@@ -40,11 +40,9 @@ L_PX560969.1	B	genbank:PX560969.1	Clitocybula sp. 'NSW02'	Clitocybula sp. 'NSW02
 L_PZ484198.1	B	genbank:PZ484198.1	Clitocybula sp. 'QUE01'	Clitocybula sp. 'QUE01'	sequence_derived	inat:311683107	provisional name: hide one and see if it lands with the rest
 L_inat_236422488	B	inat:236422488	Clitocybula sp. 'TN01'	Clitocybula sp. 'TN01'	sequence_derived	inat:236422488	provisional name: hide one and see if it lands with the rest
 L_OM972530.1	B	genbank:OM972530.1	Clitocybula sp. 'lacerata-IN01'	Clitocybula sp. 'lacerata-IN01'	sequence_derived	(259)	provisional name: hide one and see if it lands with the rest
-L_PQ288433.1	B	genbank:PQ288433.1	Clitocybula sp. 'lacerata-PNW01'	Clitocybula sp. 'lacerata-PNW01'	sequence_derived	HAY-F-006534	provisional name: hide one and see if it lands with the rest
 L_OQ871915.1	B	genbank:OQ871915.1	Clitocybula sp. 'sp. 02'	Clitocybula sp. 'sp. 02'	sequence_derived	Herbario Nacional del Ecuador (QCNE) 244483	provisional name: hide one and see if it lands with the rest
 L_KT695321.1	B	genbank:KT695321.1	Clitocybula oculus	Clitocybula oculus	published	BIOUG24046-B03	described species with documented name: hide one and put it back
 L_PP956793.1	B	genbank:PP956793.1	Clitocybula grisella	Clitocybula grisella	expert_vouchered	PDD:112762	described species with documented name: hide one and put it back
-L_LT854020.1	B	genbank:LT854020.1	Clitocybula abundans	Clitocybula abundans	published	PRM 934963	described species with documented name: hide one and put it back
 L_JF730327.1	B	genbank:JF730327.1	Clitocybula familia	Clitocybula familia	published	PRM 921866	described species with documented name: hide one and put it back
 L_HM191743.1	B	genbank:HM191743.1	Clitocybula flavoaurantia	Clitocybula flavoaurantia	published	D	described species with documented name: hide one and put it back
 L_HM191746.1	B	genbank:HM191746.1	Clitocybula lacerata	Clitocybula lacerata	published	LE6639	described species with documented name: hide one and put it back

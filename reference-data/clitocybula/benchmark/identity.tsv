@@ -1,0 +1,46 @@
+tip	name	provenance	same_species_identity	same_species_closest	other_species_identity	other_species_closest
+HM191743.1	Clitocybula flavoaurantia	published	1.0000	Clitocybula flavoaurantia HM191745.1	0.8491	Clitocybula oculus PP923838.1
+HM191744.1	Clitocybula flavoaurantia	published	1.0000	Clitocybula flavoaurantia HM191745.1	0.8487	Clitocybula lacerata LT854016.1
+HM191745.1	Clitocybula flavoaurantia	published	1.0000	Clitocybula flavoaurantia HM191744.1	0.8499	Clitocybula lacerata LT854015.1
+HM191746.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata HM191747.1	0.9465	Clitocybula xizangensis PQ680201.1
+HM191747.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata HM191746.1	0.9465	Clitocybula xizangensis PQ680201.1
+HM191748.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata MK713541.1	0.9484	Clitocybula xizangensis PQ680201.1
+JF730327.1	Clitocybula familia	published	1.0000	Clitocybula familia LN714532.1	0.9162	Clitocybula oculus OM972621.1
+JF730328.1	Clitocybula familia	published	1.0000	Clitocybula familia LN714532.1	0.9162	Clitocybula oculus OM972621.1
+JF908760.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata LT854021.1	0.9552	Clitocybula xizangensis PQ680197.1
+KT695321.1	Clitocybula oculus	published	1.0000	Clitocybula oculus OP642997.1	0.9541	Clitocybula grisella PP956794.1
+KT695404.1	Clitocybula oculus	published	1.0000	Clitocybula oculus OP642997.1	0.9541	Clitocybula grisella PP956794.1
+LN714532.1	Clitocybula familia	published	1.0000	Clitocybula familia JF730328.1	0.9162	Clitocybula oculus OM972621.1
+LT854014.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata MK713541.1	0.9488	Clitocybula xizangensis PQ680201.1
+LT854015.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata LT854054.1	0.9489	Clitocybula xizangensis PQ680201.1
+LT854016.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata LT854054.1	0.9506	Clitocybula xizangensis PQ680201.1
+LT854017.1	Clitocybula oculus	published	1.0000	Clitocybula oculus OP642997.1	0.9542	Clitocybula grisella PP956793.1
+LT854020.1	Clitocybula oculus	published	1.0000	Clitocybula oculus PP849900.1	0.9508	Clitocybula grisella PP956794.1
+LT854021.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata LT854015.1	0.9489	Clitocybula xizangensis PQ680201.1
+LT854054.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata LT854016.1	0.9561	Clitocybula xizangensis PQ680197.1
+MH414561.1	Clitocybula intervenosa	type		none left	0.9683	Clitocybula fuscostriata OR238882.1
+MK713541.1	Clitocybula lacerata	type	1.0000	Clitocybula lacerata LT854014.1	0.9487	Clitocybula xizangensis PQ680201.1
+MN906161.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus OP642997.1	0.9444	Clitocybula grisella PP956794.1
+MN906162.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus OM809330.1	0.9429	Clitocybula grisella PP956794.1
+MN906163.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus PP849900.1	0.9541	Clitocybula grisella PP956794.1
+MN906164.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus OP642997.1	0.9445	Clitocybula grisella PP956794.1
+MN906165.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus PP923838.1	0.9541	Clitocybula grisella PP956794.1
+OM422757.1	Clitocybula lacerata	published	0.9984	Clitocybula lacerata LT854021.1	0.9473	Clitocybula xizangensis PQ680201.1
+OM809330.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus OM972621.1	0.9496	Clitocybula grisella PP956793.1
+OM972621.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus PP923838.1	0.9541	Clitocybula grisella PP956794.1
+ON534179.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus PP849900.1	0.9525	Clitocybula grisella PP956794.1
+OP004320.1	Clitocybula ellipsospora	published	1.0000	Clitocybula ellipsospora OP004323.1	0.9704	Clitocybula xizangensis PQ680197.1
+OP004321.1	Clitocybula ellipsospora	type	1.0000	Clitocybula ellipsospora OP004323.1	0.9704	Clitocybula xizangensis PQ680197.1
+OP004323.1	Clitocybula ellipsospora	published	1.0000	Clitocybula ellipsospora OP004321.1	0.9704	Clitocybula xizangensis PQ680197.1
+OP642997.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus OM972621.1	0.9542	Clitocybula grisella PP956794.1
+OP743650.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus PP849900.1	0.9525	Clitocybula grisella PP956794.1
+OR238882.1	Clitocybula fuscostriata	type		none left	0.9683	Clitocybula intervenosa MH414561.1
+PP849900.1	Clitocybula oculus	expert_vouchered	1.0000	Clitocybula oculus PP923838.1	0.9524	Clitocybula grisella PP956794.1
+PP923838.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus PP849900.1	0.9508	Clitocybula grisella PP956794.1
+PP956793.1	Clitocybula grisella	expert_vouchered	1.0000	Clitocybula grisella PP956794.1	0.9542	Clitocybula oculus OP642997.1
+PP956794.1	Clitocybula grisella	expert_vouchered	1.0000	Clitocybula grisella PP956793.1	0.9542	Clitocybula oculus OP642997.1
+PQ680197.1	Clitocybula xizangensis	type	1.0000	Clitocybula xizangensis PQ680199.1	0.9704	Clitocybula ellipsospora OP004323.1
+PQ680198.1	Clitocybula xizangensis	published	1.0000	Clitocybula xizangensis PQ680199.1	0.9707	Clitocybula ellipsospora OP004323.1
+PQ680199.1	Clitocybula xizangensis	published	1.0000	Clitocybula xizangensis PQ680198.1	0.9684	Clitocybula ellipsospora OP004323.1
+PQ680200.1	Clitocybula xizangensis	published	1.0000	Clitocybula xizangensis PQ680201.1	0.9738	Clitocybula ellipsospora OP004323.1
+PQ680201.1	Clitocybula xizangensis	published	1.0000	Clitocybula xizangensis PQ680200.1	0.9735	Clitocybula ellipsospora OP004323.1

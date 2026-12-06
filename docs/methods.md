@@ -65,22 +65,44 @@ results, in `reference-data/clitocybula/placement/README.md`.
 2. Re-fit the tree's model (TPM2uf+I+R3) with RAxML-NG `--evaluate`, and place the query
    with EPA-ng. Report the best branch's likelihood weight ratio, how many branches hold 95%
    of the weight, EDPL (gappa), pendant length, and the smallest supported clade
-   (SH-aLRT ≥ 80, UFBoot ≥ 95) holding all of them. Pendant length > 0.2 is flagged as
-   "fits nowhere well" (provisional).
+   (SH-aLRT ≥ 80, UFBoot ≥ 95) holding all of them. Pendant length > 0.15 is flagged as
+   "fits nowhere well" (calibrated by the benchmark, below).
 3. Graft the best placement onto the tree (gappa `examine graft`) and run mPTP (ML,
    multi-rate, minimum branch length from `--minbr_auto`) on the *Clitocybula* part of the
    tree. Neighbours are removed for this step, because one tip per species breaks mPTP's
    model; *Clitocybula* groups are the same with or without them.
 4. ASAP (Jukes-Cantor distances, default settings) on the *Clitocybula* sequences plus the
    query. The best-scoring grouping decides; the second best is shown.
-5. Adjusted identity to every reference, shown with provenance; not used to decide until
-   the benchmark calibrates the genus's range.
-6. Leaning, following the spec's verdict table: Same as a species (both methods group it
-   with exactly one documented species), Same as provisional, Sister but distinct (both keep
-   it alone), Not *Clitocybula*, or Unresolved with the reason.
+5. Adjusted identity to every reference, shown with provenance. With a calibration file
+   (`benchmark/calibration.json`) it takes part in the verdict.
+6. Leaning, following the spec's verdict table: Same as *X* (both methods group it with
+   documented *X*, identity to a documented *X* is inside the calibrated range, and no other
+   named species in its group is inside the range), Same as provisional, Sister but distinct
+   (both keep it alone and identity to every documented reference is below the range), Not
+   *Clitocybula*, or Unresolved with the reason. A query shorter than 60% of the median
+   reference ITS is "partial": any other named species inside the range, in its group or
+   not, blocks "Same as", because the range was set on full-length ITS and short stretches
+   can make two species look closer (*C. abundans* and *C. lacerata*: at most 98.5% on full
+   ITS, up to 99.5% on ITS2 alone).
 
-Leave-one-out (benchmark) so far: 23 hand-picked references hidden and placed back, all
-returned to their own group with both methods. The full benchmark is still to be built.
+Curator decisions are kept apart from the source data: `name_corrections.tsv` (names) and
+`provenance_corrections.tsv` (evidence; applied by `scripts/assign_provenance_clitocybula.py`,
+logged in `provenance_log.tsv`).
+
+### Benchmark and calibration
+
+`--benchmark` hides each truth-set sequence in turn (every documented *Clitocybula*
+reference in the tree, and every neighbour), removes it from tree and alignment, re-fits the
+model and places it back. `scripts/score_clitocybula_benchmark.py` scores the outcomes and
+writes `benchmark/calibration.json`:
+
+- Pendant cut-off = longest pendant seen for a sequence that belongs in the tree, plus 25%,
+  rounded up (0.15).
+- Identity range lower bound = halfway between the lowest same-species and the highest
+  other-species identity among documented references, rounded down to 0.1% (98.6%); if the
+  two overlap, the single cut-off with the best accuracy.
+- Accuracy per verdict with Wilson 95% intervals. Results and caveats:
+  `reference-data/clitocybula/benchmark/README.md`.
 
 ## Software (versions pinned in docker/)
 

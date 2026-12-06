@@ -69,6 +69,9 @@ def main() -> Counter:
     path = D / "refset.tsv"
     rows = list(csv.DictReader(open(path), delimiter="\t"))
     log = []
+    # curator decisions about evidence (provenance_corrections.tsv) come before every rule
+    fixed = {c["seq_id"]: c for c in csv.DictReader(open(D / "provenance_corrections.tsv"), delimiter="\t")} \
+        if (D / "provenance_corrections.tsv").exists() else {}
     for r in rows:
         src, _, key = r["seq_id"].partition(":")
         g = gb.get(key) if src == "genbank" else None
@@ -80,7 +83,10 @@ def main() -> Counter:
         override = next((o["fields"]["Species Name Override"] for o in obs
                          if isinstance(o["fields"].get("Species Name Override"), str)), "")
 
-        if g and g["type_material"]:
+        if r["seq_id"] in fixed:
+            c = fixed[r["seq_id"]]
+            prov, why = c["provenance"], f"curator decision, {c['decided_by']} {c['date']}: {c['reason']}"
+        elif g and g["type_material"]:
             prov, why = "type", f"GenBank /type_material: {g['type_material']}"
         elif PROVISIONAL.search(r["name"]):
             prov, why = "sequence_derived", "provisional name; provisional names are defined by DNA"
@@ -104,18 +110,30 @@ def main() -> Counter:
 
         old = r["provenance"]
         r["provenance"] = prov
-        r["curator"] = EXPERTS_CONFIRMED if prov.startswith("expert_") else CURATOR
-        r["note"] = re.sub(r"^provenance: [^;]*(?:; |$)", "", r["note"])
+        r["curator"] = (fixed[r["seq_id"]]["decided_by"] if r["seq_id"] in fixed
+                        else EXPERTS_CONFIRMED if prov.startswith("expert_") else CURATOR)
+        # a reason can itself contain "; ", so strip an unchanged reason exactly (keeps re-runs idempotent)
+        same = f"provenance: {why}"
+        if r["note"] == same or r["note"].startswith(same + "; "):
+            r["note"] = r["note"][len(same) + 2:]
+        else:
+            r["note"] = re.sub(r"^provenance: [^;]*(?:; |$)", "", r["note"])
         r["note"] = f"provenance: {why}" + (f"; {r['note']}" if r["note"] else "")
-        log.append([DATE, r["seq_id"], r["name"], old, prov, why, r["curator"]])
+        if old != prov:
+            log.append([DATE if r["seq_id"] not in fixed else fixed[r["seq_id"]]["date"],
+                        r["seq_id"], r["name"], old, prov, why, r["curator"]])
 
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    with open(D / "provenance_log.tsv", "w", newline="") as fh:
+    # the log keeps every change ever made; a re-run adds only the rows that changed
+    logpath = D / "provenance_log.tsv"
+    new_file = not logpath.exists()
+    with open(logpath, "a", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        w.writerow(["date", "seq_id", "name", "old", "new", "reason", "set_by"])
+        if new_file:
+            w.writerow(["date", "seq_id", "name", "old", "new", "reason", "set_by"])
         w.writerows(log)
     return Counter(r["provenance"] for r in rows)
 
