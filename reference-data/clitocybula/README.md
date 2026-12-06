@@ -8,7 +8,7 @@ reviewed yet; until a curator sets provenance, no row counts as support.
 | File | What it is |
 | --- | --- |
 | `refset.tsv` | 326 rows, one per physical record, deduplicated (rules below) |
-| `outgroup_candidates.tsv` | 3 candidate outgroup sequences, same format, provenance `unknown` |
+| `outgroup_candidates.tsv` | the outgroup (EU623761.1, first row) and 2 alternatives for testing the root, same format, provenance `unknown` |
 | `outgroup_screen.tsv` | identity of every refset row to the *C. lacerata* neotype and to each outgroup candidate |
 | `build_summary.json` | counts from the build |
 | `raw/sources_2026-12-06.json.gz` | the raw snapshot the build reads (all three sources; iNat observer logins and coordinates removed, since the repo is public) |
@@ -73,11 +73,12 @@ from the identity screen, not from a tree:
 6. **Licences.** iNat observations carry their own licences, which are given in the note.
    13 observations have no licence ("all rights reserved"); check before redistributing them.
 
-## Outgroup (suggested, not decided)
+## Outgroup (decided 2026-12-05)
 
-**Recommendation: *Megacollybia rodmanii*, from its holotype sequence EU623761.1
-(TENN 59430; RefSeq NR_119695).** Add *M. platyphylla* EU623712.1 (TENN 59523,
-the type species) as a second sequence.
+**Outgroup: *Megacollybia rodmanii*, holotype sequence EU623761.1 (TENN 59430;
+RefSeq NR_119695).** Chosen by Donn Bialik on 2026-12-05. *M. platyphylla* EU623712.1
+and *Hydropus fuliginarius* OP643427.1 stay in `outgroup_candidates.tsv` for testing the
+root only; they are not part of the default tree.
 
 Reasons:
 
