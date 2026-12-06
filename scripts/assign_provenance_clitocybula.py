@@ -25,7 +25,8 @@ can check or overturn any row. The rules apply in order, and the first that fits
                        submissions with no identifier.
 
 "Expert" in rules 5 and 6 means "a person named as identifier on the record". The
-records cannot say whether that person is a specialist; a curator should confirm.
+records cannot say whether that person is a specialist. Donn Bialik reviewed the eight
+people named and confirmed all of them as experts on 2026-12-05.
 
 Run after build_clitocybula_refset.py: python scripts/assign_provenance_clitocybula.py
 """
@@ -43,6 +44,8 @@ D = ROOT / "reference-data/clitocybula"
 RAW = D / "raw/sources_2026-12-06.json.gz"
 DATE = "2026-12-05"
 CURATOR = f"Claude, rule-based ({DATE}); not yet checked by a person"
+# Donn Bialik confirmed on 2026-12-05 that every identifier named in rules 5-6 stays an expert.
+EXPERTS_CONFIRMED = f"Claude, rule-based ({DATE}); experts confirmed by Donn Bialik ({DATE})"
 
 PROVISIONAL = re.compile(r"'[^']+'?|\bsp\. [A-Z]{2,4}\d{2}\b")
 HERBARIUM = re.compile(r"^(?:[A-Z]{2,}(?:[-: ]?F)?[-: ]?\d|[A-Z]+:|PRM|PDD)")
@@ -101,10 +104,10 @@ def main() -> Counter:
 
         old = r["provenance"]
         r["provenance"] = prov
-        r["curator"] = CURATOR
+        r["curator"] = EXPERTS_CONFIRMED if prov.startswith("expert_") else CURATOR
         r["note"] = re.sub(r"^provenance: [^;]*(?:; |$)", "", r["note"])
         r["note"] = f"provenance: {why}" + (f"; {r['note']}" if r["note"] else "")
-        log.append([DATE, r["seq_id"], r["name"], old, prov, why, CURATOR])
+        log.append([DATE, r["seq_id"], r["name"], old, prov, why, r["curator"]])
 
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), delimiter="\t", lineterminator="\n")

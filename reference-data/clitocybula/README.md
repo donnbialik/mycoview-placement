@@ -2,8 +2,8 @@
 
 `refset.tsv` holds every Clitocybula ITS sequence gathered from GenBank, iNaturalist
 and UNITE on 2026-12-06, in the format described in `src/mycoview_placement/refset.py`.
-**Provenance was set by rule on 2026-12-05, at Donn Bialik's request, and no person
-has checked it yet.** Each row's note starts with `provenance:` and the reason, and
+**Provenance was set by rule on 2026-12-05, at Donn Bialik's request.** He confirmed
+the expert identifiers; the other rows have not been checked by a person. Each row's note starts with `provenance:` and the reason, and
 `provenance_log.tsv` records every assignment. See [Provenance](#provenance) below.
 
 | File | What it is |
@@ -73,11 +73,10 @@ a kept specimen, or a published study. The rules are in
 
 What to check, in order of how much it matters:
 
-1. **"Expert" only means a person is named as identifier on the GenBank record.**
-   The records cannot say whether that person is a specialist. The 23 expert rows name
-   R.H. Petersen, P.B. Matheny, D.J. Lodge, J.A. Cooper, S.D. Russell, J. Kalichman,
-   B.A. Roy, S. Culliton, G. Consiglio and B.T.M. Dentinger, among others. Downgrade any
-   you don't trust.
+1. **"Expert" means a person is named as identifier on the GenBank record.** The 23
+   expert rows name eight people: S.D. Russell (9 rows), R.H. Petersen (4),
+   P.B. Matheny, J.A. Cooper, J. Kalichman and B.A. Roy (2 each), and D.J. Lodge and
+   S. Culliton (1 each). Donn Bialik confirmed all eight as experts on 2026-12-05.
 2. **Provisional names are counted as sequence-derived.** They are defined by DNA, so no
    specimen can support one by morphology. This is the right reading of the spec, but it
    means a provisional never has support of its own. Its verdicts rest on placement and
