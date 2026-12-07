@@ -483,6 +483,20 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
     prov_named = {tipinfo[t]["name"] for t in list(m_mates) + list(a_mates) if "'" in tipinfo[t]["name"]}
     if within:
         rivals += sorted(n for n in prov_named if ident["any"].get(n, 0.0) >= cut)
+    # A pair the curator says ITS can't tell apart (genus.json inseparable_pairs): when every
+    # close name belongs to that pair and one of them is documented inside the range, name both.
+    close_all = set(within) | set(rivals)
+    if partial:
+        close_all |= {n for n, v in ident["any"].items() if v >= cut and firm_name(n)}
+    pair = G.pair_for(close_all) if within else None
+    if pair:
+        x = max(within, key=lambda n: ident["doc"][n])
+        both = " or ".join(sorted(close_all))
+        listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in sorted(close_all))
+        return (f"Same as {both} (a pair ITS can't split): mPTP and ASAP group it with documented {x}, "
+                f"and it is {_pct(ident['doc'][x])} identical to a documented {x} (calibrated range >= "
+                f"{_pct(cut)}), but it is also within range of the other ({listed}); "
+                f"{pair['decided_by']} decided ITS can't tell these two apart")
     if len(within) == 1 and not rivals and partial:
         x = within[0]
         wide = sorted((n for n, v in ident["any"].items()
@@ -618,7 +632,7 @@ def main():
     def B(prog):
         return str(Path(a.bin) / prog) if a.bin else prog
 
-    out = Path(a.out)
+    out = Path(a.out).resolve()   # absolute, because ASAP runs inside its own work folder
     out.mkdir(parents=True, exist_ok=True)
     work = out / "work"
     if work.exists():

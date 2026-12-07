@@ -109,6 +109,15 @@ writes `benchmark/calibration.json`:
 Each genus is calibrated on its own: Clitocybula's range is >= 98.6%, Megacollybia's
 >= 99.53% (its species are much closer in ITS).
 
+### Pairs ITS can't split
+
+A curator can list two described species that ITS can't tell apart (`inseparable_pairs` in
+the genus's `genus.json`, with who decided). When every species inside the identity range
+belongs to that pair and one of them has a documented reference there, the verdict is
+"Same as A or B (a pair ITS can't split)" with the evidence, instead of Unresolved. The
+benchmark counts it right when the pair includes the true species. First pair:
+*Megacollybia rodmanii* and *M. subfurfuracea* (Donn Bialik, 2026-12-07).
+
 ### Finding the genus
 
 `scripts/find_genus.py` screens a query by adjusted identity against the references of every

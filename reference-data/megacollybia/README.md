@@ -53,8 +53,12 @@ themselves is what the verdicts use. `build_tree.py --ufboot-max N` allows a lon
 | Verdict | Count | Right | Wrong |
 | --- | --- | --- | --- |
 | Same as a described species | 73 | 73 | 0 |
+| Same as *M. rodmanii* or *M. subfurfuracea* (a pair ITS can't split) | 43 | 43 | 0 |
 | Not Megacollybia | 14 | 14 | 0 |
-| Unresolved | 63 | (no call) | |
+| Unresolved | 20 | (no call) | |
+
+A pair verdict counts as right when the pair includes the true species: 38 *rodmanii* and
+5 *subfurfuracea*.
 
 Calibration (`benchmark/calibration.json`): identity range >= 99.53%, pendant cut-off 0.34.
 
@@ -63,26 +67,36 @@ The lowest identity within a species (96.9%) is below the highest between specie
 so no single number separates them perfectly; 99.53% was the best single cut-off (98.1% of
 pairs sorted correctly).
 
-### Why 63 came back unresolved
+### Rodmanii and subfurfuracea: a pair ITS can't split
+
+The first calibrated run had 63 unresolved, 43 of them *M. rodmanii* or *M. subfurfuracea*.
+The two species are barely separable by ITS: on the trimmed ITS region, documented records
+of the two are at most 99.4% identical, just under the range, and on the full sequences the
+published *subfurfuracea* vouchers (TFB12095, NY REH8897) reach 99.8% to a documented
+*rodmanii*. Sixteen records filed as *subfurfuracea* with no independent evidence are
+99.8–100% identical to *rodmanii*.
+
+**Donn decided (2026-12-07): treat them as a pair ITS can't split.** `genus.json` lists the
+pair under `inseparable_pairs`. When every species inside the range belongs to the pair and
+one of them is documented there, the verdict is "Same as *M. rodmanii* or *M.
+subfurfuracea*" with the evidence, instead of Unresolved. Nothing is renamed.
+
+That alone resolved only the 5 *subfurfuracea*. The 38 *rodmanii* were still blocked by one
+record filed as *M. platyphylla*, DQ249275.1. It is the same specimen (TENN 59432) as
+EU623788.1, which Hughes et al. 2007 (*Megacollybia* (Agaricales), Reports of the Tottori
+Mycological Institute 45: 1–57) published as *M. rodmanii*; *M. platyphylla* is European.
+**Claude corrected its name to *M. rodmanii*** in `name_corrections.tsv`, pending Donn's review.
+(The tree keeps both copies of that specimen because the two voucher strings are written
+differently; the next tree build should merge them.)
+
+### Why 20 are still unresolved
 
 | Species | Unresolved | Main reason |
 | --- | --- | --- |
-| *M. rodmanii* | 38 of 38 | Records filed as *M. subfurfuracea* (16 with no independent evidence, from GenBank and iNat) and one TENN record filed as *M. platyphylla* (DQ249275.1) are 99.8–100% identical to documented *M. rodmanii*. The tool will not say "Same as" while another species name sits inside the range. |
 | *M. marginata* | 8 of 18 | A Chinese record filed as "*M. platyphylla*" (QB287293.1) is 100% identical to documented *M. marginata*; one is below the range. |
-| *M. subfurfuracea* | 5 of 5 | Undocumented "*M. rodmanii*" records are 100% identical. Documented *rodmanii* vs documented *subfurfuracea* is at most 99.4%, just under the range. |
 | *M. platyphylla* | 3 of 30 | Two below the range, one with no documented reference left after leaving it out. |
 | *M. fusca* | 2 of 2 | Only 2 sequences exist; with one left out, its group is *M. texensis* at 97.7%. |
 | Neighbours | 7 of 21 | Each *Clitocybula* species has one neighbour sequence, so leaving it out leaves nothing of that species; it lands between Megacollybia and the neighbours, which is the honest answer. |
-
-The rodmanii result is the big one, and the cause is mostly *M. subfurfuracea*, not
-*M. platyphylla*. The two species are barely separable by ITS: on the trimmed ITS region,
-documented records of the two are at most 99.4% identical, just under the range, and on the
-full sequences the published *subfurfuracea* vouchers (TFB12095, NY REH8897) reach 99.8%
-to a documented *rodmanii*. Whether the undocumented "*subfurfuracea*" records are really
-*rodmanii*, or whether ITS simply can't tell these two apart, is a curator question for
-Donn. Only one North American "*platyphylla*" record (DQ249275.1) is involved; *M.
-platyphylla* is European (Hughes et al. 2007, *Megacollybia* (Agaricales), Reports of the
-Tottori Mycological Institute 45: 1–57).
 
 ## Genus-finding test
 
@@ -91,8 +105,8 @@ Tottori Mycological Institute 45: 1–57).
 the right tree. The Porotheleaceae sequence filed as Clitocybula (iNat 101267044, 66%
 to everything) was correctly reported as "no tree for this group yet". Final verdicts:
 Same as for fusca, clitocyboidea, texensis, lacerata and flavoaurantia; "Not Megacollybia"
-for the Gerronema; unresolved for the short abundans ITS2 read, a partial lacerata, and the
-rodmanii-like *Megacollybia* sp. (same subfurfuracea problem as above).
+for the Gerronema; "*M. rodmanii* or *M. subfurfuracea*" for the rodmanii-like *Megacollybia* sp.;
+unresolved for the short abundans ITS2 read and a partial lacerata.
 
 ## Programs
 

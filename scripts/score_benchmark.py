@@ -131,7 +131,11 @@ def main(genus="clitocybula"):
                       and not (t["specimen"] and d["specimen"] == t["specimen"])]
             if others:
                 expected = f"Same as {t['name']}"
-                outcome = ("right" if lean.startswith(expected + ":") else
+                said = lean.split(":")[0]
+                # a pair verdict ("Same as A or B (a pair ITS can't split)") is right if it names the true species
+                in_pair = (said.startswith("Same as ") and "(a pair ITS can't split)" in said
+                           and t["name"] in [n.strip() for n in said[8:].split("(")[0].split(" or ")])
+                outcome = ("right" if lean.startswith(expected + ":") or in_pair else
                            "wrong" if lean.startswith(("Same as", "Sister", "Not")) else "unresolved")
             else:
                 expected = f"no other documented {t['name']}: Sister but distinct or Unresolved"
@@ -149,7 +153,8 @@ def main(genus="clitocybula"):
     # accuracy per verdict the tool gave (spec: accuracy per confidence level)
     per_verdict = defaultdict(Counter)
     for s in scores:
-        key = ("Same as (a described species)" if s["said"].startswith("Same as") and "provisional" not in s["said"]
+        key = ("Same as a pair ITS can't split" if "(a pair ITS can't split)" in s["said"] else
+               "Same as (a described species)" if s["said"].startswith("Same as") and "provisional" not in s["said"]
                else s["said"].split(" (")[0])
         per_verdict[key][s["outcome"]] += 1
     verdicts = {}

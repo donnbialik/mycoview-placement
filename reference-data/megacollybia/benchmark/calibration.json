@@ -5,12 +5,12 @@
     "neighbours": 21
   },
   "outcomes": {
-    "right": 87,
-    "unresolved": 63
+    "right": 130,
+    "unresolved": 20
   },
   "outcomes_documented": {
-    "right": 73,
-    "unresolved": 56
+    "right": 116,
+    "unresolved": 13
   },
   "outcomes_neighbours": {
     "right": 14,
@@ -29,14 +29,25 @@
       ]
     },
     "Unresolved": {
-      "n": 63,
+      "n": 20,
       "right": 0,
       "wrong": 0,
-      "unresolved": 63,
+      "unresolved": 20,
       "right_pct": 0.0,
       "right_pct_95ci": [
         -0.0,
-        5.7
+        16.1
+      ]
+    },
+    "Same as a pair ITS can't split": {
+      "n": 43,
+      "right": 43,
+      "wrong": 0,
+      "unresolved": 0,
+      "right_pct": 100.0,
+      "right_pct_95ci": [
+        91.8,
+        100.0
       ]
     },
     "Not Megacollybia": {

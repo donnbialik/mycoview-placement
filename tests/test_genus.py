@@ -67,3 +67,14 @@ def test_expert_confirmation_is_by_surname():
     assert p.is_confirmed("Russell, Stephen D", experts)
     assert p.is_confirmed("Stephen D. Russell", experts)
     assert not p.is_confirmed("Russ Smith", experts)
+
+
+def test_pair_for():
+    from mycoview_placement.genus import Genus
+    from pathlib import Path
+    g = Genus(name="Megacollybia", slug="megacollybia", dir=Path("."),
+              inseparable_pairs=[{"names": ["Megacollybia rodmanii", "Megacollybia subfurfuracea"],
+                                  "decided_by": "test"}])
+    assert g.pair_for({"Megacollybia rodmanii", "Megacollybia subfurfuracea"})["decided_by"] == "test"
+    assert g.pair_for({"Megacollybia rodmanii"}) is None            # one name is not a pair
+    assert g.pair_for({"Megacollybia rodmanii", "Megacollybia platyphylla"}) is None

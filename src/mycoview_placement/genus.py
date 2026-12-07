@@ -18,6 +18,9 @@ genus.json keys (all but "genus" optional):
   pilot_neighbours      neighbour names to hide and put back in the pilot
   known_misfits         {tip: pendant length} of known faulty sequences, recorded in calibration.json
   raw_snapshot          raw/sources_<date>.json.gz to build from (default: the newest one)
+  inseparable_pairs     [{"names": [A, B], "decided_by": "..."}]: described species the curator
+                        says ITS can't tell apart. When a sequence fits both, the verdict names
+                        both ("Same as A or B") instead of staying unresolved.
 """
 from __future__ import annotations
 
@@ -45,6 +48,15 @@ class Genus:
     pilot_neighbours: list[str] = field(default_factory=list)
     known_misfits: dict = field(default_factory=dict)
     raw_snapshot: str = ""
+    inseparable_pairs: list = field(default_factory=list)
+
+    def pair_for(self, names) -> dict | None:
+        """The curator's inseparable pair that holds every one of these names, if any."""
+        names = set(names)
+        for p in self.inseparable_pairs:
+            if len(names) > 1 and names <= set(p["names"]):
+                return p
+        return None
 
     # ---- derived names, kept identical to the Clitocybula pilot's outputs
     @property
