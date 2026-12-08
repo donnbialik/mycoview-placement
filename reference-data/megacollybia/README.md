@@ -17,7 +17,7 @@ calibration, then with the calibration the first pass produced). Settings live i
 | --- | --- | --- |
 | Outgroup (root) | *Clitocybula lacerata* neotype MK713541.1 (approved by Donn, 2026-12-08) | In the Clitocybula tree, Megacollybia sits next to Clitocybula, so the type of the neighbouring genus is a natural root. |
 | Neighbours | 22 (approved by Donn, 2026-12-08): one documented sequence for each of 8 *Clitocybula* species, plus the 14 *Gerronema*/*Trogia* sequences already used for Clitocybula | Chosen by rule (`scripts/make_neighbours.py`): type first, then published, then vouchered expert, then unvouchered expert; longest ITS breaks ties. They are kept in the tree as labelled "not Megacollybia" and never count as support. |
-| Experts | Identifiers not on the confirmed list count as "not yet confirmed" | Donn confirmed 8 experts for Clitocybula (`reference-data/confirmed_experts.tsv`). New names here: N. Psurtseva (5 records), Alan Rockefeller, Alden Dirks, Keith N. Egger, M. Ghobad-Nejhad, L. Jaegers, Jessica Williams, Madison Mycological Society, one iNat user. Their records stay "unknown" until Donn adds them. |
+| Experts | Donn confirmed all 7 new people on 2026-12-08: N. Psurtseva (5 records), Alan Rockefeller, Alden Dirks, Keith N. Egger, M. Ghobad-Nejhad, L. Jaegers, Jessica Williams (`reference-data/confirmed_experts.tsv`) | Their records were already counted as expert by rule; confirming them changed only the note on each record, not the results. Two records name a society or an anonymous iNat user (OR785905.1, MW448576.1, both *M. rodmanii*); they are still counted as expert by the current rule. |
 
 ## What went in
 
