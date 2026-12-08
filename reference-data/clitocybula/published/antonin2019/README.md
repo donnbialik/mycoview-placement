@@ -1,6 +1,6 @@
 # Antonín et al. 2019 — tree rebuilt from the paper's data
 
-**This is not the authors' tree.** It is our rebuild, made from the specimens and GenBank numbers in the paper's Table 1, following the methods the paper describes (section 2.2) as closely as we could. Every place we could not copy the methods exactly is listed under *Deviations*. Every place our tree differs from the paper's Figure 1 is listed under *Comparison with Figure 1*, with its likely cause. Citation and licence: `sources.md`.
+**This is not the authors' tree.** It is reference only: placement verdicts may use it only after the full bootstrap and Bayesian runs agree with the published figure on the groups a verdict relies on (Donn, 2026-12-08). It is our rebuild, made from the specimens and GenBank numbers in the paper's Table 1, following the methods the paper describes (section 2.2) as closely as we could. Every place we could not copy the methods exactly is listed under *Deviations*. Every place our tree differs from the paper's Figure 1 is listed under *Comparison with Figure 1*, with its likely cause. Citation and licence: `sources.md`.
 
 Why: most papers publish only a picture of the tree. If we use the same sequences and the same methods, we should get nearly the same tree. Where ours differs, either we made a mistake (fix it) or the published tree has a problem (note it).
 
@@ -23,7 +23,7 @@ Why: most papers publish only a picture of the tree. If we use the same sequence
 
 1. **Specimen counts don't match the paper's own text.** The methods say 49 specimens have both genes, 42 ITS only and 12 LSU only. Table 1 lists 44 / 42 / 17. Several Table 1 rows put an LSU number in the ITS column or the other way round (e.g. LT854030 is listed as ITS but is an LSU sequence), and "GSU66434" must mean U66434. We sorted each sequence by what it actually contains, not by its column, and get 45 / 40 / 18. The 103 specimens are exactly the 103 tips in Figure 1.
 2. **MAFFT 7.221 instead of MAFFT 6 online.** The old online server is gone. `--auto` is what the online server does by default.
-3. **IQ-TREE 1.5.3 instead of 1.4.1.** 1.4.1 is not available as a ready package (bioconda starts at 1.5.x). Model names are the same; small differences in the search are possible.
+3. **IQ-TREE 1.5.3 (cloud run) and 1.6.7.2 (Mac Studio full run) instead of 1.4.1.** 1.4.1 is not available as a ready package (bioconda starts at 1.5.x), and the 1.5.x builds will not start on current macOS (they need a system C++ library macOS no longer ships), so the Mac uses the oldest 1.x build that runs. Model names are the same; small differences in the search are possible. MAFFT 7.221, Gblocks 0.91b, MrBayes 3.2.6 and ITSx 1.1.3 on the Mac are the same versions as the cloud run.
 4. **Root set after the run.** IQ-TREE 1.5.3 crashes when given two outgroup names (`-o`), so the tree was built unrooted and rooted on Gamundia + Myxomphalia afterwards (DendroPy). Rooting does not change which groups are found.
 5. **Support numbers.** Only SH-aLRT (a fast test) so far. These are not on the same scale as the paper's bootstrap numbers; the matching bootstrap run is planned for the Mac Studio.
 6. **MrBayes 3.2.6 instead of 3.0, and no jModelTest.** We used GTR+I+G for both genes. The paper text we have does not say which models jModelTest picked.
