@@ -24,8 +24,9 @@ if [ "$MODE" = full ]; then
   # the paper's support: standard nonparametric bootstrap, 1000 replicates
   iqtree-omp -s concat.phy -spp ml.best_scheme.nex -b 1000 -nt "$THREADS" -seed 12345 -pre boot
   # the paper ran MrBayes 3.0 for 80 million generations
-  sed 's/ngen=20000000/ngen=80000000/; s/stoprule=yes/stoprule=no/' "$P/rebuild/mrbayes_input.nex" > mb.nex
-  mb mb.nex > mb.log
+  python "$ROOT/scripts/published/antonin2019_make_mrbayes.py" 80000000
+  mb mrbayes_input.nex > mb.log
 else
-  iqtree-omp -s concat.phy -spp ml.best_scheme.nex -bb 1000 -nt "$THREADS" -seed 12345 -pre ufb
+  # fast check: SH-aLRT (1000) on the ML tree
+  iqtree-omp -s concat.phy -spp ml.best_scheme.nex -te ml.treefile -alrt 1000 -nt "$THREADS" -seed 12345 -pre alrt
 fi

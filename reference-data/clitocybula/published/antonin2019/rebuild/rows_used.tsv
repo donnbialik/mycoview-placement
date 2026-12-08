@@ -42,7 +42,7 @@ row	name	species	voucher	its_acc	lsu_acc	its_len	lsu_len
 41	Gamundia_leucophylla__OSC_112535__EU669424	Gamundia leucophylla	OSC 112535	EU669424	EU669424	110	955
 42	Gerronema_nemorale__KG_137__EU883594	Gerronema nemorale	KG 137	EU883594	EU883594	610	134
 43	Gerronema_nemorale__KACC_43600__EU883593	Gerronema nemorale	KACC 43600	EU883593		610	0
-44	Gerronema_sp__TU_112037__JQ657793	Gerronema sp.	TU 112037	JQ657793		1253	0
+44	Gerronema_sp__TU_112037__JQ657793	Gerronema sp.	TU 112037	JQ657793	JQ657793	633	620
 45	Gerronema_strombodes__TENN_62207__FJ596790	Gerronema strombodes	TENN 62207	FJ596790		652	0
 46	Gerronema_strombodes__DJL05NC72__EU623639	Gerronema strombodes	DJL05NC72	EU623639		664	0
 47	Gerronema_strombodes__TFB_12519_TENN_60718__EU623640	Gerronema strombodes	TFB 12519/TENN 60718	EU623640		660	0
@@ -55,7 +55,7 @@ row	name	species	voucher	its_acc	lsu_acc	its_len	lsu_len
 54	Hydropus_cf_scabripes__AFTOL_ID_535_PBM2513__DQ404389	Hydropus cf. scabripes	AFTOL-ID 535, PBM2513	DQ404389	DQ411536	506	1785
 55	Hydropus_fuliginarius__DAOM196062__AF261368	Hydropus fuliginarius	DAOM196062		AF261368	0	945
 56	Hydropus_marginellus__AFTOL_ID_1720_PBM_2344_WT__DQ490627	Hydropus marginellus	AFTOL-ID 1720, PBM 2344 (WTU) Washington	DQ490627	DQ457674	631	1433
-57	Hydropus_marginellus__OSC_112834__EU669314	Hydropus marginellus	OSC 112834	EU669314	EU852808	671	889
+57	Hydropus_marginellus__OSC_112834__EU669314	Hydropus marginellus	OSC 112834	EU669314	EU852808	657	889
 58	Hydropus_trichoderma__855__JF908049	Hydropus trichoderma	855	JF908049		628	0
 59	Megacollybia_clitocyboidea__TENN062231_HOLOTYPE__NR_119690	Megacollybia clitocyboidea	TENN062231 (HOLOTYPE)	NR_119690		629	0
 60	Megacollybia_clitocyboidea__HMJAU4024_TENN62230__EU623670	Megacollybia clitocyboidea	HMJAU4024/TENN62230	EU623670		629	0
@@ -97,8 +97,8 @@ row	name	species	voucher	its_acc	lsu_acc	its_len	lsu_len
 96	Porotheleum_fimbriatum__AFTOL_ID_1725_CBS_788_86__DQ490626	Porotheleum fimbriatum	AFTOL-ID 1725, CBS 788.86	DQ490626	AF261370	577	1343
 97	Trogia_infundibuliformis__KUN_HKAS56709__JQ031776	Trogia infundibuliformis	KUN HKAS56709	JQ031776	JQ031781	604	941
 98	Trogia_infundibuliformis__KUN_HKAS63661__JQ031775	Trogia infundibuliformis	KUN HKAS63661	JQ031775	JQ031780	635	953
-99	Trogia_venenata__KUN_HKAS54710__JQ031772	Trogia venenata	KUN HKAS54710	JQ031772	JQ031778	610	1041
-100	Trogia_venenata__KUN_HKAS56679__JQ031773	Trogia venenata	KUN HKAS56679	JQ031773	JQ031779	609	1057
+99	Trogia_venenata__KUN_HKAS54710__JQ031772	Trogia venenata	KUN HKAS54710	JQ031772	JQ031778	594	1041
+100	Trogia_venenata__KUN_HKAS56679__JQ031773	Trogia venenata	KUN HKAS56679	JQ031773	JQ031779	593	1057
 101	Trogia_venenata__TC228__KT968080	Trogia venenata	TC228	KT968080		610	0
-102	Trogia_venenata__MHHNU_8750__KX268227	Trogia venenata	MHHNU 8750	KX268227		623	0
-103	Trogia_venenata__KUN_HKAS56421__JQ031771	Trogia venenata	KUN HKAS56421	JQ031771	JQ031777	620	934
+102	Trogia_venenata__MHHNU_8750__KX268227	Trogia venenata	MHHNU 8750	KX268227		606	0
+103	Trogia_venenata__KUN_HKAS56421__JQ031771	Trogia venenata	KUN HKAS56421	JQ031771	JQ031777	601	934

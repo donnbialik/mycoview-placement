@@ -1,33 +1,33 @@
 {
- "Clitocybula s.str. (with Clitocybula sp.)": {
+ "Clitocybula s.str.": {
   "n": 27,
   "clade": true,
-  "sh_alrt": "92.2"
+  "sh_alrt": "96"
  },
  "Megacollybia": {
   "n": 33,
   "clade": true,
-  "sh_alrt": "98.6"
+  "sh_alrt": "99.5"
  },
- "Leucoinocybe (lenta, taniae, flavoaurantia, sulcata)": {
+ "Leucoinocybe (without KA12-0435)": {
   "n": 7,
   "clade": true,
-  "sh_alrt": "95.7"
+  "sh_alrt": "94.3"
  },
- "Lignomphalia (C. lignicola)": {
+ "Lignomphalia": {
   "n": 2,
   "clade": true,
-  "sh_alrt": "99.6"
+  "sh_alrt": "100"
  },
  "C. taniae + C. flavoaurantia": {
   "n": 5,
   "clade": true,
-  "sh_alrt": "98.5"
+  "sh_alrt": "98.4"
  },
  "Trogia": {
   "n": 7,
   "clade": true,
-  "sh_alrt": "99.7"
+  "sh_alrt": "99.6"
  },
  "C. lacerata alone": {
   "n": 8,
@@ -47,6 +47,6 @@
  "M. rodmanii alone": {
   "n": 8,
   "clade": true,
-  "sh_alrt": "6.7"
+  "sh_alrt": "34.9"
  }
 }

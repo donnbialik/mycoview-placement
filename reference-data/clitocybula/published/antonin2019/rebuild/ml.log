@@ -2,129 +2,129 @@ IQ-TREE multicore version 1.5.3 for Linux 64-bit built Jul  8 2018
 Copyright (c) 2011-2016 Nguyen Lam Tung, Olga Chernomor, Arndt von Haeseler and Bui Quang Minh.
 
 Host:    vm (AVX512, FMA3, 15 GB RAM)
-Command: iqtree-omp -s ../concat.phy -spp ../partitions.nex -m TESTNEW -nt 4 -seed 12345 -pre ml
+Command: iqtree-omp -s concat.phy -spp partitions.nex -m TESTNEW -nt 4 -seed 12345 -pre ml
 Seed:    12345 (Using SPRNG - Scalable Parallel Random Number Generator)
-Time:    Tue Dec  8 01:57:18 2026
+Time:    Tue Dec  8 03:46:27 2026
 Kernel:  AVX+FMA - 4 threads(4 CPU cores detected)
 
-Reading partition model file ../partitions.nex ...
-Reading alignment file ../concat.phy ... Phylip format detected
+Reading partition model file partitions.nex ...
+Reading alignment file concat.phy ... Phylip format detected
 Alignment most likely contains DNA/RNA sequences
-Alignment has 103 sequences with 1009 columns and 427 patterns (302 informative sites, 621 constant sites)
+Alignment has 103 sequences with 1015 columns and 440 patterns (309 informative sites, 622 constant sites)
                                                             Gap/Ambiguity  Composition  p-value
-   1  Baeospora_myosura__AFTOL_ID_1799_PBM_2748_CU__DQ484063        1.09%    passed     76.05%
-   2  Clitocybe_ulmicola__TENN_029208_HOLOTYPE__NR_119887           0.69%    passed     45.41%
-   3  Clitocybula_abundans__PRM_922903__LT854014                    0.30%    passed     64.93%
-   4  Clitocybula_abundans__PRM_899161__LT854015                    5.15%    passed     59.92%
-   5  Clitocybula_abundans__PRM_899168__LT854016                    0.40%    passed     58.18%
-   6  Clitocybula_aff_lacerata__GRSM_77072__FJ596916               57.58%    passed     22.53%
-   7  Clitocybula_atrialba__AFTOL_ID_1529_PBM_1250_WT__DQ192179     0.30%    passed     90.93%
-   8  Clitocybula_familia__PRM_935966__LT854033                    42.91%    passed      5.06%
-   9  Clitocybula_familia__PRM_921866__JF730327                     0.89%    passed     74.40%
-  10  Clitocybula_familia__BRNM_736053__JF730328                    0.59%    passed     76.59%
-  11  Clitocybula_flavoaurantia__IB_Contu_18_9_2002__LT854058       1.39%    passed     71.52%
-  12  Clitocybula_flavoaurantia__D__HM191743                       57.98%    passed     20.25%
-  13  Clitocybula_flavoaurantia__GDOR_TYPE__HM191744               57.98%    passed     20.25%
-  14  Clitocybula_flavoaurantia__LE_262757__HM191745               57.98%    passed     20.25%
-  15  Clitocybula_lacerata__PRM_951559_NEOTYPE__MK713541           57.48%    passed     12.42%
-  16  Clitocybula_lacerata__PRM_915404__LT854054                    0.50%    passed     60.11%
-  17  Clitocybula_lacerata__WU_19575__LT854053                      0.30%    passed     59.04%
-  18  Clitocybula_lacerata__PRM_933893__LT854021                    0.50%    passed     58.05%
-  19  Clitocybula_lacerata__LE_6639__HM191746                      57.58%    passed     16.75%
-  20  Clitocybula_lacerata__LE_262744__HM191747                    57.48%    passed     14.64%
-  21  Clitocybula_lacerata__LE_262743__HM191748                    57.48%    passed     12.42%
-  22  Clitocybula_lacerata__Bizio_16837__JF908760                  57.58%    passed     22.13%
-  23  Clitocybula_lenta__BOZ_EPITYPE__LT854032                     43.31%    failed      3.76%
-  24  Clitocybula_lignicola__LE_262727__HM191731                   58.47%    passed     16.98%
-  25  Clitocybula_lignicola__LE_6625__HM191732                     58.67%    passed     16.49%
-  26  Clitocybula_oculus__LIP_P_A_Moreau_CAN_13_50__LT854017        4.96%    passed     91.26%
-  27  Clitocybula_oculus__PRM_935965__LT854034                     48.76%    passed      9.02%
-  28  Clitocybula_oculus__PRM_934963__LT854020                      0.79%    passed     94.13%
-  29  Clitocybula_oculus__BIOUG_24046_B03__KT695321                57.48%    passed     22.34%
-  30  Clitocybula_oculus__AFTOL_ID_1554_PBM_1156_WT__DQ192178       0.30%    passed     94.43%
-  31  Clitocybula_oculus__3512__KM406971                           57.58%    passed     20.61%
-  32  Clitocybula_oculus__BIOUG_24046_E05__KT695404                57.48%    passed     22.34%
-  33  Clitocybula_sp__WU_20008__LT854018                            0.30%    passed     64.93%
-  34  Clitocybula_sp__Halling_4598_NY__JF730324                    42.81%    passed      6.61%
-  35  Clitocybula_sp__CORT_5690__LT854024                          42.91%    passed      5.96%
-  36  Clitocybula_sp__KA12_0435__KR673482                          58.08%    passed     12.85%
-  37  Clitocybula_sp__ASM_10506_EIU__EU623638                      57.78%    passed     25.28%
-  38  Clitocybula_sp__TENN_60306_TFB12058__EU623637                57.78%    passed     21.12%
-  39  Clitocybula_sulcata__CAL_1246_HOLOTYPE__KR029720              9.42%    passed     35.02%
-  40  Clitocybula_taniae__BCN_SCM_B_4064__LT854057                  5.95%    passed     69.88%
-  41  Gamundia_leucophylla__OSC_112535__EU669424                   37.96%    passed      5.12%
-  42  Gerronema_nemorale__KG_137__EU883594                         52.73%    passed     26.79%
-  43  Gerronema_nemorale__KACC_43600__EU883593                     57.19%    passed      8.80%
-  44  Gerronema_sp__TU_112037__JQ657793                            57.38%    passed     10.61%
-  45  Gerronema_strombodes__TENN_62207__FJ596790                   57.19%    passed      7.66%
-  46  Gerronema_strombodes__DJL05NC72__EU623639                    58.47%    passed     31.60%
-  47  Gerronema_strombodes__TFB_12519_TENN_60718__EU623640         57.19%    passed     16.68%
-  48  Gerronema_subclavatum__Redhead_5175_DAOM__U66434              0.20%    passed     96.91%
-  49  Gerronema_viridilucens__novoucher__EF514207                  42.81%    failed      3.04%
-  50  Gerronema_wildpretii__BRNM_788347__LT854045                   0.50%    passed     92.78%
-  51  Gerronema_xanthophyllum__PRM_924657__LT854023                 0.99%    passed     91.10%
-  52  Gymnopus_contrarius__AFTOL_ID_1758_PBM_2711_CU__DQ457670     43.01%    failed      2.55%
-  53  Hemimycena_gracilis__AFTOLID_1732_PBM_2715_CUW__DQ490623      1.49%    passed     58.95%
-  54  Hydropus_cf_scabripes__AFTOL_ID_535_PBM2513__DQ404389        11.99%    passed     81.35%
-  55  Hydropus_fuliginarius__DAOM196062__AF261368                  42.81%    passed     10.29%
-  56  Hydropus_marginellus__AFTOL_ID_1720_PBM_2344_WT__DQ490627     2.28%    passed     55.03%
-  57  Hydropus_marginellus__OSC_112834__EU669314                    1.29%    passed     57.12%
-  58  Hydropus_trichoderma__855__JF908049                          57.68%    passed     10.30%
-  59  Megacollybia_clitocyboidea__TENN062231_HOLOTYPE__NR_119690   57.58%    passed     14.96%
-  60  Megacollybia_clitocyboidea__HMJAU4024_TENN62230__EU623670    57.48%    passed     11.89%
-  61  Megacollybia_fallax__MICH_45002__EU623714                    57.28%    passed     10.35%
-  62  Megacollybia_fallax__AN11591__EU623716                       57.28%    passed      8.40%
-  63  Megacollybia_marginata__PRM_860926__LT854022                  0.20%    passed     89.21%
-  64  Megacollybia_marginata__HR_91624__LT854050                    1.59%    passed     84.58%
-  65  Megacollybia_marginata__HR_91607__LT854051                    1.59%    passed     87.54%
-  66  Megacollybia_marginata__HR_90203__LT854047                   57.28%    passed      8.69%
-  67  Megacollybia_marginata__PRM_859785__LT854046                  1.59%    passed     87.54%
-  68  Megacollybia_marginata__TFB7206_TENN58493__EU623689          57.28%    passed      8.69%
-  69  Megacollybia_marginata__LE_202274__EU623688                  57.28%    passed      8.69%
-  70  Megacollybia_marginata__TENN_060752_HOLOTYPE__NR_119691      57.28%    passed      8.69%
-  71  Megacollybia_platyphylla__PRM_924408__LT854019                0.10%    passed     82.00%
-  72  Megacollybia_platyphylla__BRNM_737654__LT854048               1.49%    passed     80.04%
-  73  Megacollybia_platyphylla__BRNM_766972__LT854049               1.49%    passed     80.04%
-  74  Megacollybia_platyphylla__HR_103494__LT854040                44.20%    passed     12.09%
-  75  Megacollybia_platyphylla__PRM_920937__LT854041               44.30%    passed     12.97%
-  76  Megacollybia_platyphylla__BRNM_788384__LT854044              57.28%    passed      8.49%
-  77  Megacollybia_platyphylla__TFB11569_TENN59541__EU623691       57.58%    passed     13.06%
-  78  Megacollybia_platyphylla__C45901__AM946457                   42.81%    passed      9.05%
-  79  Megacollybia_platyphylla__GLM_45963__AY207239                42.81%    passed      9.05%
-  80  Megacollybia_platyphylla__LE212071__EU623699                 57.28%    passed      8.49%
-  81  Megacollybia_rodmanii__BRNM_781115__LT854025                 42.81%    passed      7.45%
-  82  Megacollybia_rodmanii__AFTOL_ID_534_PBM2431__AY702016        42.81%    passed      7.45%
-  83  Megacollybia_rodmanii__TENN_059430_HOLOTYPE__NR_119695       57.68%    passed     15.29%
-  84  Megacollybia_rodmanii__CIF2004_71_FCME25109__EU623782        57.68%    passed     15.07%
-  85  Megacollybia_rodmanii__PRM_861168__LT854056                  26.07%    passed     78.92%
-  86  Megacollybia_rodmanii__PRM_861169__LT854059                  87.22%    passed     75.79%
-  87  Megacollybia_rodmanii__DAOM195782__AF261366                  42.91%    passed      8.22%
-  88  Megacollybia_rodmanii__AFTOL_ID_560_TENN59432__DQ249275       0.20%    passed     74.94%
-  89  Megacollybia_sp__BRNM_747514__LT854055                        0.10%    passed     88.56%
-  90  Megacollybia_subfurfuracea__TENN059558_HOLOTYPE__NR_119694   57.68%    passed     16.52%
-  91  Megacollybia_texensis__DPL7405_TENN62058__EU623726           57.68%    passed     11.70%
-  92  Mycena_aurantiidisca__AFTOL_ID_1685_PBM_1282_WT__DQ470811    42.81%    passed     10.59%
-  93  Mycena_olida__KA131261__KR673718                             58.97%    passed     28.96%
-  94  Myxomphalia_maura__DAOM187839__AF261378                      43.11%    failed      1.37%
-  95  Pleurotopsis_longinqua__RV95_473__AF042604                   42.81%    failed      3.26%
-  96  Porotheleum_fimbriatum__AFTOL_ID_1725_CBS_788_86__DQ490626    0.99%    passed     43.75%
-  97  Trogia_infundibuliformis__KUN_HKAS56709__JQ031776             0.40%    passed     89.80%
-  98  Trogia_infundibuliformis__KUN_HKAS63661__JQ031775             0.50%    passed     90.45%
-  99  Trogia_venenata__KUN_HKAS54710__JQ031772                      0.40%    passed     95.02%
- 100  Trogia_venenata__KUN_HKAS56679__JQ031773                      0.40%    passed     95.09%
- 101  Trogia_venenata__TC228__KT968080                             57.38%    passed     16.21%
- 102  Trogia_venenata__MHHNU_8750__KX268227                        57.38%    passed     16.21%
- 103  Trogia_venenata__KUN_HKAS56421__JQ031771                      0.40%    passed     92.96%
-WARNING: 43 sequences contain more than 50% gaps/ambiguity
-****  TOTAL                                                        33.12%  5 sequences failed composition chi2 test (p-value<5%; df=3)
+   1  Baeospora_myosura__AFTOL_ID_1799_PBM_2748_CU__DQ484063        0.69%    passed     73.48%
+   2  Clitocybe_ulmicola__TENN_029208_HOLOTYPE__NR_119887           0.89%    passed     41.49%
+   3  Clitocybula_abundans__PRM_922903__LT854014                    0.20%    passed     70.05%
+   4  Clitocybula_abundans__PRM_899161__LT854015                    5.02%    passed     62.15%
+   5  Clitocybula_abundans__PRM_899168__LT854016                    0.30%    passed     61.54%
+   6  Clitocybula_aff_lacerata__GRSM_77072__FJ596916               56.95%    passed     16.65%
+   7  Clitocybula_atrialba__AFTOL_ID_1529_PBM_1250_WT__DQ192179     0.39%    passed     91.57%
+   8  Clitocybula_familia__PRM_935966__LT854033                    43.25%    failed      4.15%
+   9  Clitocybula_familia__PRM_921866__JF730327                     0.49%    passed     72.59%
+  10  Clitocybula_familia__BRNM_736053__JF730328                    0.20%    passed     74.87%
+  11  Clitocybula_flavoaurantia__IB_Contu_18_9_2002__LT854058       0.99%    passed     71.72%
+  12  Clitocybula_flavoaurantia__D__HM191743                       57.24%    passed     17.90%
+  13  Clitocybula_flavoaurantia__GDOR_TYPE__HM191744               57.24%    passed     17.90%
+  14  Clitocybula_flavoaurantia__LE_262757__HM191745               57.24%    passed     17.90%
+  15  Clitocybula_lacerata__PRM_951559_NEOTYPE__MK713541           57.04%    passed     18.24%
+  16  Clitocybula_lacerata__PRM_915404__LT854054                    0.39%    passed     63.03%
+  17  Clitocybula_lacerata__WU_19575__LT854053                      0.10%    passed     61.71%
+  18  Clitocybula_lacerata__PRM_933893__LT854021                    0.39%    passed     61.49%
+  19  Clitocybula_lacerata__LE_6639__HM191746                      57.04%    passed     21.39%
+  20  Clitocybula_lacerata__LE_262744__HM191747                    56.95%    passed     19.13%
+  21  Clitocybula_lacerata__LE_262743__HM191748                    57.04%    passed     18.24%
+  22  Clitocybula_lacerata__Bizio_16837__JF908760                  57.14%    passed     31.03%
+  23  Clitocybula_lenta__BOZ_EPITYPE__LT854032                     43.65%    failed      3.02%
+  24  Clitocybula_lignicola__LE_262727__HM191731                   57.93%    passed     19.25%
+  25  Clitocybula_lignicola__LE_6625__HM191732                     58.23%    passed     17.10%
+  26  Clitocybula_oculus__LIP_P_A_Moreau_CAN_13_50__LT854017        4.73%    passed     89.90%
+  27  Clitocybula_oculus__PRM_935965__LT854034                     49.06%    passed      7.79%
+  28  Clitocybula_oculus__PRM_934963__LT854020                      0.59%    passed     93.10%
+  29  Clitocybula_oculus__BIOUG_24046_B03__KT695321                56.95%    passed     23.08%
+  30  Clitocybula_oculus__AFTOL_ID_1554_PBM_1156_WT__DQ192178       0.10%    passed     93.48%
+  31  Clitocybula_oculus__3512__KM406971                           57.04%    passed     21.57%
+  32  Clitocybula_oculus__BIOUG_24046_E05__KT695404                56.95%    passed     23.08%
+  33  Clitocybula_sp__WU_20008__LT854018                            0.20%    passed     70.05%
+  34  Clitocybula_sp__Halling_4598_NY__JF730324                    43.15%    passed      5.33%
+  35  Clitocybula_sp__CORT_5690__LT854024                          43.25%    failed      4.86%
+  36  Clitocybula_sp__KA12_0435__KR673482                          57.34%    passed      9.64%
+  37  Clitocybula_sp__ASM_10506_EIU__EU623638                      57.34%    passed     29.13%
+  38  Clitocybula_sp__TENN_60306_TFB12058__EU623637                57.14%    passed     15.91%
+  39  Clitocybula_sulcata__CAL_1246_HOLOTYPE__KR029720              8.97%    passed     33.36%
+  40  Clitocybula_taniae__BCN_SCM_B_4064__LT854057                  5.52%    passed     70.54%
+  41  Gamundia_leucophylla__OSC_112535__EU669424                   37.54%    failed      4.20%
+  42  Gerronema_nemorale__KG_137__EU883594                         52.51%    passed     25.42%
+  43  Gerronema_nemorale__KACC_43600__EU883593                     56.95%    passed      7.96%
+  44  Gerronema_sp__TU_112037__JQ657793                             4.53%    passed     97.18%
+  45  Gerronema_strombodes__TENN_62207__FJ596790                   56.95%    passed      6.64%
+  46  Gerronema_strombodes__DJL05NC72__EU623639                    58.23%    passed     24.77%
+  47  Gerronema_strombodes__TFB_12519_TENN_60718__EU623640         56.95%    passed     11.87%
+  48  Gerronema_subclavatum__Redhead_5175_DAOM__U66434              0.30%    passed     97.59%
+  49  Gerronema_viridilucens__novoucher__EF514207                  43.15%    failed      2.47%
+  50  Gerronema_wildpretii__BRNM_788347__LT854045                   0.49%    passed     92.80%
+  51  Gerronema_xanthophyllum__PRM_924657__LT854023                 0.69%    passed     90.79%
+  52  Gymnopus_contrarius__AFTOL_ID_1758_PBM_2711_CU__DQ457670     43.35%    failed      2.08%
+  53  Hemimycena_gracilis__AFTOLID_1732_PBM_2715_CUW__DQ490623      1.77%    passed     57.64%
+  54  Hydropus_cf_scabripes__AFTOL_ID_535_PBM2513__DQ404389        11.72%    passed     77.33%
+  55  Hydropus_fuliginarius__DAOM196062__AF261368                  43.15%    passed      9.28%
+  56  Hydropus_marginellus__AFTOL_ID_1720_PBM_2344_WT__DQ490627     2.17%    passed     45.68%
+  57  Hydropus_marginellus__OSC_112834__EU669314                    1.18%    passed     47.87%
+  58  Hydropus_trichoderma__855__JF908049                          57.14%    passed     11.17%
+  59  Megacollybia_clitocyboidea__TENN062231_HOLOTYPE__NR_119690   57.73%    passed     10.76%
+  60  Megacollybia_clitocyboidea__HMJAU4024_TENN62230__EU623670    57.64%    passed      8.34%
+  61  Megacollybia_fallax__MICH_45002__EU623714                    56.95%    passed      7.55%
+  62  Megacollybia_fallax__AN11591__EU623716                       56.95%    passed      6.09%
+  63  Megacollybia_marginata__PRM_860926__LT854022                  0.20%    passed     91.54%
+  64  Megacollybia_marginata__HR_91624__LT854050                    1.58%    passed     86.93%
+  65  Megacollybia_marginata__HR_91607__LT854051                    1.58%    passed     89.34%
+  66  Megacollybia_marginata__HR_90203__LT854047                   56.95%    passed      5.03%
+  67  Megacollybia_marginata__PRM_859785__LT854046                  1.58%    passed     89.34%
+  68  Megacollybia_marginata__TFB7206_TENN58493__EU623689          56.95%    passed      5.03%
+  69  Megacollybia_marginata__LE_202274__EU623688                  56.95%    passed      5.03%
+  70  Megacollybia_marginata__TENN_060752_HOLOTYPE__NR_119691      56.95%    passed      5.03%
+  71  Megacollybia_platyphylla__PRM_924408__LT854019                0.10%    passed     85.16%
+  72  Megacollybia_platyphylla__BRNM_737654__LT854048               1.48%    passed     82.60%
+  73  Megacollybia_platyphylla__BRNM_766972__LT854049               1.48%    passed     82.60%
+  74  Megacollybia_platyphylla__HR_103494__LT854040                44.53%    passed     10.68%
+  75  Megacollybia_platyphylla__PRM_920937__LT854041               44.63%    passed     11.52%
+  76  Megacollybia_platyphylla__BRNM_788384__LT854044              56.95%    failed      4.94%
+  77  Megacollybia_platyphylla__TFB11569_TENN59541__EU623691       57.73%    passed      8.66%
+  78  Megacollybia_platyphylla__C45901__AM946457                   43.15%    passed      7.84%
+  79  Megacollybia_platyphylla__GLM_45963__AY207239                43.15%    passed      7.84%
+  80  Megacollybia_platyphylla__LE212071__EU623699                 56.95%    failed      4.94%
+  81  Megacollybia_rodmanii__BRNM_781115__LT854025                 43.15%    passed      6.31%
+  82  Megacollybia_rodmanii__AFTOL_ID_534_PBM2431__AY702016        43.15%    passed      6.31%
+  83  Megacollybia_rodmanii__TENN_059430_HOLOTYPE__NR_119695       57.34%    passed     14.69%
+  84  Megacollybia_rodmanii__CIF2004_71_FCME25109__EU623782        57.34%    passed     14.21%
+  85  Megacollybia_rodmanii__PRM_861168__LT854056                  26.80%    passed     75.53%
+  86  Megacollybia_rodmanii__PRM_861169__LT854059                  87.49%    passed     74.80%
+  87  Megacollybia_rodmanii__DAOM195782__AF261366                  43.25%    passed      6.97%
+  88  Megacollybia_rodmanii__AFTOL_ID_560_TENN59432__DQ249275       0.20%    passed     80.22%
+  89  Megacollybia_sp__BRNM_747514__LT854055                        0.10%    passed     90.96%
+  90  Megacollybia_subfurfuracea__TENN059558_HOLOTYPE__NR_119694   57.34%    passed     14.21%
+  91  Megacollybia_texensis__DPL7405_TENN62058__EU623726           57.34%    passed      9.88%
+  92  Mycena_aurantiidisca__AFTOL_ID_1685_PBM_1282_WT__DQ470811    43.15%    passed      9.40%
+  93  Mycena_olida__KA131261__KR673718                             58.23%    passed     28.19%
+  94  Myxomphalia_maura__DAOM187839__AF261378                      43.45%    failed      1.02%
+  95  Pleurotopsis_longinqua__RV95_473__AF042604                   43.15%    failed      2.69%
+  96  Porotheleum_fimbriatum__AFTOL_ID_1725_CBS_788_86__DQ490626    1.08%    passed     48.86%
+  97  Trogia_infundibuliformis__KUN_HKAS56709__JQ031776             0.49%    passed     91.95%
+  98  Trogia_infundibuliformis__KUN_HKAS63661__JQ031775             0.59%    passed     92.40%
+  99  Trogia_venenata__KUN_HKAS54710__JQ031772                      0.49%    passed     94.92%
+ 100  Trogia_venenata__KUN_HKAS56679__JQ031773                      0.49%    passed     95.34%
+ 101  Trogia_venenata__TC228__KT968080                             57.14%    passed     14.42%
+ 102  Trogia_venenata__MHHNU_8750__KX268227                        57.14%    passed     14.42%
+ 103  Trogia_venenata__KUN_HKAS56421__JQ031771                      0.49%    passed     93.36%
+WARNING: 42 sequences contain more than 50% gaps/ambiguity
+****  TOTAL                                                        32.48%  10 sequences failed composition chi2 test (p-value<5%; df=3)
 NOTE: No CharPartition defined, use all CharSets
 
-Reading partition ITS (model=TESTNEW, aln=, seq=, pos=1-432) ...
-85 sequences and 432 sites extracted
+Reading partition ITS (model=TESTNEW, aln=, seq=, pos=1-438) ...
+85 sequences and 438 sites extracted
 
-Reading partition LSU (model=TESTNEW, aln=, seq=, pos=433-1009) ...
-62 sequences and 577 sites extracted
-Degree of missing data: 0.302
+Reading partition LSU (model=TESTNEW, aln=, seq=, pos=439-1015) ...
+63 sequences and 577 sites extracted
+Degree of missing data: 0.296
 Info: multi-threading strategy over alignment sites
 
 NOTE: 13 identical sequences (see below) will be ignored for subsequent analysis
@@ -145,114 +145,171 @@ Concatenated alignment was printed to ml.uniqueseq.phy
 
 For your convenience alignment with unique sequences printed to ml.uniqueseq.phy
 
-Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.006 seconds
-NOTE: MODEL SELECTION REQUIRES 9 MB MEMORY!
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.005 seconds
+NOTE: MODEL SELECTION REQUIRES 10 MB MEMORY!
 Selecting individual models for 2 charsets using BIC...
  No. Model        Score       Charset
-   1 TIM3e+I+G4   6141.948    LSU
-   2 TPM2u+I+G4   9170.980    ITS
+   1 TIM3e+I+G4   6294.704    LSU
+   2 TPM2+I+G4    9434.569    ITS
 Partition information was printed to ml.best_scheme.nex
 Partition information in Raxml format was printed to ml.best_scheme
-CPU time for model selection: 20.887 seconds.
+CPU time for model selection: 28.330 seconds.
 
-NOTE: 3 MB RAM (0 GB) is required!
+NOTE: 4 MB RAM (0 GB) is required!
 Estimate model parameters (epsilon = 0.100)
-Initial log-likelihood: -7300.421
-Current log-likelihood at step 1: -6883.065
-Current log-likelihood at step 2: -6876.975
-Current log-likelihood at step 3: -6876.755
-Current log-likelihood at step 4: -6876.675
-Partition-specific rates:  1.666 0.501
-Parameters optimization took 3 rounds (1.126 sec)
+Initial log-likelihood: -7542.225
+Current log-likelihood at step 1: -7107.809
+Current log-likelihood at step 2: -7101.558
+Current log-likelihood at step 3: -7101.325
+Current log-likelihood at step 4: -7101.217
+Current log-likelihood at step 5: -7101.116
+Current log-likelihood at step 6: -7101.018
+Partition-specific rates:  1.632 0.520
+Parameters optimization took 5 rounds (1.656 sec)
 
-Computing ML distances based on estimated model parameters... 0.024 sec
+Computing ML distances based on estimated model parameters... 0.032 sec
 WARNING: Some pairwise ML distances are too long (saturated)
 Computing BIONJ tree...
 0.002 seconds
-Log-likelihood of BIONJ tree: -7334.064
+Log-likelihood of BIONJ tree: -7539.539
 --------------------------------------------------------------------
 |             INITIALIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-Generating 98 parsimony trees... 0.559 second
-Computing log-likelihood of 98 initial trees ... 51.154 seconds
-Current best score: -6863.712
+Generating 98 parsimony trees... 0.608 second
+Computing log-likelihood of 98 initial trees ... 51.238 seconds
+Current best score: -7046.630
 
 Do NNI search on 20 best initial trees
 Estimate model parameters (epsilon = 0.100)
-Initial log-likelihood: -6846.711
-Current log-likelihood at step 1: -6846.489
-Current log-likelihood at step 2: -6846.364
-Current log-likelihood at step 3: -6846.296
-Parameters optimization took 2 rounds (0.503 sec)
+Initial log-likelihood: -7031.684
+Current log-likelihood at step 1: -7031.496
+Current log-likelihood at step 2: -7031.343
+Current log-likelihood at step 3: -7031.251
+Parameters optimization took 2 rounds (0.413 sec)
 
-BETTER TREE FOUND at iteration 1: -6846.296
-Iteration 10 / LogL: -6853.476 / Time: 0h:2m:4s
-Iteration 20 / LogL: -6858.981 / Time: 0h:2m:57s
+BETTER TREE FOUND at iteration 1: -7031.251
+BETTER TREE FOUND at iteration 2: -7031.250
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -7030.661
+Current log-likelihood at step 1: -7030.563
+Parameters optimization took 0 rounds (0.144 sec)
+
+BETTER TREE FOUND at iteration 3: -7030.563
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -7029.707
+Current log-likelihood at step 1: -7029.611
+Parameters optimization took 0 rounds (0.140 sec)
+
+BETTER TREE FOUND at iteration 7: -7029.611
+Iteration 10 / LogL: -7043.399 / Time: 0h:2m:14s
+Iteration 20 / LogL: -7043.999 / Time: 0h:3m:18s
 Finish initializing candidate tree set (20)
-Current best tree score: -6846.296 / CPU time: 160.519
+Current best tree score: -7029.611 / CPU time: 174.478
 Number of iterations: 20
 --------------------------------------------------------------------
 |               OPTIMIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-BETTER TREE FOUND at iteration 25: -6846.293
-Iteration 30 / LogL: -6846.791 / Time: 0h:4m:20s (0h:13m:27s left)
-BETTER TREE FOUND at iteration 36: -6846.292
-Iteration 40 / LogL: -6859.628 / Time: 0h:5m:41s (0h:13m:26s left)
-Iteration 50 / LogL: -6855.249 / Time: 0h:7m:8s (0h:12m:6s left)
-Iteration 60 / LogL: -6846.293 / Time: 0h:8m:30s (0h:10m:39s left)
-BETTER TREE FOUND at iteration 63: -6846.291
-Iteration 70 / LogL: -6846.329 / Time: 0h:9m:56s (0h:13m:4s left)
-Iteration 80 / LogL: -6850.274 / Time: 0h:11m:24s (0h:11m:43s left)
-Iteration 90 / LogL: -6847.879 / Time: 0h:12m:47s (0h:10m:17s left)
-Iteration 100 / LogL: -6854.323 / Time: 0h:14m:13s (0h:8m:53s left)
-Iteration 110 / LogL: -6859.626 / Time: 0h:15m:36s (0h:7m:28s left)
-Iteration 120 / LogL: -6846.349 / Time: 0h:16m:58s (0h:6m:2s left)
-Iteration 130 / LogL: -6865.237 / Time: 0h:18m:17s (0h:4m:37s left)
-Iteration 140 / LogL: -6846.293 / Time: 0h:19m:43s (0h:3m:13s left)
-Iteration 150 / LogL: -6847.144 / Time: 0h:21m:8s (0h:1m:49s left)
-Iteration 160 / LogL: -6882.279 / Time: 0h:22m:28s (0h:0m:25s left)
-TREE SEARCH COMPLETED AFTER 164 ITERATIONS / Time: 0h:23m:2s
+BETTER TREE FOUND at iteration 22: -7029.610
+BETTER TREE FOUND at iteration 26: -7029.608
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -7029.329
+Current log-likelihood at step 1: -7029.248
+Parameters optimization took 0 rounds (0.136 sec)
+
+BETTER TREE FOUND at iteration 27: -7029.248
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -7027.373
+Current log-likelihood at step 1: -7027.290
+Parameters optimization took 0 rounds (0.144 sec)
+
+BETTER TREE FOUND at iteration 30: -7027.290
+Iteration 30 / LogL: -7027.290 / Time: 0h:4m:43s (0h:15m:5s left)
+Iteration 40 / LogL: -7035.743 / Time: 0h:6m:12s (0h:13m:31s left)
+BETTER TREE FOUND at iteration 50: -7027.288
+Iteration 50 / LogL: -7027.288 / Time: 0h:7m:38s (0h:14m:55s left)
+Iteration 60 / LogL: -7034.961 / Time: 0h:9m:7s (0h:13m:23s left)
+Iteration 70 / LogL: -7036.135 / Time: 0h:10m:36s (0h:11m:53s left)
+BETTER TREE FOUND at iteration 77: -7027.285
+Iteration 80 / LogL: -7027.288 / Time: 0h:12m:8s (0h:14m:29s left)
+Iteration 90 / LogL: -7029.209 / Time: 0h:13m:35s (0h:12m:57s left)
+Iteration 100 / LogL: -7049.475 / Time: 0h:15m:10s (0h:11m:31s left)
+Iteration 110 / LogL: -7027.287 / Time: 0h:16m:40s (0h:10m:2s left)
+Iteration 120 / LogL: -7028.116 / Time: 0h:18m:13s (0h:8m:33s left)
+BETTER TREE FOUND at iteration 124: -7027.285
+BETTER TREE FOUND at iteration 128: -7027.284
+Iteration 130 / LogL: -7031.407 / Time: 0h:19m:45s (0h:14m:44s left)
+Iteration 140 / LogL: -7034.959 / Time: 0h:21m:13s (0h:13m:13s left)
+Iteration 150 / LogL: -7035.760 / Time: 0h:22m:46s (0h:11m:44s left)
+BETTER TREE FOUND at iteration 152: -7027.284
+Iteration 160 / LogL: -7027.729 / Time: 0h:24m:12s (0h:13m:48s left)
+Iteration 170 / LogL: -7027.284 / Time: 0h:25m:44s (0h:12m:19s left)
+BETTER TREE FOUND at iteration 179: -7027.282
+Iteration 180 / LogL: -7027.286 / Time: 0h:27m:14s (0h:14m:52s left)
+Iteration 190 / LogL: -7027.726 / Time: 0h:28m:41s (0h:13m:20s left)
+Iteration 200 / LogL: -7027.289 / Time: 0h:30m:6s (0h:11m:48s left)
+Iteration 210 / LogL: -7034.643 / Time: 0h:31m:26s (0h:10m:16s left)
+Iteration 220 / LogL: -7027.285 / Time: 0h:32m:53s (0h:8m:46s left)
+Iteration 230 / LogL: -7027.283 / Time: 0h:34m:22s (0h:7m:16s left)
+Iteration 240 / LogL: -7032.463 / Time: 0h:35m:50s (0h:5m:47s left)
+Iteration 250 / LogL: -7027.285 / Time: 0h:37m:16s (0h:4m:18s left)
+BETTER TREE FOUND at iteration 253: -7027.282
+Iteration 260 / LogL: -7029.615 / Time: 0h:38m:45s (0h:13m:47s left)
+Iteration 270 / LogL: -7028.899 / Time: 0h:40m:11s (0h:12m:17s left)
+BETTER TREE FOUND at iteration 278: -7027.281
+Iteration 280 / LogL: -7035.028 / Time: 0h:41m:30s (0h:14m:27s left)
+Iteration 290 / LogL: -7034.642 / Time: 0h:42m:56s (0h:12m:58s left)
+Iteration 300 / LogL: -7035.714 / Time: 0h:44m:23s (0h:11m:29s left)
+BETTER TREE FOUND at iteration 309: -7027.280
+Iteration 310 / LogL: -7027.284 / Time: 0h:45m:58s (0h:14m:37s left)
+Iteration 320 / LogL: -7027.284 / Time: 0h:47m:28s (0h:13m:9s left)
+Iteration 330 / LogL: -7027.283 / Time: 0h:48m:59s (0h:11m:41s left)
+Iteration 340 / LogL: -7029.026 / Time: 0h:50m:25s (0h:10m:11s left)
+Iteration 350 / LogL: -7027.287 / Time: 0h:51m:53s (0h:8m:42s left)
+Iteration 360 / LogL: -7030.176 / Time: 0h:53m:22s (0h:7m:14s left)
+Iteration 370 / LogL: -7034.957 / Time: 0h:54m:50s (0h:5m:45s left)
+Iteration 380 / LogL: -7027.283 / Time: 0h:56m:15s (0h:4m:16s left)
+Iteration 390 / LogL: -7027.282 / Time: 0h:57m:43s (0h:2m:48s left)
+Iteration 400 / LogL: -7035.323 / Time: 0h:59m:1s (0h:1m:19s left)
+Iteration 410 / LogL: -7027.281 / Time: 1h:0m:29s (0h:0m:-9s left)
+TREE SEARCH COMPLETED AFTER 410 ITERATIONS / Time: 1h:0m:29s
 
 --------------------------------------------------------------------
 |                    FINALIZING TREE SEARCH                        |
 --------------------------------------------------------------------
 Performs final model parameters optimization
 Estimate model parameters (epsilon = 0.010)
-Initial log-likelihood: -6846.291
-Current log-likelihood at step 1: -6846.229
-Current log-likelihood at step 2: -6846.170
-Current log-likelihood at step 3: -6846.115
-Current log-likelihood at step 4: -6846.063
-Current log-likelihood at step 5: -6846.016
-Current log-likelihood at step 6: -6845.971
-Current log-likelihood at step 7: -6845.930
-Current log-likelihood at step 8: -6845.892
-Current log-likelihood at step 9: -6845.857
-Current log-likelihood at step 10: -6845.824
-Current log-likelihood at step 11: -6845.795
-Current log-likelihood at step 12: -6845.767
-Current log-likelihood at step 13: -6845.742
-Current log-likelihood at step 14: -6845.719
-Current log-likelihood at step 15: -6845.698
-Current log-likelihood at step 16: -6845.679
-Current log-likelihood at step 17: -6845.661
-Current log-likelihood at step 18: -6845.645
-Current log-likelihood at step 19: -6845.631
-Current log-likelihood at step 20: -6845.618
-Current log-likelihood at step 21: -6845.606
-Current log-likelihood at step 22: -6845.596
-Current log-likelihood at step 23: -6845.586
-Partition-specific rates:  1.671 0.498
-Parameters optimization took 22 rounds (3.613 sec)
+Initial log-likelihood: -7027.280
+Current log-likelihood at step 1: -7027.207
+Current log-likelihood at step 2: -7027.146
+Current log-likelihood at step 3: -7027.089
+Current log-likelihood at step 4: -7027.037
+Current log-likelihood at step 5: -7026.990
+Current log-likelihood at step 6: -7026.947
+Current log-likelihood at step 7: -7026.908
+Current log-likelihood at step 8: -7026.873
+Current log-likelihood at step 9: -7026.841
+Current log-likelihood at step 10: -7026.813
+Current log-likelihood at step 11: -7026.787
+Current log-likelihood at step 12: -7026.765
+Current log-likelihood at step 13: -7026.744
+Current log-likelihood at step 14: -7026.726
+Current log-likelihood at step 15: -7026.710
+Current log-likelihood at step 16: -7026.696
+Current log-likelihood at step 17: -7026.683
+Current log-likelihood at step 18: -7026.672
+Current log-likelihood at step 19: -7026.662
+Current log-likelihood at step 20: -7026.653
+Partition-specific rates:  1.637 0.516
+Parameters optimization took 19 rounds (2.757 sec)
 
-BEST SCORE FOUND : -6845.586
-Total tree length: 1.968
+BEST SCORE FOUND : -7026.653
+Total tree length: 2.004
 
-Total number of iterations: 164
-CPU time used for tree search: 853.427 sec (0h:14m:13s)
-Wall-clock time used for tree search: 1365.505 sec (0h:22m:45s)
-Total CPU time used: 878.791 sec (0h:14m:38s)
-Total wall-clock time used: 1385.908 sec (0h:23m:5s)
+Total number of iterations: 410
+CPU time used for tree search: 2421.556 sec (0h:40m:21s)
+Wall-clock time used for tree search: 3605.911 sec (1h:0m:5s)
+Total CPU time used: 2454.596 sec (0h:40m:54s)
+Total wall-clock time used: 3632.792 sec (1h:0m:32s)
 
 Analysis results written to: 
   IQ-TREE report:                ml.iqtree
@@ -262,4 +319,4 @@ Analysis results written to:
            in RAxML format:      ml.best_scheme
   Screen log file:               ml.log
 
-Date and Time: Tue Dec  8 02:20:24 2026
+Date and Time: Tue Dec  8 04:47:00 2026

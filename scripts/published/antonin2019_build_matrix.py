@@ -16,6 +16,12 @@ def parts(acc):
     keys=[k for k in ('ITS1','5.8S','ITS2') if k in d]
     if keys:
         a=min(d[k][0] for k in keys); b=max(d[k][1] for k in keys)
+        # ITSx sometimes misses the LSU start and runs ITS2 to the end of the record (e.g. JQ657793).
+        # Cut at the conserved LSU start motif GACCTCAAATC (LSU begins 3 bases before it, as ITSx calls it in
+        # EU883594 and U66434) when it lies after the 5.8S.
+        if 'LSU' not in d and 'ITS2' in d and '5.8S' in d:
+            m=s.upper().find('GACCTCAAATC', d['5.8S'][1])
+            if m>0 and m-3<b: b=m-3
         its=s[a-1:b]
         if len(s)-b>=100: lsu=s[b:]
     else:
