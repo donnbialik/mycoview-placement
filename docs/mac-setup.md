@@ -35,16 +35,16 @@ To update to the newest code: paste the line from step 2 again.
   `~/mycoview/mamba/envs/mycoview/bin` on your PATH.
 - The Clitocybula pilot and benchmark scripts (see the READMEs in `reference-data/clitocybula/`).
 
-Not built yet: one command that takes your own sequences and gives the full verdict
-(placement, mPTP, ASAP, identity). That is the next piece of work.
+- `mycoview-placement run my.fasta --genus Clitocybula --out results/run1`: the full verdict
+  for your own sequences (genus check, placement, mPTP, ASAP, identity), with its evidence, in
+  `results/run1/result.json`. Try it with `tests/data/worker_demo.fasta`.
 
-## Later: letting a few other people use it
+## Letting a few other people use it
 
-Others will reach the Mac through a free Cloudflare Tunnel: the Mac connects out to
-Cloudflare, so no ports are opened on your router and your home address stays hidden. That
-waits until there is a small web page or API for them to use.
+Others submit sequences on mycoview.com/explorer/placement/ (behind the Explorer sign-in), and
+the Mac collects the jobs: see [worker.md](worker.md). The Mac only calls out to the website, so
+no tunnel and no router ports are needed.
 
 ## What happens if the Mac or the internet goes down
 
-Jobs simply can't run until it's back. The nightly tree rebuilds run on the next night it is
-up. Nothing is lost.
+Jobs wait on the website until it's back; the worker picks them up then. Nothing is lost.

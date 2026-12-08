@@ -1,0 +1,107 @@
+# Reading a result
+
+Every verdict the tool gives comes with the evidence behind it. This page explains each piece in
+plain words, one section per number, so you can check the verdict yourself. The website's "what
+this means" links point here.
+
+The tool asks three independent questions about your sequence, then reads the answers together:
+
+1. **Where does it sit on the tree of known sequences?** (placement)
+2. **Which species group does it fall into?** (two methods: mPTP from the tree, ASAP from DNA distances)
+3. **How similar is it to named sequences, and do those names rest on real evidence?** (identity and provenance)
+
+## The verdict
+
+| Verdict | What it means |
+| --- | --- |
+| Matches a known species ("Same as X") | Both species-group methods put it with documented *X*, and it is inside the identity range that, for this genus, separates same-species pairs from different-species pairs. "Same as A or B" means a pair the curator says ITS can't tell apart. |
+| Same as another provisional | Both methods group it with a provisional (not yet described) species and with no documented described species. A curator should look at merging them. |
+| Possibly new ("Sister but distinct") | Both methods keep it on its own, and it is outside the identity range of every documented species. A candidate new species, not proof of one. |
+| Cannot tell yet ("Unresolved") | The evidence is missing, weak or conflicting. The reason always says which. "Not *Genus*" also shows as Unresolved: the sequence lands among the neighbouring genera kept in the tree for that purpose, so this genus's tree can't judge it. |
+
+Names count as support only when they rest on independent evidence: a type specimen, a published
+study, or a specialist's identification. Names that come only from a DNA match (sequence-derived)
+or from nowhere we know (unknown) are shown but never counted, so a name can't support itself.
+
+## Genus check
+
+Before placing, the tool compares your sequence with every reference in every genus it has built,
+using adjusted identity (below). The genus with the closest reference of its own is the
+candidate. The tree used is the genus you chose; if the check points elsewhere, the result says so.
+Below 85% to everything, the tool has no tree for that group yet.
+
+## Query sequence
+
+How many bases of your sequence fitted into the reference alignment, whether it had to be turned
+around (it was read from the other strand), and whether it is **partial**: shorter than 60% of a
+typical full ITS for the genus. A partial sequence gets a stricter rule. The identity range was
+measured on full-length ITS, and on a short stretch two species can look closer than they are
+(*Clitocybula abundans* and *C. lacerata*: at most 98.5% on full ITS, up to 99.5% on ITS2 alone).
+So a partial sequence can't be called "Same as" if any other named species is also inside the range.
+
+## Placement
+
+EPA-ng tries your sequence on every branch of the reference tree and scores how well it fits.
+
+- **Lands next to / on the branch below**: the single best spot.
+- **Share of the placement weight**: how much of the total fit the best spot holds. 100% means
+  one clear spot; a low share means several nearby spots fit almost as well, which is normal
+  inside a species where references are nearly identical.
+- **Spots that hold 95%**: how many branches you need to cover 95% of the weight.
+- **EDPL** (expected distance between placement locations): how far apart those likely spots are
+  on the tree. Near 0 means they are all in one small neighbourhood, so the uncertainty doesn't matter.
+- **Pendant length**: the length of the new branch your sequence sits on, roughly how different it
+  is from everything at that spot. Above the genus's cut-off (Clitocybula 0.15, Megacollybia 0.34;
+  set by the benchmark) it "fits nowhere well": maybe not this genus, or a faulty sequence.
+- **Smallest well-supported group**: the smallest group on the tree, with strong support
+  (SH-aLRT at least 80 and UFBoot at least 95), that holds every likely spot. Its names are listed
+  with how many references of each are documented.
+
+## mPTP
+
+mPTP reads the reference tree, with your sequence grafted in at its best spot, and splits it into
+species groups. It works from branch lengths: inside a species, branches are short and bushy; between
+species, longer. "Keeps it on its own" means mPTP thinks it is a separate species. Only this genus's
+part of the tree is used (neighbours are removed for this step).
+
+## ASAP
+
+ASAP works from pairwise DNA distances instead of the tree. It looks for the gap between
+"within a species" and "between species" distances and proposes groupings, ranked by score. The
+best-scoring grouping decides; the second best is shown so you can see how stable the answer is.
+
+## Identity
+
+Adjusted identity is the share of matching bases after forgiving differences that usually come from
+sequencing, not biology (mainly a base repeated one time more or less, like CCC versus CCCC). It
+follows the MycoBLAST rules, and by default gives exactly the same numbers as J. Walker's
+adjusted-identity package. Details: [identity-parity.md](identity-parity.md).
+
+The **calibrated range** is the identity above which two sequences of this genus have been the same
+species in every documented test (Clitocybula 98.6% or more, Megacollybia 99.53% or more). It is set
+halfway between the lowest same-species and the highest different-species identity seen in the
+benchmark.
+
+Each nearest reference lists **where its name comes from** (type material, published study,
+specialist with or without a kept specimen, sequence-derived, unknown) and whether it **counts as
+support**.
+
+If the option "count substitutions between repeats" was on, a substitution sitting between two
+repeats is counted as a difference instead of forgiven. The range was calibrated with it off.
+
+## Benchmark
+
+How often the tool gave the right answer for this genus when a known sequence was hidden and put
+back (leave one out), per verdict, with a 95% interval. A verdict type with few tests has a wide
+interval: treat it with more caution. Details per genus: `reference-data/<genus>/benchmark/README.md`.
+
+## Paper files
+
+Files from published studies (trees, alignments, specimen tables) stored in the website's library.
+The analysis computer downloads and checks them for the job's genus. This version of the engine
+does not use them in the verdict yet; the result lists them as received, not used.
+
+## Programs and credits
+
+Every result lists each method and program with its version and citation, under "Methods and
+programs used". The full list and what each does: [methods.md](methods.md#software-versions-pinned-in-docker).

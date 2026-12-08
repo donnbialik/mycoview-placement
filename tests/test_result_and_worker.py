@@ -1,0 +1,242 @@
+"""The job runner's answer (mv-placement-result/1) and the worker's conversation with the website.
+
+The full run needs the phylogenetics programs and is tested only where they are installed
+(test_full_run_with_programs); the website end of the conversation is tested for real by
+tests/e2e_website/run_e2e.mjs.
+"""
+import json
+import shutil
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+import pytest
+
+from mycoview_placement import result as R
+from mycoview_placement import run as RUN
+from mycoview_placement import worker as W
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE = json.loads((ROOT / "examples" / "worker_demo" / "result.json").read_text())
+
+
+# ----------------------------------------------------------------------------- verdict words
+
+@pytest.mark.parametrize("leaning,code", [
+    ("Same as Clitocybula lacerata: mPTP and ASAP both group it with documented Clitocybula lacerata", "matches_known"),
+    ("Same as Megacollybia rodmanii or Megacollybia subfurfuracea (a pair ITS can't split): ...", "matches_known"),
+    ("Same as provisional Clitocybula sp. 'IN01': mPTP and ASAP agree", "merge_with_provisional"),
+    ("Sister but distinct: mPTP and ASAP both keep it on its own (candidate new species)", "new_candidate"),
+    ("Not Clitocybula: lands among Gerronema strombodes", "unresolved"),
+    ("Unresolved: fits nowhere well in this tree", "unresolved"),
+    ("", "unresolved"),
+])
+def test_verdict_code(leaning, code):
+    assert R.verdict_code(leaning) == code
+
+
+def test_provenance_words_match_the_website():
+    assert R.contract_provenance("type") == "type_material"
+    assert R.contract_provenance("pipeline_override") == "sequence_derived"
+    assert R.contract_provenance("something new") == "unknown"
+    assert set(R.CONTRACT_PROVENANCE.values()) == {"type_material", "published", "expert_vouchered",
+                                                  "expert_unvouchered", "sequence_derived", "unknown"}
+
+
+def test_neighbours_and_undocumented_names_never_count():
+    det = dict(leaning="Not Clitocybula", nearest=[
+        dict(seq_id="genbank:A1", name="Gerronema x", provenance="published", role="neighbour_not_clitocybula"),
+        dict(seq_id="genbank:A2", name="Clitocybula y", provenance="unknown", role="ingroup"),
+        dict(seq_id="genbank:A3", name="Clitocybula z", provenance="type", role="ingroup"),
+        dict(seq_id="inat:9", name="Clitocybula w", provenance="pipeline_override", role="ingroup"),
+    ], best_documented_per_name={})
+    got = {n["accession"]: n["counts_as_support"] for n in R.nearest(det)}
+    assert got == {"A1": False, "A2": False, "A3": True, "inat:9": False}
+
+
+# ----------------------------------------------------------------------------- the website's own checks
+
+def job_for(result):
+    return dict(contract=R.JOB_CONTRACT, genus="Clitocybula",
+                queries=[dict(label=q["label"], sequence="ACGT" * 30) for q in result["queries"]])
+
+
+def test_example_result_passes_the_website_checks():
+    assert R.check_result(EXAMPLE, job_for(EXAMPLE)) == []
+    for q in EXAMPLE["queries"]:
+        assert q["evidence"] and all(e["explanation_url"].startswith("https://") for e in q["evidence"])
+    names = {m["name"] for m in EXAMPLE["methods"]}
+    assert {"MAFFT", "trimAl", "RAxML-NG", "EPA-ng", "gappa", "mPTP", "ASAP", "IQ-TREE", "edlib"} <= names
+
+
+def test_check_result_refuses_what_the_website_refuses():
+    bad = json.loads(json.dumps(EXAMPLE))
+    bad["queries"][0]["nearest"][0].update(provenance="unknown", counts_as_support=True)
+    bad["queries"][1]["evidence"] = []
+    bad["methods"][0]["citation"] = ""
+    msgs = " | ".join(R.check_result(bad, job_for(EXAMPLE)))
+    assert "cannot count as support" in msgs and "must show its evidence" in msgs and "citation" in msgs
+    assert any("expected a result for each" in m for m in R.check_result(bad, job_for(EXAMPLE) | {"queries": []}))
+
+
+def test_explanation_anchors_exist():
+    doc = (ROOT / "docs" / "reading-a-result.md").read_text().lower()
+    anchors = {e["explanation_url"].split("#")[1] for q in EXAMPLE["queries"] for e in q["evidence"]}
+    for a in anchors:
+        assert f"## {a.replace('-', ' ')}" in doc, a
+
+
+# ----------------------------------------------------------------------------- jobs
+
+def test_unknown_genus_is_a_plain_reason():
+    with pytest.raises(RUN.JobError, match="no reference tree for Pluteus yet; built genera: Clitocybula, Megacollybia"):
+        RUN.genus_slug("Pluteus")
+    assert RUN.genus_slug("clitocybula") == "clitocybula"
+
+
+def test_check_job():
+    good = dict(contract=R.JOB_CONTRACT, genus="Clitocybula", queries=[dict(label="a", sequence="ACGTN" * 30)],
+                options=dict(learn_mode=False))
+    RUN.check_job(good)
+    for broken, msg in ((good | {"contract": "x"}, "not an"), (good | {"queries": []}, "no sequences"),
+                        (good | {"queries": [dict(label="a", sequence="ACGT")] * 2}, "twice"),
+                        (good | {"queries": [dict(label="a", sequence="ACGTX")]}, "not DNA"),
+                        (good | {"options": {"turbo": True}}, "unknown options")):
+        with pytest.raises(RUN.JobError, match=msg):
+            RUN.check_job(broken)
+
+
+def test_job_from_fasta(tmp_path):
+    f = tmp_path / "q.fasta"
+    f.write_text(">one desc\nacgu\nACGT\n>two\nAC-GT\n")
+    job = RUN.job_from_fasta(f, "Clitocybula", {})
+    assert [q["label"] for q in job["queries"]] == ["one", "two"]
+    assert job["queries"][0]["sequence"] == "ACGTACGT" and job["queries"][1]["sequence"] == "ACGT"
+
+
+@pytest.mark.skipif(not all(shutil.which(p) for p in RUN.PROGRAMS + ("asap",)), reason="programs not installed")
+def test_full_run_with_programs(tmp_path):
+    res = RUN.run_job(RUN.job_from_fasta(ROOT / "tests" / "data" / "worker_demo.fasta", "Clitocybula", {}), tmp_path)
+    assert [q["verdict"] for q in res["queries"]] == ["matches_known", "matches_known", "unresolved"]
+    assert [q["verdict"] for q in res["queries"]] == [q["verdict"] for q in EXAMPLE["queries"]]
+
+
+# ----------------------------------------------------------------------------- the worker, against a stand-in website
+
+class FakeSite:
+    """Answers the worker endpoints the way explorer/server/placementjobs.js does, and records the calls."""
+
+    def __init__(self, claim, result_status=201):
+        self.claim, self.result_status, self.calls = claim, result_status, []
+        site = self
+
+        class H(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def _reply(self, status, body=None):
+                self.send_response(status)
+                self.send_header("content-type", "application/json")
+                self.end_headers()
+                if body is not None:
+                    self.wfile.write(json.dumps(body).encode())
+
+            def do_GET(self):
+                site.calls.append(("GET", self.path, None, dict(self.headers)))
+                self._reply(404, {"error": "no such endpoint"})
+
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["content-length"])) or b"null")
+                site.calls.append(("POST", self.path, body, dict(self.headers)))
+                p = self.path.removeprefix("/api/explorer/worker")
+                if p == "/jobs/claim":
+                    c, site.claim = site.claim, None
+                    return self._reply(200, c) if c else self._reply(204)
+                if p.endswith("/result"):
+                    return self._reply(site.result_status, {"stored": True} if site.result_status == 201 else
+                                       {"error": "the result was refused", "detail": ["queries[0]: verdict must be one of ..."]})
+                return self._reply(200, {"ok": True})
+
+        self.server = HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.server.server_port}"
+
+    def paths(self):
+        return [(m, p.removeprefix("/api/explorer/worker")) for m, p, _b, _h in self.calls]
+
+
+def settings(site, tmp_path):
+    return dict(CF_ACCESS_CLIENT_ID="id.access", CF_ACCESS_CLIENT_SECRET="secret", MYCOVIEW_URL=site.url,
+                MYCOVIEW_THREADS="1", MYCOVIEW_JOBS=str(tmp_path / "jobs"), MYCOVIEW_POLL_SECONDS="60")
+
+
+CLAIM = dict(id=7, sha256="x", job=job_for(EXAMPLE) | {"options": {}}, sources=[])
+
+
+def test_worker_runs_a_job_and_posts_the_result(tmp_path, monkeypatch):
+    site = FakeSite(CLAIM)
+    seen = {}
+
+    def fake_run(job, folder, **kw):
+        seen.update(job=job, kw=kw)
+        kw["progress"]("placing on the Clitocybula tree")
+        return EXAMPLE
+    monkeypatch.setattr(W, "run_job", fake_run)
+    s = settings(site, tmp_path)
+    assert W.claim_once(W.Http(s), s) == "done"
+    assert site.paths() == [("POST", "/jobs/claim"), ("POST", "/jobs/7/running"), ("POST", "/jobs/7/running"),
+                            ("POST", "/jobs/7/result")]
+    assert site.calls[-1][2] == EXAMPLE
+    h = {k.lower(): v for k, v in site.calls[0][3].items()}          # header names are case-insensitive
+    assert h["cf-access-client-id"] == "id.access" and h["cf-access-client-secret"] == "secret"
+    assert site.calls[0][2] == {"engine": f"mycoview-placement {W.__version__}"}
+    assert not (tmp_path / "jobs" / "current.json").exists()
+    assert W.claim_once(W.Http(s), s) == "idle"          # 204: nothing waiting
+
+
+def test_worker_reports_failures_in_plain_words(tmp_path, monkeypatch):
+    site = FakeSite(CLAIM)
+    monkeypatch.setattr(W, "run_job", lambda *a, **k: (_ for _ in ()).throw(RUN.JobError("ASAP not found")))
+    s = settings(site, tmp_path)
+    assert W.claim_once(W.Http(s), s) == "failed"
+    assert site.calls[-1][1].endswith("/jobs/7/failed") and site.calls[-1][2] == {"reason": "ASAP not found"}
+
+    site = FakeSite(CLAIM, result_status=400)        # the website refuses the result: the job fails, with why
+    monkeypatch.setattr(W, "run_job", lambda *a, **k: EXAMPLE)
+    s = settings(site, tmp_path)
+    assert W.claim_once(W.Http(s), s) == "failed"
+    assert "verdict must be one of" in site.calls[-1][2]["reason"]
+
+    site = FakeSite(CLAIM)                           # an unexpected crash still ends the job
+    monkeypatch.setattr(W, "run_job", lambda *a, **k: 1 / 0)
+    s = settings(site, tmp_path)
+    assert W.claim_once(W.Http(s), s) == "failed"
+    assert "ZeroDivisionError" in site.calls[-1][2]["reason"]
+    assert (tmp_path / "jobs" / "job-7" / "error.txt").exists()
+
+
+def test_worker_check_proves_sign_in_without_taking_a_job(tmp_path, capsys, monkeypatch):
+    site = FakeSite(CLAIM)
+    monkeypatch.setattr(RUN, "find_tools", lambda *a: ("", "/x/asap"))
+    s = settings(site, tmp_path)
+    assert W.check(W.Http(s), s) == 0
+    assert "ok: the service token gets through" in capsys.readouterr().out
+    assert site.paths() == [("GET", "/ping")]
+
+
+def test_explain_access_refusals():
+    assert "did not let the service token through" in W.explain(302, None)
+    assert "did not let the service token through" in W.explain(403, None)
+    assert "WORKER_CLIENT_ID" in W.explain(503, {"error": "the analysis computer is not set up (WORKER_CLIENT_ID)"})
+    assert "must equal" in W.explain(403, {"error": "only the analysis computer can use these endpoints"})
+
+
+def test_settings_file(tmp_path, monkeypatch):
+    for k in ("CF_ACCESS_CLIENT_ID", "CF_ACCESS_CLIENT_SECRET", "MYCOVIEW_URL"):
+        monkeypatch.delenv(k, raising=False)
+    f = tmp_path / "worker.env"
+    f.write_text("# comment\nCF_ACCESS_CLIENT_ID=abc.access\nCF_ACCESS_CLIENT_SECRET='s3'\nMYCOVIEW_URL=https://x.org/\n")
+    f.chmod(0o600)
+    s = W.load_settings(f)
+    assert s["CF_ACCESS_CLIENT_ID"] == "abc.access" and s["CF_ACCESS_CLIENT_SECRET"] == "s3"
+    assert s["MYCOVIEW_URL"] == "https://x.org" and s["MYCOVIEW_POLL_SECONDS"] == "60"

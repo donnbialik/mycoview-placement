@@ -2,13 +2,16 @@
 
     mycoview-placement version
     mycoview-placement identity QUERY.fasta REFS.fasta [--top 5] [--count-boundary-substitutions]
+    mycoview-placement run SEQS.fasta --genus Clitocybula --out DIR   (or run JOB.json --out DIR)
+    mycoview-placement worker [--once]
 
 `identity` gives the adjusted identity (rules as in docs/methods.md, matching
 MycoBLAST/adjusted-identity by default) of the first sequence in QUERY.fasta to every
 sequence in REFS.fasta, best first, as tab-separated text.
 
-The tree, placement and benchmark steps are still scripts (scripts/*.py) while the
-pipeline is a prototype.
+`run` gives the full verdict (genus check, placement, mPTP, ASAP, identity) as an
+mv-placement-result/1 object. `worker` collects jobs from mycoview.com, runs them and sends
+the results back (docs/worker.md). Tree building and benchmarks are still scripts (scripts/*.py).
 """
 from __future__ import annotations
 
@@ -36,10 +39,19 @@ def read_fasta(path: str) -> list[tuple[str, str]]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["run"]:
+        from .run import main as run_main
+        return run_main(argv[1:])
+    if argv[:1] == ["worker"]:
+        from .worker import main as worker_main
+        return worker_main(argv[1:])
     ap = argparse.ArgumentParser(prog="mycoview-placement", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("version", help="package and rules versions")
+    sub.add_parser("run", help="full verdict for sequences or a job file (see: run --help)")
+    sub.add_parser("worker", help="collect and run jobs from mycoview.com (see: worker --help)")
     p = sub.add_parser("identity", help="adjusted identity of a query to reference sequences")
     p.add_argument("query")
     p.add_argument("refs")

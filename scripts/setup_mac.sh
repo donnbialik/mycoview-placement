@@ -26,8 +26,10 @@ check() {
   (cd "$REPO" && python -m pytest -q tests | tail -1)
   mycoview-placement version
   echo
-  echo "Optional full check (about 4 minutes): reruns the Clitocybula pilot."
-  echo "  cd $REPO && PATH=$ENV/bin:\$PATH python scripts/place_queries.py --genus clitocybula --asap $ENV/bin/asap --out /tmp/mycoview-pilot"
+  echo "Quick full check (under a minute): three demo sequences through the whole verdict."
+  echo "  cd $REPO && PATH=$ENV/bin:\$PATH mycoview-placement run tests/data/worker_demo.fasta --genus Clitocybula --out /tmp/mycoview-demo"
+  echo
+  echo "Next, to collect jobs from mycoview.com: bash $REPO/scripts/install_worker_mac.sh (see docs/worker.md)."
 }
 
 if [[ "${1:-}" == "--check" ]]; then check; exit 0; fi
@@ -74,9 +76,11 @@ mptp --version | head -1
 say "6. ASAP, built from the iTaxoTools source at commit ${ASAP_COMMIT:0:7}"
 if [[ ! -x "$ENV/bin/asap" ]]; then
   d="$ROOT/src/asap"; mkdir -p "$d"
-  for f in oldfns.c oldfns.h asap.c asap.h asap_common.c asap_core.c asap_core.h gdtosvg.c gdtosvg.h draw.c LICENSE.txt; do
+  for f in oldfns.c oldfns.h asap.c asap.h asap_common.c asap_core.c asap_core.h gdtosvg.c gdtosvg.h draw.c; do
     curl -fsSL -o "$d/$f" "https://raw.githubusercontent.com/iTaxoTools/ASAPy/$ASAP_COMMIT/src/asap/$f"
   done
+  # the licence sits at the top of the ASAPy repository, not next to the C files
+  curl -fsSL -o "$d/LICENSE.txt" "https://raw.githubusercontent.com/iTaxoTools/ASAPy/$ASAP_COMMIT/LICENSE.txt"
   : > "$d/wrapio.h"   # the Python-output header, emptied for the command-line build (no other change)
   (cd "$d" && cc -O3 -o "$ENV/bin/asap" oldfns.c asap.c asap_common.c asap_core.c gdtosvg.c draw.c -lm)
 fi

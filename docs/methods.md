@@ -126,6 +126,17 @@ is chosen, and the query is placed on that genus's tree, which gives the verdict
 to everything, it reports that no tree covers the group yet. If the closest reference is a
 labelled neighbour, it says so and still places the query, so the tree decides.
 
+### Running jobs
+
+`mycoview-placement run` (src/mycoview_placement/run.py) runs the genus check and the placement
+for a FASTA file or an `mv-placement-job/1` from the website, and writes the answer as
+`mv-placement-result/1` (src/mycoview_placement/result.py), checked with the website's own rules
+first. Verdict words: "Same as X" and "Same as A or B" = matches_known; "Same as provisional" =
+merge_with_provisional; "Sister but distinct" = new_candidate; "Not *Genus*" and "Unresolved" =
+unresolved (the reason says which). Every evidence item links to
+[reading-a-result.md](reading-a-result.md). `mycoview-placement worker` collects jobs from
+mycoview.com with a Cloudflare Access service token and posts the results ([worker.md](worker.md)).
+
 ## Software (versions pinned in docker/)
 
 | Program | Version | Use |
