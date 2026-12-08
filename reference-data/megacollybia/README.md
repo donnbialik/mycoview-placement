@@ -48,17 +48,22 @@ themselves is what the verdicts use. `build_tree.py --ufboot-max N` allows a lon
 
 ## Benchmark (leave one out, calibrated pass)
 
-150 tests: 129 documented Megacollybia sequences and 21 neighbours.
+148 tests: 127 documented Megacollybia sequences and 21 neighbours.
 
 | Verdict | Count | Right | Wrong |
 | --- | --- | --- | --- |
 | Same as a described species | 73 | 73 | 0 |
-| Same as *M. rodmanii* or *M. subfurfuracea* (a pair ITS can't split) | 43 | 43 | 0 |
+| Same as *M. rodmanii* or *M. subfurfuracea* (a pair ITS can't split) | 41 | 41 | 0 |
 | Not Megacollybia | 14 | 14 | 0 |
 | Unresolved | 20 | (no call) | |
 
-A pair verdict counts as right when the pair includes the true species: 38 *rodmanii* and
+A pair verdict counts as right when the pair includes the true species: 36 *rodmanii* and
 5 *subfurfuracea*.
+
+Since 2026-12-08 a person named as identifier counts as expert only after Donn confirms them
+("I would not automatically assume they are experts"). Two *rodmanii* records name a society
+(OR785905.1) and an anonymous iNat user (MW448576.1) as identifier, so they are now "unknown"
+and left out of the test set (150 tests before, 148 now). Nothing else changed.
 
 Calibration (`benchmark/calibration.json`): identity range >= 99.53%, pendant cut-off 0.34.
 

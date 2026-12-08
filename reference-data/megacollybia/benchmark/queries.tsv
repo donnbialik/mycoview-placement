@@ -119,7 +119,6 @@ L_MH156555.1	B	genbank:MH156555.1	Gerronema keralense	Gerronema keralense	unknow
 L_MH414561.1	B	genbank:MH414561.1	Clitocybula intervenosa	Clitocybula intervenosa	type	BAP 613 (Holotype, SFSU)	truth set: neighbour (not Megacollybia)
 L_MK693727.1	B	genbank:MK693727.1	Gerronema indigoticum	Gerronema indigoticum	unknown	HMJAU47636	truth set: neighbour (not Megacollybia)
 L_MT535698.1	B	genbank:MT535698.1	Megacollybia platyphylla	Megacollybia platyphylla	expert_unvouchered	Ghobad-Nejhad 4148	truth set: documented described species
-L_MW448576.1	B	genbank:MW448576.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_vouchered	PUL F27039	truth set: documented described species
 L_MW448628.1	B	genbank:MW448628.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_vouchered	PUL F27014	truth set: documented described species
 L_OL764900.1	B	genbank:OL764900.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	expert_unvouchered	LE-BIN 4664	truth set: documented described species
 L_OL764903.1	B	genbank:OL764903.1	Megacollybia clitocyboidea	Megacollybia clitocyboidea	expert_unvouchered	LE-BIN 4668	truth set: documented described species
@@ -138,7 +137,6 @@ L_OP004321.1	B	genbank:OP004321.1	Clitocybula ellipsospora	Clitocybula ellipsosp
 L_OP643371.1	B	genbank:OP643371.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_unvouchered	362B	truth set: documented described species
 L_OR238882.1	B	genbank:OR238882.1	Clitocybula fuscostriata	Clitocybula fuscostriata	type	FFAAS1030	truth set: neighbour (not Megacollybia)
 L_OR238884.1	B	genbank:OR238884.1	Gerronema brunneosquamulosum	Gerronema brunneosquamulosum	unknown	FFAAS1032	truth set: neighbour (not Megacollybia)
-L_OR785905.1	B	genbank:OR785905.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_unvouchered	OMDL00537	truth set: documented described species
 L_OR825580.1	B	genbank:OR825580.1	Megacollybia rodmanii	Megacollybia rodmanii	expert_unvouchered	OMDL00622	truth set: documented described species
 L_PP467909.1	B	genbank:PP467909.1	Megacollybia subfurfuracea	Megacollybia subfurfuracea	expert_unvouchered	OMDL02076	truth set: documented described species
 L_PP956793.1	B	genbank:PP956793.1	Clitocybula grisella	Clitocybula grisella	expert_vouchered	PDD:112762	truth set: neighbour (not Megacollybia)

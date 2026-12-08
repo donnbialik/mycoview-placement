@@ -28,7 +28,8 @@ can check or overturn any row. The rules apply in order, and the first that fits
 records cannot say whether that person is a specialist. Donn Bialik reviewed the eight
 people named in the Clitocybula records and confirmed all of them as experts on 2026-12-05;
 the list is reference-data/confirmed_experts.tsv and serves every genus. An identifier not
-on it still gets rule 5 or 6, but the curator column says the person is not yet confirmed.
+on it gets "unknown" until Donn confirms them (decided 2026-12-08: "I would not automatically
+assume they are experts"); the note says which rule it would get once confirmed.
 
 Run after build_refset.py: python scripts/assign_provenance.py --genus clitocybula
 """
@@ -135,6 +136,14 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
         else:
             prov, why = "unknown", "no identifier, herbarium voucher or publication in the record"
 
+        # Donn Bialik (2026-12-08): "I would not automatically assume they are experts." A named
+        # identifier counts as expert only once confirmed in reference-data/confirmed_experts.tsv;
+        # until then the record stays unknown and cannot back a name.
+        unconfirmed = ""
+        if prov.startswith("expert_") and r["seq_id"] not in fixed and not is_confirmed(g["identified_by"], experts):
+            unconfirmed = g["identified_by"]
+            prov, why = "unknown", (f"identifier {unconfirmed} not yet confirmed as an expert "
+                                    f"(would be {prov} once confirmed)")
         old = r["provenance"]
         r["provenance"] = prov
         if r["seq_id"] in fixed:
@@ -144,6 +153,9 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
             r["curator"] = (f"Claude, rule-based ({DATE}); {ok}" if ok else
                             f"Claude, rule-based ({DATE}); identifier {g['identified_by']} not yet confirmed as an "
                             "expert (add to reference-data/confirmed_experts.tsv after review)")
+        elif unconfirmed:
+            r["curator"] = (f"Claude, rule-based ({DATE}); add {unconfirmed} to reference-data/confirmed_experts.tsv "
+                            "after Donn confirms them")
         else:
             r["curator"] = CURATOR
         # a reason can itself contain "; ", so strip an unchanged reason exactly (keeps re-runs idempotent)
