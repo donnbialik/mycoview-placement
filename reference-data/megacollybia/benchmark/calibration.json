@@ -1,15 +1,15 @@
 {
   "genus": "Megacollybia",
   "truth_set": {
-    "documented_megacollybia": 129,
+    "documented_megacollybia": 127,
     "neighbours": 21
   },
   "outcomes": {
-    "right": 130,
+    "right": 128,
     "unresolved": 20
   },
   "outcomes_documented": {
-    "right": 116,
+    "right": 114,
     "unresolved": 13
   },
   "outcomes_neighbours": {
@@ -40,13 +40,13 @@
       ]
     },
     "Same as a pair ITS can't split": {
-      "n": 43,
-      "right": 43,
+      "n": 41,
+      "right": 41,
       "wrong": 0,
       "unresolved": 0,
       "right_pct": 100.0,
       "right_pct_95ci": [
-        91.8,
+        91.4,
         100.0
       ]
     },
@@ -71,14 +71,14 @@
     "previous_placeholder": 0.2
   },
   "identity": {
-    "pairs_same_species": 129,
-    "pairs_other_species": 129,
+    "pairs_same_species": 127,
+    "pairs_other_species": 127,
     "lowest_same_species": 0.9691,
     "highest_other_species": 0.9943,
-    "other_species_at_or_above_lowest_same": 120,
+    "other_species_at_or_above_lowest_same": 118,
     "range_lower_bound": 0.9953,
     "range_rule": "halfway between the lowest same-species identity and the highest other-species identity, rounded down to 0.1%; if they overlapped, the single cut-off with the best accuracy",
     "best_single_cutoff": 0.9953,
-    "best_single_cutoff_accuracy_pct": 98.1
+    "best_single_cutoff_accuracy_pct": 98.0
   }
 }

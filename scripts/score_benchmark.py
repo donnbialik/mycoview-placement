@@ -70,8 +70,12 @@ def main(genus="clitocybula"):
     tips = read_tsv(DATA / "tree" / "tips.tsv")
     corr = ({r["seq_id"]: r["corrected_name"] for r in read_tsv(DATA / "name_corrections.tsv")}
             if (DATA / "name_corrections.tsv").exists() else {})
+    # provenance as it stands now in refset.tsv (tips.tsv keeps the value from when the tree was built),
+    # the same source place_queries.py uses
+    prov_now = {r["seq_id"]: r["provenance"] for r in read_tsv(DATA / "refset.tsv")}
     for t in tips:
         t["name"] = corr.get(t["seq_id"], t["name"])
+        t["provenance"] = prov_now.get(t["seq_id"], t["provenance"])
     info = {t["tip_label"]: t for t in tips}
     its = read_fasta(DATA / "tree" / "its.fasta")
     rows = read_tsv(BENCH / "results.tsv")

@@ -11,13 +11,13 @@ by rule, choose neighbours, build the tree, and run the benchmark twice (first w
 calibration, then with the calibration the first pass produced). Settings live in
 `genus.json`; every key is explained in `src/mycoview_placement/genus.py`.
 
-## Decisions made by Claude, waiting for Donn's review
+## Decisions made by Claude, reviewed by Donn
 
 | Decision | What was chosen | Why |
 | --- | --- | --- |
-| Outgroup (root) | *Clitocybula lacerata* neotype MK713541.1 | In the Clitocybula tree, Megacollybia sits next to Clitocybula, so the type of the neighbouring genus is a natural root. |
-| Neighbours | 22: one documented sequence for each of 8 *Clitocybula* species, plus the 14 *Gerronema*/*Trogia* sequences already used for Clitocybula | Chosen by rule (`scripts/make_neighbours.py`): type first, then published, then vouchered expert, then unvouchered expert; longest ITS breaks ties. They are kept in the tree as labelled "not Megacollybia" and never count as support. |
-| Experts | Identifiers not on the confirmed list count as "not yet confirmed" | Donn confirmed 8 experts for Clitocybula (`reference-data/confirmed_experts.tsv`). New names here: N. Psurtseva (5 records), Alan Rockefeller, Alden Dirks, Keith N. Egger, M. Ghobad-Nejhad, L. Jaegers, Jessica Williams, Madison Mycological Society, one iNat user. Their records stay "unknown" until Donn adds them. |
+| Outgroup (root) | *Clitocybula lacerata* neotype MK713541.1 (approved by Donn, 2026-12-08) | In the Clitocybula tree, Megacollybia sits next to Clitocybula, so the type of the neighbouring genus is a natural root. |
+| Neighbours | 22 (approved by Donn, 2026-12-08): one documented sequence for each of 8 *Clitocybula* species, plus the 14 *Gerronema*/*Trogia* sequences already used for Clitocybula | Chosen by rule (`scripts/make_neighbours.py`): type first, then published, then vouchered expert, then unvouchered expert; longest ITS breaks ties. They are kept in the tree as labelled "not Megacollybia" and never count as support. |
+| Experts | Donn confirmed all 7 new people on 2026-12-08: N. Psurtseva (5 records), Alan Rockefeller, Alden Dirks, Keith N. Egger, M. Ghobad-Nejhad, L. Jaegers, Jessica Williams (`reference-data/confirmed_experts.tsv`) | Their records were already counted as expert by rule; confirming them changed only the note on each record, not the results. Two records name a society or an anonymous iNat user (OR785905.1, MW448576.1, both *M. rodmanii*); since 2026-12-08 they are "unknown" until Donn confirms them. |
 
 ## What went in
 
@@ -48,17 +48,22 @@ themselves is what the verdicts use. `build_tree.py --ufboot-max N` allows a lon
 
 ## Benchmark (leave one out, calibrated pass)
 
-150 tests: 129 documented Megacollybia sequences and 21 neighbours.
+148 tests: 127 documented Megacollybia sequences and 21 neighbours.
 
 | Verdict | Count | Right | Wrong |
 | --- | --- | --- | --- |
 | Same as a described species | 73 | 73 | 0 |
-| Same as *M. rodmanii* or *M. subfurfuracea* (a pair ITS can't split) | 43 | 43 | 0 |
+| Same as *M. rodmanii* or *M. subfurfuracea* (a pair ITS can't split) | 41 | 41 | 0 |
 | Not Megacollybia | 14 | 14 | 0 |
 | Unresolved | 20 | (no call) | |
 
-A pair verdict counts as right when the pair includes the true species: 38 *rodmanii* and
+A pair verdict counts as right when the pair includes the true species: 36 *rodmanii* and
 5 *subfurfuracea*.
+
+Since 2026-12-08 a person named as identifier counts as expert only after Donn confirms them
+("I would not automatically assume they are experts"). Two *rodmanii* records name a society
+(OR785905.1) and an anonymous iNat user (MW448576.1) as identifier, so they are now "unknown"
+and left out of the test set (150 tests before, 148 now). Nothing else changed.
 
 Calibration (`benchmark/calibration.json`): identity range >= 99.53%, pendant cut-off 0.34.
 
@@ -85,7 +90,7 @@ That alone resolved only the 5 *subfurfuracea*. The 38 *rodmanii* were still blo
 record filed as *M. platyphylla*, DQ249275.1. It is the same specimen (TENN 59432) as
 EU623788.1, which Hughes et al. 2007 (*Megacollybia* (Agaricales), Reports of the Tottori
 Mycological Institute 45: 1–57) published as *M. rodmanii*; *M. platyphylla* is European.
-**Claude corrected its name to *M. rodmanii*** in `name_corrections.tsv`, pending Donn's review.
+**Claude corrected its name to *M. rodmanii*** in `name_corrections.tsv`; Donn confirmed it on 2026-12-08.
 (The tree keeps both copies of that specimen because the two voucher strings are written
 differently; the next tree build should merge them.)
 

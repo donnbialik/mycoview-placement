@@ -8,6 +8,7 @@ genus.json keys (all but "genus" optional):
   genus                 the genus name as written, e.g. "Megacollybia"
   outgroup              seq_ids to root the tree on; they must be rows of outgroup_candidates.tsv
   outgroup_decided_by   who chose the outgroup and when (shown in the README and run records)
+  neighbours_decided_by who chose the neighbours and when
   neighbour_files       refset-format TSVs of other genera kept in the tree as labelled
                         neighbours (never support); default ["neighbour_lineages.tsv"] if present
   outside_file          rows of this genus's own data that a curator says are not this genus
@@ -40,6 +41,7 @@ class Genus:
     dir: Path
     outgroup: list[str] = field(default_factory=list)
     outgroup_decided_by: str = ""
+    neighbours_decided_by: str = ""
     neighbour_files: list[str] = field(default_factory=list)
     outside_file: str = ""
     placement_model: str = ""
