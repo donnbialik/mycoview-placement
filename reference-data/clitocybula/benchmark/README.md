@@ -13,6 +13,10 @@ sequence MH414561.1 now comes back as "Same as *C. intervenosa*" instead of Unre
 described species only. Both cut-offs are unchanged (0.15 and 98.6%). The table below is from
 the current run; the text further down describes the first run.
 
+**Re-run 2026-12-08 (engine 0.5.2):** EPA-ng now keeps every spot up to 99.9% of the weight
+instead of its default 7. Same scores (77 / 0 / 1) and cut-offs; only the counts in "lands
+among" lines for the *FL01* neighbours grew (×5 to ×7). *Megacollybia* also unchanged (130 / 0 / 20).
+
 ## In short (first run, 2026-12-06)
 
 - **77 sequences were hidden one at a time and put back:** all 45 *Clitocybula*

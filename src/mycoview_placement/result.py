@@ -89,6 +89,16 @@ def _pct(x) -> str:
     return "" if x is None or x == "" else f"{100 * float(x):.2f}%"
 
 
+def _spots(row) -> str:
+    n, w = row.get("placements_for_95pct", "?"), row.get("weight_in_spots")
+    try:
+        if w not in (None, "") and float(w) < 0.95:
+            return f"the {n} spot(s) EPA-ng kept hold only {_pct(w)} (the rest is spread over spots it dropped)"
+    except ValueError:
+        pass
+    return f"{n} spot(s) hold 95%"
+
+
 def sha16(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
 
@@ -187,7 +197,7 @@ def evidence(row: dict, det: dict, screen_row: dict | None, calibration: dict, g
         method="Placement on the reference tree (EPA-ng)",
         result=(f"Lands {row.get('landing', '?')}; among {row.get('lands_among', '?')}. "
                 f"Best spot holds {_pct(row.get('best_lwr'))} of the placement weight; "
-                f"{row.get('placements_for_95pct', '?')} spot(s) hold 95%. EDPL {_num(row.get('edpl'))}. "
+                f"{_spots(row)}. EDPL {_num(row.get('edpl'))}. "
                 f"Pendant length {row.get('pendant_length', '?')}; above {det.get('pendant_cutoff')} it would "
                 f"count as fitting nowhere well. "
                 f"Smallest well-supported group holding every likely spot: {row.get('home_clade', '?')}"

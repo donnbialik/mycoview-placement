@@ -1,8 +1,8 @@
 {
-  "built": "2026-12-08T04:09:54Z",
+  "built": "2026-12-08T05:02:30Z",
   "genus": "Megacollybia",
   "rules_version": "0.4.0",
-  "package_version": "0.5.1",
+  "package_version": "0.5.2",
   "reference_set": {
     "refset.tsv": "81724b9cf5a0bfdd",
     "name_corrections.tsv": "daf2b7c3b52b57ad",

@@ -384,7 +384,7 @@ def placement_summary(pq, ec, ref, tipinfo):
     return dict(
         best_edge=best[0], best_lwr=round(best[2], 4), pendant_length=round(best[4], 5),
         far_from_references="yes" if best[4] > FAR_PENDANT else "no",
-        placements_for_95pct=len(keep), landing=where, lands_among=among,
+        placements_for_95pct=len(keep), weight_in_spots=round(min(cum, 1.0), 4), landing=where, lands_among=among,
         home_clade_size=len(home) if home else "",
         home_clade=describe(home, tipinfo) if home else "no supported group holds all likely spots",
         home_clade_support=("/".join(f"{v:g}" for v in ref.clades[home]) if home else ""),
@@ -802,7 +802,11 @@ def main():
              "--seed", SEED, "--redo"], log)
         run([B("epa-ng"), "--tree", wdir / "ev.raxml.bestTree", "--ref-msa", wdir / "ref.fasta",
              "--query", qfa, "--model", wdir / "ev.raxml.bestModel", "--outdir", wdir,
-             "--threads", a.threads, "--redo"], log)
+             "--threads", a.threads, "--redo",
+             # epa-ng keeps only its 7 best spots by default. When a query matches many identical
+             # references the weight is spread over dozens of equal spots, so 7 hold a fraction of it
+             # and the "smallest group holding every likely spot" came out too small. Keep enough.
+             "--filter-acc-lwr", "0.999", "--filter-max", "10000"], log)
         run([B("gappa"), "examine", "graft", "--jplace-path", wdir / "epa_result.jplace",
              "--fully-resolve", "--out-dir", wdir, "--allow-file-overwriting"], log)
         run([B("gappa"), "examine", "edpl", "--jplace-path", wdir / "epa_result.jplace",
@@ -1005,7 +1009,7 @@ def main():
         reference_only_groups=len(set(base_asap[1].values())) if base_asap else None)
     fields = ["query", "set", "seq_id", "name", "name_as_filed", "provenance", "specimen", "why_chosen", "leaning",
               "came_back_right", "reversed", "aligned_bases", "landing", "lands_among", "best_lwr",
-              "placements_for_95pct", "edpl", "pendant_length", "far_from_references",
+              "placements_for_95pct", "weight_in_spots", "edpl", "pendant_length", "far_from_references",
               "home_clade", "home_clade_size", "home_clade_support",
               "mptp_group_size", "mptp_group", "mptp_same_group_as_before",
               "asap_group_size", "asap_group", "asap_same_group_as_before",
