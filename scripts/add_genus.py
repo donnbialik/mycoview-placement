@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--provenance-date", default="", help="date written on rule-based provenance")
     ap.add_argument("--asap", default="", help="ASAP binary (without it the benchmark has no ASAP)")
     ap.add_argument("--threads", default="4")
+    ap.add_argument("--jobs", default="1", help="benchmark tests run at the same time (each uses --threads)")
     ap.add_argument("--from", dest="start", choices=STEPS, default="pack")
     ap.add_argument("--only", choices=STEPS)
     a = ap.parse_args()
@@ -86,11 +87,11 @@ def main():
             extra = ["--asap", a.asap] if a.asap else []
             # pass 1: no calibration yet, identity shown but not used
             run(S / "place_queries.py", "--genus", a.genus, "--benchmark", "--calibration", "",
-                "--out", bench, "--threads", a.threads, *extra)
+                "--out", bench, "--threads", a.threads, "--jobs", a.jobs, *extra)
             run(S / "score_benchmark.py", "--genus", a.genus)
             # pass 2: the calibration from pass 1 takes part in the verdicts (the reported run)
             run(S / "place_queries.py", "--genus", a.genus, "--benchmark", "--out", bench,
-                "--threads", a.threads, *extra)
+                "--threads", a.threads, "--jobs", a.jobs, *extra)
             run(S / "score_benchmark.py", "--genus", a.genus)
         elif step == "summary":
             cal = json.loads(G.path("benchmark", "calibration.json").read_text())

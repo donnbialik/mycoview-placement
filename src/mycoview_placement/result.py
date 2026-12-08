@@ -279,7 +279,9 @@ def nearest(det: dict, k: int = 5) -> list[dict]:
             identity=n.get("identity"), query_covered=n.get("query_covered"),
             role=role, specimen=n.get("specimen", ""), source_url=n.get("source_url", ""),
             name_as_filed=n.get("name_as_filed", n["name"]), why_listed=why,
-            **({"provenance_detail": p} if contract_provenance(p) != p else {})))
+            **({"provenance_detail": p} if contract_provenance(p) != p else {}),
+            **({"identical_copies": [accession(c["seq_id"]) for c in n["identical_copies"]]}
+               if n.get("identical_copies") else {})))
 
     for n in det.get("nearest", [])[:k]:
         add(n, "closest by identity")

@@ -22,6 +22,11 @@ genus.json keys (all but "genus" optional):
   inseparable_pairs     [{"names": [A, B], "decided_by": "..."}]: described species the curator
                         says ITS can't tell apart. When a sequence fits both, the verdict names
                         both ("Same as A or B") instead of staying unresolved.
+  share_identical_tips  true: sequences with the same name and identical ITS share one tree tip
+                        (the best-documented one); the rest are listed in tree/identical_copies.tsv
+                        and named as copies in results. For big genera (Pluteus, Donn 2026-12-08).
+  mafft_strategy        "localpair" (MAFFT L-INS-i, default) or "auto" (MAFFT chooses by data
+                        size; for thousands of sequences, where L-INS-i is too slow)
 """
 from __future__ import annotations
 
@@ -51,6 +56,9 @@ class Genus:
     known_misfits: dict = field(default_factory=dict)
     raw_snapshot: str = ""
     inseparable_pairs: list = field(default_factory=list)
+    share_identical_tips: bool = False
+    mafft_strategy: str = "localpair"
+    notes: dict = field(default_factory=dict)
 
     def pair_for(self, names) -> dict | None:
         """The curator's inseparable pair that holds every one of these names, if any."""
@@ -106,7 +114,10 @@ def load_genus(slug: str) -> Genus:
     cfg.pop("_comment", None)
     if "neighbour_files" not in cfg:
         cfg["neighbour_files"] = ["neighbour_lineages.tsv"] if (d / "neighbour_lineages.tsv").exists() else []
-    return Genus(slug=slug, dir=d, name=cfg.pop("genus"), **cfg)
+    # keys ending in _note or _decided_by are records for people (who decided, and why); kept in notes
+    known = {f for f in Genus.__dataclass_fields__} - {"name", "slug", "dir", "notes"}
+    notes = {k: cfg.pop(k) for k in list(cfg) if k not in known and k.endswith(("_note", "_decided_by"))}
+    return Genus(slug=slug, dir=d, name=cfg.pop("genus"), notes=notes, **cfg)
 
 
 def list_genera() -> list[str]:

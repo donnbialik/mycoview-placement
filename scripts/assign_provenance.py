@@ -70,11 +70,30 @@ def confirmed_experts() -> list[dict]:
     return list(csv.DictReader(open(EXPERTS_FILE), delimiter="\t")) if EXPERTS_FILE.exists() else []
 
 
+def _first_initial(name: str, surname: str) -> str:
+    """First letter of the given name: 'Russell, Stephen D' -> 's'; 'D. Jean Lodge' -> 'd'."""
+    if "," in name:
+        rest = name.split(",", 1)[1].strip()
+    else:
+        rest = re.sub(rf"\b{re.escape(surname)}\b", "", name, flags=re.I).strip()
+    m = re.search(r"[A-Za-z]", rest)
+    return m.group(0).lower() if m else ""
+
+
 def is_confirmed(identifier: str, experts: list[dict]) -> str:
-    """The confirming record for an identifier (matched by surname as a whole word), or ''."""
+    """The confirming record for an identifier, or ''.
+
+    Matched by surname as a whole word, and, when both names give one, by the first initial too:
+    'Stephen Russell' matches the confirmed 'Stephen D. Russell', but 'Penny Cooper' does not match
+    the confirmed 'J.A. Cooper' (added 2026-12-08, when Pluteus brought a second Cooper)."""
     for e in experts:
-        if re.search(rf"\b{re.escape(e['surname'])}\b", identifier, re.I):
-            return f"experts confirmed by {e['confirmed_by']} ({e['date']})"
+        sur = e["surname"]
+        if not re.search(rf"\b{re.escape(sur)}\b", identifier, re.I):
+            continue
+        a, b = _first_initial(identifier, sur), _first_initial(e.get("name_as_seen", ""), sur)
+        if a and b and a != b:
+            continue
+        return f"experts confirmed by {e['confirmed_by']} ({e['date']})"
     return ""
 
 

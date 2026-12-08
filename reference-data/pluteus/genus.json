@@ -1,0 +1,20 @@
+{
+  "_comment": "Settings for this genus; keys explained in src/mycoview_placement/genus.py",
+  "genus": "Pluteus",
+  "outgroup": [
+    "genbank:HM562209.1",
+    "genbank:HM562204.1",
+    "genbank:HM562206.1",
+    "genbank:HM562195.1"
+  ],
+  "outgroup_decided_by": "Donn Bialik's standing rule (2026-12-08): \"Always follow what Alfredo Justo did.\" Four Volvopluteus sequences, one per species, as Justo et al. 2011 (Fungal Biology 115:1-20) rooted their Pluteus ITS tree; Volvopluteus is the sister genus of Pluteus. Accessions chosen by Claude from Justo et al. 2011's own GenBank records.",
+  "neighbour_files": [
+    "neighbour_lineages.tsv"
+  ],
+  "outside_file": "outside_pluteus.tsv",
+  "inseparable_pairs": [],
+  "share_identical_tips": true,
+  "share_identical_tips_decided_by": "Donn Bialik (2026-12-08, card: one tree, identical copies share a tip)",
+  "mafft_strategy": "auto",
+  "mafft_strategy_note": "L-INS-i is meant for a few hundred sequences; Pluteus has about 4,000 tips. MAFFT --auto picks FFT-NS-2 at this size. Justo et al. 2011 used MAFFT Q-INS-i on 211 sequences (a listed deviation)."
+}

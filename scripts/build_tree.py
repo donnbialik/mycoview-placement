@@ -9,7 +9,8 @@ settings that differ between genera come from reference-data/<genus>/genus.json)
 2. Drop sequences that cover less than 80% of the region, or that have more than
    1% ambiguous bases (spec, "Curation").
 3. Keep one sequence per specimen (spec, "Collapse identical sequences from the
-   same collection; keep one per specimen").
+   same collection; keep one per specimen"). With "share_identical_tips" in genus.json,
+   sequences with the same name and identical ITS also share one tip (identical_copies.tsv).
 4. Drop rows listed in tree_exclusions.tsv (curator decisions, each with a reason).
 5. Align with MAFFT (L-INS-i), trim with trimAl (-gappyout), infer with IQ-TREE
    (ModelFinder, 1,000 SH-aLRT and 1,000 UFBoot replicates), root on the outgroup.
@@ -191,6 +192,29 @@ def main():
             same = "identical" if passed[l] == passed[labs[0]] else "different"
             decisions.append((by_label[l], "collapsed",
                               f"same specimen {spec} as {by_label[labs[0]]['seq_id']} ({same} ITS)"))
+    # 4b. identical copies share a tip (genus.json "share_identical_tips"; Pluteus, Donn 2026-12-08):
+    #     sequences with the same name and exactly the same ITS add nothing to the tree's shape, so
+    #     only the best-documented one becomes a tip. The others are listed in identical_copies.tsv
+    #     with the tip that stands for them, and placement results name them as copies of that tip.
+    copies = []
+    if G.share_identical_tips:
+        same = {}
+        for lab in keep:
+            r = by_label[lab]
+            if r["seq_id"] in outgroups or r["seq_id"] in neighbour_ids:
+                continue
+            same.setdefault((r["name"], passed[lab]), []).append(lab)
+        dropped_copies = set()
+        for (name, _s), labs in same.items():
+            if len(labs) < 2:
+                continue
+            labs.sort(key=lambda l: (PROV_RANK.get(by_label[l]["provenance"], 9), l))
+            for l in labs[1:]:
+                dropped_copies.add(l)
+                copies.append((l, labs[0]))
+                decisions.append((by_label[l], "collapsed",
+                                  f"identical ITS and same name as {by_label[labs[0]]['seq_id']} (shares its tip)"))
+        keep = [l for l in keep if l not in dropped_copies]
     for lab in keep:
         decisions.append((by_label[lab], "kept", ""))
     keep.sort(key=lambda l: (by_label[l]["seq_id"] not in outgroups, l))
@@ -203,6 +227,13 @@ def main():
             w.writerow([r["seq_id"], lab, r["name"], r["provenance"], r["specimen"],
                         len(its[lab]) if lab in its else "", status, why])
 
+    with open(out / "identical_copies.tsv", "w", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["tip_label", "seq_id", "name", "provenance", "specimen", "source_url", "copy_of_tip"])
+        for l, tip in sorted(copies):
+            r = by_label[l]
+            w.writerow([l, r["seq_id"], r["name"], r["provenance"], r["specimen"], r["source_url"], tip])
+
     its_fa = out / "its.fasta"
     with open(its_fa, "w") as fh:
         for lab in keep:
@@ -213,8 +244,9 @@ def main():
     with open(aln, "w") as fh:
         # --threadit 0: the refinement rounds run on one thread, so the same input always gives the
         # same alignment (with threaded refinement MAFFT's result depends on thread timing)
-        run(["mafft", "--localpair", "--maxiterate", "1000", "--thread", a.threads, "--threadit", "0",
-             "--reorder", its_fa],
+        strategy = {"localpair": ["--localpair", "--maxiterate", "1000"],   # L-INS-i (default)
+                    "auto": ["--auto"]}[G.mafft_strategy]                 # MAFFT picks by data size
+        run(["mafft", *strategy, "--thread", a.threads, "--threadit", "0", "--reorder", its_fa],
             log, stdout=fh)
     trimmed = out / "alignment.trimmed.fasta"
     run(["trimal", "-in", aln, "-out", trimmed, "-gappyout", "-colnumbering"], log,
@@ -272,6 +304,8 @@ def main():
         "dropped": sum(d[1] == "dropped" for d in decisions),
         "excluded": sum(d[1] == "excluded" for d in decisions),
         "collapsed": sum(d[1] == "collapsed" for d in decisions),
+        "identical_copies_sharing_a_tip": len(copies),
+        "mafft_strategy": G.mafft_strategy,
         "alignment_columns": len(next(iter(aln_seqs.values()))),
         "trimmed_columns": len(next(iter(trim_seqs.values()))),
         "best_model_bic": model.group(1) if model else None,
