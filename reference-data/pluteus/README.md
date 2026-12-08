@@ -43,23 +43,51 @@ every place where the tool does something different, and why.
 | UNITE 10.2 species hypotheses (taxon 127614) | 420 groups; 492 members not already in GenBank |
 | *Volvopluteus* GenBank fetch (root and neighbours) | 169 records, `raw/volvopluteus_genbank_2026-12-08.json.gz` |
 
-Result: `refset.tsv`, 6,645 rows. Provenance by rule: 120 type material, 996 published,
-109 named expert with a voucher, 180 named expert without one, 2,020 name taken from the
-sequence (`sequence_derived`), 3,220 unknown.
+Result: `refset.tsv`, 6,645 rows. Provenance by rule (after the expert review below): 120 type
+material, 996 published, 195 named expert with a voucher, 201 named expert without one, 2,020
+name taken from the sequence (`sequence_derived`), 3,113 unknown.
 
-### Identifiers waiting for Donn
+### Identifiers (experts)
 
-A person named as identifier counts as an expert only after Donn confirms them (2026-12-08).
-72 identifiers on 171 Pluteus records are not confirmed yet, so those records stay "unknown".
-The most frequent: Sophie Hoye Pacholek (29), Oluna Ceska (12), Guy Fortin (12), Ohio Mushroom
-DNA Lab (6, a program, not a person), W. Daley (5 + 2 as W.M. Daley), Andrew Kunik (5), John Cook,
-Paul Kroeger, Harte Singer, E. Horak, Django Grootmyers, J. Xu (4 each). E. Horak, H. Ševčíková,
-R. Lebeuf and E.C. Vellinga are co-authors of Justo's Pluteus papers. The full list is in the
-`note` column of `refset.tsv` ("identifier ... not yet confirmed").
+A person named as identifier counts as an expert only after confirmation (Donn, 2026-12-08).
+Donn confirmed 11 on 2026-12-08 (E. Horak, R. Lebeuf, H. Ševčíková, D. Grootmyers, H. Singer,
+A. Kunik, S. Hoye Pacholek, O. Ceska, G. Fortin, P. Kroeger, E.C. Vellinga). At Donn's request
+Claude looked up the others' backgrounds and added 17 who publish on fungal taxonomy or work at a
+herbarium, marked "pending Donn's review" in `reference-data/confirmed_experts.tsv`. Three are
+recorded as not experts in `reference-data/not_experts.tsv` (John Cook, Donn's call; the Ohio
+Mushroom DNA Lab, a program; W.M. Daley, the collector, whose specimen PDD 106511 carries
+J.A. Cooper's determination). Names are matched by surname as a whole word plus first initial.
+42 identifiers on 64 records are still unconfirmed (mostly iNaturalist users; nine unclear
+names are with Donn), so those records stay "unknown".
 
 ## Tree
 
-(filled in after the Mac Studio run)
+Built on Donn's Mac Studio, finished 2026-12-08 12:29 UTC (6 h 16 min); files in `tree/`.
+
+- 6,645 records in; 424 dropped by the filters (under 80% of the median ITS length of 593 bases,
+  or over 1% ambiguous bases); 139 merged as duplicates of the same specimen; 2,050 identical
+  copies of the same name share a tip (listed in `tree/identical_copies.tsv` and shown as
+  evidence with that tip). Result: 4,037 tips.
+- Alignment: MAFFT `--auto`, 1,886 columns; trimAl gappyout kept 723.
+- IQ-TREE 3.1.4, GTR+F+G4 (fixed, following Justo et al. 2011), 1,000 UFBoot (converged) and
+  1,000 SH-aLRT. Of 3,853 internal branches, 1,023 have UFBoot >= 95 and 703 have both
+  UFBoot >= 95 and SH-aLRT >= 80. Most tips are near-identical sequences, so most branches are
+  short and unsupported, as expected for ITS within species.
+- Root: the four *Volvopluteus* sequences of Justo et al. 2011. *Volvopluteus* (with the
+  *V. fibrillobrunneus* holotype neighbour) is separated from *Pluteus* at the root.
+- Curator flag: KF937355.1 "Pluteus sp. NVE 516" sits next to *V. gloiocephalus* HM562209.1
+  at the root (0.008 substitutions per site apart), so it is probably a *Volvopluteus*, not a
+  *Pluteus*. Left in for now, pending review.
+
+### Finding the genus with three genera
+
+`scripts/find_genus.py` on 17 test sequences (the 10 earlier demo sequences plus 7 for
+*Pluteus*): the 10 route as before; 6 *Pluteus* sequences route to *Pluteus*; *Volvopluteus
+gloiocephalus* HM562202.1 is flagged as closest to a neighbour, not a *Pluteus*, and lands
+"between *Pluteus* and its neighbours"; FJ774088.1 "*P. cervinus*" is 84% to every reference
+(below the 85% floor), so the tool says it has no tree close enough. That record is a
+low-quality read (dropped by the filters; 190 *P. cervinus* tips are in the tree).
+Verdicts on the *Pluteus* tree are not calibrated until the benchmark finishes.
 
 ## Benchmark
 
