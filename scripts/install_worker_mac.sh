@@ -92,7 +92,20 @@ cat > "$PLIST" <<EOF
 </plist>
 EOF
 launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true
-launchctl bootstrap "$DOMAIN" "$PLIST"
+# launchd unloads the old worker in the background; starting the new one too soon fails with
+# "Bootstrap failed: 5: Input/output error". Wait until it is gone, then retry a few times.
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+  launchctl print "$DOMAIN/$LABEL" >/dev/null 2>&1 || break
+  sleep 1
+done
+started=no
+for attempt in 1 2 3 4 5; do
+  if launchctl bootstrap "$DOMAIN" "$PLIST" 2>/dev/null; then started=yes; break; fi
+  sleep $((attempt * 2))
+done
+if [ "$started" != yes ]; then
+  launchctl bootstrap "$DOMAIN" "$PLIST" || { echo "Could not start the worker. Wait a few seconds and run this script again."; exit 1; }
+fi
 sleep 3
 tail -n 3 "$LOG" || true
 echo
