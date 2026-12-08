@@ -1,0 +1,104 @@
+row	name	species	voucher	its_acc	lsu_acc	its_len	lsu_len
+1	Baeospora_myosura__AFTOL_ID_1799_PBM_2748_CU__DQ484063	Baeospora myosura	AFTOL-ID 1799, PBM 2748 (CUW) Massachusetts	DQ484063	DQ457648	612	1435
+2	Clitocybe_ulmicola__TENN_029208_HOLOTYPE__NR_119887	Clitocybe ulmicola	TENN 029208 (HOLOTYPE)	NR_119887	HQ179668	608	676
+3	Clitocybula_abundans__PRM_922903__LT854014	Clitocybula “abundans”	PRM 922903	LT854014	LT854014	625	678
+4	Clitocybula_abundans__PRM_899161__LT854015	Clitocybula “abundans”	PRM 899161	LT854015	LT854015	621	625
+5	Clitocybula_abundans__PRM_899168__LT854016	Clitocybula “abundans”	PRM 899168	LT854016	LT854016	623	678
+6	Clitocybula_aff_lacerata__GRSM_77072__FJ596916	Clitocybula aff. lacerata	GRSM 77072	FJ596916		634	0
+7	Clitocybula_atrialba__AFTOL_ID_1529_PBM_1250_WT__DQ192179	Clitocybula atrialba	AFTOL-ID 1529, PBM 1250 (WTU) Washington	DQ192179	DQ457659	602	1440
+8	Clitocybula_familia__PRM_935966__LT854033	Clitocybula familia	PRM 935966		LT854033	0	624
+9	Clitocybula_familia__PRM_921866__JF730327	Clitocybula familia	PRM 921866	JF730327	JF730320	646	588
+10	Clitocybula_familia__BRNM_736053__JF730328	Clitocybula familia	BRNM 736053	JF730328	JF730323	638	615
+11	Clitocybula_flavoaurantia__IB_Contu_18_9_2002__LT854058	Clitocybula flavoaurantia	IB, Contu 18-9-2002	LT854058	LT854029	606	585
+12	Clitocybula_flavoaurantia__D__HM191743	Clitocybula flavoaurantia	D	HM191743		601	0
+13	Clitocybula_flavoaurantia__GDOR_TYPE__HM191744	Clitocybula flavoaurantia	GDOR (TYPE)	HM191744		601	0
+14	Clitocybula_flavoaurantia__LE_262757__HM191745	Clitocybula flavoaurantia	LE 262757	HM191745		601	0
+15	Clitocybula_lacerata__PRM_951559_NEOTYPE__MK713541	Clitocybula lacerata	PRM 951559 (NEOTYPE)	MK713541		625	0
+16	Clitocybula_lacerata__PRM_915404__LT854054	Clitocybula lacerata	PRM 915404	LT854054	LT854030	608	624
+17	Clitocybula_lacerata__WU_19575__LT854053	Clitocybula lacerata	WU 19575	LT854053	LT854031	620	623
+18	Clitocybula_lacerata__PRM_933893__LT854021	Clitocybula lacerata	PRM 933893	LT854021	LT854021	621	677
+19	Clitocybula_lacerata__LE_6639__HM191746	Clitocybula lacerata	LE 6639	HM191746		616	0
+20	Clitocybula_lacerata__LE_262744__HM191747	Clitocybula lacerata	LE 262744	HM191747		616	0
+21	Clitocybula_lacerata__LE_262743__HM191748	Clitocybula lacerata	LE 262743	HM191748		618	0
+22	Clitocybula_lacerata__Bizio_16837__JF908760	Clitocybula lacerata	Bizio 16837	JF908760		619	0
+23	Clitocybula_lenta__BOZ_EPITYPE__LT854032	Clitocybula lenta	BOZ (EPITYPE)		LT854032	0	587
+24	Clitocybula_lignicola__LE_262727__HM191731	Clitocybula lignicola (Lignomphalia lignicola)	LE 262727	HM191731		572	0
+25	Clitocybula_lignicola__LE_6625__HM191732	Clitocybula lignicola (Lignomphalia lignicola)	LE 6625	HM191732		572	0
+26	Clitocybula_oculus__LIP_P_A_Moreau_CAN_13_50__LT854017	Clitocybula oculus	LIP (P.A. Moreau CAN 13-50)	LT854017	LT854017	605	626
+27	Clitocybula_oculus__PRM_935965__LT854034	Clitocybula oculus	PRM 935965		LT854034	0	525
+28	Clitocybula_oculus__PRM_934963__LT854020	Clitocybula oculus	PRM 934963	LT854020	LT854020	613	674
+29	Clitocybula_oculus__BIOUG_24046_B03__KT695321	Clitocybula oculus	BIOUG 24046-B03	KT695321		616	0
+30	Clitocybula_oculus__AFTOL_ID_1554_PBM_1156_WT__DQ192178	Clitocybula oculus	AFTOL-ID 1554, PBM 1156 (WTU) New Hampshire	DQ192178	DQ151452	605	973
+31	Clitocybula_oculus__3512__KM406971	Clitocybula oculus	3512	KM406971		593	0
+32	Clitocybula_oculus__BIOUG_24046_E05__KT695404	Clitocybula oculus	BIOUG 24046-E05	KT695404		616	0
+33	Clitocybula_sp__WU_20008__LT854018	Clitocybula sp.	WU 20008	LT854018	LT854018	633	678
+34	Clitocybula_sp__Halling_4598_NY__JF730324	Clitocybula sp.	Halling 4598 NY		JF730324	0	613
+35	Clitocybula_sp__CORT_5690__LT854024	Clitocybula sp.	CORT 5690		LT854024	0	618
+36	Clitocybula_sp__KA12_0435__KR673482	Clitocybula sp.	KA12-0435	KR673482		614	0
+37	Clitocybula_sp__ASM_10506_EIU__EU623638	Clitocybula sp.	ASM 10506 (EIU)	EU623638		633	0
+38	Clitocybula_sp__TENN_60306_TFB12058__EU623637	Clitocybula sp.	TENN 60306/TFB12058	EU623637		634	0
+39	Clitocybula_sulcata__CAL_1246_HOLOTYPE__KR029720	Clitocybula sulcata	CAL 1246 (HOLOTYPE)	KR029720	KR029721	604	780
+40	Clitocybula_taniae__BCN_SCM_B_4064__LT854057	Clitocybula taniae	BCN-SCM B-4064	LT854057	LT854028	606	531
+41	Gamundia_leucophylla__OSC_112535__EU669424	Gamundia leucophylla	OSC 112535	EU669424	EU669424	110	955
+42	Gerronema_nemorale__KG_137__EU883594	Gerronema nemorale	KG 137	EU883594	EU883594	610	134
+43	Gerronema_nemorale__KACC_43600__EU883593	Gerronema nemorale	KACC 43600	EU883593		610	0
+44	Gerronema_sp__TU_112037__JQ657793	Gerronema sp.	TU 112037	JQ657793		1253	0
+45	Gerronema_strombodes__TENN_62207__FJ596790	Gerronema strombodes	TENN 62207	FJ596790		652	0
+46	Gerronema_strombodes__DJL05NC72__EU623639	Gerronema strombodes	DJL05NC72	EU623639		664	0
+47	Gerronema_strombodes__TFB_12519_TENN_60718__EU623640	Gerronema strombodes	TFB 12519/TENN 60718	EU623640		660	0
+48	Gerronema_subclavatum__Redhead_5175_DAOM__U66434	Gerronema subclavatum	Redhead 5175, DAOM	U66434	U66434	616	1459
+49	Gerronema_viridilucens__novoucher__EF514207	Gerronema viridilucens			EF514207	0	658
+50	Gerronema_wildpretii__BRNM_788347__LT854045	Gerronema wildpretii	BRNM 788347	LT854045	LT854043	600	618
+51	Gerronema_xanthophyllum__PRM_924657__LT854023	Gerronema xanthophyllum	PRM 924657	LT854023	LT854023	613	673
+52	Gymnopus_contrarius__AFTOL_ID_1758_PBM_2711_CU__DQ457670	Gymnopus contrarius	AFTOL-ID 1758, PBM 2711, CUW		DQ457670	0	1432
+53	Hemimycena_gracilis__AFTOLID_1732_PBM_2715_CUW__DQ490623	Hemimycena gracilis	AFTOLID 1732, PBM 2715, CUW	DQ490623	DQ457671	595	1787
+54	Hydropus_cf_scabripes__AFTOL_ID_535_PBM2513__DQ404389	Hydropus cf. scabripes	AFTOL-ID 535, PBM2513	DQ404389	DQ411536	506	1785
+55	Hydropus_fuliginarius__DAOM196062__AF261368	Hydropus fuliginarius	DAOM196062		AF261368	0	945
+56	Hydropus_marginellus__AFTOL_ID_1720_PBM_2344_WT__DQ490627	Hydropus marginellus	AFTOL-ID 1720, PBM 2344 (WTU) Washington	DQ490627	DQ457674	631	1433
+57	Hydropus_marginellus__OSC_112834__EU669314	Hydropus marginellus	OSC 112834	EU669314	EU852808	671	889
+58	Hydropus_trichoderma__855__JF908049	Hydropus trichoderma	855	JF908049		628	0
+59	Megacollybia_clitocyboidea__TENN062231_HOLOTYPE__NR_119690	Megacollybia clitocyboidea	TENN062231 (HOLOTYPE)	NR_119690		629	0
+60	Megacollybia_clitocyboidea__HMJAU4024_TENN62230__EU623670	Megacollybia clitocyboidea	HMJAU4024/TENN62230	EU623670		629	0
+61	Megacollybia_fallax__MICH_45002__EU623714	Megacollybia fallax	MICH 45002	EU623714		693	0
+62	Megacollybia_fallax__AN11591__EU623716	Megacollybia fallax	AN11591	EU623716		692	0
+63	Megacollybia_marginata__PRM_860926__LT854022	Megacollybia marginata	PRM 860926	LT854022	LT854022	624	679
+64	Megacollybia_marginata__HR_91624__LT854050	Megacollybia marginata	HR 91624	LT854050	LT854038	624	577
+65	Megacollybia_marginata__HR_91607__LT854051	Megacollybia marginata	HR 91607	LT854051	LT854039	616	577
+66	Megacollybia_marginata__HR_90203__LT854047	Megacollybia marginata	HR 90203	LT854047		622	0
+67	Megacollybia_marginata__PRM_859785__LT854046	Megacollybia marginata	PRM 859785	LT854046	LT854042	622	577
+68	Megacollybia_marginata__TFB7206_TENN58493__EU623689	Megacollybia marginata	TFB7206/TENN58493	EU623689		642	0
+69	Megacollybia_marginata__LE_202274__EU623688	Megacollybia marginata	LE 202274	EU623688		644	0
+70	Megacollybia_marginata__TENN_060752_HOLOTYPE__NR_119691	Megacollybia marginata	TENN 060752 (HOLOTYPE)	NR_119691		646	0
+71	Megacollybia_platyphylla__PRM_924408__LT854019	Megacollybia platyphylla	PRM 924408	LT854019	LT854019	639	675
+72	Megacollybia_platyphylla__BRNM_737654__LT854048	Megacollybia platyphylla	BRNM 737654	LT854048	LT854036	637	577
+73	Megacollybia_platyphylla__BRNM_766972__LT854049	Megacollybia platyphylla	BRNM 766972	LT854049	LT854037	629	577
+74	Megacollybia_platyphylla__HR_103494__LT854040	Megacollybia platyphylla	HR 103494		LT854040	0	577
+75	Megacollybia_platyphylla__PRM_920937__LT854041	Megacollybia platyphylla	PRM 920937		LT854041	0	577
+76	Megacollybia_platyphylla__BRNM_788384__LT854044	Megacollybia platyphylla	BRNM 788384	LT854044		637	0
+77	Megacollybia_platyphylla__TFB11569_TENN59541__EU623691	Megacollybia platyphylla	TFB11569/TENN59541	EU623691		651	0
+78	Megacollybia_platyphylla__C45901__AM946457	Megacollybia platyphylla	C45901		AM946457	0	1084
+79	Megacollybia_platyphylla__GLM_45963__AY207239	Megacollybia platyphylla	GLM 45963		AY207239	0	1082
+80	Megacollybia_platyphylla__LE212071__EU623699	Megacollybia platyphylla	LE212071	EU623699		657	0
+81	Megacollybia_rodmanii__BRNM_781115__LT854025	Megacollybia rodmanii	BRNM 781115		LT854025	0	595
+82	Megacollybia_rodmanii__AFTOL_ID_534_PBM2431__AY702016	Megacollybia rodmanii	AFTOL-ID 534, PBM2431		AY702016	0	1756
+83	Megacollybia_rodmanii__TENN_059430_HOLOTYPE__NR_119695	Megacollybia rodmanii	TENN 059430 (HOLOTYPE)	NR_119695		698	0
+84	Megacollybia_rodmanii__CIF2004_71_FCME25109__EU623782	Megacollybia rodmanii	CIF2004-71/FCME25109	EU623782		699	0
+85	Megacollybia_rodmanii__PRM_861168__LT854056	Megacollybia rodmanii	PRM 861168	LT854056	LT854027	678	635
+86	Megacollybia_rodmanii__PRM_861169__LT854059	Megacollybia rodmanii	PRM 861169	LT854059	LT854059	146	118
+87	Megacollybia_rodmanii__DAOM195782__AF261366	Megacollybia rodmanii	DAOM195782		AF261366	0	1351
+88	Megacollybia_rodmanii__AFTOL_ID_560_TENN59432__DQ249275	Megacollybia rodmanii	AFTOL-ID 560, TENN59432	DQ249275	AY635778	676	1505
+89	Megacollybia_sp__BRNM_747514__LT854055	Megacollybia sp.	BRNM 747514	LT854055	LT854026	614	627
+90	Megacollybia_subfurfuracea__TENN059558_HOLOTYPE__NR_119694	Megacollybia subfurfuracea	TENN059558 (HOLOTYPE)	NR_119694		706	0
+91	Megacollybia_texensis__DPL7405_TENN62058__EU623726	Megacollybia texensis	DPL7405/TENN62058	EU623726		705	0
+92	Mycena_aurantiidisca__AFTOL_ID_1685_PBM_1282_WT__DQ470811	Mycena aurantiidisca	AFTOL-ID 1685, PBM 1282 (WTU) Washington		DQ470811	0	1800
+93	Mycena_olida__KA131261__KR673718	Mycena olida	KA131261	KR673718		599	0
+94	Myxomphalia_maura__DAOM187839__AF261378	Myxomphalia maura	DAOM187839		AF261378	0	921
+95	Pleurotopsis_longinqua__RV95_473__AF042604	Pleurotopsis longinqua	RV95/473		AF042604	0	1034
+96	Porotheleum_fimbriatum__AFTOL_ID_1725_CBS_788_86__DQ490626	Porotheleum fimbriatum	AFTOL-ID 1725, CBS 788.86	DQ490626	AF261370	577	1343
+97	Trogia_infundibuliformis__KUN_HKAS56709__JQ031776	Trogia infundibuliformis	KUN HKAS56709	JQ031776	JQ031781	604	941
+98	Trogia_infundibuliformis__KUN_HKAS63661__JQ031775	Trogia infundibuliformis	KUN HKAS63661	JQ031775	JQ031780	635	953
+99	Trogia_venenata__KUN_HKAS54710__JQ031772	Trogia venenata	KUN HKAS54710	JQ031772	JQ031778	610	1041
+100	Trogia_venenata__KUN_HKAS56679__JQ031773	Trogia venenata	KUN HKAS56679	JQ031773	JQ031779	609	1057
+101	Trogia_venenata__TC228__KT968080	Trogia venenata	TC228	KT968080		610	0
+102	Trogia_venenata__MHHNU_8750__KX268227	Trogia venenata	MHHNU 8750	KX268227		623	0
+103	Trogia_venenata__KUN_HKAS56421__JQ031771	Trogia venenata	KUN HKAS56421	JQ031771	JQ031777	620	934

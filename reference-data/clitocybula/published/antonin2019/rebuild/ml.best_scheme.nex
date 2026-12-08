@@ -1,0 +1,8 @@
+#nexus
+begin sets;
+  charset ITS = 1-432;
+  charset LSU = 433-1009;
+  charpartition mymodels =
+    TPM2u+I+G4: ITS,
+    TIM3e+I+G4: LSU;
+end;

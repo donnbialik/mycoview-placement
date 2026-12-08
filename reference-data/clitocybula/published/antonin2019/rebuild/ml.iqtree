@@ -1,0 +1,268 @@
+IQ-TREE 1.5.3 built Jul  8 2018
+
+Partition file name: ../partitions.nex
+Input file name: ../concat.phy
+Type of analysis: tree reconstruction
+Random seed number: 12345
+
+REFERENCES
+----------
+
+To cite IQ-TREE please use:
+
+Lam-Tung Nguyen, Heiko A. Schmidt, Arndt von Haeseler, and Bui Quang Minh (2015)
+IQ-TREE: A fast and effective stochastic algorithm for estimating
+maximum likelihood phylogenies. Mol. Biol. Evol., 32:268-274.
+http://dx.doi.org/10.1093/molbev/msu300
+
+Since you used partition models please also cite:
+
+Olga Chernomor, Arndt von Haeseler, and Bui Quang Minh (2016) Terrace aware data
+structure for phylogenomic inference from supermatrices. Syst. Biol., in press.
+http://dx.doi.org/10.1093/sysbio/syw037
+
+SEQUENCE ALIGNMENT
+------------------
+
+Input data: 103 taxa with 2 partitions and 1009 total sites (28.5795% missing data)
+
+  ID  Name  Type  #Seqs  #Sites  #Patterns  #Const_Sites
+   1  ITS   DNA      74     432     245      46%
+   2  LSU   DNA      57     577     182      73%
+
+MODEL SELECTION
+---------------
+
+Best-fit model according to BIC: TPM2u+I+G4:ITS,TIM3e+I+G4:LSU
+
+List of best-fit models per partition:
+
+  ID  Model             LogL          AIC      w-AIC      AICc     w-AICc       BIC      w-BIC
+   1  TPM2u+I+G4       -4124.2895   8552.5790 + 0.0431   8719.2887 + 0.2836   9170.9797 + 0.2302
+   2  TIM3e+I+G4       -2702.2190   5636.4380 - 0.0001   5695.4467 - 0.0018   6141.9477 + 0.2528
+
+AIC, w-AIC   : Akaike information criterion scores and weights.
+AICc, w-AICc : Corrected AIC scores and weights.
+BIC, w-BIC   : Bayesian information criterion scores and weights.
+
+Plus signs denote the 95% confidence sets.
+Minus signs denote significant exclusion.
+
+SUBSTITUTION PROCESS
+--------------------
+
+Proportional partition model with joint branch lengths and separate models between partitions
+
+  ID  Model           Speed  Parameters
+   1  TPM2u+F+I+G4   1.6706  TPM2u{1.87077,4.65447}+F{0.235537,0.208551,0.218595,0.337317}+I{0.239998}+G4{0.682807}
+   2  TIM3e+I+G4     0.4979  TIM3e{0.320909,5.68822,10.9933}+I{0.5072}+G4{0.610217}
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -6845.5863 (s.e. 248.6309)
+Unconstrained log-likelihood (without tree): -4098.0876
+Number of free parameters (#branches + #model parameters): 190
+Akaike information criterion (AIC) score: 14071.1726
+Corrected Akaike information criterion (AICc) score: 14159.9012
+Bayesian information criterion (BIC) score: 15005.3484
+
+Total tree length (sum of branch lengths): 1.9676
+Sum of internal branch lengths: 0.9451 (48.0334% of tree length)
+
+WARNING: 29 near-zero internal branches (<0.0010) should be treated with caution
+         Such branches are denoted by '**' in the figure below
+
+NOTE: Tree is UNROOTED although outgroup taxon 'Baeospora_myosura__AFTOL_ID_1799_PBM_2748_CU__DQ484063' is drawn at root
+
++------------------Baeospora_myosura__AFTOL_ID_1799_PBM_2748_CU__DQ484063
+|
+|                                       +---------Clitocybe_ulmicola__TENN_029208_HOLOTYPE__NR_119887
+|                            +----------|
+|                            |          +--------Porotheleum_fimbriatum__AFTOL_ID_1725_CBS_788_86__DQ490626
+|                      +-----|
+|                      |     |                       +**Clitocybula_abundans__PRM_922903__LT854014
+|                      |     |                    +--|
+|                      |     |                    |  +**Clitocybula_lacerata__PRM_951559_NEOTYPE__MK713541
+|                      |     |                 +--|
+|                      |     |                 |  +--Clitocybula_sp__Halling_4598_NY__JF730324
+|                      |     |              +--|
+|                      |     |              |  |     +**Clitocybula_abundans__PRM_899161__LT854015
+|                      |     |              |  |  +**|
+|                      |     |              |  |  |  +**Clitocybula_lacerata__Bizio_16837__JF908760
+|                      |     |              |  +--|
+|                      |     |              |     |     +**Clitocybula_abundans__PRM_899168__LT854016
+|                      |     |              |     |  +**|
+|                      |     |              |     |  |  +**Clitocybula_lacerata__PRM_933893__LT854021
+|                      |     |              |     +**|
+|                      |     |              |        +**Clitocybula_lacerata__PRM_915404__LT854054
+|                      |     |           +--|
+|                      |     |           |  |  +**Clitocybula_lacerata__WU_19575__LT854053
+|                      |     |           |  +--|
+|                      |     |           |     |  +**Clitocybula_lacerata__LE_6639__HM191746
+|                      |     |           |     +**|
+|                      |     |           |        +**Clitocybula_lacerata__LE_262744__HM191747
+|                      |     |        +--|
+|                      |     |        |  +**Clitocybula_sp__CORT_5690__LT854024
+|                      |     |     +--|
+|                      |     |     |  |        +**Clitocybula_aff_lacerata__GRSM_77072__FJ596916
+|                      |     |     |  |     +--|
+|                      |     |     |  |     |  +--Clitocybula_sp__TENN_60306_TFB12058__EU623637
+|                      |     |     |  |  +--|
+|                      |     |     |  |  |  |           +**Clitocybula_oculus__LIP_P_A_Moreau_CAN_13_50__LT854017
+|                      |     |     |  |  |  |        +**|
+|                      |     |     |  |  |  |        |  +**Clitocybula_oculus__BIOUG_24046_B03__KT695321
+|                      |     |     |  |  |  |     +--|
+|                      |     |     |  |  |  |     |  +**Clitocybula_oculus__3512__KM406971
+|                      |     |     |  |  |  |  +**|
+|                      |     |     |  |  |  |  |  +**Clitocybula_sp__ASM_10506_EIU__EU623638
+|                      |     |     |  |  |  +--|
+|                      |     |     |  |  |     |     +**Clitocybula_oculus__PRM_934963__LT854020
+|                      |     |     |  |  |     |  +**|
+|                      |     |     |  |  |     |  |  +--Clitocybula_oculus__PRM_935965__LT854034
+|                      |     |     |  |  |     +**|
+|                      |     |     |  |  |        +**Clitocybula_oculus__AFTOL_ID_1554_PBM_1156_WT__DQ192178
+|                      |     |     |  +--|
+|                      |     |     |     |         +**Clitocybula_familia__PRM_921866__JF730327
+|                      |     |     |     |      +**|
+|                      |     |     |     |      |  +**Clitocybula_familia__BRNM_736053__JF730328
+|                      |     |     |     +------|
+|                      |     |     |            +--Clitocybula_familia__PRM_935966__LT854033
+|                      |     |  +--|
+|                      |     |  |  |                 +**Hydropus_marginellus__AFTOL_ID_1720_PBM_2344_WT__DQ490627
+|                      |     |  |  |             +---|
+|                      |     |  |  |             |   +--Hydropus_marginellus__OSC_112834__EU669314
+|                      |     |  |  +-------------|
+|                      |     |  |                +-------------Hydropus_fuliginarius__DAOM196062__AF261368
+|                      |     +**|
+|                      |        |                  +--Clitocybula_atrialba__AFTOL_ID_1529_PBM_1250_WT__DQ192179
+|                      |        |               +**|
+|                      |        |               |  |        +**Gerronema_nemorale__KG_137__EU883594
+|                      |        |               |  |     +--|
+|                      |        |               |  |     |  |  +**Gerronema_nemorale__KACC_43600__EU883593
+|                      |        |               |  |     |  +**|
+|                      |        |               |  |     |     +--Gerronema_subclavatum__Redhead_5175_DAOM__U66434
+|                      |        |               |  |  +--|
+|                      |        |               |  |  |  |     +--Trogia_infundibuliformis__KUN_HKAS56709__JQ031776
+|                      |        |               |  |  |  |  +--|
+|                      |        |               |  |  |  |  |  +**Trogia_infundibuliformis__KUN_HKAS63661__JQ031775
+|                      |        |               |  |  |  +--|
+|                      |        |               |  |  |     |           +**Trogia_venenata__KUN_HKAS54710__JQ031772
+|                      |        |               |  |  |     |        +--|
+|                      |        |               |  |  |     |        |  +**Trogia_venenata__MHHNU_8750__KX268227
+|                      |        |               |  |  |     |     +**|
+|                      |        |               |  |  |     |     |  +--Trogia_venenata__KUN_HKAS56421__JQ031771
+|                      |        |               |  |  |     |  +**|
+|                      |        |               |  |  |     |  |  +**Trogia_venenata__KUN_HKAS56679__JQ031773
+|                      |        |               |  |  |     +--|
+|                      |        |               |  |  |        +--Trogia_venenata__TC228__KT968080
+|                      |        |               |  +**|
+|                      |        |               |     |     +------Gerronema_sp__TU_112037__JQ657793
+|                      |        |               |     |  +**|
+|                      |        |               |     |  |  |           +**Megacollybia_clitocyboidea__TENN062231_HOLOTYPE__NR_119690
+|                      |        |               |     |  |  |        +--|
+|                      |        |               |     |  |  |        |  +--Megacollybia_clitocyboidea__HMJAU4024_TENN62230__EU623670
+|                      |        |               |     |  |  |     +--|
+|                      |        |               |     |  |  |     |  |        +**Megacollybia_marginata__PRM_860926__LT854022
+|                      |        |               |     |  |  |     |  |     +**|
+|                      |        |               |     |  |  |     |  |     |  |     +**Megacollybia_marginata__HR_91624__LT854050
+|                      |        |               |     |  |  |     |  |     |  |  +**|
+|                      |        |               |     |  |  |     |  |     |  |  |  +**Megacollybia_marginata__HR_91607__LT854051
+|                      |        |               |     |  |  |     |  |     |  +**|
+|                      |        |               |     |  |  |     |  |     |     |  +**Megacollybia_marginata__HR_90203__LT854047
+|                      |        |               |     |  |  |     |  |     |     +**|
+|                      |        |               |     |  |  |     |  |     |        +--Megacollybia_sp__BRNM_747514__LT854055
+|                      |        |               |     |  |  |     |  |  +--|
+|                      |        |               |     |  |  |     |  |  |  +**Megacollybia_platyphylla__PRM_920937__LT854041
+|                      |        |               |     |  |  |     |  +--|
+|                      |        |               |     |  |  |     |     |        +**Megacollybia_platyphylla__PRM_924408__LT854019
+|                      |        |               |     |  |  |     |     |     +**|
+|                      |        |               |     |  |  |     |     |     |  |  +**Megacollybia_platyphylla__BRNM_737654__LT854048
+|                      |        |               |     |  |  |     |     |     |  +**|
+|                      |        |               |     |  |  |     |     |     |     |  +**Megacollybia_platyphylla__BRNM_788384__LT854044
+|                      |        |               |     |  |  |     |     |     |     +**|
+|                      |        |               |     |  |  |     |     |     |        +--Megacollybia_platyphylla__TFB11569_TENN59541__EU623691
+|                      |        |               |     |  |  |     |     |  +**|
+|                      |        |               |     |  |  |     |     |  |  +**Megacollybia_platyphylla__C45901__AM946457
+|                      |        |               |     |  |  |     |     +--|
+|                      |        |               |     |  |  |     |        +**Megacollybia_platyphylla__HR_103494__LT854040
+|                      |        |               |     |  |  |  +--|
+|                      |        |               |     |  |  |  |  |  +**Megacollybia_fallax__MICH_45002__EU623714
+|                      |        |               |     |  |  |  |  +--|
+|                      |        |               |     |  |  |  |     +--Megacollybia_fallax__AN11591__EU623716
+|                      |        |               |     |  |  +--|
+|                      |        |               |     |  |     |                         +--Megacollybia_rodmanii__TENN_059430_HOLOTYPE__NR_119695
+|                      |        |               |     |  |     |                      +**|
+|                      |        |               |     |  |     |                      |  +**Megacollybia_rodmanii__CIF2004_71_FCME25109__EU623782
+|                      |        |               |     |  |     |                   +**|
+|                      |        |               |     |  |     |                   |  +**Megacollybia_rodmanii__AFTOL_ID_560_TENN59432__DQ249275
+|                      |        |               |     |  |     |                +**|
+|                      |        |               |     |  |     |                |  +**Megacollybia_rodmanii__PRM_861168__LT854056
+|                      |        |               |     |  |     |             +**|
+|                      |        |               |     |  |     |             |  +**Megacollybia_rodmanii__BRNM_781115__LT854025
+|                      |        |               |     |  |     |          +**|
+|                      |        |               |     |  |     |          |  +**Megacollybia_rodmanii__DAOM195782__AF261366
+|                      |        |               |     |  |     |       +--|
+|                      |        |               |     |  |     |       |  +**Megacollybia_rodmanii__PRM_861169__LT854059
+|                      |        |               |     |  |     |    +--|
+|                      |        |               |     |  |     |    |  +--Megacollybia_subfurfuracea__TENN059558_HOLOTYPE__NR_119694
+|                      |        |               |     |  |     +----|
+|                      |        |               |     |  |          +--Megacollybia_texensis__DPL7405_TENN62058__EU623726
+|                      |        |               |     +--|
+|                      |        |               |        |  +--Gerronema_strombodes__TENN_62207__FJ596790
+|                      |        |               |        +--|
+|                      |        |               |           |  +**Gerronema_strombodes__DJL05NC72__EU623639
+|                      |        |               |           +--|
+|                      |        |               |              +**Gerronema_strombodes__TFB_12519_TENN_60718__EU623640
+|                      |        |            +--|
+|                      |        |            |  +--Gerronema_wildpretii__BRNM_788347__LT854045
+|                      |        +------------|
+|                      |                     +--Gerronema_xanthophyllum__PRM_924657__LT854023
+|             +--------|
+|             |        |                    +**Clitocybula_flavoaurantia__IB_Contu_18_9_2002__LT854058
+|             |        |                 +--|
+|             |        |                 |  +**Clitocybula_flavoaurantia__D__HM191743
+|             |        |          +------|
+|             |        |          |      +--Clitocybula_taniae__BCN_SCM_B_4064__LT854057
+|             |        |   +------|
+|             |        |   |      |      +-----------------Clitocybula_sulcata__CAL_1246_HOLOTYPE__KR029720
+|             |        |   |      +------|
+|             |        |   |             +----Clitocybula_lenta__BOZ_EPITYPE__LT854032
+|             |        +---|
+|             |            +--------Clitocybula_sp__KA12_0435__KR673482
+|          +--|
+|          |  |      +-----------Hemimycena_gracilis__AFTOLID_1732_PBM_2715_CUW__DQ490623
+|          |  +------|
+|          |         +---------Mycena_olida__KA131261__KR673718
+|       +--|
+|       |  |                     +-----------Gamundia_leucophylla__OSC_112535__EU669424
+|       |  |  +------------------|
+|       |  |  |                  +--Myxomphalia_maura__DAOM187839__AF261378
+|       |  +--|
+|       |     |          +**Hydropus_cf_scabripes__AFTOL_ID_535_PBM2513__DQ404389
+|       |     |       +--|
+|       |     |       |  +--Hydropus_trichoderma__855__JF908049
+|       |     |    +--|
+|       |     |    |  +---------------Mycena_aurantiidisca__AFTOL_ID_1685_PBM_1282_WT__DQ470811
+|       |     +----|
+|       |          +---Gerronema_viridilucens__novoucher__EF514207
+|    +--|
+|    |  +----Pleurotopsis_longinqua__RV95_473__AF042604
++----|
+|    |            +**Clitocybula_lignicola__LE_262727__HM191731
+|    +------------|
+|                 +**Clitocybula_lignicola__LE_6625__HM191732
+|
++-----------Gymnopus_contrarius__AFTOL_ID_1758_PBM_2711_CU__DQ457670
+
+Tree in newick format:
+
+(Baeospora_myosura__AFTOL_ID_1799_PBM_2748_CU__DQ484063:0.0928094379,(((((((Clitocybe_ulmicola__TENN_029208_HOLOTYPE__NR_119887:0.0528664916,Porotheleum_fimbriatum__AFTOL_ID_1725_CBS_788_86__DQ490626:0.0462023792):0.056438,((((((((Clitocybula_abundans__PRM_922903__LT854014:0.0000028814,Clitocybula_lacerata__PRM_951559_NEOTYPE__MK713541:0.0000020901):0.006533,Clitocybula_sp__Halling_4598_NY__JF730324:0.0037442124):0.003211,((Clitocybula_abundans__PRM_899161__LT854015:0.0000028803,Clitocybula_lacerata__Bizio_16837__JF908760:0.0000020901):0.000002,((Clitocybula_abundans__PRM_899168__LT854016:0.0000028803,Clitocybula_lacerata__PRM_933893__LT854021:0.0000024053):0.000003,Clitocybula_lacerata__PRM_915404__LT854054:0.0000028803):0.000003):0.002834):0.005114,(Clitocybula_lacerata__WU_19575__LT854053:0.0000021708,(Clitocybula_lacerata__LE_6639__HM191746:0.0000020901,Clitocybula_lacerata__LE_262744__HM191747:0.0000020901):0.000003):0.004939):0.014884,Clitocybula_sp__CORT_5690__LT854024:0.0000024255):0.006136,(((Clitocybula_aff_lacerata__GRSM_77072__FJ596916:0.0000020901,Clitocybula_sp__TENN_60306_TFB12058__EU623637:0.0015060052):0.010169,((((Clitocybula_oculus__LIP_P_A_Moreau_CAN_13_50__LT854017:0.0000012924,Clitocybula_oculus__BIOUG_24046_B03__KT695321:0.0000020901):0.000001,Clitocybula_oculus__3512__KM406971:0.0000020901):0.001083,Clitocybula_sp__ASM_10506_EIU__EU623638:0.0000020901):0.000002,((Clitocybula_oculus__PRM_934963__LT854020:0.0000028803,Clitocybula_oculus__PRM_935965__LT854034:0.0080035669):0.000001,Clitocybula_oculus__AFTOL_ID_1554_PBM_1156_WT__DQ192178:0.0000028803):0.000001):0.015518):0.010672,((Clitocybula_familia__PRM_921866__JF730327:0.0000028803,Clitocybula_familia__BRNM_736053__JF730328:0.0000024051):0.000003,Clitocybula_familia__PRM_935966__LT854033:0.0037557578):0.038131):0.007944):0.015091,((Hydropus_marginellus__AFTOL_ID_1720_PBM_2344_WT__DQ490627:0.0000028803,Hydropus_marginellus__OSC_112834__EU669314:0.0011379102):0.020104,Hydropus_fuliginarius__DAOM196062__AF261368:0.0677243409):0.069984):0.010259,(((Clitocybula_atrialba__AFTOL_ID_1529_PBM_1250_WT__DQ192179:0.0044278966,(((Gerronema_nemorale__KG_137__EU883594:0.0000028803,(Gerronema_nemorale__KACC_43600__EU883593:0.0000020901,Gerronema_subclavatum__Redhead_5175_DAOM__U66434:0.0017153049):0.000002):0.006875,((Trogia_infundibuliformis__KUN_HKAS56709__JQ031776:0.0032528783,Trogia_infundibuliformis__KUN_HKAS63661__JQ031775:0.0000028803):0.015361,((((Trogia_venenata__KUN_HKAS54710__JQ031772:0.0000020521,Trogia_venenata__MHHNU_8750__KX268227:0.0000024759):0.001069,Trogia_venenata__KUN_HKAS56421__JQ031771:0.0065392390):0.000002,Trogia_venenata__KUN_HKAS56679__JQ031773:0.0000020355):0.000002,Trogia_venenata__TC228__KT968080:0.0014956603):0.005375):0.016370):0.007773,((Gerronema_sp__TU_112037__JQ657793:0.0364360184,((((Megacollybia_clitocyboidea__TENN062231_HOLOTYPE__NR_119690:0.0000020901,Megacollybia_clitocyboidea__HMJAU4024_TENN62230__EU623670:0.0015045902):0.007684,(((Megacollybia_marginata__PRM_860926__LT854022:0.0000028803,((Megacollybia_marginata__HR_91624__LT854050:0.0000028803,Megacollybia_marginata__HR_91607__LT854051:0.0000028803):0.000002,(Megacollybia_marginata__HR_90203__LT854047:0.0000020901,Megacollybia_sp__BRNM_747514__LT854055:0.0010299886):0.000029):0.000003):0.000002,Megacollybia_platyphylla__PRM_920937__LT854041:0.0000026412):0.001068,(((Megacollybia_platyphylla__PRM_924408__LT854019:0.0000028803,(Megacollybia_platyphylla__BRNM_737654__LT854048:0.0000028803,(Megacollybia_platyphylla__BRNM_788384__LT854044:0.0000020901,Megacollybia_platyphylla__TFB11569_TENN59541__EU623691:0.0015075861):0.000002):0.000002):0.000002,Megacollybia_platyphylla__C45901__AM946457:0.0000026412):0.000002,Megacollybia_platyphylla__HR_103494__LT854040:0.0000026412):0.004311):0.001399):0.001423,(Megacollybia_fallax__MICH_45002__EU623714:0.0000020901,Megacollybia_fallax__AN11591__EU623716:0.0014860358):0.003018):0.004543,((((((((Megacollybia_rodmanii__TENN_059430_HOLOTYPE__NR_119695:0.0015236892,Megacollybia_rodmanii__CIF2004_71_FCME25109__EU623782:0.0000020901):0.000002,Megacollybia_rodmanii__AFTOL_ID_560_TENN59432__DQ249275:0.0000028803):0.000003,Megacollybia_rodmanii__PRM_861168__LT854056:0.0000028803):0.000003,Megacollybia_rodmanii__BRNM_781115__LT854025:0.0000026412):0.000002,Megacollybia_rodmanii__DAOM195782__AF261366:0.0000026412):0.000001,Megacollybia_rodmanii__PRM_861169__LT854059:0.0000024053):0.001467,Megacollybia_subfurfuracea__TENN059558_HOLOTYPE__NR_119694:0.0030529277):0.002112,Megacollybia_texensis__DPL7405_TENN62058__EU623726:0.0072422839):0.025702):0.017590):0.000002,(Gerronema_strombodes__TENN_62207__FJ596790:0.0050137126,(Gerronema_strombodes__DJL05NC72__EU623639:0.0000020901,Gerronema_strombodes__TFB_12519_TENN_60718__EU623640:0.0000020901):0.017297):0.012563):0.008813):0.000002):0.000849,Gerronema_wildpretii__BRNM_788347__LT854045:0.0092529577):0.002193,Gerronema_xanthophyllum__PRM_924657__LT854023:0.0095705892):0.064344):0.000003):0.029955,((((Clitocybula_flavoaurantia__IB_Contu_18_9_2002__LT854058:0.0000024053,Clitocybula_flavoaurantia__D__HM191743:0.0000020082):0.002612,Clitocybula_taniae__BCN_SCM_B_4064__LT854057:0.0018200751):0.034086,(Clitocybula_sulcata__CAL_1246_HOLOTYPE__KR029720:0.0915525721,Clitocybula_lenta__BOZ_EPITYPE__LT854032:0.0278345237):0.035922):0.035781,Clitocybula_sp__KA12_0435__KR673482:0.0480478564):0.022486):0.046549,(Hemimycena_gracilis__AFTOLID_1732_PBM_2715_CUW__DQ490623:0.0609860695,Mycena_olida__KA131261__KR673718:0.0513778561):0.033930):0.013370,((Gamundia_leucophylla__OSC_112535__EU669424:0.0616618033,Myxomphalia_maura__DAOM187839__AF261378:0.0165837274):0.093163,(((Hydropus_cf_scabripes__AFTOL_ID_535_PBM2513__DQ404389:0.0000022237,Hydropus_trichoderma__855__JF908049:0.0017471723):0.013623,Mycena_aurantiidisca__AFTOL_ID_1685_PBM_1282_WT__DQ470811:0.0797313099):0.011743,Gerronema_viridilucens__novoucher__EF514207:0.0211400749):0.027443):0.008013):0.013961,Pleurotopsis_longinqua__RV95_473__AF042604:0.0266679168):0.005889,(Clitocybula_lignicola__LE_262727__HM191731:0.0000020901,Clitocybula_lignicola__LE_6625__HM191732:0.0000020901):0.065395):0.024656,Gymnopus_contrarius__AFTOL_ID_1758_PBM_2711_CU__DQ457670:0.0586611239);
+
+TIME STAMP
+----------
+
+Date and time: Tue Dec  8 02:20:24 2026
+Total CPU time used: 878.791 seconds (0h:14m:38s)
+Total wall-clock time used: 1385.91 seconds (0h:23m:5s)
+
