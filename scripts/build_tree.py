@@ -269,7 +269,8 @@ def main():
         stdout=open(work / "trimal_columns.txt", "w"))
     og_labels = [label(o) for o in outgroups]
     prefix = out / "tree"
-    cmd = ["iqtree3", "-s", trimmed, "-m", "MFP", "-o", ",".join(og_labels), "-T", a.threads,
+    # model: ModelFinder (MFP) unless genus.json fixes one (Pluteus: GTR+G, as Justo et al. 2011)
+    cmd = ["iqtree3", "-s", trimmed, "-m", G.tree_model or "MFP", "-o", ",".join(og_labels), "-T", a.threads,
            "--seed", a.seed, "--prefix", prefix, "-redo"]
     if not a.fast:
         # --ufboot-max: how many rounds IQ-TREE may run while the support values settle (its default
@@ -308,7 +309,8 @@ def main():
     aln_seqs = read_fasta(aln)
     trim_seqs = read_fasta(trimmed)
     iq = open(f"{prefix}.iqtree").read()
-    model = re.search(r"Best-fit model according to BIC:\s*(\S+)", iq)
+    model = (re.search(r"Best-fit model according to BIC:\s*(\S+)", iq)
+             or re.search(r"Model of substitution:\s*(\S+)", iq))
     info = {
         "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "genus": G.name,
@@ -325,6 +327,7 @@ def main():
         "alignment_columns": len(next(iter(aln_seqs.values()))),
         "trimmed_columns": len(next(iter(trim_seqs.values()))),
         "best_model_bic": model.group(1) if model else None,
+        "model_chosen_by": f"genus.json tree_model ({G.tree_model})" if G.tree_model else "ModelFinder (BIC)",
         "ufboot_converged": None if a.fast else "did not converge" not in open(f"{prefix}.log").read(),
         "seed": a.seed,
         "programs": {

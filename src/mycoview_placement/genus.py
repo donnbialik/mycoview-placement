@@ -25,6 +25,8 @@ genus.json keys (all but "genus" optional):
   share_identical_tips  true: sequences with the same name and identical ITS share one tree tip
                         (the best-documented one); the rest are listed in tree/identical_copies.tsv
                         and named as copies in results. For big genera (Pluteus, Donn 2026-12-08).
+  tree_model            IQ-TREE model to use instead of ModelFinder, e.g. "GTR+G" (Pluteus, following
+                        Justo et al. 2011, whose RAxML analyses used GTR); default: ModelFinder (MFP)
   mafft_strategy        "localpair" (MAFFT L-INS-i, default) or "auto" (MAFFT chooses by data
                         size; for thousands of sequences, where L-INS-i is too slow)
 """
@@ -58,6 +60,7 @@ class Genus:
     inseparable_pairs: list = field(default_factory=list)
     share_identical_tips: bool = False
     mafft_strategy: str = "localpair"
+    tree_model: str = ""
     notes: dict = field(default_factory=dict)
 
     def pair_for(self, names) -> dict | None:
