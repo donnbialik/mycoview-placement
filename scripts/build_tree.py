@@ -178,11 +178,27 @@ def main():
             decisions.append((r, "excluded", f"{e['reason']} (decided by {e['decided_by']})"))
             del passed[lab]
 
-    # 4. one per specimen
-    groups = {}
+    # 4. one per specimen. The same voucher is often written differently on different records
+    # ("TENN59432" and "TFB11487/TENN59432"; "A.Voltic 1" and "Avoltic1"), so specimens are
+    # compared on their voucher parts: same specimen if one record's parts are all among the
+    # other's. Records that share one part but disagree on another (e.g. two collector numbers
+    # with one herbarium number) are left apart, since the records themselves conflict.
+    def spec_parts(s):
+        parts = [p for p in re.split(r"[/;,]", s or "") if p.strip()]
+        if not parts or any(not (re.search(r"[A-Za-z]", p) and re.search(r"\d", p)) for p in parts):
+            parts = [s or ""]          # a part without letters and digits (e.g. "2017/00898"): keep whole
+        return frozenset("".join(x.upper() if x.isalpha() else x.lstrip("0") or "0"
+                                 for x in re.findall(r"[A-Za-z]+|\d+", p)) for p in parts) - {""}
+    groups, keys = {}, []
     for lab in passed:
         r = by_label[lab]
-        groups.setdefault(r["specimen"] or r["seq_id"], []).append(lab)
+        parts = spec_parts(r["specimen"]) if r["specimen"] else frozenset()
+        home = next((k for k, kp in keys if parts and (parts <= kp or kp <= parts)), None)
+        if home is None:
+            home = r["specimen"] or r["seq_id"]
+            if parts:
+                keys.append((home, parts))
+        groups.setdefault(home, []).append(lab)
     keep = []
     for spec, labs in groups.items():
         labs.sort(key=lambda l: (PROV_RANK.get(by_label[l]["provenance"], 9), -len(passed[l]), l))

@@ -1,29 +1,29 @@
 {
-  "built": "2026-12-08T05:29:08Z",
+  "built": "2026-12-08T06:08:52Z",
   "genus": "Megacollybia",
   "rules_version": "0.4.0",
   "package_version": "0.5.2",
   "reference_set": {
     "refset.tsv": "7b0cd4a54a0cdfc1",
     "name_corrections.tsv": "790cc89513fc95d9",
-    "tree/tips.tsv": "499ff8d3930dcad4",
-    "tree/tree.treefile": "98132a243930f840"
+    "tree/tips.tsv": "8b45f3ba72e1abf9",
+    "tree/tree.treefile": "17814c81821936ab"
   },
   "hidden_tips": [],
   "identity_options": {
     "count_boundary_substitutions": false
   },
   "set_a": 0,
-  "set_b": 148,
+  "set_b": 145,
   "seed": "20261206",
-  "alignment_columns": 799,
-  "mptp_minbr": "0.0016045897",
+  "alignment_columns": 803,
+  "mptp_minbr": "0.0016369961",
   "mptp_reference_species": 3,
-  "far_pendant_threshold": 0.34,
+  "far_pendant_threshold": 0.35,
   "cumulative_lwr": 0.95,
   "calibration": {
     "cut": 0.9953,
-    "far": 0.34,
+    "far": 0.35,
     "file": "calibration.json"
   },
   "placement_model": "HKY+G4 (from the tree's HKY+F+G4), parameters re-estimated by RAxML-NG --evaluate on the reference tree",

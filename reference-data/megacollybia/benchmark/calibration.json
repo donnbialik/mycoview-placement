@@ -1,20 +1,20 @@
 {
   "genus": "Megacollybia",
   "truth_set": {
-    "documented_megacollybia": 127,
+    "documented_megacollybia": 124,
     "neighbours": 21
   },
   "outcomes": {
-    "right": 128,
+    "right": 125,
     "unresolved": 20
   },
   "outcomes_documented": {
-    "right": 114,
-    "unresolved": 13
+    "right": 112,
+    "unresolved": 12
   },
   "outcomes_neighbours": {
-    "right": 14,
-    "unresolved": 7
+    "right": 13,
+    "unresolved": 8
   },
   "accuracy_by_verdict": {
     "Same as (a described species)": {
@@ -40,42 +40,42 @@
       ]
     },
     "Same as a pair ITS can't split": {
-      "n": 41,
-      "right": 41,
+      "n": 39,
+      "right": 39,
       "wrong": 0,
       "unresolved": 0,
       "right_pct": 100.0,
       "right_pct_95ci": [
-        91.4,
+        91.0,
         100.0
       ]
     },
     "Not Megacollybia": {
-      "n": 14,
-      "right": 14,
+      "n": 13,
+      "right": 13,
       "wrong": 0,
       "unresolved": 0,
       "right_pct": 100.0,
       "right_pct_95ci": [
-        78.5,
+        77.2,
         100.0
       ]
     }
   },
   "pendant": {
     "rule": "cut-off = longest pendant length seen for a sequence that belongs in the tree, plus 25%, rounded up",
-    "longest_documented_megacollybia": 0.02757,
-    "longest_neighbour": 0.26745,
+    "longest_documented_megacollybia": 0.03179,
+    "longest_neighbour": 0.27913,
     "median_documented_megacollybia": 0.0001,
-    "cutoff": 0.34,
+    "cutoff": 0.35,
     "previous_placeholder": 0.2
   },
   "identity": {
-    "pairs_same_species": 127,
-    "pairs_other_species": 127,
+    "pairs_same_species": 124,
+    "pairs_other_species": 124,
     "lowest_same_species": 0.9691,
     "highest_other_species": 0.9943,
-    "other_species_at_or_above_lowest_same": 118,
+    "other_species_at_or_above_lowest_same": 115,
     "range_lower_bound": 0.9953,
     "range_rule": "halfway between the lowest same-species identity and the highest other-species identity, rounded down to 0.1%; if they overlapped, the single cut-off with the best accuracy",
     "best_single_cutoff": 0.9953,

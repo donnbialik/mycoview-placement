@@ -2,21 +2,21 @@
 done read
 done mat
 End of matrix distance
-  358 input sequences
+  354 input sequences
 > asap is building and testing all partitions
   > asap has finished building and testing all partitions
-> 10 Best asap scores (probabilities evaluated with seq length:799)
+> 10 Best asap scores (probabilities evaluated with seq length:803)
   distance  #species   #spec w/rec  p-value pente asap-score
-   0.0520        4             4  1.182e-02 2.237912e-03 	2.000000 
-*  0.0326        7             7  1.218e-02 7.866033e-04 	4.000000 
-   0.0932        3             3  6.623e-02 8.275172e-04 	4.000000 
-   0.2638        2             2  1.637e-01 3.009146e-02 	6.000000 
-*  0.0352        6             6  4.096e-03 4.403407e-04 	7.000000 
-*  0.0066       19            19  1.557e-01 5.053043e-04 	10.000000 
-*  0.0128       12            12  1.178e-01 4.654140e-04 	10.500000 
-*  0.0068       18            18  1.737e-01 2.730268e-04 	14.000000 
-   0.0049       25            25  1.916e-01 3.517601e-04 	14.500000 
-   0.0045       26            26  8.095e-02 1.704842e-04 	16.500000 
+   0.0523        4             4  1.425e-02 1.594273e-03 	2.500000 
+   0.2660        2             2  1.018e-01 2.997706e-02 	3.500000 
+*  0.0326        8             8  1.598e-02 7.676881e-04 	5.000000 
+*  0.0341        7             7  1.337e-01 1.400130e-03 	6.500000 
+   0.0905        3             3  1.178e-01 7.705685e-04 	7.000000 
+*  0.0362        6             6  5.070e-03 4.640209e-04 	7.500000 
+*  0.0128       12            12  1.078e-01 4.865349e-04 	9.500000 
+*  0.0066       19            19  1.517e-01 5.256645e-04 	10.000000 
+   0.0035       29            29  2.475e-01 8.987002e-04 	11.000000 
+*  0.0068       18            18  1.677e-01 2.756930e-04 	14.500000 
 > asap is creating text and graphical output
 > results were write 
   partition results are logged in: 

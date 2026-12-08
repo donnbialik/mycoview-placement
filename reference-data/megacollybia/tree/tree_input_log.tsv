@@ -1,7 +1,6 @@
 seq_id	tip_label	name	provenance	specimen	its_length	status	reason
 genbank:AF498289.1	AF498289.1	Megacollybia platyphylla	unknown	TENN 593058 11447-3	630	kept	
 genbank:AY805612.1	AY805612.1	Megacollybia platyphylla	published	R.Vasiliauskas olrim422 (Dept. For. Myc. Path. SUAS)	645	kept	
-genbank:DQ249275.1	DQ249275.1	Megacollybia platyphylla	unknown	TENN59432	676	kept	
 genbank:EU623643.1	EU623643.1	Megacollybia clitocyboidea	published	11868	629	kept	
 genbank:EU623644.1	EU623644.1	Megacollybia clitocyboidea	published	TFB11893/TENN60774	631	kept	
 genbank:EU623645.1	EU623645.1	Megacollybia clitocyboidea	published	TFB11887/TENN60768	630	kept	
@@ -21,7 +20,6 @@ genbank:EU623682.1	EU623682.1	Megacollybia marginata	published	TENN60744	647	kep
 genbank:EU623683.1	EU623683.1	Megacollybia marginata	published	TENN60745	646	kept	
 genbank:EU623684.1	EU623684.1	Megacollybia marginata	published	TENN60746	646	kept	
 genbank:EU623685.1	EU623685.1	Megacollybia marginata	type	TENN60752	646	kept	
-genbank:EU623686.1	EU623686.1	Megacollybia marginata	published	TFB11888h1/TENN60769	645	kept	
 genbank:EU623687.1	EU623687.1	Megacollybia marginata	published	TENN60769	646	kept	
 genbank:EU623688.1	EU623688.1	Megacollybia marginata	published	LE202274	644	kept	
 genbank:EU623689.1	EU623689.1	Megacollybia marginata	published	TFB7206/TENN58493	642	kept	
@@ -66,7 +64,6 @@ genbank:EU623752.1	EU623752.1	Megacollybia sp. TENN53803	published	TFB7903/TENN5
 genbank:EU623754.1	EU623754.1	Megacollybia rodmanii	published	NY REH8293	700	kept	
 genbank:EU623755.1	EU623755.1	Megacollybia rodmanii	published	NY REH7947	700	kept	
 genbank:EU623756.1	EU623756.1	Megacollybia rodmanii	published	TFB10989/FCME19183	700	kept	
-genbank:EU623757.1	EU623757.1	Megacollybia rodmanii	published	FCME19183	700	kept	
 genbank:EU623758.1	EU623758.1	Megacollybia rodmanii	published	FCME13275	700	kept	
 genbank:EU623759.1	EU623759.1	Megacollybia rodmanii	published	TFB13160/TENN61269	698	kept	
 genbank:EU623760.1	EU623760.1	Megacollybia rodmanii	published	TFB13170/TENN61248	698	kept	
@@ -77,7 +74,6 @@ genbank:EU623764.1	EU623764.1	Megacollybia rodmanii	published	TFB11688	701	kept
 genbank:EU623765.1	EU623765.1	Megacollybia rodmanii	published	TFB11484/TENN59429	698	kept	
 genbank:EU623766.1	EU623766.1	Megacollybia rodmanii	published	TFB11764/TENN59878	698	kept	
 genbank:EU623768.1	EU623768.1	Megacollybia rodmanii	published	CIF2004-31/FCME25068	699	kept	
-genbank:EU623769.1	EU623769.1	Megacollybia rodmanii	published	A.Voltic 1	698	kept	
 genbank:EU623770.1	EU623770.1	Megacollybia rodmanii	published	CIU PBM2431	699	kept	
 genbank:EU623771.1	EU623771.1	Megacollybia rodmanii	published	DOAM195782	698	kept	
 genbank:EU623772.1	EU623772.1	Megacollybia rodmanii	published	REH5346(NY)	699	kept	
@@ -136,7 +132,7 @@ genbank:MK713541.1	MK713541.1	Clitocybula lacerata	type	PRM:951559 (NEOTYPE)	625
 genbank:MN176984.1	MN176984.1	Megacollybia fallax	unknown	Mushroom Observer 291302	631	kept	
 genbank:MT437075.1	MT437075.1	Megacollybia fallax	unknown	Mushroom Observer 286893	682	kept	
 genbank:MT535698.1	MT535698.1	Megacollybia platyphylla	expert_unvouchered	Ghobad-Nejhad 4148	626	kept	
-genbank:MW448576.1	MW448576.1	Megacollybia rodmanii	expert_vouchered	PUL F27039	671	kept	
+genbank:MW448576.1	MW448576.1	Megacollybia rodmanii	unknown	PUL F27039	671	kept	
 genbank:MW448628.1	MW448628.1	Megacollybia rodmanii	expert_vouchered	PUL F27014	671	kept	
 genbank:MW899386.1	MW899386.1	Megacollybia subfurfuracea	unknown		671	kept	
 genbank:MZ158259.1	MZ158259.1	Megacollybia subfurfuracea	unknown	TENN-F-076620	671	kept	
@@ -172,7 +168,7 @@ genbank:OR236979.1	OR236979.1	Megacollybia clitocyboidea	unknown	HMAS 281750	607
 genbank:OR238882.1	OR238882.1	Clitocybula fuscostriata	type	FFAAS1030	628	kept	
 genbank:OR238884.1	OR238884.1	Gerronema brunneosquamulosum	unknown	FFAAS1032	599	kept	
 genbank:OR468676.1	OR468676.1	Megacollybia marginata	unknown	HMJAU59629	619	kept	
-genbank:OR785905.1	OR785905.1	Megacollybia rodmanii	expert_unvouchered	OMDL00537	673	kept	
+genbank:OR785905.1	OR785905.1	Megacollybia rodmanii	unknown	OMDL00537	673	kept	
 genbank:OR813865.1	OR813865.1	Megacollybia rodmanii	unknown	OMDL00710	673	kept	
 genbank:OR813866.1	OR813866.1	Megacollybia rodmanii	unknown	UNCA00179	674	kept	
 genbank:OR825580.1	OR825580.1	Megacollybia rodmanii	expert_unvouchered	OMDL00622	671	kept	
@@ -379,6 +375,7 @@ unite:UDB0449043	UDB0449043	Megacollybia	sequence_derived		631	kept
 unite:UDB0720174	UDB0720174	Megacollybia	sequence_derived		630	kept	
 unite:UDB0802520	UDB0802520	Megacollybia platyphylla	sequence_derived		630	kept	
 unite:UDB091082	UDB091082	Megacollybia	sequence_derived		629	kept	
+genbank:DQ249275.1	DQ249275.1	Megacollybia platyphylla	unknown	TENN59432	676	collapsed	same specimen TFB11487/TENN59432 as genbank:EU623788.1 (different ITS)
 genbank:EU623639.1	EU623639.1	Gerronema strombodes	unknown	DJL05NC72	664	dropped	2.1% ambiguous bases (> 1%)
 genbank:EU623646.1	EU623646.1	Megacollybia clitocyboidea	published	TFB11887/TENN60768	630	collapsed	same specimen TFB11887/TENN60768 as genbank:EU623645.1 (identical ITS)
 genbank:EU623647.1	EU623647.1	Megacollybia clitocyboidea	published	TFB11887/TENN60768	629	collapsed	same specimen TFB11887/TENN60768 as genbank:EU623645.1 (different ITS)
@@ -404,6 +401,7 @@ genbank:EU623677.1	EU623677.1	Megacollybia clitocyboidea	published	TENN62232	629
 genbank:EU623678.1	EU623678.1	Megacollybia clitocyboidea	published	TENN62232	629	collapsed	same specimen TENN62232 as genbank:EU623676.1 (different ITS)
 genbank:EU623679.1	EU623679.1	Megacollybia clitocyboidea	published	TENN62232	623	collapsed	same specimen TENN62232 as genbank:EU623676.1 (different ITS)
 genbank:EU623680.1	EU623680.1	Megacollybia clitocyboidea	published	TENN62232	623	collapsed	same specimen TENN62232 as genbank:EU623676.1 (different ITS)
+genbank:EU623686.1	EU623686.1	Megacollybia marginata	published	TFB11888h1/TENN60769	645	collapsed	same specimen TENN60769 as genbank:EU623687.1 (different ITS)
 genbank:EU623695.1	EU623695.1	Megacollybia platyphylla	published	TFB12163/TENN60102	655	collapsed	same specimen TFB12163/TENN60102 as genbank:EU623694.1 (different ITS)
 genbank:EU623696.1	EU623696.1	Megacollybia platyphylla	published	TFB12163/TENN60102	657	collapsed	same specimen TFB12163/TENN60102 as genbank:EU623694.1 (different ITS)
 genbank:EU623697.1	EU623697.1	Megacollybia platyphylla	published	TFB12163/TENN60102	655	collapsed	same specimen TFB12163/TENN60102 as genbank:EU623694.1 (different ITS)
@@ -430,7 +428,9 @@ genbank:EU623746.1	EU623746.1	Megacollybia subfurfuracea	type	TFB11075/TENN59558
 genbank:EU623748.1	EU623748.1	Megacollybia subfurfuracea	type	TFB11075/TENN59558	706	collapsed	same specimen TFB11075/TENN59558 as genbank:EU623744.1 (different ITS)
 genbank:EU623750.1	EU623750.1	Megacollybia subfurfuracea	published	TFB12095	704	collapsed	same specimen TFB12095 as genbank:EU623749.1 (different ITS)
 genbank:EU623753.1	EU623753.1	Megacollybia sp. TENN53803	published	TFB7903/TENN53803	700	collapsed	same specimen TFB7903/TENN53803 as genbank:EU623752.1 (different ITS)
+genbank:EU623757.1	EU623757.1	Megacollybia rodmanii	published	FCME19183	700	collapsed	same specimen FCME19183 as genbank:EU623756.1 (identical ITS)
 genbank:EU623767.1	EU623767.1	Megacollybia rodmanii	published	TFB12264/TENN60861	698	collapsed	same specimen TFB12264/TENN60861 as genbank:EU623747.1 (different ITS)
+genbank:EU623769.1	EU623769.1	Megacollybia rodmanii	published	A.Voltic 1	698	collapsed	same specimen Avoltic1 as genbank:EU623791.1 (different ITS)
 genbank:EU623773.1	EU623773.1	Megacollybia rodmanii	published	REH5346(NY)	699	collapsed	same specimen REH5346(NY) as genbank:EU623772.1 (different ITS)
 genbank:EU623774.1	EU623774.1	Megacollybia rodmanii	published	REH5346(NY)	699	collapsed	same specimen REH5346(NY) as genbank:EU623772.1 (different ITS)
 genbank:EU623776.1	EU623776.1	Megacollybia rodmanii	published	Avoltic1	697	collapsed	same specimen Avoltic1 as genbank:EU623791.1 (different ITS)
