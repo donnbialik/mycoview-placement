@@ -56,7 +56,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
 from mycoview_placement import RULES_VERSION, __version__  # noqa: E402
-from mycoview_placement.provenance import Provenance, counts_as_support  # noqa: E402
+from mycoview_placement.provenance import Provenance, apply_shared_tips, counts_as_support  # noqa: E402
 from mycoview_placement.genus import load_genus, iqtree_to_raxml  # noqa: E402
 
 # genus settings (reference-data/<genus>/genus.json); main() switches them with --genus
@@ -514,7 +514,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         return (f"Same as {x}: mPTP and ASAP both group it with documented {x}, and it is "
                 f"{_pct(ident['doc'][x])} identical to a documented {x} (calibrated range >= {_pct(cut)}){note}")
     if len(within) > 1 or rivals:
-        close = sorted(set(within) | set(rivals), key=lambda n: -ident["any"].get(n, 0.0))
+        close = sorted(set(within) | set(rivals), key=lambda n: (-ident["any"].get(n, 0.0), n))
         listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in close)
         if len(close) == 1:
             return (f"Unresolved: its closest described species is {listed}, but no documented {close[0]} reference "
@@ -751,6 +751,7 @@ def main():
         r["provenance"] = prov_now.get(r["seq_id"], r["provenance"])
     tipinfo = {t["tip_label"]: t for t in tips}
     if (TREE / "identical_copies.tsv").exists():
+        apply_shared_tips(tips, read_tsv(TREE / "identical_copies.tsv"), prov_now)
         for r in read_tsv(TREE / "identical_copies.tsv"):
             COPIES.setdefault(r["copy_of_tip"], []).append(dict(
                 seq_id=r["seq_id"], name=r["name"], provenance=prov_now.get(r["seq_id"], r["provenance"]),
@@ -799,7 +800,7 @@ def main():
     write_fasta(work / "queries.raw.fasta", {q["query"]: q["sequence"] for q in queries})
     with open(work / "mafft.out", "w") as fh:
         run([B("mafft"), "--addfragments", work / "queries.raw.fasta", "--keeplength",
-             "--adjustdirection", "--thread", a.threads, work / "ref.full.fasta"], log, stdout=fh)
+             "--adjustdirection", "--thread", a.threads * a.jobs, work / "ref.full.fasta"], log, stdout=fh)
     merged = read_fasta(work / "mafft.out")
     q_aln = {}
     for k, v in merged.items():
@@ -890,6 +891,10 @@ def main():
                                stdout=fh, stderr=subprocess.STDOUT, cwd=wdir)
         log.write(f"$ {a.asap} -o {wdir} {wdir / 'asap.fasta'}  (exit {p.returncode})\n")
         log.flush()
+        if p.returncode != 0:
+            # An ASAP that was asked for but failed must stop the run: carrying on would
+            # silently drop ASAP from every verdict.
+            raise RuntimeError(f"ASAP failed (exit {p.returncode}) in {wdir}; see {wdir / 'asap.log'}")
         out_ = {}
         for rank in (1, 2):
             f = wdir / f"asap.fasta.Partition_{rank}.csv"
@@ -1037,7 +1042,7 @@ def main():
         results.extend(loo(q) for q in set_b)
 
     asap_note = "not run" if not a.asap else dict(
-        binary=Path(a.asap).name, distance="Jukes-Cantor (ASAP default)", partition_used="rank 1 (best ASAP score)",
+        binary=Path(a.asap).name, distance="Jukes-Cantor (ASAP default)", seed="clock (this ASAP build ignores -x; see docs/methods.md)", partition_used="rank 1 (best ASAP score)",
         reference_only_groups=len(set(base_asap[1].values())) if base_asap else None)
     fields = ["query", "set", "seq_id", "name", "name_as_filed", "provenance", "specimen", "why_chosen", "leaning",
               "came_back_right", "reversed", "aligned_bases", "landing", "lands_among", "best_lwr",
