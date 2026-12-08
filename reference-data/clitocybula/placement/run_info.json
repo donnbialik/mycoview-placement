@@ -1,14 +1,19 @@
 {
-  "built": "2026-12-06T15:39:51Z",
-  "rules_version": "0.3.0",
-  "package_version": "0.3.0.dev0",
+  "built": "2026-12-08T03:20:25Z",
+  "genus": "Clitocybula",
+  "rules_version": "0.4.0",
+  "package_version": "0.5.0",
   "reference_set": {
-    "refset.tsv": "f36b7e4bb507948f",
+    "refset.tsv": "b6a1bad8baf5eb8f",
     "name_corrections.tsv": "d3817ae9b443b325",
-    "provenance_corrections.tsv": "5207703d191b15ca",
+    "provenance_corrections.tsv": "82e3f64d7b20207e",
     "tree_exclusions.tsv": "acd7272f6573dec0",
-    "tree/tips.tsv": "01a16ad154148eed",
+    "tree/tips.tsv": "39723d04193b81de",
     "tree/tree.treefile": "0c0a6db96637ac81"
+  },
+  "hidden_tips": [],
+  "identity_options": {
+    "count_boundary_substitutions": false
   },
   "set_a": 28,
   "set_b": 21,
@@ -23,7 +28,7 @@
     "far": 0.15,
     "file": "calibration.json"
   },
-  "placement_model": "TPM2uf+IO+R3, parameters re-estimated by RAxML-NG --evaluate on the reference tree",
+  "placement_model": "TPM2uf+IO+R3 (from the tree's TPM2u+F+I+R3), parameters re-estimated by RAxML-NG --evaluate on the reference tree",
   "asap": {
     "binary": "asap",
     "distance": "Jukes-Cantor (ASAP default)",

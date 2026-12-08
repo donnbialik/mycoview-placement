@@ -1,24 +1,24 @@
 {
  "contract": "mv-placement-result/1",
- "sha256": "cb459a4c820f69a0702e17a74ac790ac47175662893e78348578a340ab4814ab",
- "created_at": "2026-12-08T02:00:38.497Z",
+ "sha256": "d8c352f6482bb25f34c09a49d9ee79beb23e5926232633a442634799ba239b23",
+ "created_at": "2026-12-08T03:21:04.212Z",
  "engine": {
   "name": "mycoview-placement",
-  "rules_version": "0.3.0",
-  "version": "0.4.0"
+  "rules_version": "0.4.0",
+  "version": "0.5.0"
  },
  "methods": [
   {
    "citation": "MycoView placement engine, https://github.com/donnbialik/mycoview-placement (BSD 3-Clause)",
    "name": "mycoview-placement",
    "used_for": "this engine: verdict rules and evidence summary",
-   "version": "0.4.0 (rules 0.3.0)"
+   "version": "0.5.0 (rules 0.4.0)"
   },
   {
    "citation": "Adjusted identity as in MycoBLAST (Stephen Russell, Mycota Lab), computed as in J. Walker's adjusted-identity package (https://github.com/joshuaowalker/adjusted-identity); MycoView reimplementation, docs/identity-parity.md",
    "name": "adjusted identity",
    "used_for": "identity to every reference",
-   "version": "MycoView identity rules 0.3.0"
+   "version": "MycoView identity rules 0.4.0"
   },
   {
    "citation": "Šošić M., Šikić M. 2017. Edlib. Bioinformatics 33: 1394-1395. doi:10.1093/bioinformatics/btw753",
@@ -148,7 +148,7 @@
     {
      "explanation_url": "https://github.com/donnbialik/mycoview-placement/blob/main/docs/reading-a-result.md#benchmark",
      "method": "How often the tool was right on Clitocybula (benchmark: hide a known sequence, put it back)",
-     "result": "Not Clitocybula: 32 right, 0 wrong, 0 unresolved of 32 (right 89.3-100.0%, 95% interval); Same as (a described species): 43 right, 0 wrong, 0 unresolved of 43 (right 91.8-100.0%, 95% interval); 2 test(s) ended Unresolved."
+     "result": "Not Clitocybula: 32 right, 0 wrong, 0 unresolved of 32 (right 89.3-100.0%, 95% interval); Same as (a described species): 45 right, 0 wrong, 0 unresolved of 45 (right 92.1-100.0%, 95% interval); 1 test(s) ended Unresolved."
     }
    ],
    "label": "MZ410748.1__Clitocybula_lacerata",
@@ -293,7 +293,7 @@
     {
      "explanation_url": "https://github.com/donnbialik/mycoview-placement/blob/main/docs/reading-a-result.md#benchmark",
      "method": "How often the tool was right on Clitocybula (benchmark: hide a known sequence, put it back)",
-     "result": "Not Clitocybula: 32 right, 0 wrong, 0 unresolved of 32 (right 89.3-100.0%, 95% interval); Same as (a described species): 43 right, 0 wrong, 0 unresolved of 43 (right 91.8-100.0%, 95% interval); 2 test(s) ended Unresolved."
+     "result": "Not Clitocybula: 32 right, 0 wrong, 0 unresolved of 32 (right 89.3-100.0%, 95% interval); Same as (a described species): 45 right, 0 wrong, 0 unresolved of 45 (right 92.1-100.0%, 95% interval); 1 test(s) ended Unresolved."
     }
    ],
    "label": "LT854058.1__Clitocybula_flavoaurantia",
@@ -438,7 +438,7 @@
     {
      "explanation_url": "https://github.com/donnbialik/mycoview-placement/blob/main/docs/reading-a-result.md#benchmark",
      "method": "How often the tool was right on Clitocybula (benchmark: hide a known sequence, put it back)",
-     "result": "Not Clitocybula: 32 right, 0 wrong, 0 unresolved of 32 (right 89.3-100.0%, 95% interval); Same as (a described species): 43 right, 0 wrong, 0 unresolved of 43 (right 91.8-100.0%, 95% interval); 2 test(s) ended Unresolved."
+     "result": "Not Clitocybula: 32 right, 0 wrong, 0 unresolved of 32 (right 89.3-100.0%, 95% interval); Same as (a described species): 45 right, 0 wrong, 0 unresolved of 45 (right 92.1-100.0%, 95% interval); 1 test(s) ended Unresolved."
     }
    ],
    "label": "EU623639.1__Gerronema_strombodes",
@@ -551,7 +551,7 @@
  ],
  "reference_set": {
   "files_sha256_16": {
-   "benchmark/calibration.json": "d874816767196caf",
+   "benchmark/calibration.json": "318f1a0b97bca318",
    "name_corrections.tsv": "d3817ae9b443b325",
    "provenance_corrections.tsv": "82e3f64d7b20207e",
    "refset.tsv": "b6a1bad8baf5eb8f",
@@ -561,7 +561,7 @@
   "genus": "Clitocybula",
   "tips": 303,
   "tree_built": "2026-12-06T03:31:51Z",
-  "version": "clitocybula tree 0c0a6db96637ac81, refset b6a1bad8baf5eb8f, calibration d874816767196caf, rules 0.3.0"
+  "version": "clitocybula tree 0c0a6db96637ac81, refset b6a1bad8baf5eb8f, calibration 318f1a0b97bca318, rules 0.4.0"
  },
  "run": {
   "calibration": {
@@ -572,6 +572,6 @@
   "mptp_minbr": "0.0016941460",
   "placement_model": "TPM2uf+IO+R3 (from the tree's TPM2u+F+I+R3), parameters re-estimated by RAxML-NG --evaluate on the reference tree",
   "seed": "20261206",
-  "started": "2026-12-08T02:00:38Z"
+  "started": "2026-12-08T03:21:04Z"
  }
 }

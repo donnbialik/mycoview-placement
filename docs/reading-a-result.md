@@ -15,7 +15,7 @@ The tool asks three independent questions about your sequence, then reads the an
 | Verdict | What it means |
 | --- | --- |
 | Matches a known species ("Same as X") | Both species-group methods put it with documented *X*, and it is inside the identity range that, for this genus, separates same-species pairs from different-species pairs. "Same as A or B" means a pair the curator says ITS can't tell apart. |
-| Same as another provisional | Both methods group it with a provisional (not yet described) species and with no documented described species. A curator should look at merging them. |
+| Same as another provisional | Both methods group it with a provisional (not yet described) species, it is inside the identity range of that provisional's references, and no named species in its group is inside the range. Documented species in the same group but below the range don't block it: the methods can lump close sisters (*C. intervenosa*, *C. fuscostriata* and 'lacerata-IN01' form one group) and identity tells them apart (decided 2026-12-08). Provisional names never count as support; a curator should look at merging them. |
 | Possibly new ("Sister but distinct") | Both methods keep it on its own, and it is outside the identity range of every documented species. A candidate new species, not proof of one. |
 | Cannot tell yet ("Unresolved") | The evidence is missing, weak or conflicting. The reason always says which. "Not *Genus*" also shows as Unresolved: the sequence lands among the neighbouring genera kept in the tree for that purpose, so this genus's tree can't judge it. |
 
@@ -38,6 +38,14 @@ typical full ITS for the genus. A partial sequence gets a stricter rule. The ide
 measured on full-length ITS, and on a short stretch two species can look closer than they are
 (*Clitocybula abundans* and *C. lacerata*: at most 98.5% on full ITS, up to 99.5% on ITS2 alone).
 So a partial sequence can't be called "Same as" if any other named species is also inside the range.
+
+## Same record as a reference
+
+If the sequence you submit is already one of the tool's references (recognised by its GenBank or UNITE
+accession, or its iNaturalist number, in the sequence's name, or in the title of a one-sequence job),
+that reference is left out while your sequence is judged, exactly as the benchmark hides a sequence
+before putting it back. Otherwise it would match itself at 100% and the verdict would lean on its own
+name. The result says when this happened.
 
 ## Placement
 

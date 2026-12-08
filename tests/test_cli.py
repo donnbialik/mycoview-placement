@@ -15,4 +15,4 @@ def test_identity_command(tmp_path, capsys):
 
 def test_version(capsys):
     assert cli.main(["version"]) == 0
-    assert "identity rules 0.3.0" in capsys.readouterr().out
+    assert "identity rules 0.4.0" in capsys.readouterr().out
