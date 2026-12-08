@@ -30,6 +30,7 @@ L_LT854045.1	B	genbank:LT854045.1	Gerronema wildpretii	Gerronema wildpretii	unkn
 L_LT854054.1	B	genbank:LT854054.1	Clitocybula lacerata	Clitocybula lacerata	published	PRM 915404	truth set: documented described species
 L_MH016932.1	B	genbank:MH016932.1	Gerronema subclavatum	Gerronema subclavatum	unknown	FLAS-F-60986	truth set: neighbour (not Clitocybula)
 L_MH156555.1	B	genbank:MH156555.1	Gerronema keralense	Gerronema keralense	unknown	CAL 1666	truth set: neighbour (not Clitocybula)
+L_MH414560.1	B	genbank:MH414560.1	Clitocybula intervenosa	Clitocybula intervenosa	published	BAP 588 (SFSU)	truth set: documented described species
 L_MH414561.1	B	genbank:MH414561.1	Clitocybula intervenosa	Clitocybula intervenosa	type	BAP 613 (Holotype, SFSU)	truth set: documented described species
 L_MK693727.1	B	genbank:MK693727.1	Gerronema indigoticum	Gerronema indigoticum	unknown	HMJAU47636	truth set: neighbour (not Clitocybula)
 L_MK713541.1	B	genbank:MK713541.1	Clitocybula lacerata	Clitocybula lacerata	type	PRM:951559 (NEOTYPE)	truth set: documented described species

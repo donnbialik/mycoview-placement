@@ -124,3 +124,40 @@ def test_provisional_sister_inside_range_blocks_same_as():
 def test_provisional_only_group_still_same_as_provisional():
     ident = _ident({}, {"Clitocybula sp. 'NSW01'": 1.0})
     assert place.leaning(ROW, ["p1"], ["p1"], _info(), ident, 0.986).startswith("Same as provisional")
+
+
+def test_provisional_inside_range_with_documented_sisters_below_range():
+    """Donn, 2026-12-08: the methods lump IN01 with intervenosa and fuscostriata; identity decides."""
+    info = _info()
+    info["i1"] = dict(name="Clitocybula sp. 'lacerata-IN01'", provenance="sequence_derived", role="ingroup", specimen="")
+    group = ["a1", "i1"]
+    ident = _ident({"Clitocybula oculus": 0.975},
+                   {"Clitocybula oculus": 0.975, "Clitocybula sp. 'lacerata-IN01'": 0.998})
+    out = place.leaning(ROW, group, group, info, ident, 0.986)
+    assert out.startswith("Same as provisional Clitocybula sp. 'lacerata-IN01'"), out
+    assert "documented Clitocybula oculus (97.5%), below the range" in out
+    # a provisional below the range too: still unresolved, as before
+    ident = _ident({"Clitocybula oculus": 0.975},
+                   {"Clitocybula oculus": 0.975, "Clitocybula sp. 'lacerata-IN01'": 0.97})
+    assert place.leaning(ROW, group, group, info, ident, 0.986).startswith("Unresolved: mPTP and ASAP group it with documented")
+    # two provisionals inside the range: unresolved, naming both
+    info["n2"] = dict(name="Clitocybula sp. 'NSW01'", provenance="sequence_derived", role="ingroup", specimen="")
+    ident = _ident({"Clitocybula oculus": 0.975}, {"Clitocybula oculus": 0.975, "Clitocybula sp. 'lacerata-IN01'": 0.998,
+                                                    "Clitocybula sp. 'NSW01'": 0.99})
+    out = place.leaning(ROW, group + ["n2"], group + ["n2"], info, ident, 0.986)
+    assert out.startswith("Unresolved: within the calibrated identity range of more than one provisional species")
+    # a partial query also near a described species elsewhere: unresolved
+    ident = _ident({"Clitocybula oculus": 0.975}, {"Clitocybula oculus": 0.975, "Clitocybula sp. 'lacerata-IN01'": 0.998,
+                                                    "Clitocybula abundans": 0.99})
+    out = place.leaning(ROW, group, group, info, ident, 0.986, partial=(250, 600))
+    assert out.startswith("Unresolved: it covers only part of ITS")
+
+
+def test_one_provisional_written_two_ways_is_one_species():
+    info = _info()
+    info["q1"] = dict(name="Clitocybula sp. 'QUE01'", provenance="sequence_derived", role="ingroup", specimen="")
+    info["q2"] = dict(name="Clitocybula sp. QUE01", provenance="sequence_derived", role="ingroup", specimen="")
+    ident = _ident({}, {"Clitocybula sp. 'QUE01'": 1.0, "Clitocybula sp. QUE01": 0.998})
+    out = place.leaning(ROW, ["q1", "q2", "a1"], ["q2", "a1"], info, _ident({"Clitocybula oculus": 0.95},
+                        {"Clitocybula sp. 'QUE01'": 1.0, "Clitocybula sp. QUE01": 0.998, "Clitocybula oculus": 0.95}), 0.986)
+    assert out.startswith("Same as provisional Clitocybula sp. 'QUE01'"), out

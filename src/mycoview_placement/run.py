@@ -21,6 +21,7 @@ import csv
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -120,6 +121,53 @@ def _find_genus_module():
     return mod
 
 
+ACCESSION = re.compile(r"(?<![A-Za-z0-9])([A-Z]{1,2}_?\d{5,8}|UDB\d{6,9})(?:\.\d+)?(?![0-9])")
+INAT = re.compile(r"(?:inat[a-z]*[:_ #]*|observations/)(\d{6,10})(?!\d)|(?<!\d)(\d{8,10})(?!\d)", re.I)
+
+
+def same_records(job: dict, G) -> dict:
+    """label -> (tip, how) for submitted sequences that are themselves references of the tree.
+
+    A record already in the tree would otherwise be compared with itself (100% to its own copy). It is
+    recognised by its GenBank/UNITE accession or iNaturalist number in the label, or, for a one-sequence
+    job, in the title; the reference must also be at least 99% identical, so a typo can't hide another record."""
+    from .identity import IdentityParams, align_and_score
+    tips = read_tsv(G.path("tree", "tips.tsv"))
+    its = {}
+    name = None
+    for line in open(G.path("tree", "its.fasta")):
+        line = line.strip()
+        if line.startswith(">"):
+            name = line[1:].split()[0]
+            its[name] = []
+        elif name:
+            its[name].append(line)
+    its = {k: "".join(v) for k, v in its.items()}
+    by_acc, by_inat = {}, {}
+    for t in tips:
+        acc = t["seq_id"].split(":", 1)[-1].split(".")[0]
+        by_acc[acc.upper()] = t["tip_label"]
+        for m in re.finditer(r"inat[:_](\d+)", t["seq_id"] + " " + t["specimen"] + " " + t["tip_label"], re.I):
+            by_inat[m.group(1)] = t["tip_label"]
+    out = {}
+    qs = job["queries"]
+    for q in qs:
+        text = q["label"] + (" " + (job.get("title") or "") if len(qs) == 1 else "")
+        cands = []
+        for m in ACCESSION.finditer(text):
+            if m.group(1).upper() in by_acc:
+                cands.append((by_acc[m.group(1).upper()], f"accession {m.group(1)}"))
+        for m in INAT.finditer(text):
+            n = m.group(1) or m.group(2)
+            if n in by_inat:
+                cands.append((by_inat[n], f"iNaturalist {n}"))
+        for tip, how in cands:
+            if tip in its and align_and_score(q["sequence"], its[tip], IdentityParams()).identity >= 0.99:
+                out[q["label"]] = (tip, how)
+                break
+    return out
+
+
 def check_job(job: dict) -> None:
     if job.get("contract") != JOB_CONTRACT:
         raise JobError(f"this is not an {JOB_CONTRACT} job")
@@ -149,8 +197,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
     (out / "job.json").write_text(json.dumps(job, indent=1) + "\n")
     labels = [q["label"] for q in job["queries"]]
     seqs = {str(i): q["sequence"].upper() for i, q in enumerate(job["queries"], 1)}
-    qfa = out / "queries.fasta"          # numbered, so labels with odd characters can't break a program
-    qfa.write_text("".join(f">{k}\n{v}\n" for k, v in seqs.items()))
+    # sequences are numbered, so labels with odd characters can't break a program
     opts = job.get("options") or {}
 
     progress(f"checking which genus each of {len(labels)} sequences is closest to")
@@ -165,24 +212,45 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
         if r["tree"] != slug:
             notes.append(f"{lab}: placed on the {G.name} tree as asked, but the genus check says: {r['candidate_genus']}")
 
-    progress(f"placing on the {G.name} tree (EPA-ng, mPTP, ASAP, identity)")
-    cmd = [sys.executable, str(ROOT / "scripts" / "place_queries.py"), "--genus", slug, "--query", str(qfa),
-           "--out", str(out / "placement"), "--threads", str(threads), "--asap", asap]
-    if opts.get("count_boundary_substitutions"):
-        cmd.append("--count-boundary-substitutions")
+    same = same_records(job, G)
+    for lab, (tip, how) in same.items():
+        notes.append(f"{lab}: this record ({how}) is already reference {tip} of the {G.name} tree, so that "
+                     f"reference was left out for this sequence, as the benchmark does, instead of comparing it with itself")
+    # one placement run for all ordinary sequences, plus one per sequence that is itself a reference
+    groups = [("", [k for k, lab in zip(seqs, labels) if lab not in same])]
+    groups += [(same[lab][0], [k]) for k, lab in zip(seqs, labels) if lab in same]
     env = dict(os.environ, PATH=search_path(bin_dir))   # every program is found by name, bin_dir first
-    with open(out / "place.log", "w") as log:
-        p = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
-    if p.returncode:
-        tail = (out / "place.log").read_text().strip().splitlines()[-5:]
-        raise JobError("the placement step stopped: " + " | ".join(tail)[-1500:])
+    rows, details, run_info = [], [], None
+    for i, (hide, keys) in enumerate(g for g in groups if g[1]):
+        progress(f"placing on the {G.name} tree (EPA-ng, mPTP, ASAP, identity)"
+                 + (f", with reference {hide} left out" if hide else ""))
+        pdir = out / ("placement" if i == 0 else f"placement_{i}")
+        fa = out / f"queries_{i}.fasta"
+        fa.write_text("".join(f">{k}\n{seqs[k]}\n" for k in keys))
+        cmd = [sys.executable, str(ROOT / "scripts" / "place_queries.py"), "--genus", slug, "--query", str(fa),
+               "--out", str(pdir), "--threads", str(threads), "--asap", asap]
+        if hide:
+            cmd += ["--hide", hide]
+        if opts.get("count_boundary_substitutions"):
+            cmd.append("--count-boundary-substitutions")
+        with open(out / f"place_{i}.log", "w") as log:
+            p = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
+        if p.returncode:
+            tail = (out / f"place_{i}.log").read_text().strip().splitlines()[-5:]
+            raise JobError("the placement step stopped: " + " | ".join(tail)[-1500:])
+        rows += read_tsv(pdir / "results.tsv")
+        details += json.load(open(pdir / "query_details.json"))
+        info = json.load(open(pdir / "run_info.json"))
+        if run_info is None or not hide:
+            run_info = info
+    order = {k: i for i, k in enumerate(seqs)}
+    rows.sort(key=lambda r: order[r["query"].split("_", 2)[2]])
 
-    pdir = out / "placement"
     result = build_result(
-        job, labels, read_tsv(pdir / "results.tsv"), json.load(open(pdir / "query_details.json")),
-        json.load(open(pdir / "run_info.json")), json.load(open(G.path("tree", "build_info.json"))),
+        job, labels, rows, details, run_info, json.load(open(G.path("tree", "build_info.json"))),
         json.load(open(G.path("benchmark", "calibration.json"))) if G.path("benchmark", "calibration.json").exists() else {},
-        G.dir, screen_rows, _edlib_version(), commit=_commit(), paper_files=paper_files, notes=notes)
+        G.dir, screen_rows, _edlib_version(), commit=_commit(), paper_files=paper_files, notes=notes,
+        hidden={labels[int(k) - 1]: v for k, v in ((k, same.get(labels[int(k) - 1])) for k in seqs) if v})
     problems = check_result(result, job)
     if problems:
         raise JobError("the result would be refused by the website: " + "; ".join(problems[:10]))

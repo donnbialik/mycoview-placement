@@ -1,13 +1,17 @@
 {
-  "built": "2026-12-07T04:51:29Z",
+  "built": "2026-12-08T03:12:26Z",
   "genus": "Megacollybia",
-  "rules_version": "0.3.0",
-  "package_version": "0.3.0.dev0",
+  "rules_version": "0.4.0",
+  "package_version": "0.5.0",
   "reference_set": {
     "refset.tsv": "81724b9cf5a0bfdd",
     "name_corrections.tsv": "daf2b7c3b52b57ad",
     "tree/tips.tsv": "499ff8d3930dcad4",
     "tree/tree.treefile": "98132a243930f840"
+  },
+  "hidden_tips": [],
+  "identity_options": {
+    "count_boundary_substitutions": false
   },
   "set_a": 0,
   "set_b": 150,
