@@ -61,7 +61,10 @@ EPA-ng tries your sequence on every branch of the reference tree and scores how 
 - **Share of the placement weight**: how much of the total fit the best spot holds. 100% means
   one clear spot; a low share means several nearby spots fit almost as well, which is normal
   inside a species where references are nearly identical.
-- **Spots that hold 95%**: how many branches you need to cover 95% of the weight.
+- **Spots that hold 95%**: how many branches you need to cover 95% of the weight. When your
+  sequence matches dozens of identical references this can be large (50 or more), each with a
+  small share; that is expected. Results from version 0.5.1 and earlier counted only the 7 spots
+  EPA-ng keeps by default, so for such sequences "7 spots hold 95%" there was wrong.
 - **EDPL** (expected distance between placement locations): how far apart those likely spots are
   on the tree. Near 0 means they are all in one small neighbourhood, so the uncertainty doesn't matter.
 - **Pendant length**: the length of the new branch your sequence sits on, roughly how different it

@@ -63,7 +63,9 @@ results, in `reference-data/clitocybula/placement/README.md`.
 1. Fit the query into the reference alignment with MAFFT `--addfragments --keeplength
    --adjustdirection`, then keep trimAl's columns (column map re-derived and checked).
 2. Re-fit the tree's model (TPM2uf+I+R3) with RAxML-NG `--evaluate`, and place the query
-   with EPA-ng. Report the best branch's likelihood weight ratio, how many branches hold 95%
+   with EPA-ng, keeping every spot up to 99.9% of the weight (`--filter-acc-lwr 0.999
+   --filter-max 10000`; EPA-ng's default keeps only 7, which is too few
+   when a query matches dozens of identical references; changed in 0.5.2). Report the best branch's likelihood weight ratio, how many branches hold 95%
    of the weight, EDPL (gappa), pendant length, and the smallest supported clade
    (SH-aLRT ≥ 80, UFBoot ≥ 95) holding all of them. Pendant length > 0.15 is flagged as
    "fits nowhere well" (calibrated by the benchmark, below).
