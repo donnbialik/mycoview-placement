@@ -75,3 +75,8 @@ def test_cli_add_set_evidence_logs_every_change(tmp_path):
     r = _cli(tmp_path, "set", "Doe", "level=guru", "--by", "Claude")
     assert r.returncode != 0
     assert load_registry(tmp_path).get("Doe").level == "field_identifier"
+
+
+def test_accents_do_not_block_a_match():
+    assert name_matches("H. Ševčíková", "Sevcikova", "H. Sevcikova")
+    assert load_registry().get("Ševčíková").person_id == load_registry().get("Sevcikova").person_id

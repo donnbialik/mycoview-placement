@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import csv
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -125,11 +126,17 @@ def first_initial(name: str, surname: str) -> str:
     return m.group(0).lower() if m else ""
 
 
+def fold(s: str) -> str:
+    """Without accents, so 'Ševčíková' on one record matches 'Sevcikova' on another."""
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+
+
 def name_matches(identifier: str, surname: str, known_as: str) -> bool:
     """Surname as a whole word, and, when both names give one, the same first initial.
 
     'Stephen Russell' matches 'Stephen D. Russell', but 'Penny Cooper' does not match 'J.A. Cooper'
     (added 2026-12-08, when Pluteus brought a second Cooper)."""
+    identifier, surname, known_as = fold(identifier), fold(surname), fold(known_as)
     if not surname or not re.search(rf"\b{re.escape(surname)}\b", identifier, re.I):
         return False
     a, b = first_initial(identifier, surname), first_initial(known_as, surname)
@@ -172,9 +179,9 @@ class Registry:
 
     def get(self, key: str) -> Person | None:
         """A person by id, exact name, or name as seen on records."""
-        k = key.strip().lower()
+        k = fold(key.strip()).lower()
         for p in self.people:
-            if k in (p.person_id, p.name.lower()) or k in (s.lower() for s in p.names_seen):
+            if k in (p.person_id, fold(p.name).lower()) or k in (fold(s).lower() for s in p.names_seen):
                 return p
         return self.match(key)
 

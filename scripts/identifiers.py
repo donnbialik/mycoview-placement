@@ -139,7 +139,8 @@ def main(argv: list[str] | None = None, registry_dir: Path | None = None) -> int
             if p.status == "pending_review":
                 gaps.append("waiting for Donn's review")
             if p.background == "unknown":
-                gaps.append("background not researched")
+                looked = bool(reg.evidence_for(p.person_id))
+                gaps.append("background still unclear after research" if looked else "background not researched")
             pubs = [e for e in reg.evidence_for(p.person_id) if e["kind"] == "publication" and e["source"]]
             if p.published_on and not pubs:
                 gaps.append(f"published on {', '.join(p.published_on)} but no citation recorded")
