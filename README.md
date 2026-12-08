@@ -29,7 +29,8 @@ and other evidence. Every result carries a note saying so.
 
 Every reference sequence records **what its name rests on** (type, vouchered expert
 determination, published study, unvouchered expert determination, sequence-derived,
-pipeline override). Only independent evidence counts as support.
+pipeline override). Only independent evidence counts as support. Who counts as an expert
+identifier, and why, is kept in the identifier registry (`reference-data/identifiers/`).
 
 ## Layout
 

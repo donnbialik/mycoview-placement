@@ -22,7 +22,7 @@ every place where the tool does something different, and why.
 | Neighbours | *V. fibrillobrunneus* holotype PX764988.1, chosen by rule from a GenBank fetch of *Volvopluteus* (`make_neighbours.py --fetch`; type first, then published) | *Volvopluteus* is the sister genus of Pluteus (Justo et al. 2011). Other species already in the root are not repeated. |
 | One tree for the whole genus | All three sections (*Pluteus*, *Hispidoderma*, *Celluloderma*) in one ITS tree | Justo et al. 2011 aligned all of Pluteus as one ITS dataset (211 sequences). Also Donn's choice by card (2026-12-08). |
 | Tree model | GTR+G (genus.json `tree_model`), no model search | Justo et al. 2011 ran RAxML "under a GTR model" (RAxML adds gamma rate variation). |
-| Expert | Alfredo Justo added to `reference-data/confirmed_experts.tsv` | Donn, 2026-12-08. |
+| Expert | Alfredo Justo added to the identifier registry (`reference-data/identifiers/people.tsv`) | Donn, 2026-12-08. |
 
 ## Where the tool differs from Justo et al. 2011
 
@@ -53,8 +53,8 @@ A person named as identifier counts as an expert only after confirmation (Donn, 
 Donn confirmed 11 on 2026-12-08 (E. Horak, R. Lebeuf, H. Ševčíková, D. Grootmyers, H. Singer,
 A. Kunik, S. Hoye Pacholek, O. Ceska, G. Fortin, P. Kroeger, E.C. Vellinga). At Donn's request
 Claude looked up the others' backgrounds and added 17 who publish on fungal taxonomy or work at a
-herbarium, marked "pending Donn's review" in `reference-data/confirmed_experts.tsv`. Three are
-recorded as not experts in `reference-data/not_experts.tsv` (John Cook, Donn's call; the Ohio
+herbarium, marked "pending Donn's review" in the identifier registry (`reference-data/identifiers/people.tsv`). Three are
+recorded as not experts in the identifier registry (`reference-data/identifiers/people.tsv`, level `not_expert`) (John Cook, Donn's call; the Ohio
 Mushroom DNA Lab, a program; W.M. Daley, the collector, whose specimen PDD 106511 carries
 J.A. Cooper's determination). Names are matched by surname as a whole word plus first initial.
 42 identifiers on 64 records are still unconfirmed (mostly iNaturalist users; nine unclear
