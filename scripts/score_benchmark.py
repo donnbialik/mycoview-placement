@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
-from mycoview_placement.provenance import Provenance, counts_as_support  # noqa: E402
+from mycoview_placement.provenance import Provenance, apply_shared_tips, counts_as_support  # noqa: E402
 from mycoview_placement.genus import load_genus  # noqa: E402
 
 
@@ -76,6 +76,8 @@ def main(genus="clitocybula"):
     for t in tips:
         t["name"] = corr.get(t["seq_id"], t["name"])
         t["provenance"] = prov_now.get(t["seq_id"], t["provenance"])
+    if (DATA / "tree" / "identical_copies.tsv").exists():
+        apply_shared_tips(tips, read_tsv(DATA / "tree" / "identical_copies.tsv"), prov_now)
     info = {t["tip_label"]: t for t in tips}
     its = read_fasta(DATA / "tree" / "its.fasta")
     rows = read_tsv(BENCH / "results.tsv")

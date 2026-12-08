@@ -75,6 +75,12 @@ results, in `reference-data/clitocybula/placement/README.md`.
    model; *Clitocybula* groups are the same with or without them.
 4. ASAP (Jukes-Cantor distances, default settings) on the *Clitocybula* sequences plus the
    query. The best-scoring grouping decides; the second best is shown.
+   ASAP's statistical test uses random numbers seeded from the clock. Its `-x` (seed) option
+   does not work in this build (iTaxoTools ASAPy 7cd38ba: `x` is missing from the option list,
+   and the code would fall through into `-u`), so two runs can differ slightly. Measured
+   2026-12-08 on *Megacollybia* (145 tests, identical code and data): 1 best grouping and about
+   20 second-best groupings changed between runs; no verdict changed. If ASAP is asked for and
+   exits with an error, the run now stops instead of carrying on without it.
 5. Adjusted identity to every reference, shown with provenance. With a calibration file
    (`benchmark/calibration.json`) it takes part in the verdict.
 6. Leaning, following the spec's verdict table: Same as *X* (both methods group it with

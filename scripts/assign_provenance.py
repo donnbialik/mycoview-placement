@@ -50,6 +50,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.genus import load_genus  # noqa: E402
 
 EXPERTS_FILE = ROOT / "reference-data" / "confirmed_experts.tsv"
+NOT_EXPERTS_FILE = ROOT / "reference-data" / "not_experts.tsv"
 
 PROVISIONAL = re.compile(r"'[^']+'?|\bsp\. [A-Z]{2,4}\d{2}\b")
 HERBARIUM = re.compile(r"^(?:[A-Z]{2,}(?:[-: ]?F)?[-: ]?\d|[A-Z]+:|PRM|PDD)")
@@ -93,7 +94,7 @@ def is_confirmed(identifier: str, experts: list[dict]) -> str:
         a, b = _first_initial(identifier, sur), _first_initial(e.get("name_as_seen", ""), sur)
         if a and b and a != b:
             continue
-        return f"experts confirmed by {e['confirmed_by']} ({e['date']})"
+        return f"experts confirmed by {e.get('confirmed_by') or e.get('decided_by')} ({e['date']})"
     return ""
 
 
@@ -103,6 +104,9 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
     DATE = date or G.provenance_rules_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     CURATOR = f"Claude, rule-based ({DATE}); not yet checked by a person"
     experts = confirmed_experts()
+    # people judged not to be experts (reference-data/not_experts.tsv), so notes can say so
+    not_experts = (list(csv.DictReader(open(NOT_EXPERTS_FILE), delimiter="\t"))
+                   if NOT_EXPERTS_FILE.exists() else [])
     last_logged = {}
     if (D / "provenance_log.tsv").exists():
         for lr in csv.DictReader(open(D / "provenance_log.tsv"), delimiter="\t"):
@@ -161,7 +165,10 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
         unconfirmed = ""
         if prov.startswith("expert_") and r["seq_id"] not in fixed and not is_confirmed(g["identified_by"], experts):
             unconfirmed = g["identified_by"]
-            prov, why = "unknown", (f"identifier {unconfirmed} not yet confirmed as an expert "
+            judged = is_confirmed(unconfirmed, not_experts)
+            prov, why = "unknown", (f"identifier {unconfirmed} judged not an expert "
+                                    f"({judged.replace('experts confirmed by', 'decided by')}, reference-data/not_experts.tsv)" if judged else
+                                    f"identifier {unconfirmed} not yet confirmed as an expert "
                                     f"(would be {prov} once confirmed)")
         old = r["provenance"]
         r["provenance"] = prov
