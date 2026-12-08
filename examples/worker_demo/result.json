@@ -1,7 +1,7 @@
 {
  "contract": "mv-placement-result/1",
- "sha256": "11479045e4b0338ad44a9431e136b5ac683b2071003cdb9b2eabdc74c2a61cba",
- "created_at": "2026-12-08T01:58:20.222Z",
+ "sha256": "cb459a4c820f69a0702e17a74ac790ac47175662893e78348578a340ab4814ab",
+ "created_at": "2026-12-08T02:00:38.497Z",
  "engine": {
   "name": "mycoview-placement",
   "rules_version": "0.3.0",
@@ -94,7 +94,7 @@
   }
  ],
  "notes": [
-  "EU623639.1__Gerronema_strombodes: placed on the Clitocybula tree as asked, but the genus check says: unclear: closest is Gerronema strombodes (99.7%), a neighbour kept in the Clitocybula tree, not a Clitocybula; placing on the Megacollybia tree to check"
+  "EU623639.1__Gerronema_strombodes: placed on the Clitocybula tree as asked, but the genus check says: unclear: closest is Gerronema strombodes (99.7%), a neighbour kept in the Clitocybula tree, not a Clitocybula"
  ],
  "options": {
   "count_boundary_substitutions": false,
@@ -408,7 +408,7 @@
     {
      "explanation_url": "https://github.com/donnbialik/mycoview-placement/blob/main/docs/reading-a-result.md#genus-check",
      "method": "Genus check: adjusted identity to every genus the tool has built",
-     "result": "Closest genus: unclear: closest is Gerronema strombodes (99.7%), a neighbour kept in the Clitocybula tree, not a Clitocybula; placing on the Megacollybia tree to check. Best per genus: Megacollybia 89.60% (Megacollybia clitocyboidea) | Clitocybula 87.52% (Clitocybula). Closest single reference: Gerronema strombodes KY242503.1 [unknown; neighbour_not_clitocybula in Clitocybula tree] 99.69% (query covered 98%)."
+     "result": "Closest genus: unclear: closest is Gerronema strombodes (99.7%), a neighbour kept in the Clitocybula tree, not a Clitocybula. Best per genus: Megacollybia 89.60% (Megacollybia clitocyboidea) | Clitocybula 87.52% (Clitocybula). Closest single reference: Gerronema strombodes KY242503.1 [unknown; neighbour_not_clitocybula in Clitocybula tree] 99.69% (query covered 98%)."
     },
     {
      "explanation_url": "https://github.com/donnbialik/mycoview-placement/blob/main/docs/reading-a-result.md#query-sequence",
@@ -513,7 +513,7 @@
    "verdict_reason": "Not Clitocybula: lands among Gerronema strombodes ×1 (0 documented)",
    "walkthrough": [
     {
-     "answer": "Closest genus: unclear: closest is Gerronema strombodes (99.7%), a neighbour kept in the Clitocybula tree, not a Clitocybula; placing on the Megacollybia tree to check. Best per genus: Megacollybia 89.60% (Megacollybia clitocyboidea) | Clitocybula 87.52% (Clitocybula). Closest single reference: Gerronema strombodes KY242503.1 [unknown; neighbour_not_clitocybula in Clitocybula tree] 99.69% (query covered 98%).",
+     "answer": "Closest genus: unclear: closest is Gerronema strombodes (99.7%), a neighbour kept in the Clitocybula tree, not a Clitocybula. Best per genus: Megacollybia 89.60% (Megacollybia clitocyboidea) | Clitocybula 87.52% (Clitocybula). Closest single reference: Gerronema strombodes KY242503.1 [unknown; neighbour_not_clitocybula in Clitocybula tree] 99.69% (query covered 98%).",
      "explanation_url": "https://github.com/donnbialik/mycoview-placement/blob/main/docs/reading-a-result.md#genus-check",
      "question": "Which genus is it closest to?"
     },
@@ -572,6 +572,6 @@
   "mptp_minbr": "0.0016941460",
   "placement_model": "TPM2uf+IO+R3 (from the tree's TPM2u+F+I+R3), parameters re-estimated by RAxML-NG --evaluate on the reference tree",
   "seed": "20261206",
-  "started": "2026-12-08T01:58:20Z"
+  "started": "2026-12-08T02:00:38Z"
  }
 }

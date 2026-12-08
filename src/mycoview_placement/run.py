@@ -156,6 +156,9 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
     progress(f"checking which genus each of {len(labels)} sequences is closest to")
     fg = _find_genus_module()
     screen = fg.screen(seqs, fg.load_refs())
+    for r in screen:
+        # find_genus.py says which tree it would use next; here the tree is the one the person chose
+        r["candidate_genus"] = r["candidate_genus"].split("; placing on the ")[0]
     screen_rows = {labels[int(r["query"]) - 1]: r for r in screen}
     notes = []
     for lab, r in screen_rows.items():
