@@ -147,8 +147,8 @@ mycoview.com with a Cloudflare Access service token and posts the results ([work
 
 | Program | Version | Use |
 | --- | --- | --- |
-| IQ-TREE | 3.1.4 | reference trees, with ModelFinder (Kalyaanamoorthy et al. 2017), UFBoot2 (Hoang et al. 2018) and SH-aLRT (Guindon et al. 2010); Wong et al. 2026 |
-| MAFFT | 7.526 | alignment, L-INS-i (Katoh & Standley 2013) |
+| IQ-TREE | 3.1.4 | reference trees, with ModelFinder (Kalyaanamoorthy et al. 2017), UFBoot2 (Hoang et al. 2018) and SH-aLRT (Guindon et al. 2010); Wong et al. 2026. A genus can fix the model instead (genus.json `tree_model`; Pluteus uses GTR+G as Justo et al. 2011 did) |
+| MAFFT | 7.526 | alignment, L-INS-i (Katoh & Standley 2013); `--auto` (FFT-NS-2) for genera of thousands of sequences (genus.json `mafft_strategy`; Pluteus) |
 | ITSx | 1.1.3 | ITS extraction (Bengtsson-Palme et al. 2013), with HMMER 3.4 |
 | trimAl | 1.5.1 | alignment trimming (Capella-Gutiérrez et al. 2009) |
 | edlib | 1.3.9 | identity alignment (Šošić & Šikić 2017) |
