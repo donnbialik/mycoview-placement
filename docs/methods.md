@@ -1,4 +1,4 @@
-# Methods (rules 0.3.0, draft)
+# Methods (rules 0.4.0, draft)
 
 This page is written for people learning the process as much as for reviewers.
 Every result records the rules version, reference-set version and program versions.
@@ -79,7 +79,7 @@ results, in `reference-data/clitocybula/placement/README.md`.
    documented *X*, identity to a documented *X* is inside the calibrated range, and no other
    named species, and no provisional species, in its group is inside the range; provisional
    names never count as support but do compete, as decided for the close sisters *C. intervenosa*,
-   *C. fuscostriata* and 'lacerata-IN01'), Same as provisional, Sister but distinct
+   *C. fuscostriata* and 'lacerata-IN01'), Same as provisional (both methods group it with a provisional species, identity to that provisional's references is inside the range, and no named species in its group is inside the range; documented species in the group below the range don't block it, because the methods lump close sisters such as 'lacerata-IN01' with *C. intervenosa* and *C. fuscostriata*: rules 0.4.0, decided by Donn Bialik 2026-12-08), Sister but distinct
    (both keep it alone and identity to every documented reference is below the range), Not
    *Clitocybula*, or Unresolved with the reason. A query shorter than 60% of the median
    reference ITS is "partial": any other named species inside the range, in its group or
@@ -127,6 +127,10 @@ to everything, it reports that no tree covers the group yet. If the closest refe
 labelled neighbour, it says so and still places the query, so the tree decides.
 
 ### Running jobs
+
+A submitted sequence that is itself a reference of the tree (its GenBank/UNITE accession or iNaturalist
+number in its name, or in the title of a one-sequence job, and at least 99% identical) is judged with that
+reference left out (`place_queries.py --hide`), as in the benchmark, so it is never compared with itself.
 
 `mycoview-placement run` (src/mycoview_placement/run.py) runs the genus check and the placement
 for a FASTA file or an `mv-placement-job/1` from the website, and writes the answer as

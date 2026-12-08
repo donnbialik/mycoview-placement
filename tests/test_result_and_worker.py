@@ -240,3 +240,27 @@ def test_settings_file(tmp_path, monkeypatch):
     s = W.load_settings(f)
     assert s["CF_ACCESS_CLIENT_ID"] == "abc.access" and s["CF_ACCESS_CLIENT_SECRET"] == "s3"
     assert s["MYCOVIEW_URL"] == "https://x.org" and s["MYCOVIEW_POLL_SECONDS"] == "60"
+
+
+def test_same_record_is_recognised_by_its_number():
+    from mycoview_placement.genus import load_genus
+    G = load_genus("clitocybula")
+    its, k = {}, None
+    for line in open(G.path("tree", "its.fasta")):
+        line = line.strip()
+        if line.startswith(">"):
+            k = line[1:]
+            its[k] = ""
+        else:
+            its[k] += line
+    seq = its["inat_393963430"]
+    job = dict(contract=R.JOB_CONTRACT, genus="Clitocybula", title="iNat: 393963430",
+               queries=[dict(label="query_1", sequence=seq)])
+    assert RUN.same_records(job, G) == {"query_1": ("inat_393963430", "iNaturalist 393963430")}
+    # the title counts only for a one-sequence job; a wrong sequence never hides a reference
+    job2 = dict(job, queries=[dict(label="query_1", sequence=seq), dict(label="b", sequence=seq)])
+    assert RUN.same_records(job2, G) == {}
+    job3 = dict(job, queries=[dict(label="query_1", sequence=its["EU623761.1"])])
+    assert RUN.same_records(job3, G) == {}
+    job4 = dict(job, title="", queries=[dict(label="EU623761.1_holotype", sequence=its["EU623761.1"])])
+    assert RUN.same_records(job4, G) == {"EU623761.1_holotype": ("EU623761.1", "accession EU623761")}

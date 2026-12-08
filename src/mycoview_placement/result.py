@@ -295,8 +295,11 @@ def walkthrough(q: dict) -> list[dict]:
 
 def build_result(job: dict, labels: list[str], results_rows: list[dict], details: list[dict], run_info: dict,
                  build_info: dict, calibration: dict, genus_dir: Path, screen_rows: dict, edlib_version: str,
-                 commit: str = "", paper_files: list[dict] | None = None, notes: list[str] | None = None) -> dict:
-    """labels[i] is the label the person gave query i+1 (place_queries.py names it Q_<i+1>_...)."""
+                 commit: str = "", paper_files: list[dict] | None = None, notes: list[str] | None = None,
+                 hidden: dict | None = None) -> dict:
+    """labels[i] is the label the person gave query i+1 (submitted to place_queries.py as ">i+1", which
+    names it Q_<n>_<i+1>). hidden: label -> (tip, how) for sequences that are themselves references."""
+    hidden = hidden or {}
     ref = commit or "main"
     genus = run_info.get("genus", "")
     det_by_query = {d["query"]: d for d in details}
@@ -304,14 +307,23 @@ def build_result(job: dict, labels: list[str], results_rows: list[dict], details
     identity_options = run_info.get("identity_options", {})
     queries = []
     for row in results_rows:
-        n = int(row["query"].split("_", 2)[1])
+        n = int(row["query"].split("_", 2)[2])
         label = labels[n - 1]
         det = det_by_query[row["query"]]
+        ev = evidence(row, det, screen_rows.get(label), calibration, genus, ref, identity_options)
+        if label in hidden:
+            tip, how = hidden[label]
+            ev.insert(0, dict(
+                method="Same record as a reference",
+                result=(f"This sequence ({how}) is already reference {tip} in the {genus} tree. That reference was "
+                        f"left out of the tree, the alignment and the identity comparison for this sequence, as the "
+                        f"benchmark does, so it is judged against the other references and not against itself."),
+                explanation_url=_link(ref, "same-record-as-a-reference")))
         q = dict(
             label=label,
             verdict=verdict_code(row["leaning"]),
             verdict_reason=row["leaning"],
-            evidence=evidence(row, det, screen_rows.get(label), calibration, genus, ref, identity_options),
+            evidence=ev,
             nearest=nearest(det),
         )
         if learn:

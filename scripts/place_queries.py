@@ -520,6 +520,42 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
             return (f"Unresolved: its closest described species is {listed}, but no documented {close[0]} reference "
                     f"is left in its group to anchor the name")
         return "Unresolved: within the calibrated identity range of more than one species (" + listed + ")"
+    # Same as provisional when the numbers back it (Donn Bialik, 2026-12-08): both methods group it with a
+    # provisional species, it is inside the calibrated range of that provisional's references, and no named
+    # species in its group is inside the range. The methods can lump close sisters (C. intervenosa,
+    # C. fuscostriata and 'lacerata-IN01' form one mPTP/ASAP group), so documented names below the range
+    # in the same group no longer block it. Provisional names still never count as support.
+    def raw_prov(mates):
+        return {tipinfo[t]["name"] for t in mates
+                if "'" in tipinfo[t]["name"] or CODED_SP.search(tipinfo[t]["name"])}
+    show = lambda n: CODED_SP.sub(r"sp. '\1'", n)
+    # one entry per provisional species: "sp. QUE01" and "sp. 'QUE01'" are the same name written two ways
+    best_prov = {}
+    in_both = {show(n) for n in raw_prov(m_mates)} & {show(n) for n in raw_prov(a_mates)}
+    for n in raw_prov(m_mates) | raw_prov(a_mates):
+        if show(n) not in in_both:
+            continue
+        v = ident["any"].get(n, 0.0)
+        if v > best_prov.get(show(n), (0.0, ""))[0]:
+            best_prov[show(n)] = (v, n)
+    close_prov = sorted((n for v, n in best_prov.values() if v >= cut), key=lambda n: (-ident["any"][n], n))
+    if close_prov:
+        if len(close_prov) > 1:
+            listed = ", ".join(f"{show(n)} {_pct(ident['any'][n])}" for n in close_prov)
+            return "Unresolved: within the calibrated identity range of more than one provisional species (" + listed + ")"
+        x = close_prov[0]
+        wide = sorted((n for n, v in ident["any"].items() if v >= cut and firm_name(n)), key=lambda n: -ident["any"][n])
+        if partial and wide:
+            listed = ", ".join(f"{n} {_pct(ident['any'][n])}" for n in wide)
+            return (f"Unresolved: it covers only part of ITS ({partial[0]} of about {partial[1]} bases). It is "
+                    f"{_pct(ident['any'][x])} identical to provisional {show(x)}, but on that stretch it is also "
+                    f"within range of {listed}, and the identity range was set on full-length ITS")
+        below = sorted(set(dm) | set(da))
+        note = ("; its group also holds documented " + ", ".join(f"{n} ({_pct(ident['doc'].get(n, 0.0))})" for n in below)
+                + ", below the range" if below else "")
+        return (f"Same as provisional {show(x)}: mPTP and ASAP both group it with {show(x)}, and it is "
+                f"{_pct(ident['any'][x])} identical to a {show(x)} reference (calibrated range >= {_pct(cut)}){note}. "
+                f"Provisional names never count as support; a curator should check whether to merge")
     if shared:
         x = max(shared, key=lambda n: ident["doc"].get(n, 0.0))
         return (f"Unresolved: mPTP and ASAP group it with documented {x}, but identity to it is only "
@@ -651,6 +687,9 @@ def main():
     ap.add_argument("--calibration", default=None,
                     help="benchmark calibration to use (default reference-data/<genus>/benchmark/calibration.json; "
                          "pass '' for none)")
+    ap.add_argument("--hide", default="",
+                    help="comma-separated tips to leave out of tree, alignment and identity for this run (with "
+                         "--query: a submitted record that is already a reference, so it isn't compared with itself)")
     ap.add_argument("--count-boundary-substitutions", action="store_true",
                     help="count a substitution between two repeats instead of forgiving it (off by default; "
                          "the calibrated identity range was set with it off)")
@@ -705,12 +744,20 @@ def main():
         n = len(seq.replace("-", ""))
         return (n, ref_len) if n < PARTIAL_FRACTION * ref_len else None
     tree_text = (TREE / "tree.treefile").read_text()
+    hidden = [t for t in a.hide.split(",") if t]
+    missing = [t for t in hidden if t not in tipinfo]
+    if missing:
+        sys.exit(f"--hide: not tips of the {G.name} tree: {', '.join(missing)}")
+    if hidden:
+        aln_full = {k: v for k, v in aln_full.items() if k not in hidden}
+        its = {k: v for k, v in its.items() if k not in hidden}
+        neighbours = [n for n in neighbours if n not in hidden]
 
     # 0. trimAl's column map, re-derived and checked against the committed trimmed alignment
     run([B("trimal"), "-in", TREE / "alignment.fasta", "-out", work / "check.trimmed.fasta",
          "-gappyout", "-colnumbering"], log, stdout=open(work / "colmap.txt", "w"))
     cols = [int(x) for x in open(work / "colmap.txt").read().split("\t", 1)[1].replace(",", " ").split()]
-    trimmed = read_fasta(TREE / "alignment.trimmed.fasta")
+    trimmed = {k: v for k, v in read_fasta(TREE / "alignment.trimmed.fasta").items() if k not in hidden}
     for k, v in trimmed.items():
         assert "".join(aln_full[k][c] for c in cols).upper() == v.upper(), f"column map mismatch {k}"
 
@@ -849,7 +896,7 @@ def main():
                 row[f"{key}_group"] = describe(mates, tipinfo) if mates else "alone (its own species group)"
 
     results = []
-    ref_full = RefTree(tree_text)
+    ref_full = RefTree(tree_text, exclude=hidden)
 
     # ---- baseline: mPTP on the reference tree alone
     base_dir = work / "baseline"
@@ -989,6 +1036,7 @@ def main():
                        for f in ("refset.tsv", "name_corrections.tsv", "provenance_corrections.tsv",
                                  "tree_exclusions.tsv", "tree/tips.tsv", "tree/tree.treefile")
                        if (DATA / f).exists()},
+        hidden_tips=hidden,
         identity_options=dict(count_boundary_substitutions=IDENTITY_PARAMS.count_boundary_substitutions),
         set_a=len(set_a), set_b=len(set_b), seed=SEED, alignment_columns=len(cols),
         mptp_minbr=minbr_cache.get("minbr"), mptp_reference_species=len(bg),

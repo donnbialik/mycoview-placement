@@ -5,7 +5,15 @@ of how often that verdict has been right. This is *Clitocybula*'s first. It is
 made by `scripts/place_queries.py --genus clitocybula --benchmark` and scored by
 `scripts/score_benchmark.py`.
 
-## In short
+**Re-run 2026-12-08 (rules 0.4.0):** 78 sequences (46 documented *Clitocybula*, 32
+neighbours): 77 right, 0 wrong, 1 Unresolved. The extra documented sequence is *C. intervenosa*
+BAP 588 (MH414560.1), marked as a published study after the first run; with it, its sister
+sequence MH414561.1 now comes back as "Same as *C. intervenosa*" instead of Unresolved. The new
+"Same as provisional" rule (decided 2026-12-08) changed no verdict here: this benchmark tests
+described species only. Both cut-offs are unchanged (0.15 and 98.6%). The table below is from
+the current run; the text further down describes the first run.
+
+## In short (first run, 2026-12-06)
 
 - **77 sequences were hidden one at a time and put back:** all 45 *Clitocybula*
   sequences whose names rest on independent evidence, and all 32 neighbours.
@@ -69,14 +77,14 @@ definite answer. **Unresolved** means it declined to answer.
 
 | What the tool said | Times | Right | Wrong | Share right (95% range) |
 | --- | --- | --- | --- | --- |
-| Same as a described species | 43 | 43 | 0 | 100% (91.8–100%) |
+| Same as a described species | 45 | 45 | 0 | 100% (92.1–100%) |
 | Not *Clitocybula* | 32 | 32 | 0 | 100% (89.3–100%) |
-| Unresolved | 2 | | | |
+| Unresolved | 1 | | | |
 
 The "95% range" is how wide the uncertainty is with so few cases. With 43 cases and no
 mistakes, the true rate of right "Same as" answers could still be as low as about 92%.
 
-The 2 Unresolved:
+The Unresolved in the first run (MH414561.1 is now right, see the top):
 
 - ***C. intervenosa* type (MH414561.1):** its closest match is the other *intervenosa*
   sequence (100%), but that one is not documented, so nothing can anchor the name.

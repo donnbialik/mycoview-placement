@@ -18,7 +18,8 @@ LT854017.1	Clitocybula oculus	published	1.0000	Clitocybula oculus OP642997.1	0.9
 LT854020.1	Clitocybula oculus	published	1.0000	Clitocybula oculus PP849900.1	0.9508	Clitocybula grisella PP956794.1
 LT854021.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata LT854015.1	0.9489	Clitocybula xizangensis PQ680201.1
 LT854054.1	Clitocybula lacerata	published	1.0000	Clitocybula lacerata LT854016.1	0.9561	Clitocybula xizangensis PQ680197.1
-MH414561.1	Clitocybula intervenosa	type		none left	0.9683	Clitocybula fuscostriata OR238882.1
+MH414560.1	Clitocybula intervenosa	published	1.0000	Clitocybula intervenosa MH414561.1	0.9686	Clitocybula fuscostriata OR238882.1
+MH414561.1	Clitocybula intervenosa	type	1.0000	Clitocybula intervenosa MH414560.1	0.9683	Clitocybula fuscostriata OR238882.1
 MK713541.1	Clitocybula lacerata	type	1.0000	Clitocybula lacerata LT854014.1	0.9487	Clitocybula xizangensis PQ680201.1
 MN906161.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus OP642997.1	0.9444	Clitocybula grisella PP956794.1
 MN906162.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus OM809330.1	0.9429	Clitocybula grisella PP956794.1
@@ -34,7 +35,7 @@ OP004321.1	Clitocybula ellipsospora	type	1.0000	Clitocybula ellipsospora OP00432
 OP004323.1	Clitocybula ellipsospora	published	1.0000	Clitocybula ellipsospora OP004321.1	0.9704	Clitocybula xizangensis PQ680197.1
 OP642997.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus OM972621.1	0.9542	Clitocybula grisella PP956794.1
 OP743650.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus PP849900.1	0.9525	Clitocybula grisella PP956794.1
-OR238882.1	Clitocybula fuscostriata	type		none left	0.9683	Clitocybula intervenosa MH414561.1
+OR238882.1	Clitocybula fuscostriata	type		none left	0.9686	Clitocybula intervenosa MH414560.1
 PP849900.1	Clitocybula oculus	expert_vouchered	1.0000	Clitocybula oculus PP923838.1	0.9524	Clitocybula grisella PP956794.1
 PP923838.1	Clitocybula oculus	expert_unvouchered	1.0000	Clitocybula oculus PP849900.1	0.9508	Clitocybula grisella PP956794.1
 PP956793.1	Clitocybula grisella	expert_vouchered	1.0000	Clitocybula grisella PP956794.1	0.9542	Clitocybula oculus OP642997.1

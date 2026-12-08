@@ -1,16 +1,16 @@
 {
   "genus": "Clitocybula",
   "truth_set": {
-    "documented_clitocybula": 45,
+    "documented_clitocybula": 46,
     "neighbours": 32
   },
   "outcomes": {
-    "right": 75,
-    "unresolved": 2
+    "right": 77,
+    "unresolved": 1
   },
   "outcomes_documented": {
-    "right": 43,
-    "unresolved": 2
+    "right": 45,
+    "unresolved": 1
   },
   "outcomes_neighbours": {
     "right": 32
@@ -28,25 +28,25 @@
       ]
     },
     "Same as (a described species)": {
-      "n": 43,
-      "right": 43,
+      "n": 45,
+      "right": 45,
       "wrong": 0,
       "unresolved": 0,
       "right_pct": 100.0,
       "right_pct_95ci": [
-        91.8,
+        92.1,
         100.0
       ]
     },
     "Unresolved": {
-      "n": 2,
+      "n": 1,
       "right": 0,
       "wrong": 0,
-      "unresolved": 2,
+      "unresolved": 1,
       "right_pct": 0.0,
       "right_pct_95ci": [
         0.0,
-        65.8
+        79.3
       ]
     }
   },
@@ -64,8 +64,8 @@
     }
   },
   "identity": {
-    "pairs_same_species": 43,
-    "pairs_other_species": 45,
+    "pairs_same_species": 45,
+    "pairs_other_species": 46,
     "lowest_same_species": 0.9984,
     "highest_other_species": 0.9738,
     "other_species_at_or_above_lowest_same": 0,
