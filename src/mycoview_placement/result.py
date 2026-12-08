@@ -25,6 +25,14 @@ JOB_CONTRACT = "mv-placement-job/1"
 ENGINE_NAME = "mycoview-placement"
 DOCS_BASE = "https://github.com/donnbialik/mycoview-placement/blob/{ref}/docs/reading-a-result.md"
 
+# Shown with every result (decision of 7 Dec 2026, Atlas design, docs/atlas/DESIGN.md in mycoview-website):
+# ASAP and mPTP propose partitions of the data. They can find population structure as readily as species, so their
+# groupings are exploratory readings, not species delimitation, and a verdict never renames or merges anything.
+EXPLORATORY_NOTE = ("The verdict is an exploratory reading. ASAP and mPTP propose groupings of the sequences; such "
+                    "methods can split populations as readily as species, so a grouping is not a species "
+                    "delimitation. Treat \"matches\", \"same as\" and \"possibly new\" as leads to check with "
+                    "specimens, morphology and other evidence, not as conclusions.")
+
 # the website's verdict words (VERDICTS in placement.js)
 VERDICTS = ("matches_known", "merge_with_provisional", "new_candidate", "unresolved")
 # the website's provenance words (PROVENANCE in placement.js)
@@ -287,7 +295,7 @@ def walkthrough(q: dict) -> list[dict]:
     ]
     out = [dict(question=qq, answer=e["result"], explanation_url=e.get("explanation_url"))
            for qq, e in steps if e]
-    out.append(dict(question="Putting it together, what is the verdict?", answer=q["verdict_reason"]))
+    out.append(dict(question="Putting it together, what do these exploratory readings suggest?", answer=q["verdict_reason"]))
     return out
 
 
@@ -350,8 +358,7 @@ def build_result(job: dict, labels: list[str], results_rows: list[dict], details
     )
     if paper_files is not None:
         result["paper_files"] = paper_files
-    if notes:
-        result["notes"] = notes
+    result["notes"] = [EXPLORATORY_NOTE] + list(notes or [])
     return result
 
 

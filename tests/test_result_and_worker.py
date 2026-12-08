@@ -26,7 +26,7 @@ EXAMPLE = json.loads((ROOT / "examples" / "worker_demo" / "result.json").read_te
     ("Same as Clitocybula lacerata: mPTP and ASAP both group it with documented Clitocybula lacerata", "matches_known"),
     ("Same as Megacollybia rodmanii or Megacollybia subfurfuracea (a pair ITS can't split): ...", "matches_known"),
     ("Same as provisional Clitocybula sp. 'IN01': mPTP and ASAP agree", "merge_with_provisional"),
-    ("Sister but distinct: mPTP and ASAP both keep it on its own (candidate new species)", "new_candidate"),
+    ("Sister but distinct: mPTP and ASAP both keep it on its own (an exploratory reading: on ITS alone not evidence of a new species)", "new_candidate"),
     ("Not Clitocybula: lands among Gerronema strombodes", "unresolved"),
     ("Unresolved: fits nowhere well in this tree", "unresolved"),
     ("", "unresolved"),

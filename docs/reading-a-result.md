@@ -12,11 +12,17 @@ The tool asks three independent questions about your sequence, then reads the an
 
 ## The verdict
 
+Every verdict is an **exploratory reading**, not a species delimitation. ASAP and mPTP propose
+groupings of the sequences; methods like these can split populations, or geographic forms of one
+species, as readily as species, and two species that share ITS will be lumped. So a verdict is a
+lead to check with specimens, morphology and other evidence. It never renames, merges or
+describes anything.
+
 | Verdict | What it means |
 | --- | --- |
-| Matches a known species ("Same as X") | Both species-group methods put it with documented *X*, and it is inside the identity range that, for this genus, separates same-species pairs from different-species pairs. "Same as A or B" means a pair the curator says ITS can't tell apart. |
-| Same as another provisional | Both methods group it with a provisional (not yet described) species, it is inside the identity range of that provisional's references, and no named species in its group is inside the range. Documented species in the same group but below the range don't block it: the methods can lump close sisters (*C. intervenosa*, *C. fuscostriata* and 'lacerata-IN01' form one group) and identity tells them apart (decided 2026-12-08). Provisional names never count as support; a curator should look at merging them. |
-| Possibly new ("Sister but distinct") | Both methods keep it on its own, and it is outside the identity range of every documented species. A candidate new species, not proof of one. |
+| Groups with a known species ("Same as X") | Both species-group methods put it with documented *X*, and it is inside the identity range that, for this genus, separates same-species pairs from different-species pairs. "Same as A or B" means a pair the curator says ITS can't tell apart. |
+| Groups with another provisional ("Same as provisional") | Both methods group it with a provisional (not yet described) species, it is inside the identity range of that provisional's references, and no named species in its group is inside the range. Documented species in the same group but below the range don't block it: the methods can lump close sisters (*C. intervenosa*, *C. fuscostriata* and 'lacerata-IN01' form one group) and identity tells them apart (decided 2026-12-08). Provisional names never count as support. A curator may want to compare them; an ITS grouping alone is no reason to merge. |
+| Stands apart ("Sister but distinct") | Both methods keep it on its own, and it is outside the identity range of every documented species. On ITS alone this is not evidence of a new species: the closest species may be unsampled, or the group may vary more than the references show. |
 | Cannot tell yet ("Unresolved") | The evidence is missing, weak or conflicting. The reason always says which. "Not *Genus*" also shows as Unresolved: the sequence lands among the neighbouring genera kept in the tree for that purpose, so this genus's tree can't judge it. |
 
 Names count as support only when they rest on independent evidence: a type specimen, a published

@@ -468,7 +468,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
                     f"to documented {best_doc[0]}, inside the calibrated range (>= {_pct(cut)})")
         return (f"Sister but distinct: mPTP and ASAP both keep it on its own, and its closest documented "
                 f"reference ({best_doc[0] or 'none'}, {_pct(best_doc[1])}) is below the calibrated range "
-                f"(>= {_pct(cut)}): candidate new species")
+                f"(>= {_pct(cut)}); an exploratory reading: on ITS alone this is not evidence of a new species")
     dm, pm = _names(m_mates, tipinfo)
     da, pa = _names(a_mates, tipinfo)
     named = {tipinfo[t]["name"] for t in list(m_mates) + list(a_mates)
@@ -555,7 +555,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
                 + ", below the range" if below else "")
         return (f"Same as provisional {show(x)}: mPTP and ASAP both group it with {show(x)}, and it is "
                 f"{_pct(ident['any'][x])} identical to a {show(x)} reference (calibrated range >= {_pct(cut)}){note}. "
-                f"Provisional names never count as support; a curator should check whether to merge")
+                f"Provisional names never count as support. An exploratory reading: a curator may want to compare them, but an ITS grouping alone is no reason to merge")
     if shared:
         x = max(shared, key=lambda n: ident["doc"].get(n, 0.0))
         return (f"Unresolved: mPTP and ASAP group it with documented {x}, but identity to it is only "
@@ -584,7 +584,7 @@ def leaning(row, m_mates, a_mates, tipinfo, ident=None, cut=None, partial=None):
         if out:
             return out
     if not m_mates and not a_mates:
-        return "Sister but distinct: mPTP and ASAP both keep it on its own (candidate new species)"
+        return "Sister but distinct: mPTP and ASAP both keep it on its own (an exploratory reading: on ITS alone not evidence of a new species)"
     dm, pm = _names(m_mates, tipinfo)
     da, pa = _names(a_mates, tipinfo)
     um, ua = _undocumented(m_mates, tipinfo), _undocumented(a_mates, tipinfo)

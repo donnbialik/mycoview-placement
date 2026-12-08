@@ -11,7 +11,7 @@ Design spec: see the "MycoView Workbench: Provisional Placement Tool — Design 
 
 ## How it decides
 
-Three independent lines of evidence feed every verdict:
+Three lines of evidence feed every verdict:
 
 1. **Identity** — MycoBLAST-style adjusted identity (default output matches
    MycoBLAST / adjusted-identity), always shown beside raw identity and a count of
@@ -21,7 +21,11 @@ Three independent lines of evidence feed every verdict:
 3. **Delimitation** — ASAP (distances) and mPTP (tree) propose species boundaries.
 
 Verdicts: *same as a described species*, *same as another provisional*,
-*sister but distinct*, or *unresolved*.
+*sister but distinct*, or *unresolved*. **Every verdict is an exploratory reading, not a
+species delimitation** (decision of 7 Dec 2026, MycoView Atlas design): ASAP and mPTP propose
+groupings of the data, and such methods can split populations as readily as species. A verdict
+never renames, merges or describes anything; it is a lead to check with specimens, morphology
+and other evidence. Every result carries a note saying so.
 
 Every reference sequence records **what its name rests on** (type, vouchered expert
 determination, published study, unvouchered expert determination, sequence-derived,
