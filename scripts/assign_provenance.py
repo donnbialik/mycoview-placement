@@ -81,6 +81,19 @@ def _first_initial(name: str, surname: str) -> str:
     return m.group(0).lower() if m else ""
 
 
+def expert_record(identifier: str, experts: list[dict]) -> dict | None:
+    """The matching row of confirmed_experts.tsv (same matching as is_confirmed), or None."""
+    for e in experts:
+        sur = e["surname"]
+        if not re.search(rf"\b{re.escape(sur)}\b", identifier, re.I):
+            continue
+        a, b = _first_initial(identifier, sur), _first_initial(e.get("name_as_seen", ""), sur)
+        if a and b and a != b:
+            continue
+        return e
+    return None
+
+
 def is_confirmed(identifier: str, experts: list[dict]) -> str:
     """The confirming record for an identifier, or ''.
 
@@ -170,6 +183,13 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
                                     f"({judged.replace('experts confirmed by', 'decided by')}, reference-data/not_experts.tsv)" if judged else
                                     f"identifier {unconfirmed} not yet confirmed as an expert "
                                     f"(would be {prov} once confirmed)")
+        if prov.startswith("expert_"):
+            # Donn Bialik (2026-12-08): a published amateur weighs about the same as an expert,
+            # "especially in the Genera in which they have published". Say so in the evidence.
+            e = expert_record(g["identified_by"], experts)
+            genera = [x.strip() for x in (e or {}).get("published_on", "").split(";") if x.strip()]
+            if G.name in genera:
+                why += f"; the identifier has published on {G.name}"
         old = r["provenance"]
         r["provenance"] = prov
         if r["seq_id"] in fixed:
