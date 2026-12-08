@@ -99,6 +99,15 @@ Curator decisions are kept apart from the source data: `name_corrections.tsv` (n
 `provenance_corrections.tsv` (evidence; applied by `scripts/assign_provenance.py`,
 logged in `provenance_log.tsv`).
 
+### Who identified it
+
+A record's named identifier counts only as the identifier registry allows
+(`reference-data/identifiers/`, explained in its README; updated with
+`scripts/identifiers.py`, every change logged). Experts (professionals and published
+amateurs, Donn 2026-12-08) count everywhere; field identifiers count only for species
+outside the genus's look-alike groups (`lookalike_groups.tsv`); anyone else, or anyone not
+yet reviewed, does not count. The record's note says which applied.
+
 ### Benchmark and calibration
 
 `--benchmark` hides each truth-set sequence in turn (every documented *Clitocybula*

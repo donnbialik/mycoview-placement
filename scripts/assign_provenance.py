@@ -24,12 +24,13 @@ can check or overturn any row. The rules apply in order, and the first that fits
                        iNat community IDs, which are made from photos, and direct
                        submissions with no identifier.
 
-"Expert" in rules 5 and 6 means "a person named as identifier on the record". The
-records cannot say whether that person is a specialist. Donn Bialik reviewed the eight
-people named in the Clitocybula records and confirmed all of them as experts on 2026-12-05;
-the list is reference-data/confirmed_experts.tsv and serves every genus. An identifier not
-on it gets "unknown" until Donn confirms them (decided 2026-12-08: "I would not automatically
-assume they are experts"); the note says which rule it would get once confirmed.
+"Expert" in rules 5 and 6 means "a person named as identifier on the record" whom the
+identifier registry (reference-data/identifiers/, shared by every genus; updated with
+scripts/identifiers.py) lets count. The records cannot say whether that person is a
+specialist, so: an "expert" counts everywhere; a "field identifier" counts only for species
+outside the genus's look-alike groups (reference-data/<genus>/lookalike_groups.tsv); a
+"not_expert", or anyone not in the registry, gets "unknown" (Donn, 2026-12-08: "I would not
+automatically assume they are experts"). The note says which rule it would get otherwise.
 
 Run after build_refset.py: python scripts/assign_provenance.py --genus clitocybula
 """
@@ -48,9 +49,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.genus import load_genus  # noqa: E402
-
-EXPERTS_FILE = ROOT / "reference-data" / "confirmed_experts.tsv"
-NOT_EXPERTS_FILE = ROOT / "reference-data" / "not_experts.tsv"
+from mycoview_placement.identifiers import Registry, field_identifier_counts, load_registry  # noqa: E402
 
 PROVISIONAL = re.compile(r"'[^']+'?|\bsp\. [A-Z]{2,4}\d{2}\b")
 HERBARIUM = re.compile(r"^(?:[A-Z]{2,}(?:[-: ]?F)?[-: ]?\d|[A-Z]+:|PRM|PDD)")
@@ -67,48 +66,11 @@ def journal_refs(g) -> list[str]:
     return out
 
 
-def confirmed_experts() -> list[dict]:
-    return list(csv.DictReader(open(EXPERTS_FILE), delimiter="\t")) if EXPERTS_FILE.exists() else []
-
-
-def _first_initial(name: str, surname: str) -> str:
-    """First letter of the given name: 'Russell, Stephen D' -> 's'; 'D. Jean Lodge' -> 'd'."""
-    if "," in name:
-        rest = name.split(",", 1)[1].strip()
-    else:
-        rest = re.sub(rf"\b{re.escape(surname)}\b", "", name, flags=re.I).strip()
-    m = re.search(r"[A-Za-z]", rest)
-    return m.group(0).lower() if m else ""
-
-
-def expert_record(identifier: str, experts: list[dict]) -> dict | None:
-    """The matching row of confirmed_experts.tsv (same matching as is_confirmed), or None."""
-    for e in experts:
-        sur = e["surname"]
-        if not re.search(rf"\b{re.escape(sur)}\b", identifier, re.I):
-            continue
-        a, b = _first_initial(identifier, sur), _first_initial(e.get("name_as_seen", ""), sur)
-        if a and b and a != b:
-            continue
-        return e
-    return None
-
-
-def is_confirmed(identifier: str, experts: list[dict]) -> str:
-    """The confirming record for an identifier, or ''.
-
-    Matched by surname as a whole word, and, when both names give one, by the first initial too:
-    'Stephen Russell' matches the confirmed 'Stephen D. Russell', but 'Penny Cooper' does not match
-    the confirmed 'J.A. Cooper' (added 2026-12-08, when Pluteus brought a second Cooper)."""
-    for e in experts:
-        sur = e["surname"]
-        if not re.search(rf"\b{re.escape(sur)}\b", identifier, re.I):
-            continue
-        a, b = _first_initial(identifier, sur), _first_initial(e.get("name_as_seen", ""), sur)
-        if a and b and a != b:
-            continue
-        return f"experts confirmed by {e.get('confirmed_by') or e.get('decided_by')} ({e['date']})"
-    return ""
+def is_confirmed(identifier: str, registry: Registry) -> str:
+    """'experts confirmed by <who> (<date>)' when the identifier is an expert in the registry, else ''.
+    Matching (surname + first initial) is in mycoview_placement.identifiers.name_matches."""
+    p = registry.match(identifier)
+    return f"experts confirmed by {p.decision}" if p and p.level == "expert" else ""
 
 
 def main(genus: str = "clitocybula", date: str = "") -> Counter:
@@ -116,10 +78,7 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
     D, RAW = G.dir, G.raw_path()
     DATE = date or G.provenance_rules_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     CURATOR = f"Claude, rule-based ({DATE}); not yet checked by a person"
-    experts = confirmed_experts()
-    # people judged not to be experts (reference-data/not_experts.tsv), so notes can say so
-    not_experts = (list(csv.DictReader(open(NOT_EXPERTS_FILE), delimiter="\t"))
-                   if NOT_EXPERTS_FILE.exists() else [])
+    registry = load_registry()  # reference-data/identifiers/: who each identifier is, how far trusted
     last_logged = {}
     if (D / "provenance_log.tsv").exists():
         for lr in csv.DictReader(open(D / "provenance_log.tsv"), delimiter="\t"):
@@ -173,35 +132,46 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
             prov, why = "unknown", "no identifier, herbarium voucher or publication in the record"
 
         # Donn Bialik (2026-12-08): "I would not automatically assume they are experts." A named
-        # identifier counts as expert only once confirmed in reference-data/confirmed_experts.tsv;
-        # until then the record stays unknown and cannot back a name.
-        unconfirmed = ""
-        if prov.startswith("expert_") and r["seq_id"] not in fixed and not is_confirmed(g["identified_by"], experts):
-            unconfirmed = g["identified_by"]
-            judged = is_confirmed(unconfirmed, not_experts)
-            prov, why = "unknown", (f"identifier {unconfirmed} judged not an expert "
-                                    f"({judged.replace('experts confirmed by', 'decided by')}, reference-data/not_experts.tsv)" if judged else
-                                    f"identifier {unconfirmed} not yet confirmed as an expert "
-                                    f"(would be {prov} once confirmed)")
-        if prov.startswith("expert_"):
+        # identifier counts only as the identifier registry (reference-data/identifiers/people.tsv)
+        # allows: experts everywhere, field identifiers only outside look-alike groups, nobody else.
+        unconfirmed, person = "", None
+        if prov.startswith("expert_") and r["seq_id"] not in fixed:
+            person = registry.match(g["identified_by"])
+            ident = g["identified_by"]
+            if person is None:
+                unconfirmed = ident
+                prov, why = "unknown", (f"identifier {ident} not yet confirmed as an expert "
+                                        f"(would be {prov} once confirmed)")
+            elif person.level == "not_expert":
+                unconfirmed = ident
+                prov, why = "unknown", (f"identifier {ident} judged not an expert (decided by {person.decision}, "
+                                        "reference-data/identifiers/people.tsv)")
+            elif person.level == "field_identifier":
+                ok, because = field_identifier_counts(r["name"], D)
+                if ok:
+                    why += f"; {ident} is a field identifier ({person.decision}) and {because}"
+                else:
+                    unconfirmed = ident
+                    prov, why = "unknown", (f"identifier {ident} is a field identifier ({person.decision}), trusted "
+                                            f"only outside look-alike groups, and {because} (would be {prov} "
+                                            "otherwise)")
+        if prov.startswith("expert_") and person is not None and person.published_in(G.name):
             # Donn Bialik (2026-12-08): a published amateur weighs about the same as an expert,
             # "especially in the Genera in which they have published". Say so in the evidence.
-            e = expert_record(g["identified_by"], experts)
-            genera = [x.strip() for x in (e or {}).get("published_on", "").split(";") if x.strip()]
-            if G.name in genera:
-                why += f"; the identifier has published on {G.name}"
+            why += f"; the identifier has published on {G.name}"
         old = r["provenance"]
         r["provenance"] = prov
         if r["seq_id"] in fixed:
             r["curator"] = fixed[r["seq_id"]]["decided_by"]
         elif prov.startswith("expert_"):
-            ok = is_confirmed(g["identified_by"], experts)
-            r["curator"] = (f"Claude, rule-based ({DATE}); {ok}" if ok else
-                            f"Claude, rule-based ({DATE}); identifier {g['identified_by']} not yet confirmed as an "
-                            "expert (add to reference-data/confirmed_experts.tsv after review)")
+            ok = (f"experts confirmed by {person.decision}" if person.level == "expert" else
+                  f"field identifier confirmed by {person.decision}")
+            r["curator"] = f"Claude, rule-based ({DATE}); {ok}"
+        elif unconfirmed and person is None:
+            r["curator"] = (f"Claude, rule-based ({DATE}); add {unconfirmed} to reference-data/identifiers "
+                            "(scripts/identifiers.py add) after Donn confirms them")
         elif unconfirmed:
-            r["curator"] = (f"Claude, rule-based ({DATE}); add {unconfirmed} to reference-data/confirmed_experts.tsv "
-                            "after Donn confirms them")
+            r["curator"] = f"Claude, rule-based ({DATE}); {unconfirmed} is {person.level} in reference-data/identifiers"
         else:
             r["curator"] = CURATOR
         # a reason can itself contain "; ", so strip an unchanged reason exactly (keeps re-runs idempotent)
@@ -210,6 +180,12 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
             r["note"] = r["note"][len(same) + 2:]
         else:
             r["note"] = re.sub(r"^provenance: [^;]*(?:; |$)", "", r["note"])
+        # an older reason that itself contained "; " left its tail behind; drop leading pieces that
+        # belong to the new reason, so a changed reason never piles up in the note
+        parts, mine = r["note"].split("; "), set(why.split("; "))
+        while parts and parts[0] in mine:
+            parts.pop(0)
+        r["note"] = "; ".join(parts)
         r["note"] = f"provenance: {why}" + (f"; {r['note']}" if r["note"] else "")
         # log against the last logged value, so a full rebuild (which resets provenance) adds nothing
         if last_logged.get(r["seq_id"], old) != prov:

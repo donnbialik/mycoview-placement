@@ -62,11 +62,13 @@ def test_refseq_voucher_matching():
 
 
 def test_expert_confirmation_is_by_surname():
+    from mycoview_placement.identifiers import Person, Registry
     p = _script("assign_provenance")
-    experts = [dict(surname="Russell", confirmed_by="Donn Bialik", date="2026-12-05")]
-    assert p.is_confirmed("Russell, Stephen D", experts)
-    assert p.is_confirmed("Stephen D. Russell", experts)
-    assert not p.is_confirmed("Russ Smith", experts)
+    reg = Registry([Person("stephen-d-russell", "Stephen D. Russell", "Russell", ["Stephen D. Russell"], "expert",
+                           status="confirmed", decided_by="Donn Bialik", date="2026-12-05")], [], [])
+    assert p.is_confirmed("Russell, Stephen D", reg)
+    assert p.is_confirmed("Stephen D. Russell", reg)
+    assert not p.is_confirmed("Russ Smith", reg)
 
 
 def test_pair_for():
