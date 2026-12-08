@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build the Clitocybula ITS reference tree from refset.tsv.
+"""Build a genus's ITS reference tree from its refset.tsv.
 
-Steps (each is explained for learners in reference-data/clitocybula/tree/README.md):
+Steps (each is explained for learners in reference-data/clitocybula/tree/README.md;
+settings that differ between genera come from reference-data/<genus>/genus.json):
 
 1. Cut out the ITS region (ITS1 + 5.8S + ITS2) with ITSx, so that every sequence
    covers the same stretch of DNA and the bits of SSU/LSU at the ends are dropped.
@@ -16,8 +17,8 @@ Steps (each is explained for learners in reference-data/clitocybula/tree/README.
 Needs ITSx, mafft, trimal and iqtree3 on PATH (versions are written to
 build_info.json). Standard library only otherwise.
 
-    python scripts/build_clitocybula_tree.py --threads 4
-    python scripts/build_clitocybula_tree.py --outgroup genbank:EU623712.1 --out /tmp/roottest
+    python scripts/build_tree.py --genus clitocybula --threads 4
+    python scripts/build_tree.py --genus clitocybula --outgroup genbank:EU623712.1 --out /tmp/roottest
 """
 from __future__ import annotations
 
@@ -34,8 +35,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "reference-data" / "clitocybula"
-DEFAULT_OUTGROUP = "genbank:EU623761.1"  # Megacollybia rodmanii holotype; Donn Bialik, 2026-12-05
+sys.path.insert(0, str(ROOT / "src"))
+from mycoview_placement.genus import load_genus, tip_label as label  # noqa: E402
 MIN_COVERAGE = 0.80
 MAX_AMBIGUOUS = 0.01
 PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "expert_unvouchered": 3,
@@ -59,12 +60,6 @@ def read_fasta(path):
     return {k: "".join(v) for k, v in seqs.items()}
 
 
-def label(seq_id):
-    """Tip label safe for Newick and all three programs: genbank:AB123.1 -> AB123.1."""
-    s = seq_id.split(":", 1)[1] if seq_id.startswith(("genbank:", "unite:")) else seq_id
-    return re.sub(r"[^A-Za-z0-9._-]", "_", s)
-
-
 def run(cmd, log, **kw):
     log.write("$ " + " ".join(map(str, cmd)) + "\n")
     log.flush()
@@ -85,24 +80,36 @@ def version(cmd):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--refset", default=DATA / "refset.tsv")
-    ap.add_argument("--outgroups-file", default=DATA / "outgroup_candidates.tsv")
+    ap.add_argument("--genus", default="clitocybula", help="folder under reference-data (default clitocybula)")
+    ap.add_argument("--refset")
+    ap.add_argument("--outgroups-file")
     ap.add_argument("--outgroup", action="append",
-                    help=f"seq_id of an outgroup row (repeatable; default {DEFAULT_OUTGROUP})")
-    ap.add_argument("--exclusions", default=DATA / "tree_exclusions.tsv")
-    ap.add_argument("--outside", default=DATA / "outside_clitocybula.tsv",
-                    help="rows kept in the tree as neighbours but marked as not Clitocybula")
+                    help="seq_id of an outgroup row (repeatable; default: genus.json)")
+    ap.add_argument("--exclusions")
+    ap.add_argument("--outside", help="rows kept in the tree as neighbours but marked as not this genus "
+                                      "(default: genus.json outside_file)")
     ap.add_argument("--neighbours", action="append",
                     help="TSV(s) in refset format with other genera to include as labelled neighbours "
-                         "(default: neighbour_lineages.tsv, Donn Bialik 2026-12-06); pass --no-neighbours to leave out")
+                         "(default: genus.json neighbour_files); pass --no-neighbours to leave out")
     ap.add_argument("--no-neighbours", action="store_true")
-    ap.add_argument("--out", default=DATA / "tree")
+    ap.add_argument("--out")
     ap.add_argument("--threads", default="4")
     ap.add_argument("--seed", default="20261206")
+    ap.add_argument("--ufboot-max", type=int, default=1000,
+                    help="most UFBoot rounds while support values settle (IQ-TREE -nm; default 1000)")
     ap.add_argument("--fast", action="store_true", help="exploratory: skip UFBoot/SH-aLRT")
     a = ap.parse_args()
-    outgroups = a.outgroup or [DEFAULT_OUTGROUP]
-    a.neighbours = [] if a.no_neighbours else (a.neighbours or [DATA / "neighbour_lineages.tsv"])
+    G = load_genus(a.genus)
+    DATA = G.dir
+    a.refset = a.refset or DATA / "refset.tsv"
+    a.outgroups_file = a.outgroups_file or DATA / "outgroup_candidates.tsv"
+    a.exclusions = a.exclusions or DATA / "tree_exclusions.tsv"
+    a.outside = a.outside or (DATA / G.outside_file if G.outside_file else DATA / "outside_genus.tsv")
+    a.out = a.out or DATA / "tree"
+    outgroups = a.outgroup or G.outgroup
+    if not outgroups:
+        sys.exit(f"no outgroup: set \"outgroup\" in {DATA / 'genus.json'} or pass --outgroup")
+    a.neighbours = [] if a.no_neighbours else (a.neighbours or G.neighbour_paths())
 
     out = Path(a.out)
     work = out / "work"
@@ -204,7 +211,10 @@ def main():
     # 5. align, trim, infer
     aln = out / "alignment.fasta"
     with open(aln, "w") as fh:
-        run(["mafft", "--localpair", "--maxiterate", "1000", "--thread", a.threads, "--reorder", its_fa],
+        # --threadit 0: the refinement rounds run on one thread, so the same input always gives the
+        # same alignment (with threaded refinement MAFFT's result depends on thread timing)
+        run(["mafft", "--localpair", "--maxiterate", "1000", "--thread", a.threads, "--threadit", "0",
+             "--reorder", its_fa],
             log, stdout=fh)
     trimmed = out / "alignment.trimmed.fasta"
     run(["trimal", "-in", aln, "-out", trimmed, "-gappyout", "-colnumbering"], log,
@@ -214,10 +224,12 @@ def main():
     cmd = ["iqtree3", "-s", trimmed, "-m", "MFP", "-o", ",".join(og_labels), "-T", a.threads,
            "--seed", a.seed, "--prefix", prefix, "-redo"]
     if not a.fast:
-        cmd += ["-B", "1000", "-alrt", "1000"]
+        # --ufboot-max: how many rounds IQ-TREE may run while the support values settle (its default
+        # is 1,000). Whether they settled is recorded in build_info.json as ufboot_converged.
+        cmd += ["-B", "1000", "-alrt", "1000", "-nm", str(a.ufboot_max)]
     run(cmd, log)
 
-    # tip table: what each tip is and whether it counts as Clitocybula
+    # tip table: what each tip is and whether it counts as this genus
     outside = {e["seq_id"]: e for e in read_tsv(a.outside)} if Path(a.outside).exists() else {}
     with open(out / "tips.tsv", "w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
@@ -227,10 +239,10 @@ def main():
             if r["seq_id"] in outgroups:
                 role, why = "outgroup", "root of the tree"
             elif r["seq_id"] in neighbour_ids:
-                role, why = "neighbour_not_clitocybula", "other genus, added to test placements"
+                role, why = G.neighbour_role, "other genus, added to test placements"
             elif r["seq_id"] in outside:
                 e = outside[r["seq_id"]]
-                role, why = "neighbour_not_clitocybula", f"{e['reason']} (decided by {e['decided_by']})"
+                role, why = G.neighbour_role, f"{e['reason']} (decided by {e['decided_by']})"
             else:
                 role, why = "ingroup", ""
             w.writerow([lab, r["seq_id"], r["name"], r["provenance"], r["specimen"], role, why, r["source_url"]])
@@ -240,7 +252,7 @@ def main():
         r = by_label[m.group(1)]
         nm = re.sub(r"[^A-Za-z0-9.'-]+", "_", r["name"]).replace("'", "")
         tag = {"outgroup": "OUTGROUP_"}.get("outgroup" if r["seq_id"] in outgroups else "", "")
-        tag = tag or ("NOT_CLITOCYBULA_" if r["seq_id"] in outside or r["seq_id"] in neighbour_ids else "")
+        tag = tag or (G.tip_tag if r["seq_id"] in outside or r["seq_id"] in neighbour_ids else "")
         return f"{tag}{nm}|{m.group(1)}|{r['provenance']}"
     named = re.sub(r"(?<=[(,])([A-Za-z0-9._-]+)(?=:)", lambda m: readable(m) if m.group(1) in by_label else m.group(1), nwk)
     open(out / "tree.named.treefile", "w").write(named)
@@ -251,6 +263,7 @@ def main():
     model = re.search(r"Best-fit model according to BIC:\s*(\S+)", iq)
     info = {
         "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "genus": G.name,
         "refset_rows": len(refs),
         "outgroups": outgroups,
         "neighbour_files": [os.path.relpath(Path(n).resolve(), ROOT) for n in a.neighbours],
@@ -262,6 +275,7 @@ def main():
         "alignment_columns": len(next(iter(aln_seqs.values()))),
         "trimmed_columns": len(next(iter(trim_seqs.values()))),
         "best_model_bic": model.group(1) if model else None,
+        "ufboot_converged": None if a.fast else "did not converge" not in open(f"{prefix}.log").read(),
         "seed": a.seed,
         "programs": {
             "ITSx": version(["ITSx", "--help"]).replace("Version:", "").strip(),

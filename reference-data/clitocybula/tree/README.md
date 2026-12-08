@@ -1,7 +1,7 @@
 # Clitocybula reference tree (pilot, 2026-12-06)
 
 This is the tree that new sequences will be placed on. It is built from `../refset.tsv`
-by `scripts/build_clitocybula_tree.py`. This page explains each step in plain language,
+by `scripts/build_tree.py --genus clitocybula`. This page explains each step in plain language,
 so that someone learning the process can follow it and check it.
 
 **In one line:** 303 ITS sequences, aligned with MAFFT, trimmed with trimAl, tree built
@@ -155,8 +155,8 @@ The same build was run with all three outgroup candidates included: *M. rodmanii
 
 Rebuild (needs ITSx, MAFFT, trimAl and IQ-TREE on PATH, e.g. from bioconda):
 
-    python scripts/build_clitocybula_tree.py --threads 4
-    python scripts/build_clitocybula_tree.py --threads 4 --out reference-data/clitocybula/tree-roottest \
+    python scripts/build_tree.py --genus clitocybula --threads 4
+    python scripts/build_tree.py --genus clitocybula --threads 4 --out reference-data/clitocybula/tree-roottest \
         --outgroup genbank:EU623761.1 --outgroup genbank:EU623712.1 --outgroup genbank:OP643427.1
 
 MAFFT run on several threads may not give a byte-identical alignment every time. The

@@ -3,7 +3,7 @@
 This folder holds the first run of the placement step: we take a sequence, find where
 it fits on the reference tree (`../tree/`), and ask two species-boundary methods, ASAP
 and mPTP, whether it belongs to a species already in the tree. It is made by
-`scripts/place_clitocybula_queries.py`. This page explains each step in plain language.
+`scripts/place_queries.py --genus clitocybula`. This page explains each step in plain language.
 
 The results are a test of the method, **not** verdicts anyone should publish. Identity now
 takes part in each verdict, using the range the first benchmark set (`../benchmark/`): "same
@@ -306,7 +306,7 @@ The spec's four starter cases, picked from this run:
 ## Re-running
 
 ```
-python scripts/place_clitocybula_queries.py --threads 4 --asap /path/to/asap
+python scripts/place_queries.py --genus clitocybula --threads 4 --asap /path/to/asap
 ```
 
 Needs MAFFT, trimAl, RAxML-NG, EPA-ng and gappa (we used bioconda) and mPTP (Ubuntu

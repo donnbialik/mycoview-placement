@@ -1,0 +1,27 @@
+{
+  "fetched": "2026-12-06T15:30:00Z",
+  "sources": {
+    "genbank": "NCBI E-utilities esearch/efetch nucleotide; term: Megacollybia[Organism] AND (ITS OR \"internal transcribed spacer\" OR 5.8S); type flag: sequence_from_type[Filter] and /type_material",
+    "inat": "iNaturalist API v1 observations taxon_id=63285 with observation field DNA Barcode ITS",
+    "unite": "UNITE 10.2 SH search, threshold 1.5%, taxon Megacollybia (UNITE taxon id 125699), SH pages",
+    "note": "iNat observer logins and coordinates removed from this snapshot; see each observation page"
+  },
+  "input": {
+    "genbank": 296,
+    "genbank_refseq_NR": 6,
+    "inat": 164,
+    "unite_sh": 11,
+    "unique_sequences": 366
+  },
+  "output_rows": 460,
+  "rows_by_source": {
+    "genbank": 290,
+    "inat": 140,
+    "unite": 30
+  },
+  "refseq_folded": 6,
+  "inat_folded_into_genbank": 37,
+  "type_material_rows": 6,
+  "rows_with_unite_sh": 248,
+  "rows_with_specimen": 408
+}

@@ -1,4 +1,4 @@
-"""Assign provenance to the Clitocybula refset from the evidence in each source record.
+"""Assign provenance to a genus's refset from the evidence in each source record.
 
 Asked for by Donn Bialik on 2026-12-05. Every row gets a provenance and its reason. The reason
 goes in the note (prefixed "provenance:") and in provenance_log.tsv, so a curator
@@ -26,26 +26,29 @@ can check or overturn any row. The rules apply in order, and the first that fits
 
 "Expert" in rules 5 and 6 means "a person named as identifier on the record". The
 records cannot say whether that person is a specialist. Donn Bialik reviewed the eight
-people named and confirmed all of them as experts on 2026-12-05.
+people named in the Clitocybula records and confirmed all of them as experts on 2026-12-05;
+the list is reference-data/confirmed_experts.tsv and serves every genus. An identifier not
+on it still gets rule 5 or 6, but the curator column says the person is not yet confirmed.
 
-Run after build_clitocybula_refset.py: python scripts/assign_provenance_clitocybula.py
+Run after build_refset.py: python scripts/assign_provenance.py --genus clitocybula
 """
 from __future__ import annotations
 
+import argparse
 import csv
+import sys
 import gzip
 import json
 import re
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-D = ROOT / "reference-data/clitocybula"
-RAW = D / "raw/sources_2026-12-06.json.gz"
-DATE = "2026-12-05"
-CURATOR = f"Claude, rule-based ({DATE}); not yet checked by a person"
-# Donn Bialik confirmed on 2026-12-05 that every identifier named in rules 5-6 stays an expert.
-EXPERTS_CONFIRMED = f"Claude, rule-based ({DATE}); experts confirmed by Donn Bialik ({DATE})"
+sys.path.insert(0, str(ROOT / "src"))
+from mycoview_placement.genus import load_genus  # noqa: E402
+
+EXPERTS_FILE = ROOT / "reference-data" / "confirmed_experts.tsv"
 
 PROVISIONAL = re.compile(r"'[^']+'?|\bsp\. [A-Z]{2,4}\d{2}\b")
 HERBARIUM = re.compile(r"^(?:[A-Z]{2,}(?:[-: ]?F)?[-: ]?\d|[A-Z]+:|PRM|PDD)")
@@ -62,7 +65,28 @@ def journal_refs(g) -> list[str]:
     return out
 
 
-def main() -> Counter:
+def confirmed_experts() -> list[dict]:
+    return list(csv.DictReader(open(EXPERTS_FILE), delimiter="\t")) if EXPERTS_FILE.exists() else []
+
+
+def is_confirmed(identifier: str, experts: list[dict]) -> str:
+    """The confirming record for an identifier (matched by surname as a whole word), or ''."""
+    for e in experts:
+        if re.search(rf"\b{re.escape(e['surname'])}\b", identifier, re.I):
+            return f"experts confirmed by {e['confirmed_by']} ({e['date']})"
+    return ""
+
+
+def main(genus: str = "clitocybula", date: str = "") -> Counter:
+    G = load_genus(genus)
+    D, RAW = G.dir, G.raw_path()
+    DATE = date or G.provenance_rules_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    CURATOR = f"Claude, rule-based ({DATE}); not yet checked by a person"
+    experts = confirmed_experts()
+    last_logged = {}
+    if (D / "provenance_log.tsv").exists():
+        for lr in csv.DictReader(open(D / "provenance_log.tsv"), delimiter="\t"):
+            last_logged[lr["seq_id"]] = lr["new"]
     d = json.loads(gzip.decompress(RAW.read_bytes()))
     gb = {g["acc"]: g for g in d["genbank"]}
     inat = {o["id"]: o for o in d["inat"]}
@@ -88,6 +112,9 @@ def main() -> Counter:
             prov, why = c["provenance"], f"curator decision, {c['decided_by']} {c['date']}: {c['reason']}"
         elif g and g["type_material"]:
             prov, why = "type", f"GenBank /type_material: {g['type_material']}"
+        elif r["note"].find("TYPE MATERIAL: ") >= 0 and "from RefSeq copy" in r["note"]:
+            tm = re.search(r"TYPE MATERIAL: ([^;(]*\(from RefSeq copy [^)]*\))", r["note"])
+            prov, why = "type", f"GenBank /type_material on the RefSeq copy: {tm.group(1) if tm else 'see note'}"
         elif PROVISIONAL.search(r["name"]):
             prov, why = "sequence_derived", "provisional name; provisional names are defined by DNA"
         elif override:
@@ -110,8 +137,15 @@ def main() -> Counter:
 
         old = r["provenance"]
         r["provenance"] = prov
-        r["curator"] = (fixed[r["seq_id"]]["decided_by"] if r["seq_id"] in fixed
-                        else EXPERTS_CONFIRMED if prov.startswith("expert_") else CURATOR)
+        if r["seq_id"] in fixed:
+            r["curator"] = fixed[r["seq_id"]]["decided_by"]
+        elif prov.startswith("expert_"):
+            ok = is_confirmed(g["identified_by"], experts)
+            r["curator"] = (f"Claude, rule-based ({DATE}); {ok}" if ok else
+                            f"Claude, rule-based ({DATE}); identifier {g['identified_by']} not yet confirmed as an "
+                            "expert (add to reference-data/confirmed_experts.tsv after review)")
+        else:
+            r["curator"] = CURATOR
         # a reason can itself contain "; ", so strip an unchanged reason exactly (keeps re-runs idempotent)
         same = f"provenance: {why}"
         if r["note"] == same or r["note"].startswith(same + "; "):
@@ -119,7 +153,8 @@ def main() -> Counter:
         else:
             r["note"] = re.sub(r"^provenance: [^;]*(?:; |$)", "", r["note"])
         r["note"] = f"provenance: {why}" + (f"; {r['note']}" if r["note"] else "")
-        if old != prov:
+        # log against the last logged value, so a full rebuild (which resets provenance) adds nothing
+        if last_logged.get(r["seq_id"], old) != prov:
             log.append([DATE if r["seq_id"] not in fixed else fixed[r["seq_id"]]["date"],
                         r["seq_id"], r["name"], old, prov, why, r["curator"]])
 
@@ -139,5 +174,9 @@ def main() -> Counter:
 
 
 if __name__ == "__main__":
-    for k, v in main().most_common():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--genus", default="clitocybula")
+    ap.add_argument("--date", default="", help="date written on rule-based provenance (default: genus.json or today)")
+    a = ap.parse_args()
+    for k, v in main(a.genus, a.date).most_common():
         print(f"{v:4d}  {k}")

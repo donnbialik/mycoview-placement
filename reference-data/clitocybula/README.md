@@ -20,8 +20,8 @@ the expert identifiers; the other rows have not been checked by a person. Each r
 | `build_summary.json` | counts from the build |
 | `raw/sources_2026-12-06.json.gz` | the raw snapshot the build reads (all three sources; iNat observer logins and coordinates removed, since the repo is public) |
 
-Rebuild: `python scripts/build_clitocybula_refset.py`, then
-`python scripts/assign_provenance_clitocybula.py` (standard library only). The build
+Rebuild: `python scripts/build_refset.py --genus clitocybula`, then
+`python scripts/assign_provenance.py --genus clitocybula` (standard library only). The build
 resets provenance to `unknown`, so always run both.
 Screen: `python scripts/screen_clitocybula_outgroups.py` (needs identity rules 0.2.0 from PR #1).
 
@@ -65,7 +65,7 @@ Screen: `python scripts/screen_clitocybula_outgroups.py` (needs identity rules 0
 Provenance records what each row's name is based on. The tool only counts a name as
 support when it is based on independent evidence: a type, an expert's identification of
 a kept specimen, or a published study. The rules are in
-`scripts/assign_provenance_clitocybula.py` and apply in this order; the first that fits wins.
+`scripts/assign_provenance.py --genus clitocybula` and apply in this order; the first that fits wins.
 
 | Provenance | Rule | Rows | Counts as support? |
 | --- | --- | --- | --- |

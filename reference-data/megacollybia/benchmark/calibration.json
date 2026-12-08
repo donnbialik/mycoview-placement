@@ -1,0 +1,84 @@
+{
+  "genus": "Megacollybia",
+  "truth_set": {
+    "documented_megacollybia": 129,
+    "neighbours": 21
+  },
+  "outcomes": {
+    "right": 130,
+    "unresolved": 20
+  },
+  "outcomes_documented": {
+    "right": 116,
+    "unresolved": 13
+  },
+  "outcomes_neighbours": {
+    "right": 14,
+    "unresolved": 7
+  },
+  "accuracy_by_verdict": {
+    "Same as (a described species)": {
+      "n": 73,
+      "right": 73,
+      "wrong": 0,
+      "unresolved": 0,
+      "right_pct": 100.0,
+      "right_pct_95ci": [
+        95.0,
+        100.0
+      ]
+    },
+    "Unresolved": {
+      "n": 20,
+      "right": 0,
+      "wrong": 0,
+      "unresolved": 20,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        -0.0,
+        16.1
+      ]
+    },
+    "Same as a pair ITS can't split": {
+      "n": 43,
+      "right": 43,
+      "wrong": 0,
+      "unresolved": 0,
+      "right_pct": 100.0,
+      "right_pct_95ci": [
+        91.8,
+        100.0
+      ]
+    },
+    "Not Megacollybia": {
+      "n": 14,
+      "right": 14,
+      "wrong": 0,
+      "unresolved": 0,
+      "right_pct": 100.0,
+      "right_pct_95ci": [
+        78.5,
+        100.0
+      ]
+    }
+  },
+  "pendant": {
+    "rule": "cut-off = longest pendant length seen for a sequence that belongs in the tree, plus 25%, rounded up",
+    "longest_documented_megacollybia": 0.02757,
+    "longest_neighbour": 0.26745,
+    "median_documented_megacollybia": 0.0001,
+    "cutoff": 0.34,
+    "previous_placeholder": 0.2
+  },
+  "identity": {
+    "pairs_same_species": 129,
+    "pairs_other_species": 129,
+    "lowest_same_species": 0.9691,
+    "highest_other_species": 0.9943,
+    "other_species_at_or_above_lowest_same": 120,
+    "range_lower_bound": 0.9953,
+    "range_rule": "halfway between the lowest same-species identity and the highest other-species identity, rounded down to 0.1%; if they overlapped, the single cut-off with the best accuracy",
+    "best_single_cutoff": 0.9953,
+    "best_single_cutoff_accuracy_pct": 98.1
+  }
+}

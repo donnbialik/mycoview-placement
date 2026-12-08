@@ -1,0 +1,832 @@
+IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    vm (AVX512, FMA3, 15 GB RAM)
+Command: iqtree3 -s /home/user/mycoview-placement/reference-data/megacollybia/tree/alignment.trimmed.fasta -m MFP -o MK713541.1 -T 2 --seed 20261206 --prefix /home/user/mycoview-placement/reference-data/megacollybia/tree/tree -redo -B 1000 -alrt 1000
+Seed:    20261206 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Sun Dec  6 16:40:46 2026
+Kernel:  AVX+FMA - 2 threads (4 CPU cores detected)
+
+Reading alignment file /home/user/mycoview-placement/reference-data/megacollybia/tree/alignment.trimmed.fasta ... Fasta format detected
+Reading fasta file: done in 0.00323701 secs using 98.46% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.00286007 secs using 120.2% CPU
+Alignment has 380 sequences with 799 columns, 574 distinct patterns
+357 parsimony-informative, 165 singleton sites, 277 constant sites
+                      Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 0.000355005 secs using 200% CPU
+   1  MK713541.1             25.28%    passed     20.66%
+   2  JF730327.1             22.40%    passed     72.59%
+   3  KT695321.1             26.03%    passed     94.91%
+   4  MH414561.1             26.28%    passed     13.56%
+   5  OP004321.1             24.41%    passed      5.56%
+   6  OR238882.1             23.78%    passed     13.26%
+   7  PQ680197.1             27.28%    failed      4.84%
+   8  PP956793.1             27.16%    passed     72.64%
+   9  AF498289.1             21.15%    passed     89.91%
+  10  EU623692.1             17.77%    passed     93.64%
+  11  EU623698.1             17.77%    passed     93.64%
+  12  EU623699.1             17.77%    passed     93.64%
+  13  EU623701.1             17.77%    passed     93.64%
+  14  EU623702.1             17.77%    passed     93.64%
+  15  EU623703.1             17.77%    passed     93.64%
+  16  EU623704.1             17.77%    passed     93.64%
+  17  EU623706.1             17.77%    passed     93.64%
+  18  EU623707.1             17.77%    passed     93.64%
+  19  EU623709.1             17.77%    passed     93.64%
+  20  EU623710.1             17.77%    passed     93.64%
+  21  EU623713.1             17.77%    passed     93.64%
+  22  LT854044.1             20.15%    passed     87.78%
+  23  LT854048.1             20.15%    passed     87.78%
+  24  LT854049.1             21.15%    passed     89.91%
+  25  MG734826.1             20.40%    passed     85.80%
+  26  MZ410673.1             22.78%    passed     81.80%
+  27  PQ639167.1             19.52%    passed     91.73%
+  28  PQ652672.1             19.52%    passed     91.73%
+  29  UDB011396              21.15%    passed     89.91%
+  30  UDB023626              21.15%    passed     89.91%
+  31  UDB031631              21.15%    passed     89.91%
+  32  UDB0720174             21.15%    passed     89.91%
+  33  UDB0802520             21.15%    passed     89.91%
+  34  inat_313444773         21.15%    passed     89.91%
+  35  PP152354.1             19.27%    passed     94.19%
+  36  UDB03671892            21.28%    passed     89.51%
+  37  UDB03672046            21.28%    passed     89.51%
+  38  EU623694.1             17.77%    passed     95.73%
+  39  UDB036573              21.53%    passed     94.42%
+  40  UDB036877              19.77%    passed     89.16%
+  41  UDB03671252            21.28%    passed     92.29%
+  42  UDB091082              21.28%    passed     88.26%
+  43  EU623708.1             17.90%    passed     92.28%
+  44  EU623712.1             17.90%    passed     94.78%
+  45  UDB03671348            21.28%    passed     91.09%
+  46  UDB03671350            21.28%    passed     94.36%
+  47  LN714569.1             20.53%    passed     86.12%
+  48  EU623693.1             18.02%    passed     95.79%
+  49  JF908499.1             19.77%    passed     88.36%
+  50  MH930920.1             20.28%    passed     94.85%
+  51  UDB03671896            21.53%    passed     90.06%
+  52  KF823625               20.90%    passed     92.29%
+  53  KF823626               20.90%    passed     92.48%
+  54  UDB03671850            21.15%    passed     90.79%
+  55  UDB0449043             21.03%    passed     91.25%
+  56  EU623705.1             17.77%    passed     93.64%
+  57  LT854019.1             20.15%    passed     87.78%
+  58  UDB03671361            21.28%    passed     89.51%
+  59  UDB03671065            21.28%    passed     89.51%
+  60  UDB03671898            21.53%    passed     90.81%
+  61  PZ444398.1             19.52%    passed     91.73%
+  62  MT535698.1             21.65%    passed     93.88%
+  63  EU623711.1             17.77%    passed     95.73%
+  64  EU623700.1             18.40%    passed     92.39%
+  65  KM374449               25.53%    passed     81.64%
+  66  PV107955.1             20.53%    passed     94.38%
+  67  AY805612.1             19.90%    passed     90.16%
+  68  ON453672.1             21.53%    passed     94.30%
+  69  UDB03671359            21.28%    passed     92.30%
+  70  EU623691.1             19.15%    passed     96.43%
+  71  UDB03671894            22.28%    passed     90.27%
+  72  UDB03672084            22.28%    passed     90.27%
+  73  PZ996882.1             25.16%    passed     84.39%
+  74  EU623690.1             18.77%    passed     95.61%
+  75  OM996025.1             27.28%    passed     93.94%
+  76  EU623681.1             19.15%    passed     88.19%
+  77  EU623682.1             19.15%    passed     87.99%
+  78  EU623683.1             19.15%    passed     87.99%
+  79  EU623685.1             19.15%    passed     87.99%
+  80  LC098739.1             22.53%    passed     81.61%
+  81  LT716049.1             22.40%    passed     79.41%
+  82  OL616178.1             22.53%    passed     81.61%
+  83  OR468676.1             22.53%    passed     81.61%
+  84  OR852478.1             22.53%    passed     81.61%
+  85  PX411696.1             22.53%    passed     81.61%
+  86  QB287293.1             25.91%    passed     67.21%
+  87  EU623686.1             19.27%    passed     89.44%
+  88  OL616176.1             20.65%    passed     91.12%
+  89  OL616181.1             21.15%    passed     79.49%
+  90  EU623684.1             19.15%    passed     89.31%
+  91  PZ330491.1             21.03%    passed     87.99%
+  92  LT854055.1             23.15%    passed     84.48%
+  93  EU623687.1             19.15%    passed     89.31%
+  94  KF576323.1             19.15%    passed     83.48%
+  95  KF576324.1             19.15%    passed     84.45%
+  96  KF576325.1             19.15%    passed     80.90%
+  97  EU623688.1             19.77%    passed     92.48%
+  98  LT854022.1             22.15%    passed     85.42%
+  99  EU623689.1             19.77%    passed     92.48%
+ 100  LT854046.1             22.15%    passed     85.42%
+ 101  LT854047.1             22.15%    passed     85.42%
+ 102  LT854051.1             23.03%    passed     85.22%
+ 103  LT854050.1             22.28%    passed     84.50%
+ 104  MZ823593.1             23.40%    passed     94.86%
+ 105  EU218887               16.77%    passed     92.84%
+ 106  EU623714.1             13.39%    passed     95.23%
+ 107  EU623721.1             13.39%    passed     95.23%
+ 108  EU623722.1             13.39%    passed     95.23%
+ 109  EU623724.1             13.39%    passed     95.23%
+ 110  PQ161050.1             16.77%    passed     92.84%
+ 111  PZ356350.1             19.90%    passed     76.62%
+ 112  inat_168418435         16.77%    passed     92.84%
+ 113  inat_172256346         16.77%    passed     92.84%
+ 114  inat_296947052         16.77%    passed     92.84%
+ 115  inat_320582590         16.77%    passed     92.84%
+ 116  inat_336656873         16.77%    passed     92.84%
+ 117  inat_371039001         16.77%    passed     92.84%
+ 118  inat_371123542         16.77%    passed     92.84%
+ 119  inat_376262239         16.77%    passed     92.84%
+ 120  inat_377934535         16.77%    passed     92.84%
+ 121  inat_378876507         16.77%    passed     92.84%
+ 122  EU623723.1             13.39%    passed     93.46%
+ 123  inat_295039598         16.90%    passed     90.93%
+ 124  EU623715.1             13.39%    passed     97.24%
+ 125  EU623720.1             13.39%    passed     95.23%
+ 126  OP024284.1             16.77%    passed     92.84%
+ 127  PP992245.1             16.65%    passed     92.25%
+ 128  PP992246.1             16.77%    passed     92.84%
+ 129  PP992247.1             16.77%    passed     92.84%
+ 130  inat_109348792         16.77%    passed     92.84%
+ 131  inat_239446685         16.77%    passed     92.84%
+ 132  inat_304831868         16.77%    passed     92.84%
+ 133  inat_32202863          16.77%    passed     92.84%
+ 134  inat_385105712         16.77%    passed     92.84%
+ 135  MT437075.1             14.89%    passed     97.53%
+ 136  PV009767.1             15.64%    passed     97.46%
+ 137  MN176984.1             21.15%    passed     83.33%
+ 138  PZ129865.1             19.40%    passed     80.31%
+ 139  inat_303050412         16.65%    passed     92.25%
+ 140  PZ356352.1             16.15%    passed     91.69%
+ 141  EU623643.1             21.40%    passed     95.44%
+ 142  EU623644.1             21.40%    passed     95.53%
+ 143  EU623645.1             21.40%    passed     95.53%
+ 144  OR236979.1             24.16%    passed     92.43%
+ 145  PQ613370.1             24.78%    passed     95.72%
+ 146  PZ675455.1             24.28%    passed     90.85%
+ 147  EU623655.1             21.40%    passed     96.63%
+ 148  EU623672.1             21.40%    passed     95.53%
+ 149  PX833516.1             26.78%    passed     72.80%
+ 150  PZ330790.1             24.28%    passed     93.94%
+ 151  PZ675454.1             24.41%    passed     92.11%
+ 152  PZ331600.1             24.53%    passed     94.89%
+ 153  EU623648.1             21.28%    passed     95.08%
+ 154  EU623649.1             21.28%    passed     95.08%
+ 155  EU623650.1             21.28%    passed     95.08%
+ 156  EU623675.1             21.28%    passed     95.08%
+ 157  EU623676.1             21.28%    passed     95.08%
+ 158  KF576321.1             21.28%    passed     95.08%
+ 159  MZ508971.1             24.66%    passed     94.50%
+ 160  OL764914.1             24.78%    passed     92.56%
+ 161  OL764900.1             22.78%    passed     98.09%
+ 162  OL764903.1             22.65%    passed     98.04%
+ 163  PV706677.1             24.78%    passed     95.72%
+ 164  PQ889618.1             22.78%    passed     97.08%
+ 165  EU623664.1             21.40%    passed     96.12%
+ 166  KF576320.1             21.65%    passed     96.90%
+ 167  EU623665.1             21.28%    passed     95.08%
+ 168  PZ331634.1             22.78%    passed     92.13%
+ 169  KF576322.1             21.28%    passed     92.75%
+ 170  MZ951158.1             23.28%    passed     93.62%
+ 171  QB185235.1             23.03%    passed     85.20%
+ 172  QB185251.1             21.53%    passed     98.55%
+ 173  EU623659.1             21.53%    passed     92.13%
+ 174  OK584443.1             23.03%    passed     95.72%
+ 175  QB287421.1             25.78%    passed     94.35%
+ 176  EU623660.1             21.65%    passed     91.76%
+ 177  PZ675453.1             23.40%    passed     95.58%
+ 178  QB238515.1             30.54%    passed     73.82%
+ 179  PV938798.1             32.92%    passed     82.85%
+ 180  MK250933.1             24.41%    passed     92.46%
+ 181  EU883592.1             24.53%    passed     75.45%
+ 182  MH016932.1             21.90%    passed     89.16%
+ 183  OR238884.1             25.28%    passed     96.70%
+ 184  LT854045.1             25.53%    passed     94.65%
+ 185  JQ031772.1             24.41%    passed     65.61%
+ 186  JQ031775.1             21.15%    passed     87.24%
+ 187  KU647630.1             24.28%    passed     84.57%
+ 188  MK693727.1             24.66%    passed     88.62%
+ 189  KY242503.1             20.53%    passed     75.81%
+ 190  OL985962.1             22.78%    passed     74.56%
+ 191  OL985973.1             22.65%    passed     66.93%
+ 192  MH156555.1             22.40%    passed     98.45%
+ 193  OL985968.1             25.91%    passed     95.59%
+ 194  DQ249275.1             15.52%    passed     98.46%
+ 195  EU623788.1             12.27%    passed     95.28%
+ 196  inat_170306071         15.64%    passed     98.08%
+ 197  inat_246916895         15.64%    passed     98.08%
+ 198  inat_286718941_its-2   15.64%    passed     98.08%
+ 199  inat_366742065         15.64%    passed     98.08%
+ 200  inat_324643352         15.77%    passed     97.48%
+ 201  inat_183139475         15.64%    passed     97.93%
+ 202  inat_284983837         15.89%    passed     96.94%
+ 203  inat_230983678_its-2   15.64%    passed     97.93%
+ 204  inat_388334053         15.77%    passed     98.17%
+ 205  EU623789.1             12.39%    passed     94.18%
+ 206  PX687397.1             15.52%    passed     97.18%
+ 207  QB316883.1             15.52%    passed     97.18%
+ 208  inat_130829945         15.52%    passed     97.18%
+ 209  inat_117357222         15.64%    passed     98.08%
+ 210  EU623791.1             12.39%    passed     94.32%
+ 211  OR813866.1             15.64%    passed     98.08%
+ 212  PX404346.1             15.64%    passed     98.08%
+ 213  inat_130684051         15.64%    passed     98.08%
+ 214  inat_166330070         15.64%    passed     98.08%
+ 215  inat_183937941         15.64%    passed     98.08%
+ 216  inat_224932658         15.64%    passed     98.08%
+ 217  inat_227288096         15.64%    passed     98.08%
+ 218  inat_229686686_its-2   15.64%    passed     98.08%
+ 219  inat_232393136         15.64%    passed     98.08%
+ 220  inat_367141166         15.64%    passed     98.08%
+ 221  inat_397204682         15.64%    passed     98.08%
+ 222  ON561533.1             13.77%    passed     93.43%
+ 223  JX860469               20.15%    passed     93.74%
+ 224  inat_397459812         15.64%    passed     97.85%
+ 225  inat_252091045         15.64%    passed     97.02%
+ 226  EU623792.1             12.64%    passed     92.45%
+ 227  EU623786.1             12.52%    passed     95.46%
+ 228  EU623747.1             12.39%    passed     91.05%
+ 229  EU623770.1             12.77%    passed     94.81%
+ 230  inat_228110380         16.02%    passed     97.31%
+ 231  inat_261856686         16.02%    passed     97.31%
+ 232  PV101300.1             16.02%    passed     97.31%
+ 233  inat_395286465         16.02%    passed     97.31%
+ 234  PX684769.1             16.02%    passed     96.35%
+ 235  inat_354927089         16.15%    passed     98.16%
+ 236  EU623759.1             12.64%    passed     92.45%
+ 237  EU623760.1             12.64%    passed     92.45%
+ 238  EU623761.1             12.64%    passed     92.45%
+ 239  EU623762.1             12.64%    passed     92.45%
+ 240  FM999555               18.27%    passed     98.19%
+ 241  MW899386.1             16.02%    passed     96.37%
+ 242  inat_291053097         16.02%    passed     96.37%
+ 243  FM999663               16.27%    passed     94.81%
+ 244  GQ397989.1             17.15%    passed     93.63%
+ 245  EU623763.1             12.77%    passed     93.44%
+ 246  inat_397502124         16.27%    passed     96.13%
+ 247  MW448628.1             16.40%    passed     96.48%
+ 248  inat_367192687         16.27%    passed     97.76%
+ 249  EU623765.1             12.64%    passed     94.10%
+ 250  EU623766.1             12.64%    passed     94.10%
+ 251  EU623771.1             12.64%    passed     94.10%
+ 252  MZ158259.1             16.02%    passed     97.31%
+ 253  ON561635.1             16.02%    passed     97.31%
+ 254  OP643371.1             16.02%    passed     97.31%
+ 255  PX374983.1             16.02%    passed     97.31%
+ 256  PX375172.1             16.02%    passed     97.31%
+ 257  PX702318.1             16.02%    passed     97.31%
+ 258  inat_131498321         16.02%    passed     97.31%
+ 259  inat_140831061         16.02%    passed     97.31%
+ 260  inat_166353455         12.64%    passed     94.10%
+ 261  inat_171299660         16.02%    passed     97.31%
+ 262  inat_174408370         16.02%    passed     97.31%
+ 263  inat_177526932         16.02%    passed     97.31%
+ 264  inat_179246069         16.02%    passed     97.31%
+ 265  inat_183005773         16.02%    passed     97.31%
+ 266  inat_184967351         16.02%    passed     97.31%
+ 267  inat_193309975         16.02%    passed     97.31%
+ 268  inat_222421450         16.02%    passed     97.31%
+ 269  inat_227670901         16.02%    passed     97.31%
+ 270  inat_230614244         16.02%    passed     97.31%
+ 271  inat_237044628         16.02%    passed     97.31%
+ 272  inat_244819686         16.02%    passed     97.31%
+ 273  inat_255460785         16.02%    passed     97.31%
+ 274  inat_284638047         16.02%    passed     97.31%
+ 275  inat_293430689         16.02%    passed     97.31%
+ 276  inat_299067544         16.02%    passed     97.31%
+ 277  inat_301029326         16.02%    passed     97.31%
+ 278  inat_303174166         16.02%    passed     97.31%
+ 279  inat_367192705         16.02%    passed     97.31%
+ 280  inat_370634269         16.02%    passed     97.31%
+ 281  inat_372938960         16.02%    passed     97.31%
+ 282  inat_372986490         16.02%    passed     97.31%
+ 283  inat_374709331         16.02%    passed     97.31%
+ 284  EU623775.1             12.77%    passed     92.90%
+ 285  MW448576.1             16.15%    passed     97.52%
+ 286  inat_236138290         16.15%    passed     97.52%
+ 287  inat_128902308         16.27%    passed     97.59%
+ 288  inat_230307687         16.02%    passed     96.35%
+ 289  inat_376923540         16.02%    passed     96.35%
+ 290  inat_376924146         16.02%    passed     96.35%
+ 291  inat_262058082         16.15%    passed     96.81%
+ 292  inat_338350570         16.15%    passed     98.16%
+ 293  inat_370698414         16.02%    passed     96.35%
+ 294  inat_397949951         16.15%    passed     96.60%
+ 295  OR825580.1             16.02%    passed     96.84%
+ 296  PX139647.1             16.02%    passed     96.84%
+ 297  inat_143924134         14.77%    passed     97.45%
+ 298  ON561636.1             13.77%    passed     92.27%
+ 299  inat_143166947         17.52%    passed     89.00%
+ 300  EU623769.1             12.64%    passed     96.13%
+ 301  inat_220259074         16.40%    passed     97.27%
+ 302  inat_173350454         15.89%    passed     97.87%
+ 303  inat_319629443         15.89%    passed     97.87%
+ 304  inat_296414474         16.02%    passed     97.31%
+ 305  inat_336659692         16.02%    passed     97.31%
+ 306  inat_390768681         16.02%    passed     97.31%
+ 307  EU623768.1             12.77%    passed     92.90%
+ 308  OR785905.1             16.02%    passed     97.31%
+ 309  inat_306302134         16.15%    passed     97.52%
+ 310  EU623756.1             12.64%    passed     94.10%
+ 311  EU623757.1             12.64%    passed     94.10%
+ 312  EU623758.1             12.64%    passed     94.10%
+ 313  EU623780.1             12.77%    passed     90.44%
+ 314  EU623781.1             12.64%    passed     92.45%
+ 315  inat_225349695         16.02%    passed     94.49%
+ 316  inat_307215563         16.15%    passed     95.21%
+ 317  inat_142841551         14.52%    passed     97.41%
+ 318  inat_171829364         16.02%    passed     95.84%
+ 319  inat_216457563         16.02%    passed     96.35%
+ 320  inat_292896021         16.02%    passed     96.35%
+ 321  inat_178310861         16.02%    passed     97.31%
+ 322  inat_117931996         16.02%    passed     97.31%
+ 323  EU623772.1             12.64%    passed     94.10%
+ 324  ON412793.1             19.27%    passed     96.98%
+ 325  PP156840.1             16.40%    passed     96.82%
+ 326  inat_295492044         15.89%    passed     97.87%
+ 327  PV263487.1             15.89%    passed     96.17%
+ 328  EU623752.1             12.52%    passed     88.52%
+ 329  EU623754.1             12.52%    passed     91.69%
+ 330  EU623755.1             12.52%    passed     91.69%
+ 331  EU623777.1             12.39%    passed     89.68%
+ 332  inat_167760048         15.52%    passed     97.69%
+ 333  PX687437.1             15.64%    passed     98.08%
+ 334  inat_217849297         15.64%    passed     94.42%
+ 335  EU623764.1             12.52%    passed     93.38%
+ 336  ON561467.1             15.89%    passed     96.85%
+ 337  PV920909.1             16.02%    passed     97.70%
+ 338  OM773595.1             31.04%    passed     68.73%
+ 339  inat_165185068         15.89%    passed     93.81%
+ 340  EU623744.1             12.52%    passed     84.60%
+ 341  inat_131934312         15.77%    passed     94.28%
+ 342  EU623749.1             12.27%    passed     88.43%
+ 343  OR987177.1             15.77%    passed     93.11%
+ 344  inat_368527402         15.77%    passed     94.90%
+ 345  inat_118984434         15.77%    passed     92.30%
+ 346  PP467909.1             15.89%    passed     95.49%
+ 347  PQ287867.1             15.77%    passed     94.28%
+ 348  inat_214801545         15.77%    passed     94.28%
+ 349  inat_215960649         15.77%    passed     94.28%
+ 350  inat_285802655         16.02%    passed     95.47%
+ 351  inat_286717418         15.77%    passed     94.90%
+ 352  inat_368382699         15.77%    passed     92.30%
+ 353  EU623751.1             12.39%    passed     89.54%
+ 354  inat_281299863_its-2   15.77%    passed     94.28%
+ 355  inat_171611855         15.77%    passed     92.30%
+ 356  inat_366769004         15.77%    passed     92.71%
+ 357  inat_162361843         15.77%    passed     95.31%
+ 358  inat_171562710         15.89%    passed     96.45%
+ 359  inat_216003451         15.77%    passed     94.28%
+ 360  inat_176019394         15.77%    passed     94.28%
+ 361  inat_364811503         15.77%    passed     94.28%
+ 362  inat_215961152         15.77%    passed     91.31%
+ 363  inat_130865776         15.64%    passed     95.44%
+ 364  ON561637.1             13.77%    passed     91.18%
+ 365  OR813865.1             16.15%    passed     98.16%
+ 366  KM373244.1             16.65%    passed     79.94%
+ 367  EU623728.1             13.52%    passed     80.99%
+ 368  MH212061.1             25.41%    passed     72.88%
+ 369  MH211865.1             17.27%    passed     78.05%
+ 370  MH211940.1             15.02%    passed     70.14%
+ 371  ON129188.1             15.39%    passed     83.61%
+ 372  PV818630.1             16.90%    passed     76.38%
+ 373  MH211757.1             20.90%    passed     76.75%
+ 374  EU623732.1             13.39%    passed     85.27%
+ 375  EU623735.1             13.39%    passed     86.16%
+ 376  PQ892311.1             16.77%    passed     84.49%
+ 377  EU623739.1             12.52%    passed     88.33%
+ 378  EU623743.1             12.14%    passed     90.17%
+ 379  HM191743.1             27.03%    passed     70.60%
+ 380  MZ159693.1             28.79%    failed      2.95%
+****  TOTAL                  18.17%  2 sequences failed composition chi2 test (p-value<5%; df=3)
+NOTE: LT854049.1 is identical to AF498289.1 but kept for subsequent analysis
+NOTE: EU623698.1 is identical to EU623692.1 but kept for subsequent analysis
+NOTE: LT854048.1 is identical to LT854044.1 but kept for subsequent analysis
+NOTE: PQ652672.1 is identical to PQ639167.1 but kept for subsequent analysis
+NOTE: UDB03672046 is identical to UDB03671892 but kept for subsequent analysis
+NOTE: UDB03672084 is identical to UDB03671894 but kept for subsequent analysis
+NOTE: EU623683.1 is identical to EU623682.1 but kept for subsequent analysis
+NOTE: OL616178.1 is identical to LC098739.1 but kept for subsequent analysis
+NOTE: EU623689.1 is identical to EU623688.1 but kept for subsequent analysis
+NOTE: LT854046.1 is identical to LT854022.1 but kept for subsequent analysis
+NOTE: PQ161050.1 is identical to EU218887 but kept for subsequent analysis
+NOTE: EU623721.1 is identical to EU623714.1 but kept for subsequent analysis
+NOTE: EU623645.1 is identical to EU623644.1 but kept for subsequent analysis
+NOTE: EU623649.1 is identical to EU623648.1 but kept for subsequent analysis
+NOTE: inat_246916895 is identical to inat_170306071 but kept for subsequent analysis
+NOTE: QB316883.1 is identical to PX687397.1 but kept for subsequent analysis
+NOTE: inat_261856686 is identical to inat_228110380 but kept for subsequent analysis
+NOTE: OR813865.1 is identical to inat_354927089 but kept for subsequent analysis
+NOTE: EU623760.1 is identical to EU623759.1 but kept for subsequent analysis
+NOTE: inat_291053097 is identical to MW899386.1 but kept for subsequent analysis
+NOTE: EU623766.1 is identical to EU623765.1 but kept for subsequent analysis
+NOTE: EU623768.1 is identical to EU623775.1 but kept for subsequent analysis
+NOTE: inat_236138290 is identical to MW448576.1 but kept for subsequent analysis
+NOTE: inat_376923540 is identical to inat_230307687 but kept for subsequent analysis
+NOTE: PX139647.1 is identical to OR825580.1 but kept for subsequent analysis
+NOTE: inat_319629443 is identical to inat_173350454 but kept for subsequent analysis
+NOTE: inat_292896021 is identical to inat_216457563 but kept for subsequent analysis
+NOTE: EU623755.1 is identical to EU623754.1 but kept for subsequent analysis
+NOTE: PQ287867.1 is identical to inat_131934312 but kept for subsequent analysis
+NOTE: inat_286717418 is identical to inat_368527402 but kept for subsequent analysis
+NOTE: inat_368382699 is identical to inat_118984434 but kept for subsequent analysis
+Checking for duplicate sequences: done in 0.000989914 secs using 199% CPU
+Identifying sites to remove: done in 0.00184107 secs using 87.12% CPU
+NOTE: 123 identical sequences (see below) will be ignored for subsequent analysis
+NOTE: UDB011396 (identical to AF498289.1) is ignored but added at the end
+NOTE: UDB023626 (identical to AF498289.1) is ignored but added at the end
+NOTE: UDB031631 (identical to AF498289.1) is ignored but added at the end
+NOTE: UDB0720174 (identical to AF498289.1) is ignored but added at the end
+NOTE: UDB0802520 (identical to AF498289.1) is ignored but added at the end
+NOTE: inat_313444773 (identical to AF498289.1) is ignored but added at the end
+NOTE: EU623699.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623701.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623702.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623703.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623704.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623706.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623707.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623709.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623710.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623713.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: EU623705.1 (identical to EU623692.1) is ignored but added at the end
+NOTE: LT854019.1 (identical to LT854044.1) is ignored but added at the end
+NOTE: PZ444398.1 (identical to PQ639167.1) is ignored but added at the end
+NOTE: UDB03671361 (identical to UDB03671892) is ignored but added at the end
+NOTE: UDB03671065 (identical to UDB03671892) is ignored but added at the end
+NOTE: EU623685.1 (identical to EU623682.1) is ignored but added at the end
+NOTE: OR468676.1 (identical to LC098739.1) is ignored but added at the end
+NOTE: OR852478.1 (identical to LC098739.1) is ignored but added at the end
+NOTE: PX411696.1 (identical to LC098739.1) is ignored but added at the end
+NOTE: LT854047.1 (identical to LT854022.1) is ignored but added at the end
+NOTE: inat_168418435 (identical to EU218887) is ignored but added at the end
+NOTE: inat_172256346 (identical to EU218887) is ignored but added at the end
+NOTE: inat_296947052 (identical to EU218887) is ignored but added at the end
+NOTE: inat_320582590 (identical to EU218887) is ignored but added at the end
+NOTE: inat_336656873 (identical to EU218887) is ignored but added at the end
+NOTE: inat_371039001 (identical to EU218887) is ignored but added at the end
+NOTE: inat_371123542 (identical to EU218887) is ignored but added at the end
+NOTE: inat_376262239 (identical to EU218887) is ignored but added at the end
+NOTE: inat_377934535 (identical to EU218887) is ignored but added at the end
+NOTE: inat_378876507 (identical to EU218887) is ignored but added at the end
+NOTE: OP024284.1 (identical to EU218887) is ignored but added at the end
+NOTE: PP992246.1 (identical to EU218887) is ignored but added at the end
+NOTE: PP992247.1 (identical to EU218887) is ignored but added at the end
+NOTE: inat_109348792 (identical to EU218887) is ignored but added at the end
+NOTE: inat_239446685 (identical to EU218887) is ignored but added at the end
+NOTE: inat_304831868 (identical to EU218887) is ignored but added at the end
+NOTE: inat_32202863 (identical to EU218887) is ignored but added at the end
+NOTE: inat_385105712 (identical to EU218887) is ignored but added at the end
+NOTE: EU623722.1 (identical to EU623714.1) is ignored but added at the end
+NOTE: EU623724.1 (identical to EU623714.1) is ignored but added at the end
+NOTE: EU623720.1 (identical to EU623714.1) is ignored but added at the end
+NOTE: EU623672.1 (identical to EU623644.1) is ignored but added at the end
+NOTE: EU623650.1 (identical to EU623648.1) is ignored but added at the end
+NOTE: EU623675.1 (identical to EU623648.1) is ignored but added at the end
+NOTE: EU623676.1 (identical to EU623648.1) is ignored but added at the end
+NOTE: KF576321.1 (identical to EU623648.1) is ignored but added at the end
+NOTE: EU623665.1 (identical to EU623648.1) is ignored but added at the end
+NOTE: inat_286718941_its-2 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_366742065 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_117357222 (identical to inat_170306071) is ignored but added at the end
+NOTE: OR813866.1 (identical to inat_170306071) is ignored but added at the end
+NOTE: PX404346.1 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_130684051 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_166330070 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_183937941 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_224932658 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_227288096 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_229686686_its-2 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_232393136 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_367141166 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_397204682 (identical to inat_170306071) is ignored but added at the end
+NOTE: PX687437.1 (identical to inat_170306071) is ignored but added at the end
+NOTE: inat_130829945 (identical to PX687397.1) is ignored but added at the end
+NOTE: PV101300.1 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_395286465 (identical to inat_228110380) is ignored but added at the end
+NOTE: MZ158259.1 (identical to inat_228110380) is ignored but added at the end
+NOTE: ON561635.1 (identical to inat_228110380) is ignored but added at the end
+NOTE: OP643371.1 (identical to inat_228110380) is ignored but added at the end
+NOTE: PX374983.1 (identical to inat_228110380) is ignored but added at the end
+NOTE: PX375172.1 (identical to inat_228110380) is ignored but added at the end
+NOTE: PX702318.1 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_131498321 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_140831061 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_171299660 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_174408370 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_177526932 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_179246069 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_183005773 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_184967351 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_193309975 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_222421450 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_227670901 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_230614244 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_237044628 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_244819686 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_255460785 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_284638047 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_293430689 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_299067544 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_301029326 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_303174166 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_367192705 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_370634269 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_372938960 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_372986490 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_374709331 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_296414474 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_336659692 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_390768681 (identical to inat_228110380) is ignored but added at the end
+NOTE: OR785905.1 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_178310861 (identical to inat_228110380) is ignored but added at the end
+NOTE: inat_117931996 (identical to inat_228110380) is ignored but added at the end
+NOTE: EU623761.1 (identical to EU623759.1) is ignored but added at the end
+NOTE: EU623762.1 (identical to EU623759.1) is ignored but added at the end
+NOTE: EU623771.1 (identical to EU623765.1) is ignored but added at the end
+NOTE: inat_166353455 (identical to EU623765.1) is ignored but added at the end
+NOTE: EU623756.1 (identical to EU623765.1) is ignored but added at the end
+NOTE: EU623757.1 (identical to EU623765.1) is ignored but added at the end
+NOTE: EU623758.1 (identical to EU623765.1) is ignored but added at the end
+NOTE: inat_376924146 (identical to inat_230307687) is ignored but added at the end
+NOTE: inat_214801545 (identical to inat_131934312) is ignored but added at the end
+NOTE: inat_215960649 (identical to inat_131934312) is ignored but added at the end
+NOTE: inat_281299863_its-2 (identical to inat_131934312) is ignored but added at the end
+NOTE: inat_216003451 (identical to inat_131934312) is ignored but added at the end
+NOTE: inat_176019394 (identical to inat_131934312) is ignored but added at the end
+NOTE: inat_364811503 (identical to inat_131934312) is ignored but added at the end
+NOTE: inat_171611855 (identical to inat_118984434) is ignored but added at the end
+Alignment was printed to /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.uniqueseq.phy
+
+For your convenience alignment with unique sequences printed to /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.uniqueseq.phy
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.017 seconds
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -8735.451
+Optimal log-likelihood: -8734.997
+Rate parameters:  A-C: 1.22046  A-G: 3.37249  A-T: 0.90392  C-G: 0.98721  C-T: 3.71551  G-T: 1.00000
+Base frequencies:  A: 0.256  C: 0.196  G: 0.210  T: 0.337
+Proportion of invariable sites: 0.127
+Gamma shape alpha: 0.900
+Parameters optimization took 1 rounds (0.133 sec)
+Time for fast ML tree search: 1.520 seconds
+
+NOTE: ModelFinder requires 50 MB RAM!
+ModelFinder will test up to 968 DNA models (sample size: 799 epsilon: 0.100) ...
+Akaike Information Criterion:           K3Pu+F+G4
+Corrected Akaike Information Criterion: HKY+F+G4
+Bayesian Information Criterion:         HKY+F+G4
+Best-fit model: HKY+F+G4 chosen according to BIC
+
+All model information printed to /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.model.gz
+CPU time for ModelFinder: 41.579 seconds (0h:0m:41s)
+Wall-clock time for ModelFinder: 21.127 seconds (0h:0m:21s)
+Generating 1000 samples for ultrafast bootstrap (seed: 20261206)...
+
+NOTE: 21 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -8734.924
+2. Current log-likelihood: -8734.800
+Optimal log-likelihood: -8734.795
+Rate parameters:  A-C: 1.00000  A-G: 3.53337  A-T: 1.00000  C-G: 1.00000  C-T: 3.53337  G-T: 1.00000
+Base frequencies:  A: 0.256  C: 0.196  G: 0.210  T: 0.337
+Gamma shape alpha: 0.621
+Parameters optimization took 2 rounds (0.139 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.120438 secs using 199.6% CPU
+Computing ML distances took 0.120958 sec (of wall-clock time) 0.241078 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 0.000953913 secs using 625.9% CPU
+Constructing RapidNJ tree: done in 0.00762916 secs using 301.4% CPU
+Computing RapidNJ tree took 0.008660 sec (of wall-clock time) 0.029378 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -8785.542
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 2.334 second
+Computing log-likelihood of 98 initial trees ... 2.557 seconds
+Current best score: -8734.795
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -8734.794
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 2: -8731.257
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 3: -8730.703
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 6: -8727.778
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 7: -8727.610
+Iteration 10 / LogL: -8732.817 / Time: 0h:0m:45s
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 18: -8727.247
+Iteration 20 / LogL: -8737.490 / Time: 0h:1m:10s
+Finish initializing candidate tree set (20)
+Current best tree score: -8727.247 / CPU time: 48.203
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 26: -8726.303
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 29: -8724.011
+Iteration 30 / LogL: -8745.809 / Time: 0h:1m:23s (0h:3m:34s left)
+Iteration 40 / LogL: -8729.868 / Time: 0h:1m:37s (0h:2m:54s left)
+Iteration 50 / LogL: -8729.449 / Time: 0h:1m:51s (0h:2m:25s left)
+Log-likelihood cutoff on original alignment: -8773.842
+Iteration 60 / LogL: -8726.752 / Time: 0h:2m:5s (0h:2m:2s left)
+Iteration 70 / LogL: -8725.558 / Time: 0h:2m:20s (0h:1m:42s left)
+Iteration 80 / LogL: -8733.647 / Time: 0h:2m:34s (0h:1m:22s left)
+Iteration 90 / LogL: -8749.750 / Time: 0h:2m:48s (0h:1m:4s left)
+Iteration 100 / LogL: -8726.562 / Time: 0h:3m:2s (0h:0m:47s left)
+Log-likelihood cutoff on original alignment: -8773.842
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.974
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 110 / LogL: -8731.325 / Time: 0h:3m:17s (0h:2m:25s left)
+Iteration 120 / LogL: -8725.878 / Time: 0h:3m:33s (0h:2m:9s left)
+Iteration 130 / LogL: -8737.525 / Time: 0h:3m:50s (0h:1m:53s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 138: -8722.548
+Iteration 140 / LogL: -8730.518 / Time: 0h:4m:5s (0h:2m:37s left)
+Iteration 150 / LogL: -8755.772 / Time: 0h:4m:19s (0h:2m:20s left)
+Log-likelihood cutoff on original alignment: -8773.842
+BETTER TREE FOUND at iteration 151: -8722.546
+Iteration 160 / LogL: -8722.556 / Time: 0h:4m:34s (0h:2m:24s left)
+Iteration 170 / LogL: -8722.551 / Time: 0h:4m:50s (0h:2m:9s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 180: -8721.929
+Iteration 180 / LogL: -8721.929 / Time: 0h:5m:6s (0h:2m:39s left)
+Iteration 190 / LogL: -8740.457 / Time: 0h:5m:20s (0h:2m:22s left)
+Iteration 200 / LogL: -8721.937 / Time: 0h:5m:34s (0h:2m:6s left)
+Log-likelihood cutoff on original alignment: -8773.842
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.966
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 210 / LogL: -8738.807 / Time: 0h:5m:48s (0h:2m:21s left)
+Iteration 220 / LogL: -8737.951 / Time: 0h:6m:2s (0h:2m:4s left)
+Iteration 230 / LogL: -8736.061 / Time: 0h:6m:15s (0h:1m:48s left)
+Iteration 240 / LogL: -8721.942 / Time: 0h:6m:28s (0h:1m:32s left)
+Iteration 250 / LogL: -8753.788 / Time: 0h:6m:44s (0h:1m:16s left)
+Log-likelihood cutoff on original alignment: -8773.842
+Iteration 260 / LogL: -8736.160 / Time: 0h:6m:59s (0h:1m:1s left)
+Iteration 270 / LogL: -8730.854 / Time: 0h:7m:18s (0h:0m:46s left)
+Iteration 280 / LogL: -8733.122 / Time: 0h:7m:32s (0h:0m:30s left)
+Iteration 290 / LogL: -8749.852 / Time: 0h:7m:47s (0h:0m:15s left)
+BETTER TREE FOUND at iteration 294: -8721.927
+Iteration 300 / LogL: -8727.018 / Time: 0h:8m:2s (0h:2m:25s left)
+Log-likelihood cutoff on original alignment: -8773.842
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.951
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 310 / LogL: -8726.386 / Time: 0h:8m:17s (0h:2m:18s left)
+Iteration 320 / LogL: -8734.620 / Time: 0h:8m:32s (0h:2m:3s left)
+Iteration 330 / LogL: -8721.928 / Time: 0h:8m:48s (0h:1m:47s left)
+Iteration 340 / LogL: -8738.164 / Time: 0h:9m:5s (0h:1m:32s left)
+Iteration 350 / LogL: -8724.467 / Time: 0h:9m:18s (0h:1m:17s left)
+Log-likelihood cutoff on original alignment: -8773.842
+Iteration 360 / LogL: -8723.261 / Time: 0h:9m:33s (0h:1m:1s left)
+Iteration 370 / LogL: -8724.811 / Time: 0h:9m:49s (0h:0m:46s left)
+Iteration 380 / LogL: -8721.941 / Time: 0h:10m:5s (0h:0m:30s left)
+Iteration 390 / LogL: -8725.832 / Time: 0h:10m:23s (0h:0m:15s left)
+Iteration 400 / LogL: -8721.937 / Time: 0h:10m:40s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -8770.496
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.967
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 410 / LogL: -8724.487 / Time: 0h:10m:57s (0h:2m:20s left)
+Iteration 420 / LogL: -8774.168 / Time: 0h:11m:12s (0h:2m:4s left)
+Iteration 430 / LogL: -8727.183 / Time: 0h:11m:29s (0h:1m:49s left)
+Iteration 440 / LogL: -8743.436 / Time: 0h:11m:45s (0h:1m:33s left)
+Iteration 450 / LogL: -8731.123 / Time: 0h:12m:2s (0h:1m:18s left)
+Log-likelihood cutoff on original alignment: -8770.496
+Iteration 460 / LogL: -8721.936 / Time: 0h:12m:18s (0h:1m:2s left)
+Iteration 470 / LogL: -8738.175 / Time: 0h:12m:35s (0h:0m:46s left)
+Iteration 480 / LogL: -8725.835 / Time: 0h:12m:52s (0h:0m:31s left)
+Iteration 490 / LogL: -8721.934 / Time: 0h:13m:8s (0h:0m:15s left)
+Iteration 500 / LogL: -8721.932 / Time: 0h:13m:22s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -8770.496
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.977
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 510 / LogL: -8721.942 / Time: 0h:13m:45s (0h:2m:22s left)
+Iteration 520 / LogL: -8743.761 / Time: 0h:14m:2s (0h:2m:6s left)
+Iteration 530 / LogL: -8798.224 / Time: 0h:14m:18s (0h:1m:50s left)
+Iteration 540 / LogL: -8726.203 / Time: 0h:14m:37s (0h:1m:35s left)
+Iteration 550 / LogL: -8739.653 / Time: 0h:14m:55s (0h:1m:19s left)
+Log-likelihood cutoff on original alignment: -8770.496
+Iteration 560 / LogL: -8738.486 / Time: 0h:15m:13s (0h:1m:3s left)
+Iteration 570 / LogL: -8725.829 / Time: 0h:15m:31s (0h:0m:47s left)
+Iteration 580 / LogL: -8729.907 / Time: 0h:15m:49s (0h:0m:32s left)
+Iteration 590 / LogL: -8738.454 / Time: 0h:16m:8s (0h:0m:16s left)
+Iteration 600 / LogL: -8728.660 / Time: 0h:16m:24s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -8770.496
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.982
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 610 / LogL: -8730.489 / Time: 0h:16m:42s (0h:2m:25s left)
+BETTER TREE FOUND at iteration 619: -8721.925
+Iteration 620 / LogL: -8739.039 / Time: 0h:16m:59s (0h:2m:39s left)
+Iteration 630 / LogL: -8721.929 / Time: 0h:17m:16s (0h:2m:23s left)
+Iteration 640 / LogL: -8721.931 / Time: 0h:17m:33s (0h:2m:7s left)
+Iteration 650 / LogL: -8727.144 / Time: 0h:17m:52s (0h:1m:51s left)
+Log-likelihood cutoff on original alignment: -8770.496
+BETTER TREE FOUND at iteration 651: -8721.924
+Iteration 660 / LogL: -8723.240 / Time: 0h:18m:9s (0h:2m:27s left)
+BETTER TREE FOUND at iteration 664: -8721.920
+Iteration 670 / LogL: -8721.923 / Time: 0h:18m:25s (0h:2m:32s left)
+Iteration 680 / LogL: -8734.034 / Time: 0h:18m:45s (0h:2m:16s left)
+Iteration 690 / LogL: -8721.939 / Time: 0h:19m:5s (0h:2m:0s left)
+Iteration 700 / LogL: -8721.928 / Time: 0h:19m:24s (0h:1m:44s left)
+Log-likelihood cutoff on original alignment: -8770.496
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.984
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 710 / LogL: -8729.195 / Time: 0h:19m:45s (0h:2m:27s left)
+Iteration 720 / LogL: -8729.938 / Time: 0h:20m:4s (0h:2m:11s left)
+Iteration 730 / LogL: -8738.259 / Time: 0h:20m:25s (0h:1m:55s left)
+BETTER TREE FOUND at iteration 738: -8721.920
+Iteration 740 / LogL: -8729.209 / Time: 0h:20m:43s (0h:2m:42s left)
+Iteration 750 / LogL: -8738.469 / Time: 0h:21m:1s (0h:2m:25s left)
+Log-likelihood cutoff on original alignment: -8770.496
+Iteration 760 / LogL: -8740.501 / Time: 0h:21m:20s (0h:2m:9s left)
+Iteration 770 / LogL: -8756.087 / Time: 0h:21m:39s (0h:1m:53s left)
+Iteration 780 / LogL: -8729.957 / Time: 0h:21m:59s (0h:1m:36s left)
+Iteration 790 / LogL: -8721.938 / Time: 0h:22m:18s (0h:1m:20s left)
+Iteration 800 / LogL: -8726.678 / Time: 0h:22m:42s (0h:1m:3s left)
+Log-likelihood cutoff on original alignment: -8770.496
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.985
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+BETTER TREE FOUND at iteration 805: -8721.919
+Iteration 810 / LogL: -8723.235 / Time: 0h:23m:3s (0h:2m:40s left)
+Iteration 820 / LogL: -8754.812 / Time: 0h:23m:23s (0h:2m:23s left)
+Iteration 830 / LogL: -8725.847 / Time: 0h:23m:43s (0h:2m:6s left)
+Iteration 840 / LogL: -8721.954 / Time: 0h:24m:4s (0h:1m:50s left)
+Iteration 850 / LogL: -8738.291 / Time: 0h:24m:22s (0h:1m:33s left)
+Log-likelihood cutoff on original alignment: -8770.496
+Iteration 860 / LogL: -8721.933 / Time: 0h:24m:45s (0h:1m:16s left)
+Iteration 870 / LogL: -8726.383 / Time: 0h:25m:7s (0h:0m:59s left)
+Iteration 880 / LogL: -8765.055 / Time: 0h:25m:29s (0h:0m:42s left)
+Iteration 890 / LogL: -8726.376 / Time: 0h:25m:53s (0h:0m:25s left)
+Iteration 900 / LogL: -8721.934 / Time: 0h:26m:17s (0h:0m:8s left)
+Log-likelihood cutoff on original alignment: -8770.496
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.972
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 910 / LogL: -8742.165 / Time: 0h:26m:41s (0h:2m:36s left)
+Iteration 920 / LogL: -8721.928 / Time: 0h:27m:5s (0h:2m:19s left)
+Iteration 930 / LogL: -8750.886 / Time: 0h:27m:28s (0h:2m:2s left)
+Iteration 940 / LogL: -8724.509 / Time: 0h:27m:52s (0h:1m:45s left)
+Iteration 950 / LogL: -8723.008 / Time: 0h:28m:14s (0h:1m:28s left)
+Log-likelihood cutoff on original alignment: -8770.496
+Iteration 960 / LogL: -8743.727 / Time: 0h:28m:38s (0h:1m:10s left)
+Iteration 970 / LogL: -8721.921 / Time: 0h:28m:59s (0h:0m:53s left)
+Iteration 980 / LogL: -8736.044 / Time: 0h:29m:19s (0h:0m:35s left)
+Iteration 990 / LogL: -8721.955 / Time: 0h:29m:37s (0h:0m:17s left)
+Iteration 1000 / LogL: -8732.242 / Time: 0h:30m:0s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -8770.496
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.972
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+WARNING: bootstrap analysis did not converge. You should rerun with higher number of iterations (-nm option)
+TREE SEARCH COMPLETED AFTER 1001 ITERATIONS / Time: 0h:30m:4s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -8721.919
+Optimal log-likelihood: -8721.918
+Rate parameters:  A-C: 1.00000  A-G: 3.56245  A-T: 1.00000  C-G: 1.00000  C-T: 3.56245  G-T: 1.00000
+Base frequencies:  A: 0.256  C: 0.196  G: 0.210  T: 0.337
+Gamma shape alpha: 0.621
+Parameters optimization took 1 rounds (0.080 sec)
+BEST SCORE FOUND : -8721.918
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+2.158 sec.
+Creating bootstrap support values...
+Split supports printed to NEXUS file /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.splits.nex
+Total tree length: 4.097
+
+Total number of iterations: 1001
+CPU time used for tree search: 3433.668 sec (0h:57m:13s)
+Wall-clock time used for tree search: 1782.877 sec (0h:29m:42s)
+Total CPU time used: 3483.040 sec (0h:58m:3s)
+Total wall-clock time used: 1808.258 sec (0h:30m:8s)
+
+Computing bootstrap consensus tree...
+Reading input file /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.splits.nex...
+257 taxa and 10982 splits.
+Consensus tree written to /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.contree
+Reading input trees file /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.contree
+Log-likelihood of consensus tree: -8722.099
+
+Analysis results written to: 
+  IQ-TREE report:                /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.iqtree
+  Maximum-likelihood tree:       /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.treefile
+  Likelihood distances:          /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.splits.nex
+  Consensus tree:                /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.contree
+  Screen log file:               /home/user/mycoview-placement/reference-data/megacollybia/tree/tree.log
+
+Date and Time: Sun Dec  6 17:10:55 2026

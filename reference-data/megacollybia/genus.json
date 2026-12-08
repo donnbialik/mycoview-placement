@@ -1,0 +1,21 @@
+{
+  "_comment": "Settings for this genus; keys explained in src/mycoview_placement/genus.py",
+  "genus": "Megacollybia",
+  "outgroup": [
+    "genbank:MK713541.1"
+  ],
+  "outgroup_decided_by": "Claude, 2026-12-06, pending Donn's review (Clitocybula lacerata neotype, the type species of the genus that Megacollybia roots in the Clitocybula tree)",
+  "neighbour_files": [
+    "neighbour_lineages.tsv"
+  ],
+  "outside_file": "outside_megacollybia.tsv",
+  "inseparable_pairs": [
+    {
+      "names": [
+        "Megacollybia rodmanii",
+        "Megacollybia subfurfuracea"
+      ],
+      "decided_by": "Donn Bialik (2026-12-07)"
+    }
+  ]
+}

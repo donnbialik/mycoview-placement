@@ -42,8 +42,16 @@ docs/                     methods page and learning material
 
 ## Status
 
-Phase 2 prototype, pilot genus *Clitocybula*. Not yet calibrated: verdicts are
-labeled uncalibrated until the genus benchmark exists.
+Phase 2 prototype. Two genera are built and benchmarked: *Clitocybula*
+(`reference-data/clitocybula/`) and *Megacollybia* (`reference-data/megacollybia/`).
+
+- Add a genus: put its settings in `reference-data/<genus>/genus.json`, download its
+  sources with `scripts/fetch/fetch_sources.js`, then run
+  `python scripts/add_genus.py --genus <genus> --asap <path to asap>`.
+- Identify a sequence without choosing a genus first:
+  `python scripts/find_genus.py my.fasta --out results/run1 --asap <path to asap>`.
+  It screens every built genus by identity, then places the sequence on the closest
+  genus's tree. Example: `examples/find_genus_demo/`.
 
 ## Credits
 

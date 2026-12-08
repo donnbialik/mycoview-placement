@@ -40,7 +40,7 @@ options only) are listed in `docs/identity-parity.md`.
 
 ## Reference trees
 
-Built by `scripts/build_clitocybula_tree.py`. Each step is explained for learners in
+Built by `scripts/build_tree.py --genus clitocybula`. Each step is explained for learners in
 `reference-data/clitocybula/tree/README.md`.
 
 1. Cut out ITS1 + 5.8S + ITS2 with ITSx (fungal profiles, partial regions of at least 50 bp accepted).
@@ -57,7 +57,7 @@ Built by `scripts/build_clitocybula_tree.py`. Each step is explained for learner
 
 ## Placement and species boundaries
 
-Run by `scripts/place_clitocybula_queries.py`; explained for learners, with the first
+Run by `scripts/place_queries.py --genus clitocybula`; explained for learners, with the first
 results, in `reference-data/clitocybula/placement/README.md`.
 
 1. Fit the query into the reference alignment with MAFFT `--addfragments --keeplength
@@ -88,14 +88,14 @@ results, in `reference-data/clitocybula/placement/README.md`.
    ITS, up to 99.5% on ITS2 alone).
 
 Curator decisions are kept apart from the source data: `name_corrections.tsv` (names) and
-`provenance_corrections.tsv` (evidence; applied by `scripts/assign_provenance_clitocybula.py`,
+`provenance_corrections.tsv` (evidence; applied by `scripts/assign_provenance.py`,
 logged in `provenance_log.tsv`).
 
 ### Benchmark and calibration
 
 `--benchmark` hides each truth-set sequence in turn (every documented *Clitocybula*
 reference in the tree, and every neighbour), removes it from tree and alignment, re-fits the
-model and places it back. `scripts/score_clitocybula_benchmark.py` scores the outcomes and
+model and places it back. `scripts/score_benchmark.py` scores the outcomes and
 writes `benchmark/calibration.json`:
 
 - Pendant cut-off = longest pendant seen for a sequence that belongs in the tree, plus 25%,
@@ -104,7 +104,27 @@ writes `benchmark/calibration.json`:
   other-species identity among documented references, rounded down to 0.1% (98.6%); if the
   two overlap, the single cut-off with the best accuracy.
 - Accuracy per verdict with Wilson 95% intervals. Results and caveats:
-  `reference-data/clitocybula/benchmark/README.md`.
+  `reference-data/clitocybula/benchmark/README.md` and `reference-data/megacollybia/README.md`.
+
+Each genus is calibrated on its own: Clitocybula's range is >= 98.6%, Megacollybia's
+>= 99.53% (its species are much closer in ITS).
+
+### Pairs ITS can't split
+
+A curator can list two described species that ITS can't tell apart (`inseparable_pairs` in
+the genus's `genus.json`, with who decided). When every species inside the identity range
+belongs to that pair and one of them has a documented reference there, the verdict is
+"Same as A or B (a pair ITS can't split)" with the evidence, instead of Unresolved. The
+benchmark counts it right when the pair includes the true species. First pair:
+*Megacollybia rodmanii* and *M. subfurfuracea* (Donn Bialik, 2026-12-07).
+
+### Finding the genus
+
+`scripts/find_genus.py` screens a query by adjusted identity against the references of every
+built genus, including their labelled neighbours. The genus with the closest own reference
+is chosen, and the query is placed on that genus's tree, which gives the verdict. Below 85%
+to everything, it reports that no tree covers the group yet. If the closest reference is a
+labelled neighbour, it says so and still places the query, so the tree decides.
 
 ## Software (versions pinned in docker/)
 
