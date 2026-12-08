@@ -2,3 +2,4 @@ seq_id	provenance	decided_by	date	reason
 genbank:PZ349605.1	type	Donn Bialik (curator)	2026-12-06	Peck's Clitocybula abundans type collections (NYS), sequenced; confirmed by the curator. GenBank does not flag them as type material yet
 genbank:PZ349606.1	type	Donn Bialik (curator)	2026-12-06	Peck's Clitocybula abundans type collections (NYS), sequenced; confirmed by the curator. GenBank does not flag them as type material yet
 genbank:PZ349607.1	type	Donn Bialik (curator)	2026-12-06	Peck's Clitocybula abundans type collections (NYS), sequenced; confirmed by the curator. GenBank does not flag them as type material yet
+genbank:MH414560.1	published	Donn Bialik (curator)	2026-12-07	BAP 588 (SFSU), cited as additional material (a paratype under ICN Art. 9.7) in the original description of Clitocybula intervenosa: Cooper, Desjardin & Perry 2018, Phytotaxa 383(1): 1-47, doi:10.11646/phytotaxa.383.1.1. GenBank still lists that paper as Unpublished, so rule 4 missed it

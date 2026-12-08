@@ -49,7 +49,7 @@ MF908450	unite:MF908450	Clitocybula	sequence_derived		ingroup		https://unite.ut.
 MH016932.1	genbank:MH016932.1	Gerronema subclavatum	unknown	FLAS-F-60986	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/MH016932.1
 MH130069.1	genbank:MH130069.1	Clitocybula sp.	unknown	MushroomObserver.org/313300	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH130069.1
 MH156555.1	genbank:MH156555.1	Gerronema keralense	unknown	CAL 1666	neighbour_not_clitocybula	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/MH156555.1
-MH414560.1	genbank:MH414560.1	Clitocybula intervenosa	unknown	BAP 588 (SFSU)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH414560.1
+MH414560.1	genbank:MH414560.1	Clitocybula intervenosa	published	BAP 588 (SFSU)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH414560.1
 MH414561.1	genbank:MH414561.1	Clitocybula intervenosa	type	BAP 613 (Holotype, SFSU)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH414561.1
 MH557846.1	genbank:MH557846.1	Clitocybula cf. lacerata	unknown	Mushroom Observer # 317915	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH557846.1
 MH979253.1	genbank:MH979253.1	Clitocybula familia	unknown	NAMA 2017-349	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH979253.1
