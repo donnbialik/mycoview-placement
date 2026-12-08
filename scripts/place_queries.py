@@ -555,7 +555,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
                 + ", below the range" if below else "")
         return (f"Same as provisional {show(x)}: mPTP and ASAP both group it with {show(x)}, and it is "
                 f"{_pct(ident['any'][x])} identical to a {show(x)} reference (calibrated range >= {_pct(cut)}){note}. "
-                f"Provisional names never count as support; a curator should check whether to merge")
+                f"Provisional names never count as support. An exploratory reading: a curator may want to compare them, but an ITS grouping alone is no reason to merge")
     if shared:
         x = max(shared, key=lambda n: ident["doc"].get(n, 0.0))
         return (f"Unresolved: mPTP and ASAP group it with documented {x}, but identity to it is only "
