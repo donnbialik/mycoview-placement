@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-06T17:10:55Z",
+  "built": "2026-12-08T05:57:20Z",
   "genus": "Megacollybia",
   "refset_rows": 460,
   "outgroups": [
@@ -9,12 +9,12 @@
     "reference-data/megacollybia/neighbour_lineages.tsv"
   ],
   "its_region_median_length": 671,
-  "tips": 380,
+  "tips": 376,
   "dropped": 34,
   "excluded": 0,
-  "collapsed": 69,
-  "alignment_columns": 1067,
-  "trimmed_columns": 799,
+  "collapsed": 73,
+  "alignment_columns": 1072,
+  "trimmed_columns": 803,
   "best_model_bic": "HKY+F+G4",
   "ufboot_converged": false,
   "seed": "20261206",

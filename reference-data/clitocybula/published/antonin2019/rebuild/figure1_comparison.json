@@ -1,0 +1,530 @@
+[
+ {
+  "group": "Baeospora + Gymnopus",
+  "n": 2,
+  "figure": "-/62",
+  "ours": "yes",
+  "support": "89",
+  "extra": []
+ },
+ {
+  "group": "H. trichoderma + H. cf. scabripes + G. viridilucens",
+  "n": 3,
+  "figure": "0.94/73",
+  "ours": "yes",
+  "support": "58",
+  "extra": []
+ },
+ {
+  "group": "that group + Mycena aurantiidisca",
+  "n": 4,
+  "figure": "none",
+  "ours": "yes",
+  "support": "0",
+  "extra": []
+ },
+ {
+  "group": "that group + hydropoid clade",
+  "n": 97,
+  "figure": "0.71/87",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Gamundia leucophylla OSC 112535 EU669424",
+   "Hemimycena gracilis AFTOLID 1732 PBM 2715 CUW DQ490623",
+   "Myxomphalia maura DAOM187839 AF261378"
+  ],
+  "n_extra": 3
+ },
+ {
+  "group": "Hydropoid clade (core + Lignomphalia + M. olida)",
+  "n": 93,
+  "figure": "none",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Baeospora myosura AFTOL ID 1799 PBM 2748 CU DQ484063",
+   "Gamundia leucophylla OSC 112535 EU669424",
+   "Gymnopus contrarius AFTOL ID 1758 PBM 2711 CU DQ457670",
+   "Hemimycena gracilis AFTOLID 1732 PBM 2715 CUW DQ490623",
+   "Myxomphalia maura DAOM187839 AF261378",
+   "Pleurotopsis longinqua RV95 473 AF042604"
+  ],
+  "n_extra": 6
+ },
+ {
+  "group": "Hydropoid core (without Lignomphalia, M. olida)",
+  "n": 90,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "99.7",
+  "extra": []
+ },
+ {
+  "group": "Leucoinocybe incl. Clitocybula sp. KA12-0435",
+  "n": 8,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "87.5",
+  "extra": []
+ },
+ {
+  "group": "C. sulcata + C. sp. KA12-0435 + C. lenta",
+  "n": 3,
+  "figure": "0.76/76",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Clitocybula flavoaurantia D HM191743",
+   "Clitocybula flavoaurantia GDOR TYPE HM191744",
+   "Clitocybula flavoaurantia IB Contu 18 9 2002 LT854058",
+   "Clitocybula flavoaurantia LE 262757 HM191745",
+   "Clitocybula taniae BCN SCM B 4064 LT854057"
+  ],
+  "n_extra": 5
+ },
+ {
+  "group": "C. sp. KA12-0435 + C. lenta",
+  "n": 2,
+  "figure": "none",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Clitocybula flavoaurantia D HM191743",
+   "Clitocybula flavoaurantia GDOR TYPE HM191744",
+   "Clitocybula flavoaurantia IB Contu 18 9 2002 LT854058",
+   "Clitocybula flavoaurantia LE 262757 HM191745",
+   "Clitocybula sulcata CAL 1246 HOLOTYPE KR029720",
+   "Clitocybula taniae BCN SCM B 4064 LT854057"
+  ],
+  "n_extra": 6
+ },
+ {
+  "group": "C. taniae + C. flavoaurantia",
+  "n": 5,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "98.4",
+  "extra": []
+ },
+ {
+  "group": "Core minus Leucoinocybe",
+  "n": 82,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "88",
+  "extra": []
+ },
+ {
+  "group": "Hydropus (marginellus, fuliginarius) + Clitocybula s.s.",
+  "n": 30,
+  "figure": "-/92",
+  "ours": "yes",
+  "support": "85.5",
+  "extra": []
+ },
+ {
+  "group": "Hydropus (marginellus, fuliginarius)",
+  "n": 3,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "98.9",
+  "extra": []
+ },
+ {
+  "group": "Clitocybula s.s.",
+  "n": 27,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "96",
+  "extra": []
+ },
+ {
+  "group": "Clitocybula s.s. minus Halling 4598 + CORT 5690",
+  "n": 25,
+  "figure": "0.73/95",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Clitocybula sp CORT 5690 LT854024",
+   "Clitocybula sp Halling 4598 NY JF730324"
+  ],
+  "n_extra": 2
+ },
+ {
+  "group": "C. sp. Halling 4598 + C. sp. CORT 5690",
+  "n": 2,
+  "figure": "none",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Clitocybula abundans PRM 899161 LT854015",
+   "Clitocybula abundans PRM 899168 LT854016",
+   "Clitocybula abundans PRM 922903 LT854014",
+   "Clitocybula lacerata Bizio 16837 JF908760",
+   "Clitocybula lacerata LE 262743 HM191748",
+   "Clitocybula lacerata LE 262744 HM191747",
+   "Clitocybula lacerata LE 6639 HM191746",
+   "Clitocybula lacerata PRM 915404 LT854054",
+   "Clitocybula lacerata PRM 933893 LT854021",
+   "Clitocybula lacerata PRM 951559 NEOTYPE MK713541",
+   "Clitocybula lacerata WU 19575 LT854053",
+   "Clitocybula sp WU 20008 LT854018"
+  ],
+  "n_extra": 12
+ },
+ {
+  "group": "TENN 60306 + GRSM 77072 + C. lacerata agg.",
+  "n": 14,
+  "figure": "-/83",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Clitocybula familia BRNM 736053 JF730328",
+   "Clitocybula familia PRM 921866 JF730327",
+   "Clitocybula familia PRM 935966 LT854033",
+   "Clitocybula oculus 3512 KM406971",
+   "Clitocybula oculus AFTOL ID 1554 PBM 1156 WT DQ192178",
+   "Clitocybula oculus BIOUG 24046 B03 KT695321",
+   "Clitocybula oculus BIOUG 24046 E05 KT695404",
+   "Clitocybula oculus LIP P A Moreau CAN 13 50 LT854017",
+   "Clitocybula oculus PRM 934963 LT854020",
+   "Clitocybula oculus PRM 935965 LT854034",
+   "Clitocybula sp ASM 10506 EIU EU623638",
+   "Clitocybula sp CORT 5690 LT854024"
+  ],
+  "n_extra": 13
+ },
+ {
+  "group": "C. sp. TENN 60306 + C. aff. lacerata GRSM 77072",
+  "n": 2,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "95.3",
+  "extra": []
+ },
+ {
+  "group": "C. lacerata agg.",
+  "n": 12,
+  "figure": "thick",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Clitocybula sp Halling 4598 NY JF730324"
+  ],
+  "n_extra": 1
+ },
+ {
+  "group": "lacerata agg. part 1 (PRM 899168, 915404, 899161, 933893, Bizio 16837)",
+  "n": 5,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "91.2",
+  "extra": []
+ },
+ {
+  "group": "lacerata agg. part 2 (WU 20008, PRM 922903, LE 262743, PRM 951559 NT)",
+  "n": 4,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "94.2",
+  "extra": []
+ },
+ {
+  "group": "lacerata agg. part 3 (WU 19575, LE 262744, LE 6639)",
+  "n": 3,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "92.8",
+  "extra": []
+ },
+ {
+  "group": "C. familia + C. oculus group",
+  "n": 11,
+  "figure": "0.86/-",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Clitocybula aff lacerata GRSM 77072 FJ596916",
+   "Clitocybula sp TENN 60306 TFB12058 EU623637"
+  ],
+  "n_extra": 2
+ },
+ {
+  "group": "C. familia",
+  "n": 3,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "100",
+  "extra": []
+ },
+ {
+  "group": "C. familia BRNM 736053 + PRM 921866",
+  "n": 2,
+  "figure": "0.84/84",
+  "ours": "yes",
+  "support": "0",
+  "extra": []
+ },
+ {
+  "group": "C. oculus group (incl. C. sp. ASM 10506)",
+  "n": 8,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "99.6",
+  "extra": []
+ },
+ {
+  "group": "Porotheleum + Trogia + Gerronema + Megacollybia",
+  "n": 52,
+  "figure": "0.77/65",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Baeospora myosura AFTOL ID 1799 PBM 2748 CU DQ484063",
+   "Clitocybula flavoaurantia D HM191743",
+   "Clitocybula flavoaurantia GDOR TYPE HM191744",
+   "Clitocybula flavoaurantia IB Contu 18 9 2002 LT854058",
+   "Clitocybula flavoaurantia LE 262757 HM191745",
+   "Clitocybula lenta BOZ EPITYPE LT854032",
+   "Clitocybula lignicola LE 262727 HM191731",
+   "Clitocybula lignicola LE 6625 HM191732",
+   "Clitocybula sp KA12 0435 KR673482",
+   "Clitocybula sulcata CAL 1246 HOLOTYPE KR029720",
+   "Clitocybula taniae BCN SCM B 4064 LT854057",
+   "Gamundia leucophylla OSC 112535 EU669424"
+  ],
+  "n_extra": 21
+ },
+ {
+  "group": "Porotheleum (C. ulmicola + P. fimbriatum)",
+  "n": 2,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "100",
+  "extra": []
+ },
+ {
+  "group": "Trogia + Gerronema + Megacollybia",
+  "n": 50,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "100",
+  "extra": []
+ },
+ {
+  "group": "Gerronema + Megacollybia",
+  "n": 43,
+  "figure": "0.85/85",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Trogia infundibuliformis KUN HKAS56709 JQ031776",
+   "Trogia infundibuliformis KUN HKAS63661 JQ031775",
+   "Trogia venenata KUN HKAS54710 JQ031772",
+   "Trogia venenata KUN HKAS56421 JQ031771",
+   "Trogia venenata KUN HKAS56679 JQ031773",
+   "Trogia venenata MHHNU 8750 KX268227",
+   "Trogia venenata TC228 KT968080"
+  ],
+  "n_extra": 7
+ },
+ {
+  "group": "Gerronema incl. C. atrialba",
+  "n": 10,
+  "figure": "0.87/88",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Megacollybia clitocyboidea HMJAU4024 TENN62230 EU623670",
+   "Megacollybia clitocyboidea TENN062231 HOLOTYPE NR 119690",
+   "Megacollybia fallax AN11591 EU623716",
+   "Megacollybia fallax MICH 45002 EU623714",
+   "Megacollybia marginata HR 90203 LT854047",
+   "Megacollybia marginata HR 91607 LT854051",
+   "Megacollybia marginata HR 91624 LT854050",
+   "Megacollybia marginata LE 202274 EU623688",
+   "Megacollybia marginata PRM 859785 LT854046",
+   "Megacollybia marginata PRM 860926 LT854022",
+   "Megacollybia marginata TENN 060752 HOLOTYPE NR 119691",
+   "Megacollybia marginata TFB7206 TENN58493 EU623689"
+  ],
+  "n_extra": 40
+ },
+ {
+  "group": "Gerronema sp. TU 112037 + G. strombodes",
+  "n": 4,
+  "figure": "0.87/85",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Megacollybia clitocyboidea HMJAU4024 TENN62230 EU623670",
+   "Megacollybia clitocyboidea TENN062231 HOLOTYPE NR 119690",
+   "Megacollybia fallax AN11591 EU623716",
+   "Megacollybia fallax MICH 45002 EU623714",
+   "Megacollybia marginata HR 90203 LT854047",
+   "Megacollybia marginata HR 91607 LT854051",
+   "Megacollybia marginata HR 91624 LT854050",
+   "Megacollybia marginata LE 202274 EU623688",
+   "Megacollybia marginata PRM 859785 LT854046",
+   "Megacollybia marginata PRM 860926 LT854022",
+   "Megacollybia marginata TENN 060752 HOLOTYPE NR 119691",
+   "Megacollybia marginata TFB7206 TENN58493 EU623689"
+  ],
+  "n_extra": 33
+ },
+ {
+  "group": "G. strombodes",
+  "n": 3,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "97.3",
+  "extra": []
+ },
+ {
+  "group": "xanthophyllum + subclavatum + nemorale + wildpretii + atrialba",
+  "n": 6,
+  "figure": "thick",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Gerronema sp TU 112037 JQ657793",
+   "Gerronema strombodes DJL05NC72 EU623639",
+   "Gerronema strombodes TENN 62207 FJ596790",
+   "Gerronema strombodes TFB 12519 TENN 60718 EU623640",
+   "Megacollybia clitocyboidea HMJAU4024 TENN62230 EU623670",
+   "Megacollybia clitocyboidea TENN062231 HOLOTYPE NR 119690",
+   "Megacollybia fallax AN11591 EU623716",
+   "Megacollybia fallax MICH 45002 EU623714",
+   "Megacollybia marginata HR 90203 LT854047",
+   "Megacollybia marginata HR 91607 LT854051",
+   "Megacollybia marginata HR 91624 LT854050",
+   "Megacollybia marginata LE 202274 EU623688"
+  ],
+  "n_extra": 44
+ },
+ {
+  "group": "subclavatum + nemorale + wildpretii + atrialba",
+  "n": 5,
+  "figure": "none",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Gerronema sp TU 112037 JQ657793",
+   "Gerronema strombodes DJL05NC72 EU623639",
+   "Gerronema strombodes TENN 62207 FJ596790",
+   "Gerronema strombodes TFB 12519 TENN 60718 EU623640",
+   "Gerronema xanthophyllum PRM 924657 LT854023",
+   "Megacollybia clitocyboidea HMJAU4024 TENN62230 EU623670",
+   "Megacollybia clitocyboidea TENN062231 HOLOTYPE NR 119690",
+   "Megacollybia fallax AN11591 EU623716",
+   "Megacollybia fallax MICH 45002 EU623714",
+   "Megacollybia marginata HR 90203 LT854047",
+   "Megacollybia marginata HR 91607 LT854051",
+   "Megacollybia marginata HR 91624 LT854050"
+  ],
+  "n_extra": 45
+ },
+ {
+  "group": "G. subclavatum + G. nemorale",
+  "n": 3,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "91",
+  "extra": []
+ },
+ {
+  "group": "G. wildpretii + C. atrialba",
+  "n": 2,
+  "figure": "-/69",
+  "ours": "no",
+  "support": null,
+  "extra": [
+   "Gerronema nemorale KACC 43600 EU883593",
+   "Gerronema nemorale KG 137 EU883594",
+   "Gerronema sp TU 112037 JQ657793",
+   "Gerronema strombodes DJL05NC72 EU623639",
+   "Gerronema strombodes TENN 62207 FJ596790",
+   "Gerronema strombodes TFB 12519 TENN 60718 EU623640",
+   "Gerronema subclavatum Redhead 5175 DAOM U66434",
+   "Gerronema xanthophyllum PRM 924657 LT854023",
+   "Megacollybia clitocyboidea HMJAU4024 TENN62230 EU623670",
+   "Megacollybia clitocyboidea TENN062231 HOLOTYPE NR 119690",
+   "Megacollybia fallax AN11591 EU623716",
+   "Megacollybia fallax MICH 45002 EU623714"
+  ],
+  "n_extra": 48
+ },
+ {
+  "group": "Trogia",
+  "n": 7,
+  "figure": "0.99/97",
+  "ours": "yes",
+  "support": "99.6",
+  "extra": []
+ },
+ {
+  "group": "T. infundibuliformis",
+  "n": 2,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "99.8",
+  "extra": []
+ },
+ {
+  "group": "Megacollybia",
+  "n": 33,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "99.5",
+  "extra": []
+ },
+ {
+  "group": "M. texensis + M. subfurfuracea + M. rodmanii",
+  "n": 10,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "99.8",
+  "extra": []
+ },
+ {
+  "group": "M. subfurfuracea + M. rodmanii",
+  "n": 9,
+  "figure": "none",
+  "ours": "yes",
+  "support": "75.4",
+  "extra": []
+ },
+ {
+  "group": "clitocyboidea + fallax + platyphylla + marginata + M. sp.",
+  "n": 23,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "90.3",
+  "extra": []
+ },
+ {
+  "group": "M. clitocyboidea",
+  "n": 2,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "99.2",
+  "extra": []
+ },
+ {
+  "group": "M. fallax",
+  "n": 2,
+  "figure": "thick",
+  "ours": "yes",
+  "support": "91.9",
+  "extra": []
+ },
+ {
+  "group": "M. marginata + M. sp. BRNM 747514",
+  "n": 9,
+  "figure": "-/94 (as read)",
+  "ours": "yes",
+  "support": "0",
+  "extra": []
+ }
+]

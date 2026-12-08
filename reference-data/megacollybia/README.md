@@ -37,8 +37,12 @@ script is `scripts/fetch/fetch_sources.js`; it reproduces this download exactly.
 
 ## Tree
 
-`tree/`: 380 sequences after the same filters as Clitocybula (34 dropped as partial or with
-too many unreadable bases, 69 collapsed as the same specimen). Best model HKY+F+G4.
+`tree/`: 376 sequences after the same filters as Clitocybula (34 dropped as partial or with
+too many unreadable bases, 73 collapsed as the same specimen). Rebuilt overnight on 2026-12-08
+(pending Donn's review) after the builder learned to match a voucher written two ways
+("TENN59432" and "TFB11487/TENN59432", "A.Voltic 1" and "Avoltic1"): 4 more duplicates merged,
+including DQ249275.1 into EU623788.1. Records that share one voucher part but disagree on
+another (EU623763.1 and EU623786.1: different collector numbers, same FCME number) are left apart. Best model HKY+F+G4.
 **The ultrafast bootstrap did not settle within 1,000 rounds** (`ufboot_converged: false` in
 `tree/build_info.json`). A longer run was tried and stopped after 1,030 rounds because the
 settling measure was getting worse, not better (0.98 down to 0.94). The likely reason is
@@ -48,24 +52,26 @@ themselves is what the verdicts use. `build_tree.py --ufboot-max N` allows a lon
 
 ## Benchmark (leave one out, calibrated pass)
 
-148 tests: 127 documented Megacollybia sequences and 21 neighbours.
+145 tests: 124 documented Megacollybia sequences and 21 neighbours.
 
 | Verdict | Count | Right | Wrong |
 | --- | --- | --- | --- |
 | Same as a described species | 73 | 73 | 0 |
-| Same as *M. rodmanii* or *M. subfurfuracea* (a pair ITS can't split) | 41 | 41 | 0 |
-| Not Megacollybia | 14 | 14 | 0 |
+| Same as *M. rodmanii* or *M. subfurfuracea* (a pair ITS can't split) | 39 | 39 | 0 |
+| Not Megacollybia | 13 | 13 | 0 |
 | Unresolved | 20 | (no call) | |
 
-A pair verdict counts as right when the pair includes the true species: 36 *rodmanii* and
+A pair verdict counts as right when the pair includes the true species: 34 *rodmanii* and
 5 *subfurfuracea*.
 
 Since 2026-12-08 a person named as identifier counts as expert only after Donn confirms them
 ("I would not automatically assume they are experts"). Two *rodmanii* records name a society
 (OR785905.1) and an anonymous iNat user (MW448576.1) as identifier, so they are now "unknown"
-and left out of the test set (150 tests before, 148 now). Nothing else changed.
+and left out of the test set (150 tests before, 148 after). The tree rebuild that merged 4
+duplicate specimens took the test set to 145; results otherwise held (one neighbour,
+*C. fuscostriata*, moved from "Not Megacollybia" to unresolved; one *marginata* duplicate left).
 
-Calibration (`benchmark/calibration.json`): identity range >= 99.53%, pendant cut-off 0.34.
+Calibration (`benchmark/calibration.json`): identity range >= 99.53%, pendant cut-off 0.35.
 
 Compared with Clitocybula (range >= 98.6%), Megacollybia species are much closer in ITS.
 The lowest identity within a species (96.9%) is below the highest between species (99.4%),
@@ -98,10 +104,10 @@ differently; the next tree build should merge them.)
 
 | Species | Unresolved | Main reason |
 | --- | --- | --- |
-| *M. marginata* | 8 of 18 | A Chinese record filed as "*M. platyphylla*" (QB287293.1) is 100% identical to documented *M. marginata*; one is below the range. |
+| *M. marginata* | 7 of 17 | A Chinese record filed as "*M. platyphylla*" (QB287293.1) is 100% identical to documented *M. marginata*; one is below the range. |
 | *M. platyphylla* | 3 of 30 | Two below the range, one with no documented reference left after leaving it out. |
 | *M. fusca* | 2 of 2 | Only 2 sequences exist; with one left out, its group is *M. texensis* at 97.7%. |
-| Neighbours | 7 of 21 | Each *Clitocybula* species has one neighbour sequence, so leaving it out leaves nothing of that species; it lands between Megacollybia and the neighbours, which is the honest answer. |
+| Neighbours | 8 of 21 | Each *Clitocybula* species has one neighbour sequence, so leaving it out leaves nothing of that species; it lands between Megacollybia and the neighbours, which is the honest answer. |
 
 ## Genus-finding test
 

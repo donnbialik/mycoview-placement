@@ -2,7 +2,6 @@ tip_label	seq_id	name	provenance	specimen	role	role_reason	source_url
 MK713541.1	genbank:MK713541.1	Clitocybula lacerata	type	PRM:951559 (NEOTYPE)	outgroup	root of the tree	https://www.ncbi.nlm.nih.gov/nuccore/MK713541.1
 AF498289.1	genbank:AF498289.1	Megacollybia platyphylla	unknown	TENN 593058 11447-3	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/AF498289.1
 AY805612.1	genbank:AY805612.1	Megacollybia platyphylla	published	R.Vasiliauskas olrim422 (Dept. For. Myc. Path. SUAS)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/AY805612.1
-DQ249275.1	genbank:DQ249275.1	Megacollybia platyphylla	unknown	TENN59432	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/DQ249275.1
 EU218887	unite:EU218887	Fungi	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0869177.10FU
 EU623643.1	genbank:EU623643.1	Megacollybia clitocyboidea	published	11868	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623643.1
 EU623644.1	genbank:EU623644.1	Megacollybia clitocyboidea	published	TFB11893/TENN60774	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623644.1
@@ -23,7 +22,6 @@ EU623682.1	genbank:EU623682.1	Megacollybia marginata	published	TENN60744	ingroup
 EU623683.1	genbank:EU623683.1	Megacollybia marginata	published	TENN60745	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623683.1
 EU623684.1	genbank:EU623684.1	Megacollybia marginata	published	TENN60746	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623684.1
 EU623685.1	genbank:EU623685.1	Megacollybia marginata	type	TENN60752	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623685.1
-EU623686.1	genbank:EU623686.1	Megacollybia marginata	published	TFB11888h1/TENN60769	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623686.1
 EU623687.1	genbank:EU623687.1	Megacollybia marginata	published	TENN60769	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623687.1
 EU623688.1	genbank:EU623688.1	Megacollybia marginata	published	LE202274	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623688.1
 EU623689.1	genbank:EU623689.1	Megacollybia marginata	published	TFB7206/TENN58493	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623689.1
@@ -68,7 +66,6 @@ EU623752.1	genbank:EU623752.1	Megacollybia sp. TENN53803	published	TFB7903/TENN5
 EU623754.1	genbank:EU623754.1	Megacollybia rodmanii	published	NY REH8293	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623754.1
 EU623755.1	genbank:EU623755.1	Megacollybia rodmanii	published	NY REH7947	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623755.1
 EU623756.1	genbank:EU623756.1	Megacollybia rodmanii	published	TFB10989/FCME19183	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623756.1
-EU623757.1	genbank:EU623757.1	Megacollybia rodmanii	published	FCME19183	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623757.1
 EU623758.1	genbank:EU623758.1	Megacollybia rodmanii	published	FCME13275	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623758.1
 EU623759.1	genbank:EU623759.1	Megacollybia rodmanii	published	TFB13160/TENN61269	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623759.1
 EU623760.1	genbank:EU623760.1	Megacollybia rodmanii	published	TFB13170/TENN61248	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623760.1
@@ -79,7 +76,6 @@ EU623764.1	genbank:EU623764.1	Megacollybia rodmanii	published	TFB11688	ingroup		
 EU623765.1	genbank:EU623765.1	Megacollybia rodmanii	published	TFB11484/TENN59429	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623765.1
 EU623766.1	genbank:EU623766.1	Megacollybia rodmanii	published	TFB11764/TENN59878	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623766.1
 EU623768.1	genbank:EU623768.1	Megacollybia rodmanii	published	CIF2004-31/FCME25068	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623768.1
-EU623769.1	genbank:EU623769.1	Megacollybia rodmanii	published	A.Voltic 1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623769.1
 EU623770.1	genbank:EU623770.1	Megacollybia rodmanii	published	CIU PBM2431	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623770.1
 EU623771.1	genbank:EU623771.1	Megacollybia rodmanii	published	DOAM195782	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623771.1
 EU623772.1	genbank:EU623772.1	Megacollybia rodmanii	published	REH5346(NY)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU623772.1
@@ -143,7 +139,7 @@ MK693727.1	genbank:MK693727.1	Gerronema indigoticum	unknown	HMJAU47636	neighbour
 MN176984.1	genbank:MN176984.1	Megacollybia fallax	unknown	Mushroom Observer 291302	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN176984.1
 MT437075.1	genbank:MT437075.1	Megacollybia fallax	unknown	Mushroom Observer 286893	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MT437075.1
 MT535698.1	genbank:MT535698.1	Megacollybia platyphylla	expert_unvouchered	Ghobad-Nejhad 4148	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MT535698.1
-MW448576.1	genbank:MW448576.1	Megacollybia rodmanii	expert_vouchered	PUL F27039	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW448576.1
+MW448576.1	genbank:MW448576.1	Megacollybia rodmanii	unknown	PUL F27039	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW448576.1
 MW448628.1	genbank:MW448628.1	Megacollybia rodmanii	expert_vouchered	PUL F27014	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW448628.1
 MW899386.1	genbank:MW899386.1	Megacollybia subfurfuracea	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW899386.1
 MZ158259.1	genbank:MZ158259.1	Megacollybia subfurfuracea	unknown	TENN-F-076620	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ158259.1
@@ -179,7 +175,7 @@ OR236979.1	genbank:OR236979.1	Megacollybia clitocyboidea	unknown	HMAS 281750	ing
 OR238882.1	genbank:OR238882.1	Clitocybula fuscostriata	type	FFAAS1030	neighbour_not_megacollybia	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/OR238882.1
 OR238884.1	genbank:OR238884.1	Gerronema brunneosquamulosum	unknown	FFAAS1032	neighbour_not_megacollybia	other genus, added to test placements	https://www.ncbi.nlm.nih.gov/nuccore/OR238884.1
 OR468676.1	genbank:OR468676.1	Megacollybia marginata	unknown	HMJAU59629	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR468676.1
-OR785905.1	genbank:OR785905.1	Megacollybia rodmanii	expert_unvouchered	OMDL00537	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR785905.1
+OR785905.1	genbank:OR785905.1	Megacollybia rodmanii	unknown	OMDL00537	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR785905.1
 OR813865.1	genbank:OR813865.1	Megacollybia rodmanii	unknown	OMDL00710	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR813865.1
 OR813866.1	genbank:OR813866.1	Megacollybia rodmanii	unknown	UNCA00179	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR813866.1
 OR825580.1	genbank:OR825580.1	Megacollybia rodmanii	expert_unvouchered	OMDL00622	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR825580.1
