@@ -4,7 +4,7 @@
   "outgroup": [
     "genbank:MK713541.1"
   ],
-  "outgroup_decided_by": "Claude, 2026-12-06, pending Donn's review (Clitocybula lacerata neotype, the type species of the genus that Megacollybia roots in the Clitocybula tree)",
+  "outgroup_decided_by": "Claude 2026-12-06 (Clitocybula lacerata neotype, the type of the neighbouring genus); approved by Donn Bialik 2026-12-08",
   "neighbour_files": [
     "neighbour_lineages.tsv"
   ],
@@ -17,5 +17,6 @@
       ],
       "decided_by": "Donn Bialik (2026-12-07)"
     }
-  ]
+  ],
+  "neighbours_decided_by": "Claude 2026-12-06 by rule (scripts/make_neighbours.py); approved by Donn Bialik 2026-12-08"
 }
