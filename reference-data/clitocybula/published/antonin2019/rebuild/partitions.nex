@@ -1,0 +1,5 @@
+#nexus
+begin sets;
+  charset ITS = 1-438;
+  charset LSU = 439-1015;
+end;
