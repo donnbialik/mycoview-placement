@@ -1,0 +1,118 @@
+# Running website jobs on the Mac Studio
+
+People paste sequences on mycoview.com/explorer/placement/. The Mac Studio collects those jobs,
+works out the verdicts, and sends them back. This page sets that up once.
+
+**How it works.** About once a minute the Mac asks the website "anything waiting?". If there is a
+job, it runs it (genus check, placement on the tree, mPTP, ASAP, identity; under a minute for a few
+sequences) and posts the result. The Mac only calls out: nothing on the internet can reach into it,
+so no router ports and no tunnel are needed. It proves who it is with a **service token**, a
+machine login made in Cloudflare (a Client ID, like a user name, and a Client Secret, like a password).
+
+The worker is `mycoview-placement worker`. The same verdict can be run by hand with
+`mycoview-placement run my.fasta --genus Clitocybula --out results/run1`, which writes `result.json`.
+
+## Before you start
+
+The Mac setup must be done: `bash ~/mycoview/mycoview-placement/scripts/setup_mac.sh` (see
+[mac-setup.md](mac-setup.md)). At the end every program should say `ok`.
+
+## Step A. Make the Mac's login in Cloudflare (5 minutes)
+
+1. Go to dash.cloudflare.com and sign in. In the left menu choose **Zero Trust**.
+2. Go to **Access controls → Service credentials → Service Tokens** and click **Create Service Token**.
+3. Name it `mycoview-mac-studio`. For how long it lasts, pick **1 year** (or the longest offered) and put
+   a reminder in your calendar a week before it runs out.
+4. Click **Generate token**. The page shows a **Client ID** (ends in `.access`) and a **Client Secret**.
+   The secret is shown only once. Leave this page open; you'll paste both on the Mac in step D.
+   If you lose the secret, delete the token and make a new one.
+
+## Step B. Let that login through to the website (5 minutes)
+
+1. Still in Zero Trust, go to **Access controls → Applications**.
+2. Open the application that protects the Explorer (the one covering `mycoview.com/explorer` and
+   `mycoview.com/api/explorer`; it is the one that sends you the email code). Click **Edit** (or
+   **Configure**), then the **Policies** tab.
+3. Add a policy (**Add a policy** or **Create new policy**, depending on the screen):
+   - Name: `Mac Studio worker`
+   - Action: **Service Auth** (this matters: with "Allow", Cloudflare would ask the Mac for an email code)
+   - Include: selector **Service Token**, value `mycoview-mac-studio`
+4. Save the policy, make sure it is listed on the application, and save the application. Your own
+   email policy stays as it is.
+
+Cloudflare can't limit this policy to one path inside the application, and it doesn't need to: the
+website itself only accepts the token on the worker addresses (`/api/explorer/worker/...`) and
+refuses it everywhere else, and it refuses every other service token.
+
+## Step C. Tell the website which login is the Mac (3 minutes)
+
+1. In the main Cloudflare dashboard (leave Zero Trust), go to **Workers & Pages** →
+   `mycogeeky-website` → **Settings** → **Variables and Secrets**.
+2. Click **Add**. Type: **Text**. Name: `WORKER_CLIENT_ID`. Value: the **Client ID** from step A
+   (not the secret). Do this for **Production**. Save.
+3. Go to **Deployments**, open the latest production deployment, and choose **Retry deployment**,
+   so the website picks up the new setting.
+
+## Step D. Start the worker on the Mac (5 minutes)
+
+1. Open Terminal on the Mac Studio and paste:
+
+   ```
+   bash ~/mycoview/mycoview-placement/scripts/install_worker_mac.sh
+   ```
+
+2. Paste the **Client ID** when asked, press Return; then paste the **Client Secret** (it won't show
+   on screen), press Return. They are saved in `~/mycoview/worker.env`, readable only by your user.
+3. The script checks the connection. When it says
+   `ok: the service token gets through Cloudflare Access and the website accepts it`, it starts the
+   worker and sets it to start by itself whenever you're logged in to the Mac.
+
+If the check says "not yet", it says which step to look at:
+
+| Message | What to fix |
+| --- | --- |
+| Cloudflare Access did not let the service token through | Step B (policy action must be Service Auth, include the right token), or the ID/secret were not copied exactly: delete `~/mycoview/worker.env` and run the script again |
+| The website does not know this computer yet | Step C, including the Retry deployment |
+| The website refused this token | `WORKER_CLIENT_ID` (step C) doesn't match the Client ID on the Mac |
+| programs not found | Run `setup_mac.sh` again and send over the last 30 lines |
+
+## Step E. Try it
+
+On mycoview.com/explorer/placement/, submit a job with genus Clitocybula and the three demo
+sequences from `examples/worker_demo/sequences.fasta`. Within a minute or two it should show
+**done** with: two "Matches a known species" (*C. lacerata*, *C. flavoaurantia*) and one "Cannot tell
+yet" (a *Gerronema* sample, which lands among the neighbouring genera). The expected result is in
+`examples/worker_demo/result.json`.
+
+## Day to day
+
+- **Status and recent log:** `bash ~/mycoview/mycoview-placement/scripts/install_worker_mac.sh --status`
+- **Stop it:** `... install_worker_mac.sh --stop` (jobs wait on the website until it's started again)
+- **Update the code:** run `setup_mac.sh` again, then `install_worker_mac.sh` again to restart the worker.
+- **Each job's files** (the job, every program's output, the result) are kept in
+  `~/mycoview/jobs/job-<number>/`; the newest 100 are kept.
+- **If a job fails**, the website shows the reason in plain words (for example "the tool has no
+  reference tree for Pluteus yet"). Nothing is retried by itself: submit it again after fixing.
+- **If the Mac restarts in the middle of a job**, the worker marks that job as failed when it starts
+  again, so it doesn't look like it is running forever.
+- **If the website or internet is down**, the worker waits longer between tries (up to 10 minutes)
+  and carries on when it's back.
+- **After a power cut** the worker starts once you log in. To have it resume without you, turn on
+  automatic login (System Settings → Users & Groups); macOS doesn't allow that while FileVault is on.
+
+## For the curious: what the worker says to the website
+
+| Request | Answer |
+| --- | --- |
+| `POST /api/explorer/worker/jobs/claim` | nothing waiting, or the job (sequences, genus, options) and the genus's paper files |
+| `GET /api/explorer/worker/sources/<id>/file` | a paper file, checked against its SHA-256 |
+| `POST /api/explorer/worker/jobs/<id>/running` | progress notes, shown on the job page |
+| `POST /api/explorer/worker/jobs/<id>/result` | the verdicts (`mv-placement-result/1`); the website refuses any verdict without evidence, provenance and credits |
+| `POST /api/explorer/worker/jobs/<id>/failed` | the reason a job could not be finished |
+
+The website's side is described in mycoview-website `explorer/PLACEMENT.md`. Each result explains
+its numbers for learners: [reading-a-result.md](reading-a-result.md). Paper files are downloaded and
+checked, but this version does not use them in verdicts yet; results say so.
+
+Tested end to end against the real website code running locally (`tests/e2e_website/run_e2e.mjs`),
+with a stand-in for Cloudflare Access. Not yet tested on the Mac Studio itself.

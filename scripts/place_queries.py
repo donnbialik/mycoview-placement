@@ -573,8 +573,11 @@ def leaning(row, m_mates, a_mates, tipinfo, ident=None, cut=None, partial=None):
             + _say("mPTP", m_mates, tipinfo) + "; " + _say("ASAP", a_mates, tipinfo))
 
 
+IDENTITY_PARAMS = IdentityParams()   # --count-boundary-substitutions switches the off-by-default option on
+
+
 def identity_hits(qseq, refs, tipinfo, skip_specimen=None, k=3):
-    params = IdentityParams()
+    params = IDENTITY_PARAMS
     hits = []
     for tip, s in refs.items():
         if skip_specimen and tipinfo[tip]["specimen"] == skip_specimen:
@@ -587,6 +590,35 @@ def identity_hits(qseq, refs, tipinfo, skip_specimen=None, k=3):
         info = tipinfo[tip]
         out.append(f"{ident:.2%} {info['name']} [{info['provenance']}] {tip} (query covered {cov:.0%})")
     return out, hits[0] if hits else None, hits
+
+
+def detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial, k=10):
+    """What the job runner needs beyond results.tsv: the closest references with their seq_id,
+    name, provenance and role, and the best identity to each documented name."""
+    def ref(tip, ident=None, cov=None):
+        t = tipinfo[tip]
+        d = dict(tip=tip, seq_id=t["seq_id"], name=t["name"], name_as_filed=t.get("name_as_filed", t["name"]),
+                 provenance=t["provenance"], role=t["role"], specimen=t.get("specimen", ""),
+                 source_url=t.get("source_url", ""))
+        if ident is not None:
+            d.update(identity=round(ident, 6), query_covered=round(cov, 4))
+        return d
+    best_doc = {}
+    for ident, cov, tip, _r in allhits:
+        t = tipinfo[tip]
+        if t["role"] == "ingroup" and counts_as_support(Provenance(t["provenance"])) and t["name"] not in best_doc:
+            best_doc[t["name"]] = ref(tip, ident, cov)
+    return dict(
+        leaning=row["leaning"],
+        identity_range_lower_bound=CAL.get("cut"),
+        pendant_cutoff=FAR_PENDANT,
+        partial=dict(query_bases=partial[0], median_reference_bases=partial[1]) if partial else None,
+        nearest=[ref(tip, i, c) for i, c, tip, _r in allhits[:k]],
+        best_documented_per_name=best_doc,
+        mptp_mates=None if m_mates is None else sorted(m_mates),
+        asap_mates=None if a_mates is None else sorted(a_mates),
+        asap_second_best_mates=None if a2 is None else sorted(a2),
+    )
 
 
 def parse_mptp(path):
@@ -619,7 +651,12 @@ def main():
     ap.add_argument("--calibration", default=None,
                     help="benchmark calibration to use (default reference-data/<genus>/benchmark/calibration.json; "
                          "pass '' for none)")
+    ap.add_argument("--count-boundary-substitutions", action="store_true",
+                    help="count a substitution between two repeats instead of forgiving it (off by default; "
+                         "the calibrated identity range was set with it off)")
     a = ap.parse_args()
+    global IDENTITY_PARAMS
+    IDENTITY_PARAMS = IdentityParams(count_boundary_substitutions=a.count_boundary_substitutions)
     set_genus(a.genus)
     if a.calibration is None:
         a.calibration = str(DATA / "benchmark" / "calibration.json")
@@ -727,9 +764,11 @@ def main():
         edpl = {}
         if (wdir / "edpl_list.csv").exists():
             rows = list(csv.reader(open(wdir / "edpl_list.csv")))
+            # columns: Sample, Pquery, Multiplicity, EDPL (gappa 0.9.0); the query name is the second
+            name_col = rows[0].index("Pquery") if rows and "Pquery" in rows[0] else 1
             for r in rows[1:]:
                 if r:
-                    edpl[r[0]] = float(r[-1])
+                    edpl[r[name_col]] = float(r[-1])
         by_name = {}
         for pq in jp["placements"]:
             for n in pq.get("n", []) or [x[0] for x in pq.get("nm", [])]:
@@ -859,6 +898,7 @@ def main():
             row["leaning"] = leaning(row, m_mates, a_mates, tipinfo,
                                      name_identity(allhits, tipinfo) if CAL else None, CAL.get("cut"),
                                      partial_of(row["sequence"]))
+            row["_detail"] = detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial_of(row["sequence"]))
             results.append(row)
 
     # ---- set B: leave one out, one run each
@@ -925,6 +965,11 @@ def main():
               "asap_second_best_group_size", "asap_second_best_group",
               "top_identity", "top_identity_hits"]
     write_tsv(out / "results.tsv", results, fields)
+    if a.query:
+        # machine-readable details for the job runner (mycoview_placement.result builds mv-placement-result/1)
+        (out / "query_details.json").write_text(json.dumps(
+            [dict(query=r["query"], seq_id=r["seq_id"], **r["_detail"]) for r in results if "_detail" in r],
+            indent=1) + "\n")
     write_tsv(out / "queries.tsv", queries,
               ["query", "set", "seq_id", "name", "name_as_filed", "provenance", "specimen", "why_chosen"])
 
@@ -944,6 +989,7 @@ def main():
                        for f in ("refset.tsv", "name_corrections.tsv", "provenance_corrections.tsv",
                                  "tree_exclusions.tsv", "tree/tips.tsv", "tree/tree.treefile")
                        if (DATA / f).exists()},
+        identity_options=dict(count_boundary_substitutions=IDENTITY_PARAMS.count_boundary_substitutions),
         set_a=len(set_a), set_b=len(set_b), seed=SEED, alignment_columns=len(cols),
         mptp_minbr=minbr_cache.get("minbr"), mptp_reference_species=len(bg),
         far_pendant_threshold=FAR_PENDANT, cumulative_lwr=CUM_LWR,

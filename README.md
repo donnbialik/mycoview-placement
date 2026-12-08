@@ -34,6 +34,9 @@ src/mycoview_placement/   the pipeline package
   identity.py             adjusted + raw identity
   provenance.py           provenance categories and rules
   refset.py               reference-set format (per genus)
+  run.py                  `mycoview-placement run`: sequences in, full verdict out
+  result.py               the answer in the website's format (mv-placement-result/1)
+  worker.py               `mycoview-placement worker`: collects jobs from mycoview.com
 tests/                    tests, including the identity compatibility check
 reference-data/<genus>/   curated reference sets, versioned
 docker/                   pinned container for the full pipeline
@@ -52,6 +55,11 @@ Phase 2 prototype. Two genera are built and benchmarked: *Clitocybula*
   `python scripts/find_genus.py my.fasta --out results/run1 --asap <path to asap>`.
   It screens every built genus by identity, then places the sequence on the closest
   genus's tree. Example: `examples/find_genus_demo/`.
+- Full verdict with its evidence, in the website's format:
+  `mycoview-placement run my.fasta --genus Clitocybula --out results/run1`
+  (example: `examples/worker_demo/`; what each number means: `docs/reading-a-result.md`).
+- Jobs from mycoview.com/explorer/placement/ run on the Mac Studio with
+  `mycoview-placement worker`; set-up in `docs/worker.md`.
 
 ## Credits
 
