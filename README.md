@@ -42,7 +42,7 @@ src/mycoview_placement/   the pipeline package
   result.py               the answer in the website's format (mv-placement-result/1)
   worker.py               `mycoview-placement worker`: collects jobs from mycoview.com
 tests/                    tests, including the identity compatibility check
-reference-data/<genus>/   curated reference sets, versioned
+reference-data/<genus>/   curated reference sets and trees, versioned (start at reference-data/README.md)
 docker/                   pinned container for the full pipeline
 docs/                     methods page and learning material
 ```
