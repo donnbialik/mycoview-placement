@@ -49,6 +49,22 @@ Shared across genera: `confirmed_experts.tsv` (identifiers Donn has confirmed as
   16 characters of the SHA-256 of `tree/tree.treefile`; the same code is in the catalogue's
   `tree_sha256_16` column), so any verdict can be traced to the exact tree version.
 
+## Sending a tree to expert reviewers
+
+The website's Explorer has a tree review page (`/explorer/tree/`). It draws a tree and marks in red the
+GenBank sequences the tool cannot decide on: records whose name rests on nothing independent
+(provenance `unknown`). A reviewer clicks a red tip, reads why it was flagged, what the tree shows around
+it and links to check it, and answers: use it, the name is wrong (and what it is), or don't use it.
+
+1. Export the tree: `python scripts/export_tree_review.py --genus pluteus --out pluteus-tree-review.json`
+   (contract `mv-tree-review/1`; it holds only what is already public in this folder).
+2. Upload the file on the Explorer's set-up page (owner only), section "Reviewer trees".
+3. Send the reviewer the link `/explorer/tree/?id=<id>`; add `&tip=<tip label>` to open one tip.
+4. Download the answers from the same section (contract `mv-tree-answers/1`) to bring decisions back here.
+
+Each answer records the tree's SHA-256, so it always says which build it was given on. After a rebuild,
+export and upload again; answers on the old build stay with the old build.
+
 ## How to update a tree
 
 1. **New data:** fetch again with `scripts/fetch/fetch_sources.js` (built-in browser), then
