@@ -14,7 +14,7 @@ with at least one somewhere else entirely. We have four.
 | 2 | **Mac Studio**, `~/mycoview-backup/` | An exact copy of every branch and tag, plus a plain folder of `main` to browse | Every night at 3:30, by itself (launchd) | GitHub losing data, or the account being locked |
 | 2b | **Time Machine** on an external drive: **not set up** (Donn chose to skip it for now, 2026-12-11) | Would hold the whole Mac, including copy 2, with hourly history | By itself, every hour | The Mac's own disk failing; getting back yesterday's version of a file |
 | 3 | **Google Drive**, folder `MycoView backups` | `mycoview-placement-latest.bundle` (every branch and tag in one file), one dated bundle per month in `monthly/`, and `LAST-BACKUP.txt` | Written by the Mac every night, through the Google Drive desktop app | The house: fire, theft, both Mac and drive lost at once |
-| 4 | **Zenodo** (CERN's free research archive) | A permanent snapshot of each GitHub release, each with its own DOI | A new release on the 1st of every month, if anything changed (GitHub Action) | Deletion or overwriting by mistake: Zenodo snapshots can never be edited. Also gives the trees a proper citation |
+| 4 | **Zenodo** (CERN's free research archive) | A permanent snapshot of each GitHub release, each with its own DOI | A new release on the 1st of every month, if anything changed (GitHub Action), whose DOI is then added to `docs/zenodo-dois.tsv` by itself | Deletion or overwriting by mistake: Zenodo snapshots can never be edited. Also gives the trees a proper citation |
 
 Nothing here needs a password stored anywhere. The repository is public, so the Mac reads it
 over HTTPS; Google Drive is reached through the desktop app's folder; Zenodo pulls releases from
@@ -34,7 +34,11 @@ On the 1st of every month two checks run, and complain if anything is off:
   ("all copies match" or "N problems") and writes a short report to `~/mycoview-backup/check-YYYY-MM.txt`
   and to the Drive folder.
 - **On GitHub** (the "Monthly snapshot release" action): checks Zenodo has the newest release,
-  then makes the new release. If Zenodo is missing one, the run fails and GitHub emails you.
+  then makes the new release if `main` changed, waits for Zenodo to archive it (up to 30 minutes),
+  and adds its date, tag, DOI, Zenodo link and commit to [`docs/zenodo-dois.tsv`](zenodo-dois.tsv)
+  with a commit to `main` (`scripts/backup/record_zenodo_doi.sh`). That commit alone does not count
+  as a change, so it never triggers a release by itself. If Zenodo is missing a release, the run
+  fails and GitHub emails you.
 
 ### If the check finds a problem
 
@@ -54,8 +58,7 @@ On the 1st of every month two checks run, and complain if anything is off:
 - **From Google Drive:** download `mycoview-placement-latest.bundle` (or a monthly one), then
   `git clone mycoview-placement-latest.bundle restored`. A bundle is a whole repository in one
   file: every branch, every version.
-- **From Zenodo:** open the record (link and DOI at the top of the README once the first release
-  is archived), download the zip. Each Zenodo version is one release, so it has the files as they
+- **From Zenodo:** open the record (<https://doi.org/10.5281/zenodo.25076804>, also at the top of the README), download the zip. Each Zenodo version is one release, so it has the files as they
   were on that date, without the git history.
 - **To put it back on GitHub** (for example into a new empty repository):
   `cd restored && git push --mirror https://github.com/<owner>/<new-repo>.git`.
@@ -107,8 +110,14 @@ the nightly copy once. `--status` shows whether they are installed and the last 
 
 ## Records
 
+- Every snapshot's DOI, one row each: [`docs/zenodo-dois.tsv`](zenodo-dois.tsv). Filled in by the
+  monthly action; if a row is ever missing, the next run adds it.
+
 - Zenodo record number (the "concept" one, which always points to the newest version):
-  `scripts/backup/zenodo_concept_id.txt`. Both checks read it.
+  `scripts/backup/zenodo_concept_id.txt` = 25076804, DOI
+  [10.5281/zenodo.25076804](https://doi.org/10.5281/zenodo.25076804). Both checks read it.
+  First snapshot: `snapshot-2026-12-11`, record 25076805, DOI
+  [10.5281/zenodo.25076805](https://doi.org/10.5281/zenodo.25076805) (switched on and released 2026-12-11).
 - `~/mycoview-backup/history.tsv` on the Mac: one line per night, date and `main` commit.
 - Scheduled GitHub Actions stop by themselves after 60 days with no commits to the repository;
   GitHub emails a warning first. If that happens, open the Actions tab and re-enable it.

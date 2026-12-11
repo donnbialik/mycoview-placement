@@ -20,3 +20,23 @@ def test_zenodo_metadata():
 @pytest.mark.parametrize("script", ["mac_backup.sh", "install_backup_mac.sh"])
 def test_backup_scripts_parse(script):
     subprocess.run(["bash", "-n", str(ROOT / "scripts" / "backup" / script)], check=True)
+
+
+def test_zenodo_doi_log():
+    import re
+    rows = (ROOT / "docs" / "zenodo-dois.tsv").read_text().splitlines()
+    assert rows[0].split("\t") == ["archived", "tag", "doi", "zenodo_record", "commit"]
+    tags = set()
+    for row in rows[1:]:
+        date, tag, doi, url, commit = row.split("\t")
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", date)
+        assert re.fullmatch(r"10\.5281/zenodo\.\d+", doi)
+        assert url.startswith("https://zenodo.org/records/")
+        assert tag not in tags
+        tags.add(tag)
+    assert "snapshot-2026-12-11" in tags
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+def test_record_doi_script_parses():
+    subprocess.run(["bash", "-n", str(ROOT / "scripts" / "backup" / "record_zenodo_doi.sh")], check=True)
