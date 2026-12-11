@@ -12,7 +12,7 @@ with at least one somewhere else entirely. We have four.
 | --- | --- | --- | --- | --- |
 | 1 | **GitHub** (`donnbialik/mycoview-placement`) | The working copy: every branch, every version | We commit to it | It is the original |
 | 2 | **Mac Studio**, `~/mycoview-backup/` | An exact copy of every branch and tag, plus a plain folder of `main` to browse | Every night at 3:30, by itself (launchd) | GitHub losing data, or the account being locked |
-| 2b | **Time Machine** on an external drive | The whole Mac, including copy 2, with hourly history | By itself, every hour | The Mac's own disk failing; getting back yesterday's version of a file |
+| 2b | **Time Machine** on an external drive: **not set up** (Donn chose to skip it for now, 2026-12-11) | Would hold the whole Mac, including copy 2, with hourly history | By itself, every hour | The Mac's own disk failing; getting back yesterday's version of a file |
 | 3 | **Google Drive**, folder `MycoView backups` | `mycoview-placement-latest.bundle` (every branch and tag in one file), one dated bundle per month in `monthly/`, and `LAST-BACKUP.txt` | Written by the Mac every night, through the Google Drive desktop app | The house: fire, theft, both Mac and drive lost at once |
 | 4 | **Zenodo** (CERN's free research archive) | A permanent snapshot of each GitHub release, each with its own DOI | A new release on the 1st of every month, if anything changed (GitHub Action) | Deletion or overwriting by mistake: Zenodo snapshots can never be edited. Also gives the trees a proper citation |
 
@@ -21,8 +21,8 @@ over HTTPS; Google Drive is reached through the desktop app's folder; Zenodo pul
 GitHub by itself once it is switched on.
 
 **What is *not* backed up here:** work that is only on the Mac and not yet committed (for
-example a run still going in `~/tmp`). The rule stays: commit it or lose it. Time Machine does
-cover `~/tmp`, as a safety net.
+example a run still going in `~/tmp`). The rule stays: commit it or lose it. Until Time Machine
+is turned on, nothing else on the Mac (`~/tmp`, Desktop, Movies) has a backup.
 
 ## The monthly check
 
@@ -86,11 +86,14 @@ The folder `MycoView backups` already exists in your My Drive (with a first snap
 `main`). The Mac writes to it every night from then on. Each bundle is about 10 MB, so a year of
 monthly copies is about 120 MB of your 15 GB.
 
-### C. Time Machine (5 minutes, then the first backup takes some hours)
+### C. Time Machine (optional, skipped for now; 5 minutes, then the first backup takes some hours)
+
+For reference (2026-12-11): the Mac's home folder and apps are about 430 GB; "2025 Archive"
+(APFS, 1 TB) had 643 GB free. A dedicated drive of 2 TB or more is the better long-term choice.
 
 1. System Settings → General → **Time Machine** → **Add Backup Disk…**
 2. Pick the drive, then **Set Up Disk…**. If it offers **Disk usage limit**, choose **Custom**
-   and enter the limit agreed in the project (550 GB on "2025 Archive").
+   and set a limit that leaves room for anything else on that drive.
 3. If it says the disk must be **erased**, stop and choose **Cancel**. (An APFS drive should not
    need it; it adds its own backup volume next to your files.)
 4. Leave "Back up automatically" on. The first backup runs overnight.
