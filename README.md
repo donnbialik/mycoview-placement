@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25076804.svg)](https://doi.org/10.5281/zenodo.25076804)
 
-Archived on Zenodo: [10.5281/zenodo.25076804](https://doi.org/10.5281/zenodo.25076804) always points to the newest snapshot; each monthly snapshot also has its own DOI (the first, `snapshot-2026-12-11`, is [10.5281/zenodo.25076805](https://doi.org/10.5281/zenodo.25076805)). To cite a tree, cite the snapshot you used.
+Archived on Zenodo: [10.5281/zenodo.25076804](https://doi.org/10.5281/zenodo.25076804) always points to the newest snapshot; each monthly snapshot also has its own DOI (the first, `snapshot-2026-12-11`, is [10.5281/zenodo.25076805](https://doi.org/10.5281/zenodo.25076805)). To cite a tree, cite the snapshot you used. Every snapshot's DOI is listed in [`docs/zenodo-dois.tsv`](docs/zenodo-dois.tsv), added automatically.
 
 A tool for the MycoView Workbench (mycoview.com) that answers one question about a
 provisional fungal species: **is it the same as something already known, a merge

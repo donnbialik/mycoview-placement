@@ -1,10 +1,11 @@
 # Monthly snapshot release, so Zenodo archives the trees (see docs/backups.md).
 #
-# On the 1st of each month: if main has changed since the last release, make a new GitHub
-# release tagged snapshot-YYYY-MM-DD. Zenodo (once switched on for this repository) keeps a
-# permanent, citable copy of every release, with a DOI.
-# It also checks that Zenodo really has the previous release. If not, this run fails, and
-# GitHub emails the repository owner.
+# On the 1st of each month:
+#   1. Make sure the newest Zenodo snapshot's DOI is in docs/zenodo-dois.tsv (catch-up).
+#   2. Check Zenodo has the newest GitHub release. If not, this run fails and GitHub emails the owner.
+#   3. If main has changed since the last release (not counting the DOI list itself), make a new
+#      release tagged snapshot-YYYY-MM-DD. Zenodo archives it and gives it a DOI.
+#   4. Wait for Zenodo (up to 30 minutes), then add the new DOI to docs/zenodo-dois.tsv on main.
 # Run it by hand any time: Actions tab -> "Monthly snapshot release" -> Run workflow.
 name: Monthly snapshot release
 on:
@@ -13,9 +14,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: monthly-release
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
@@ -23,13 +27,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Check Zenodo has the newest existing release
+          ref: main
+      - name: Record the newest Zenodo DOI if it is missing
+        run: bash scripts/backup/record_zenodo_doi.sh
+      - name: Check Zenodo has the newest GitHub release
         run: |
           set -euo pipefail
           tag=$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null || true)
-          concept=$(tr -d '[:space:]' < scripts/backup/zenodo_concept_id.txt 2>/dev/null || true)
+          concept=$(tr -d '[:space:]' < scripts/backup/zenodo_concept_id.txt)
           if [ -z "$tag" ]; then echo "No release yet: nothing to check."; exit 0; fi
-          if [ -z "$concept" ]; then echo "::warning::Zenodo record number not filled in (scripts/backup/zenodo_concept_id.txt)."; exit 0; fi
           zver=$(curl -fsSL "https://zenodo.org/api/records/$concept/versions/latest" | jq -r '.metadata.version // empty')
           echo "Newest GitHub release: $tag. Newest Zenodo version: ${zver:-none}"
           if [ "$zver" != "$tag" ]; then
@@ -40,7 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           last=$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null || true)
-          if [ -n "$last" ] && [ "$(git rev-list -n1 "$last")" = "$(git rev-parse HEAD)" ]; then
+          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- . ':(exclude)docs/zenodo-dois.tsv'; then
             echo "main has not changed since $last: no new release."; exit 0
           fi
           tag="snapshot-$(date -u +%F)"
@@ -50,10 +56,15 @@ jobs:
             echo "Monthly snapshot of the MycoView Workbench placement tool and its reference trees (reference-data/)."
             echo
             echo "main at $(git rev-parse HEAD), $count commit(s) since ${last:-the start}."
-            echo "What each tree is: reference-data/CATALOGUE.tsv. How the backups work: docs/backups.md."
-          } > notes.md
+            echo "What each tree is: reference-data/CATALOGUE.tsv. Every snapshot's DOI: docs/zenodo-dois.tsv. How the backups work: docs/backups.md."
+          } > "$RUNNER_TEMP/notes.md"
           gh api "repos/$REPO/releases" -f tag_name="$tag" -f target_commitish="$(git rev-parse HEAD)" \
-            -f name="Snapshot $(date -u +%F)" -F body=@notes.md --jq .html_url
+            -f name="Snapshot $(date -u +%F)" -F body=@"$RUNNER_TEMP/notes.md" --jq .html_url
+          git fetch -q origin "refs/tags/$tag:refs/tags/$tag"
+          echo "NEW_TAG=$tag" >> "$GITHUB_ENV"
+      - name: Wait for Zenodo and record the new DOI
+        if: env.NEW_TAG != ''
+        run: bash scripts/backup/record_zenodo_doi.sh "$NEW_TAG"
       - name: Fail if Zenodo was missing a release
         if: env.ZENODO_PROBLEM == '1'
         run: exit 1
