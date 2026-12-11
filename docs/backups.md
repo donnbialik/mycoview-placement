@@ -54,8 +54,7 @@ On the 1st of every month two checks run, and complain if anything is off:
 - **From Google Drive:** download `mycoview-placement-latest.bundle` (or a monthly one), then
   `git clone mycoview-placement-latest.bundle restored`. A bundle is a whole repository in one
   file: every branch, every version.
-- **From Zenodo:** open the record (link and DOI at the top of the README once the first release
-  is archived), download the zip. Each Zenodo version is one release, so it has the files as they
+- **From Zenodo:** open the record (<https://doi.org/10.5281/zenodo.25076804>, also at the top of the README), download the zip. Each Zenodo version is one release, so it has the files as they
   were on that date, without the git history.
 - **To put it back on GitHub** (for example into a new empty repository):
   `cd restored && git push --mirror https://github.com/<owner>/<new-repo>.git`.
@@ -108,7 +107,10 @@ the nightly copy once. `--status` shows whether they are installed and the last 
 ## Records
 
 - Zenodo record number (the "concept" one, which always points to the newest version):
-  `scripts/backup/zenodo_concept_id.txt`. Both checks read it.
+  `scripts/backup/zenodo_concept_id.txt` = 25076804, DOI
+  [10.5281/zenodo.25076804](https://doi.org/10.5281/zenodo.25076804). Both checks read it.
+  First snapshot: `snapshot-2026-12-11`, record 25076805, DOI
+  [10.5281/zenodo.25076805](https://doi.org/10.5281/zenodo.25076805) (switched on and released 2026-12-11).
 - `~/mycoview-backup/history.tsv` on the Mac: one line per night, date and `main` commit.
 - Scheduled GitHub Actions stop by themselves after 60 days with no commits to the repository;
   GitHub emails a warning first. If that happens, open the Actions tab and re-enable it.
