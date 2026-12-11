@@ -1,0 +1,13 @@
+# Ševčíková H et al. (2023) Pluteus podospileus clade. J Fungi 9:898, Table 1
+# https://doi.org/10.3390/jof9090898
+# Only the rows whose accession was a red (needs review) tip on 2026-12-11.
+accession	name_in_paper	collection
+KM983689	Pluteus absconditus	MO 136488 (NBM-F-009787)
+KM983691	Pluteus crinitus	FK2064
+KM983687	Pluteus cystidiosus	AJ 782 (NBM-F-009790)
+OM441921	Pluteus seticeps	iNaturalist 93920427
+KM983692	Pluteus brunneocrinitus	MC4535
+KM983694	Pluteus millsii	AJ838 (NBM-F-009803)
+KM983693	Pluteus necopinatus	FK 1701
+KU382738	Pluteus sp.	GDGM41576
+MN738664	Pluteus sp.	JAC 15123
