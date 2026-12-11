@@ -1,0 +1,299 @@
+"""Export a genus's reference tree for the reviewer tree viewer on mycoview.com (contract mv-tree-review/1).
+
+What it is for: an expert opens the tree in the browser, sees in red the GenBank sequences the tool cannot
+decide on ("needs review": GenBank records whose name rests on nothing independent, provenance "unknown"),
+clicks one, and reads why it was flagged, what the tree says about it, and links to check it. Their answer
+(use it / the name is wrong / don't use it) is recorded on the website; the owner downloads the answers
+(contract mv-tree-answers/1) from the Explorer's set-up page to bring the decisions back here.
+
+One JSON file holds everything the viewer needs, so the page never has to call back to this repository:
+  newick       the tree exactly as built (tree/tree.treefile; tips are tip labels such as HM562195.1)
+  tips         one row per tip: label, name, provenance, role, specimen, identical copies sharing the tip
+  review       for each tip that needs review: why, what its part of the tree holds, a suggestion, links
+  provenance   what each provenance means, in plain words (shown in the viewer's legend)
+
+  python scripts/export_tree_review.py --genus pluteus --out /tmp/pluteus-tree-review.json
+
+The file contains nothing that is not already public in this repository (no iNat logins, no coordinates).
+Upload it on the Explorer's set-up page (owner), then send reviewers the link /explorer/tree/?id=<id>.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from mycoview_placement import __version__  # noqa: E402
+from mycoview_placement.provenance import EXPLANATION, Provenance  # noqa: E402
+
+CONTRACT = "mv-tree-review/1"
+# "Tree agrees": a GenBank tip the tree supports strongly enough to show pale green and confirm in batches. It is a hint
+# for reviewers, never support: the record keeps provenance "unknown" until a person answers. All three must hold:
+TREE_AGREES_MAX_DISTANCE = 0.01   # nearest documented sequence of the same name, substitutions per site
+TREE_AGREES_MIN_DOCUMENTED = 2    # documented sequences of that name in the tip's part of the tree
+TREE_AGREES_RULE = (f"Tree agrees (pale green): the only documented name in the tip's part of the tree is its own name, "
+                    f"at least {TREE_AGREES_MIN_DOCUMENTED} documented sequences carry it, and the nearest one is at most "
+                    f"{TREE_AGREES_MAX_DISTANCE} substitutions per site away. A hint for reviewers, not support: the record "
+                    f"stays 'needs review' until a person answers.")
+
+
+def tree_agrees(verdict: str, name: str, ctx: dict) -> bool:
+    docs, near = ctx.get("documented") or {}, ctx.get("nearest_documented")
+    return (verdict == "agrees" and list(docs) == [name] and docs[name] >= TREE_AGREES_MIN_DOCUMENTED
+            and bool(near) and near["name"] == name and near["distance"] <= TREE_AGREES_MAX_DISTANCE)
+DOCUMENTED = {"type", "published", "expert_vouchered", "expert_unvouchered"}
+# How far up the tree to look for documented neighbours: the smallest clade holding at least this many.
+CONTEXT_MIN_DOCUMENTED = 3
+TIP_FIELDS = ["id", "name", "provenance", "role", "specimen", "source", "copies"]
+
+
+def read_tsv(p: Path):
+    with p.open(newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+class Node:
+    __slots__ = ("name", "length", "label", "children", "parent")
+
+    def __init__(self, parent=None):
+        self.name, self.length, self.label, self.children, self.parent = "", 0.0, "", [], parent
+
+
+def parse_newick(text: str) -> Node:
+    """Iterative Newick parser (deep, ladder-like trees of thousands of tips break recursive ones)."""
+    text = text.strip().rstrip(";")
+    root = cur = Node()
+    i, n = 0, len(text)
+    tok = re.compile(r"([^:,();\[\]]*)(?::([0-9.eE+-]+))?")
+    while i < n:
+        c = text[i]
+        if c == "(":
+            child = Node(cur)
+            cur.children.append(child)
+            cur = child
+            i += 1
+        elif c == ",":
+            sib = Node(cur.parent)
+            cur.parent.children.append(sib)
+            cur = sib
+            i += 1
+        elif c == ")":
+            cur = cur.parent
+            i += 1
+            m = tok.match(text, i)
+            cur.label, cur.length = m.group(1), float(m.group(2) or 0)
+            i = m.end()
+        else:
+            m = tok.match(text, i)
+            cur.name, cur.length = m.group(1), float(m.group(2) or 0)
+            i = m.end()
+    return root
+
+
+def tips_below(node: Node):
+    out, stack = [], [node]
+    while stack:
+        x = stack.pop()
+        if x.children:
+            stack.extend(x.children)
+        else:
+            out.append(x)
+    return out
+
+
+def depth_map(root: Node):
+    d, stack = {id(root): 0.0}, [root]
+    while stack:
+        x = stack.pop()
+        for c in x.children:
+            d[id(c)] = d[id(x)] + c.length
+            stack.append(c)
+    return d
+
+
+def name_kind(name: str, genus: str) -> str:
+    w = name.split()
+    if len(w) < 2 or w[1] in ("sp.", "sp") and len(w) == 2:
+        return "genus_only"
+    if "'" in name or "sp." in w or "cf." in w or "aff." in w:
+        return "provisional"
+    return "named"
+
+
+URL = re.compile(r"https://[^\s,;()]+")
+SH = re.compile(r"\b(SH\d+\.\d+FU)\b")
+
+
+def links_for(row: dict, tip: dict) -> list[list[str]]:
+    acc = row["seq_id"].split(":", 1)[1]
+    out = [["GenBank record", row["source_url"] or f"https://www.ncbi.nlm.nih.gov/nuccore/{acc}"]]
+    for u in dict.fromkeys(URL.findall(row.get("note", ""))):
+        u = u.rstrip(".")
+        if "inaturalist.org/observations/" in u:
+            out.append([f"iNaturalist observation {u.rsplit('/', 1)[1]}", u])
+        elif "doi.org" in u:
+            out.append(["Paper (DOI)", u])
+    for sh in dict.fromkeys(SH.findall(row.get("note", ""))):
+        out.append([f"UNITE species hypothesis {sh}", f"https://doi.org/10.15156/BIO/{sh}"])
+    q = f'"{acc.split(".")[0]}"' + (f' OR "{tip["specimen"]}"' if tip.get("specimen") else "")
+    out.append(["Search the literature (Google Scholar)", "https://scholar.google.com/scholar?q=" + q.replace(" ", "+")])
+    return out
+
+
+def why_unknown(note: str) -> str:
+    m = re.match(r"provenance:\s*([^;]+(?:;[^;]*publication)?)", note or "")
+    return (m.group(1).strip() if m else "nothing in the record says what the name rests on").rstrip(".")
+
+
+def context(tipnode: Node, info: dict, depth: dict, max_clade: int):
+    """The smallest clade above the tip with enough documented tips (but no bigger than max_clade tips), the nearest
+    documented tip in it, and the closest relatives of any kind (to catch a sequence sitting with another genus)."""
+    node, docs, sisters = tipnode, [], []
+    while node.parent is not None:
+        up = node.parent
+        below = tips_below(up)
+        if len(below) > max_clade and docs:
+            break
+        node = up
+        if not sisters:
+            sisters = [t for t in below if t is not tipnode]
+        docs = [t for t in below if t is not tipnode and info.get(t.name, {}).get("provenance") in DOCUMENTED]
+        if len(docs) >= CONTEXT_MIN_DOCUMENTED or len(below) > max_clade:
+            break
+    names = Counter(info[t.name]["name"] for t in docs)
+    # Path length tip -> nearest documented tip, through their common ancestor `node` or below.
+    anc_depth = {}
+    x = tipnode
+    while x is not None:
+        anc_depth[id(x)] = depth[id(x)]
+        x = x.parent
+    best = None
+    for t in docs:
+        y = t
+        while id(y) not in anc_depth:
+            y = y.parent
+        dist = depth[id(tipnode)] + depth[id(t)] - 2 * depth[id(y)]
+        if best is None or dist < best[0]:
+            best = (dist, t.name)
+    size = len(tips_below(node))
+    outside = sorted({info[t.name]["name"] for t in sisters if info[t.name]["role"] != "ingroup"})
+    return dict(clade_tips=size, clade_support=node.label or "", documented=dict(names.most_common(15)),
+                closest_relatives=[[t.name, info[t.name]["name"], info[t.name]["role"]] for t in sisters[:6]],
+                sits_with_other_genus=outside,
+                nearest_documented=dict(tip=best[1], name=info[best[1]]["name"], provenance=info[best[1]]["provenance"],
+                                        distance=round(best[0], 5)) if best else None)
+
+
+def assess(name: str, kind: str, ctx: dict, genus: str):
+    docs = ctx["documented"]
+    if ctx.get("sits_with_other_genus"):
+        return ("other_genus", f"It sits right next to {', '.join(ctx['sits_with_other_genus'][:3])}, which the tree holds as outside {genus} "
+                f"(root or neighbour genus). It may not be {genus} at all.", f"Check whether it is {genus}; if not, say \"don't use it\" (wrong genus).")
+    top = next(iter(docs), None)
+    near = ctx["nearest_documented"]
+    if kind == "genus_only":
+        return ("genus_only", f"Filed only as {genus}. " + (f"The tree puts it nearest documented {near['name']}." if near else ""),
+                "Name it if you can, or leave it unused.")
+    if kind == "provisional":
+        return ("provisional", f"A provisional name ({name}). " + (f"Its nearest documented neighbour is {near['name']}." if near else ""),
+                "Say whether it is a described species, or keep it as a provisional group.")
+    if not docs:
+        return ("no_neighbours", f"No documented sequence sits near it in the tree (within {ctx['clade_tips']} tips), so the tree cannot check its name.",
+                "Use it only if you know this species from other evidence.")
+    if name == top and near and near["name"] == name:
+        return ("agrees", f"Its name matches the documented sequences around it ({docs[name]} documented {name}, nearest one {'with no difference on the tree' if near['distance'] < 0.00005 else f"{near['distance']:.4f} substitutions/site away"}).",
+                "Probably usable: check the record and say \"use it\".")
+    if name in docs:
+        return ("mixed", f"Its part of the tree holds documented {', '.join(f'{k} ({v})' for k, v in list(docs.items())[:4])}; {name} is among them but not the main name.",
+                "Look closely: the name may be right, or this may be one of the look-alikes.")
+    return ("conflicts", f"Named {name}, but no documented {name} sits near it: the documented sequences around it are "
+            f"{', '.join(f'{k} ({v})' for k, v in list(docs.items())[:4])}.",
+            f"Possibly misnamed: is it {top}?")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--genus", required=True, help="genus folder name, e.g. pluteus")
+    ap.add_argument("--data", type=Path, default=ROOT / "reference-data", help="reference-data folder (default: this repo's)")
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--revision", type=int, default=1,
+                    help="bump when re-exporting the same tree build with new review notes (id gets -r<N>); "
+                         "the website refuses a second upload under the same id")
+    a = ap.parse_args()
+
+    gdir = a.data / a.genus
+    genus = json.loads((gdir / "genus.json").read_text())["genus"]
+    build = json.loads((gdir / "tree" / "build_info.json").read_text())
+    tree_text = (gdir / "tree" / "tree.treefile").read_text().strip()
+    tips = read_tsv(gdir / "tree" / "tips.tsv")
+    refset = {r["seq_id"]: r for r in read_tsv(gdir / "refset.tsv")}
+    copies_file = gdir / "tree" / "identical_copies.tsv"
+    copies = {}
+    if copies_file.exists():
+        for r in read_tsv(copies_file):
+            copies.setdefault(r["copy_of_tip"], []).append([r["seq_id"], r["name"], r["provenance"]])
+
+    info = {t["tip_label"]: t for t in tips}
+    root = parse_newick(tree_text)
+    nodes = {t.name: t for t in tips_below(root)}
+    missing = set(info) ^ set(nodes)
+    if missing:
+        raise SystemExit(f"tips.tsv and the tree disagree on {len(missing)} tips, e.g. {sorted(missing)[:3]}")
+    depth = depth_map(root)
+
+    review = {}
+    for t in tips:
+        if not (t["seq_id"].startswith("genbank:") and t["provenance"] == "unknown" and t["role"] == "ingroup"):
+            continue
+        row = refset.get(t["seq_id"], {"seq_id": t["seq_id"], "source_url": t["source_url"], "note": ""})
+        ctx = context(nodes[t["tip_label"]], info, depth, max_clade=max(60, len(tips) // 20))
+        kind = name_kind(t["name"], genus)
+        verdict, concern, suggestion = assess(t["name"], kind, ctx, genus)
+        review[t["tip_label"]] = dict(
+            seq_id=t["seq_id"], name=t["name"], specimen=t["specimen"], assessment=verdict,
+            why_flagged=f"GenBank record whose name rests on nothing independent: {why_unknown(row.get('note', ''))}.",
+            concern=concern, suggestion=suggestion, context=ctx, links=links_for(row, t),
+            copies=copies.get(t["tip_label"], []), tree_agrees=tree_agrees(verdict, t["name"], ctx))
+
+    tip_rows = [[t["tip_label"], t["name"], t["provenance"], t["role"], t["specimen"], t["seq_id"].split(":")[0],
+                 len(copies.get(t["tip_label"], []))] for t in tips]
+    tree_sha = hashlib.sha256((gdir / "tree" / "tree.treefile").read_bytes()).hexdigest()
+    built = build["built"][:10]
+    bundle = dict(
+        contract=CONTRACT, id=f"{a.genus}-{built}" + (f"-r{a.revision}" if a.revision > 1 else ""), genus=genus,
+        title=f"{genus} reference tree ({build['tips']:,} tips, built {built})",
+        built=build["built"], tree_sha256=tree_sha, model=build.get("best_model_bic", ""),
+        outgroups=build.get("outgroups", []), programs=build.get("programs", {}),
+        exported=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        exporter=f"mycoview-placement {__version__} scripts/export_tree_review.py",
+        source=f"https://github.com/donnbialik/mycoview-placement/tree/main/reference-data/{a.genus}",
+        status="computationally generated",
+        counts=dict(tips=len(tips), needs_review=len(review), tree_agrees=sum(r["tree_agrees"] for r in review.values()),
+                    by_assessment=dict(Counter(r["assessment"] for r in review.values()).most_common())),
+        provenance={p.value: EXPLANATION[p] for p in Provenance},
+        rule="Needs review: GenBank records in the tree whose name rests on nothing independent (provenance unknown). "
+             "Only names backed by independent evidence count as support.",
+        rule_tree_agrees=TREE_AGREES_RULE,
+        tip_fields=TIP_FIELDS, tips=tip_rows, review=review, newick=tree_text,
+        credits=[
+            "Tree: ITSx 1.1.3, MAFFT, trimAl, IQ-TREE (versions in 'programs'); MycoView placement pipeline",
+            "Viewer drawing: Dikarya tree viewer by Alan Rockefeller (MIT), built on phylotree.js (MIT) and D3 (ISC)",
+        ],
+    )
+    a.out.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")))
+    print(f"wrote {a.out} ({a.out.stat().st_size:,} bytes): {len(tips)} tips, {len(review)} need review "
+          f"({sum(r['tree_agrees'] for r in review.values())} tree agrees) "
+          f"{dict(Counter(r['assessment'] for r in review.values()))}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
