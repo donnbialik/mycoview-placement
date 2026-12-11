@@ -62,6 +62,8 @@ it and links to check it, and answers: use it, the name is wrong (and what it is
 3. Send the reviewer the link `/explorer/tree/?id=<id>`; add `&tip=<tip label>` to open one tip.
 4. Download the answers from the same section (contract `mv-tree-answers/1`) to bring decisions back here.
 
+Tips the tree strongly agrees with (only documented name nearby is their own, at least 2 documented sequences of it, nearest within 0.01 substitutions per site) are shown light green: a hint so reviewers can confirm them in batches, never support (Donn decided 2026-12-11). When re-exporting the same build with new notes, pass `--revision 2` (3, ...) so the id changes; the website refuses a second upload under the same id.
+
 Each answer records the tree's SHA-256, so it always says which build it was given on. After a rebuild,
 export and upload again; answers on the old build stay with the old build.
 

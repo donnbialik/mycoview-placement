@@ -39,6 +39,13 @@ def test_megacollybia_export_is_complete_and_consistent(tmp_path):
         assert r["concern"] and r["why_flagged"]
         assert all(u.startswith("https://") for _, u in r["links"])
     assert sum(b["counts"]["by_assessment"].values()) == b["counts"]["needs_review"]
+    # "Tree agrees" is a strict subset of "agrees" and never changes provenance.
+    agrees = [r for r in b["review"].values() if r["tree_agrees"]]
+    assert len(agrees) == b["counts"]["tree_agrees"] > 0
+    for r in agrees:
+        assert r["assessment"] == "agrees" and list(r["context"]["documented"]) == [r["name"]]
+        assert r["context"]["nearest_documented"]["distance"] <= 0.01
+    assert "not support" in b["rule_tree_agrees"]
     assert b["credits"]
 
 

@@ -35,6 +35,20 @@ from mycoview_placement import __version__  # noqa: E402
 from mycoview_placement.provenance import EXPLANATION, Provenance  # noqa: E402
 
 CONTRACT = "mv-tree-review/1"
+# "Tree agrees": a GenBank tip the tree supports strongly enough to show pale green and confirm in batches. It is a hint
+# for reviewers, never support: the record keeps provenance "unknown" until a person answers. All three must hold:
+TREE_AGREES_MAX_DISTANCE = 0.01   # nearest documented sequence of the same name, substitutions per site
+TREE_AGREES_MIN_DOCUMENTED = 2    # documented sequences of that name in the tip's part of the tree
+TREE_AGREES_RULE = (f"Tree agrees (pale green): the only documented name in the tip's part of the tree is its own name, "
+                    f"at least {TREE_AGREES_MIN_DOCUMENTED} documented sequences carry it, and the nearest one is at most "
+                    f"{TREE_AGREES_MAX_DISTANCE} substitutions per site away. A hint for reviewers, not support: the record "
+                    f"stays 'needs review' until a person answers.")
+
+
+def tree_agrees(verdict: str, name: str, ctx: dict) -> bool:
+    docs, near = ctx.get("documented") or {}, ctx.get("nearest_documented")
+    return (verdict == "agrees" and list(docs) == [name] and docs[name] >= TREE_AGREES_MIN_DOCUMENTED
+            and bool(near) and near["name"] == name and near["distance"] <= TREE_AGREES_MAX_DISTANCE)
 DOCUMENTED = {"type", "published", "expert_vouchered", "expert_unvouchered"}
 # How far up the tree to look for documented neighbours: the smallest clade holding at least this many.
 CONTEXT_MIN_DOCUMENTED = 3
@@ -210,6 +224,9 @@ def main() -> int:
     ap.add_argument("--genus", required=True, help="genus folder name, e.g. pluteus")
     ap.add_argument("--data", type=Path, default=ROOT / "reference-data", help="reference-data folder (default: this repo's)")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--revision", type=int, default=1,
+                    help="bump when re-exporting the same tree build with new review notes (id gets -r<N>); "
+                         "the website refuses a second upload under the same id")
     a = ap.parse_args()
 
     gdir = a.data / a.genus
@@ -244,14 +261,14 @@ def main() -> int:
             seq_id=t["seq_id"], name=t["name"], specimen=t["specimen"], assessment=verdict,
             why_flagged=f"GenBank record whose name rests on nothing independent: {why_unknown(row.get('note', ''))}.",
             concern=concern, suggestion=suggestion, context=ctx, links=links_for(row, t),
-            copies=copies.get(t["tip_label"], []))
+            copies=copies.get(t["tip_label"], []), tree_agrees=tree_agrees(verdict, t["name"], ctx))
 
     tip_rows = [[t["tip_label"], t["name"], t["provenance"], t["role"], t["specimen"], t["seq_id"].split(":")[0],
                  len(copies.get(t["tip_label"], []))] for t in tips]
     tree_sha = hashlib.sha256((gdir / "tree" / "tree.treefile").read_bytes()).hexdigest()
     built = build["built"][:10]
     bundle = dict(
-        contract=CONTRACT, id=f"{a.genus}-{built}", genus=genus,
+        contract=CONTRACT, id=f"{a.genus}-{built}" + (f"-r{a.revision}" if a.revision > 1 else ""), genus=genus,
         title=f"{genus} reference tree ({build['tips']:,} tips, built {built})",
         built=build["built"], tree_sha256=tree_sha, model=build.get("best_model_bic", ""),
         outgroups=build.get("outgroups", []), programs=build.get("programs", {}),
@@ -259,11 +276,12 @@ def main() -> int:
         exporter=f"mycoview-placement {__version__} scripts/export_tree_review.py",
         source=f"https://github.com/donnbialik/mycoview-placement/tree/main/reference-data/{a.genus}",
         status="computationally generated",
-        counts=dict(tips=len(tips), needs_review=len(review),
+        counts=dict(tips=len(tips), needs_review=len(review), tree_agrees=sum(r["tree_agrees"] for r in review.values()),
                     by_assessment=dict(Counter(r["assessment"] for r in review.values()).most_common())),
         provenance={p.value: EXPLANATION[p] for p in Provenance},
         rule="Needs review: GenBank records in the tree whose name rests on nothing independent (provenance unknown). "
              "Only names backed by independent evidence count as support.",
+        rule_tree_agrees=TREE_AGREES_RULE,
         tip_fields=TIP_FIELDS, tips=tip_rows, review=review, newick=tree_text,
         credits=[
             "Tree: ITSx 1.1.3, MAFFT, trimAl, IQ-TREE (versions in 'programs'); MycoView placement pipeline",
@@ -272,6 +290,7 @@ def main() -> int:
     )
     a.out.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")))
     print(f"wrote {a.out} ({a.out.stat().st_size:,} bytes): {len(tips)} tips, {len(review)} need review "
+          f"({sum(r['tree_agrees'] for r in review.values())} tree agrees) "
           f"{dict(Counter(r['assessment'] for r in review.values()))}")
     return 0
 
