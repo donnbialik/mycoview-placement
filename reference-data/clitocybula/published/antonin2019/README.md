@@ -15,8 +15,8 @@ Why: most papers publish only a picture of the tree. If we use the same sequence
 | Combined matrix | two partitions, ITS and LSU | ITS 438 + LSU 577 = 1,015 columns, two partitions | Yes |
 | Model choice (ML) | IQ-TREE `-m TEST` with FreeRate (+R) | IQ-TREE `-m TESTNEW` (includes +R): chose TPM2+I+G4 (ITS), TIM3e+I+G4 (LSU) | Close |
 | ML tree | IQ-TREE 1.4.1 | IQ-TREE 1.5.3 | See deviation 3 |
-| ML support | standard bootstrap, 1,000 replicates (`-b 1000`) | so far SH-aLRT, 1,000 replicates; full `-b 1000` to run on the Mac Studio | Pending |
-| Bayesian tree | MrBayes 3.0, models from jModelTest 0.1.1, 80 million generations, checked in Tracer 1.5 | MrBayes 3.2.6, GTR+I+G (LSU equal base frequencies), 80 million generations on the Mac Studio | Pending |
+| ML support | standard bootstrap, 1,000 replicates (`-b 1000`) | SH-aLRT, 1,000 replicates (cloud); standard bootstrap `-b 1000` done on the Mac Studio 2026-12-09 (`rebuild/full_run_mac/`), not yet compared with Figure 1 | Bootstrap done, comparison pending |
+| Bayesian tree | MrBayes 3.0, models from jModelTest 0.1.1, 80 million generations, checked in Tracer 1.5 | MrBayes 3.2.6, GTR+I+G (LSU equal base frequencies), 80 million generations on the Mac Studio | Running (6.8 million of 80 million generations on 2026-12-10) |
 | Root | Gamundia + Myxomphalia | same two; rerooted after the run | Yes (method differs, deviation 4) |
 
 ## Deviations (things we could not copy exactly)
@@ -66,6 +66,8 @@ Other things that look odd but **agree with the paper's text**: C. lacerata and 
 ## Files
 
 `rebuild/`: `rows_used.tsv` (which sequence went where), `its/lsu .fasta/.aln/.aln.gb`, `concat.phy`, `partitions.nex`, `ml.*` (ML search), `support_shalrt.treefile` (ML tree with SH-aLRT; `.rooted.nwk` rooted), `group_check.json`, `figure1_comparison.json`, `mrbayes_input.nex`.
+
+`rebuild/full_run_mac/`: the Mac Studio full run, copied from `~/tmp/antonin2019-full` on 2026-12-10 so it is not kept only on one computer. `ml.*` (ML search, IQ-TREE 1.6.7.2), `boot.contree` (consensus of 1,000 standard bootstraps; the tree to compare with Figure 1), `boot.treefile`, `boot.iqtree`, `boot.boottrees.gz` (all 1,000 bootstrap trees), `boot.log.gz`, `versions.txt` (every program version and why), `launch.sh` (the command). MrBayes output will be added here when its run ends.
 
 ## Re-running
 

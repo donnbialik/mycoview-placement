@@ -1,0 +1,374 @@
+BENCH START 2026-12-08T20:31:45Z at 8c68517
+
+== benchmark
+$ /Users/donnbialik/tmp/pluteus-wt/scripts/place_queries.py --genus pluteus --benchmark --calibration  --out /Users/donnbialik/tmp/pluteus-wt/reference-data/pluteus/benchmark --threads 1 --jobs 3 --asap /Users/donnbialik/mycoview/mamba/envs/mycoview/bin/asap
+{
+  "built": "2026-12-09T05:56:51Z",
+  "genus": "Pluteus",
+  "rules_version": "0.4.0",
+  "package_version": "0.5.2",
+  "reference_set": {
+    "refset.tsv": "46aea4b07c01ace0",
+    "tree/tips.tsv": "08b2bb4852eda94e",
+    "tree/tree.treefile": "ced470a7ca1ad15b"
+  },
+  "hidden_tips": [],
+  "identity_options": {
+    "count_boundary_substitutions": false
+  },
+  "set_a": 0,
+  "set_b": 969,
+  "seed": "20261206",
+  "alignment_columns": 723,
+  "mptp_minbr": "0.0011966734",
+  "mptp_reference_species": 221,
+  "far_pendant_threshold": 0.2,
+  "cumulative_lwr": 0.95,
+  "calibration": "none (identity shown, not used)",
+  "placement_model": "GTR+G4 (from the tree's GTR+F+G4), parameters re-estimated by RAxML-NG --evaluate on the reference tree",
+  "asap": {
+    "binary": "asap",
+    "distance": "Jukes-Cantor (ASAP default)",
+    "seed": "clock (this ASAP build ignores -x; see docs/methods.md)",
+    "partition_used": "rank 1 (best ASAP score)",
+    "reference_only_groups": 908
+  },
+  "programs": {
+    "MAFFT": "v7.526 (2024/Apr/26)",
+    "trimAl": "trimAl v1.5.rev1 build[2025-11-25]",
+    "RAxML_NG": "RAxML-NG v. 2.0.4 released on 28.10.2026 by The Exelixis Lab.",
+    "EPA_ng": "EPA-ng v0.3.8",
+    "gappa": "v0.9.0",
+    "mPTP": "mptp 0.2.4_osx_x86_64"
+  }
+}
+$ /Users/donnbialik/tmp/pluteus-wt/scripts/score_benchmark.py --genus pluteus
+{
+  "genus": "Pluteus",
+  "truth_set": {
+    "documented_pluteus": 968,
+    "neighbours": 1
+  },
+  "outcomes": {
+    "unresolved": 868,
+    "wrong": 5,
+    "right": 96
+  },
+  "outcomes_documented": {
+    "unresolved": 868,
+    "wrong": 5,
+    "right": 95
+  },
+  "outcomes_neighbours": {
+    "right": 1
+  },
+  "accuracy_by_verdict": {
+    "Unresolved": {
+      "n": 868,
+      "right": 0,
+      "wrong": 0,
+      "unresolved": 868,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        0.4
+      ]
+    },
+    "Same as (a described species)": {
+      "n": 93,
+      "right": 91,
+      "wrong": 2,
+      "unresolved": 0,
+      "right_pct": 97.8,
+      "right_pct_95ci": [
+        92.5,
+        99.4
+      ]
+    },
+    "Same as provisional Pluteus sp. 'diettrichii-OH01'": {
+      "n": 1,
+      "right": 0,
+      "wrong": 1,
+      "unresolved": 0,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        79.3
+      ]
+    },
+    "Sister but distinct": {
+      "n": 6,
+      "right": 4,
+      "wrong": 2,
+      "unresolved": 0,
+      "right_pct": 66.7,
+      "right_pct_95ci": [
+        30.0,
+        90.3
+      ]
+    },
+    "Not Pluteus": {
+      "n": 1,
+      "right": 1,
+      "wrong": 0,
+      "unresolved": 0,
+      "right_pct": 100.0,
+      "right_pct_95ci": [
+        20.7,
+        100.0
+      ]
+    }
+  },
+  "pendant": {
+    "rule": "cut-off = longest pendant length seen for a sequence that belongs in the tree, plus 25%, rounded up",
+    "longest_documented_pluteus": 0.12148,
+    "longest_neighbour": 0.18517,
+    "median_documented_pluteus": 0.0001,
+    "cutoff": 0.24,
+    "previous_placeholder": 0.2
+  },
+  "identity": {
+    "pairs_same_species": 883,
+    "pairs_other_species": 968,
+    "lowest_same_species": 0.8163,
+    "highest_other_species": 1.0,
+    "other_species_at_or_above_lowest_same": 968,
+    "range_lower_bound": 0.9984,
+    "range_rule": "halfway between the lowest same-species identity and the highest other-species identity, rounded down to 0.1%; if they overlapped, the single cut-off with the best accuracy",
+    "best_single_cutoff": 0.9984,
+    "best_single_cutoff_accuracy_pct": 78.7
+  }
+}
+$ /Users/donnbialik/tmp/pluteus-wt/scripts/place_queries.py --genus pluteus --benchmark --out /Users/donnbialik/tmp/pluteus-wt/reference-data/pluteus/benchmark --threads 1 --jobs 3 --asap /Users/donnbialik/mycoview/mamba/envs/mycoview/bin/asap
+{
+  "built": "2026-12-09T15:36:18Z",
+  "genus": "Pluteus",
+  "rules_version": "0.4.0",
+  "package_version": "0.5.2",
+  "reference_set": {
+    "refset.tsv": "46aea4b07c01ace0",
+    "tree/tips.tsv": "08b2bb4852eda94e",
+    "tree/tree.treefile": "ced470a7ca1ad15b"
+  },
+  "hidden_tips": [],
+  "identity_options": {
+    "count_boundary_substitutions": false
+  },
+  "set_a": 0,
+  "set_b": 969,
+  "seed": "20261206",
+  "alignment_columns": 723,
+  "mptp_minbr": "0.0011966734",
+  "mptp_reference_species": 221,
+  "far_pendant_threshold": 0.24,
+  "cumulative_lwr": 0.95,
+  "calibration": {
+    "cut": 0.9984,
+    "far": 0.24,
+    "file": "calibration.json"
+  },
+  "placement_model": "GTR+G4 (from the tree's GTR+F+G4), parameters re-estimated by RAxML-NG --evaluate on the reference tree",
+  "asap": {
+    "binary": "asap",
+    "distance": "Jukes-Cantor (ASAP default)",
+    "seed": "clock (this ASAP build ignores -x; see docs/methods.md)",
+    "partition_used": "rank 1 (best ASAP score)",
+    "reference_only_groups": 908
+  },
+  "programs": {
+    "MAFFT": "v7.526 (2024/Apr/26)",
+    "trimAl": "trimAl v1.5.rev1 build[2025-11-25]",
+    "RAxML_NG": "RAxML-NG v. 2.0.4 released on 28.10.2026 by The Exelixis Lab.",
+    "EPA_ng": "EPA-ng v0.3.8",
+    "gappa": "v0.9.0",
+    "mPTP": "mptp 0.2.4_osx_x86_64"
+  }
+}
+$ /Users/donnbialik/tmp/pluteus-wt/scripts/score_benchmark.py --genus pluteus
+{
+  "genus": "Pluteus",
+  "truth_set": {
+    "documented_pluteus": 968,
+    "neighbours": 1
+  },
+  "outcomes": {
+    "unresolved": 588,
+    "wrong": 30,
+    "right": 351
+  },
+  "outcomes_documented": {
+    "unresolved": 588,
+    "wrong": 30,
+    "right": 350
+  },
+  "outcomes_neighbours": {
+    "right": 1
+  },
+  "accuracy_by_verdict": {
+    "Unresolved": {
+      "n": 588,
+      "right": 0,
+      "wrong": 0,
+      "unresolved": 588,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        0.6
+      ]
+    },
+    "Same as (a described species)": {
+      "n": 369,
+      "right": 347,
+      "wrong": 22,
+      "unresolved": 0,
+      "right_pct": 94.0,
+      "right_pct_95ci": [
+        91.1,
+        96.0
+      ]
+    },
+    "Same as provisional Pluteus sp. 'thomsonii-IN02'": {
+      "n": 1,
+      "right": 0,
+      "wrong": 1,
+      "unresolved": 0,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        79.3
+      ]
+    },
+    "Same as provisional Pluteus sp. 'aff. umbrosus-01'": {
+      "n": 1,
+      "right": 0,
+      "wrong": 1,
+      "unresolved": 0,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        79.3
+      ]
+    },
+    "Same as provisional Pluteus sp. 'IN30'": {
+      "n": 1,
+      "right": 0,
+      "wrong": 1,
+      "unresolved": 0,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        79.3
+      ]
+    },
+    "Sister but distinct": {
+      "n": 4,
+      "right": 3,
+      "wrong": 1,
+      "unresolved": 0,
+      "right_pct": 75.0,
+      "right_pct_95ci": [
+        30.1,
+        95.4
+      ]
+    },
+    "Same as provisional Pluteus sp. 'romellii-IN01'": {
+      "n": 1,
+      "right": 0,
+      "wrong": 1,
+      "unresolved": 0,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        79.3
+      ]
+    },
+    "Same as provisional Pluteus sp. 'nanus-CA01'": {
+      "n": 1,
+      "right": 0,
+      "wrong": 1,
+      "unresolved": 0,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        79.3
+      ]
+    },
+    "Same as provisional Pluteus sp. 'SE102'": {
+      "n": 1,
+      "right": 0,
+      "wrong": 1,
+      "unresolved": 0,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        79.3
+      ]
+    },
+    "Same as provisional Pluteus sp. 'cinereofuscus-CA01'": {
+      "n": 1,
+      "right": 0,
+      "wrong": 1,
+      "unresolved": 0,
+      "right_pct": 0.0,
+      "right_pct_95ci": [
+        0.0,
+        79.3
+      ]
+    },
+    "Not Pluteus": {
+      "n": 1,
+      "right": 1,
+      "wrong": 0,
+      "unresolved": 0,
+      "right_pct": 100.0,
+      "right_pct_95ci": [
+        20.7,
+        100.0
+      ]
+    }
+  },
+  "pendant": {
+    "rule": "cut-off = longest pendant length seen for a sequence that belongs in the tree, plus 25%, rounded up",
+    "longest_documented_pluteus": 0.12148,
+    "longest_neighbour": 0.18517,
+    "median_documented_pluteus": 0.0001,
+    "cutoff": 0.24,
+    "previous_placeholder": 0.2
+  },
+  "identity": {
+    "pairs_same_species": 883,
+    "pairs_other_species": 968,
+    "lowest_same_species": 0.8163,
+    "highest_other_species": 1.0,
+    "other_species_at_or_above_lowest_same": 968,
+    "range_lower_bound": 0.9984,
+    "range_rule": "halfway between the lowest same-species identity and the highest other-species identity, rounded down to 0.1%; if they overlapped, the single cut-off with the best accuracy",
+    "best_single_cutoff": 0.9984,
+    "best_single_cutoff_accuracy_pct": 78.7
+  }
+}
+
+== summary
+{
+ "truth_set": {
+  "documented_pluteus": 968,
+  "neighbours": 1
+ },
+ "outcomes": {
+  "unresolved": 588,
+  "wrong": 30,
+  "right": 351
+ },
+ "outcomes_documented": {
+  "unresolved": 588,
+  "wrong": 30,
+  "right": 350
+ },
+ "outcomes_neighbours": {
+  "right": 1
+ }
+}
+pendant cut-off: 0.24 | identity range >= 0.9984
+files: reference-data/pluteus
+BENCH END 2026-12-09T15:51:36Z wall_s=69591
+ALLDONE
