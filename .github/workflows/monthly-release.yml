@@ -1,0 +1,59 @@
+# Monthly snapshot release, so Zenodo archives the trees (see docs/backups.md).
+#
+# On the 1st of each month: if main has changed since the last release, make a new GitHub
+# release tagged snapshot-YYYY-MM-DD. Zenodo (once switched on for this repository) keeps a
+# permanent, citable copy of every release, with a DOI.
+# It also checks that Zenodo really has the previous release. If not, this run fails, and
+# GitHub emails the repository owner.
+# Run it by hand any time: Actions tab -> "Monthly snapshot release" -> Run workflow.
+name: Monthly snapshot release
+on:
+  schedule:
+    - cron: "17 6 1 * *"   # 06:17 UTC on the 1st (01:17 in New York)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check Zenodo has the newest existing release
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null || true)
+          concept=$(tr -d '[:space:]' < scripts/backup/zenodo_concept_id.txt 2>/dev/null || true)
+          if [ -z "$tag" ]; then echo "No release yet: nothing to check."; exit 0; fi
+          if [ -z "$concept" ]; then echo "::warning::Zenodo record number not filled in (scripts/backup/zenodo_concept_id.txt)."; exit 0; fi
+          zver=$(curl -fsSL "https://zenodo.org/api/records/$concept/versions/latest" | jq -r '.metadata.version // empty')
+          echo "Newest GitHub release: $tag. Newest Zenodo version: ${zver:-none}"
+          if [ "$zver" != "$tag" ]; then
+            echo "::error::Zenodo does not have release $tag. See docs/backups.md, 'If the check finds a problem'."
+            echo "ZENODO_PROBLEM=1" >> "$GITHUB_ENV"
+          fi
+      - name: Make a release if main changed
+        run: |
+          set -euo pipefail
+          last=$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null || true)
+          if [ -n "$last" ] && [ "$(git rev-list -n1 "$last")" = "$(git rev-parse HEAD)" ]; then
+            echo "main has not changed since $last: no new release."; exit 0
+          fi
+          tag="snapshot-$(date -u +%F)"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then echo "$tag already exists."; exit 0; fi
+          count=$( [ -n "$last" ] && git rev-list --count "$last..HEAD" || git rev-list --count HEAD )
+          {
+            echo "Monthly snapshot of the MycoView Workbench placement tool and its reference trees (reference-data/)."
+            echo
+            echo "main at $(git rev-parse HEAD), $count commit(s) since ${last:-the start}."
+            echo "What each tree is: reference-data/CATALOGUE.tsv. How the backups work: docs/backups.md."
+          } > notes.md
+          gh api "repos/$REPO/releases" -f tag_name="$tag" -f target_commitish="$(git rev-parse HEAD)" \
+            -f name="Snapshot $(date -u +%F)" -F body=@notes.md --jq .html_url
+      - name: Fail if Zenodo was missing a release
+        if: env.ZENODO_PROBLEM == '1'
+        run: exit 1
