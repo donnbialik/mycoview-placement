@@ -75,6 +75,8 @@ build since runs MAFFT's refinement on one thread (`--threadit 0`), so the same 
 - **Commit it or lose it.** Results made on the Mac Studio are copied here as soon as a run
   ends. The Mac cannot push to GitHub, so a Claude session copies the files off it and commits
   them from the cloud.
+- **Backed up in four places** (GitHub, the Mac Studio, Google Drive, Zenodo), checked every
+  month: see [`docs/backups.md`](../docs/backups.md). The backups copy only what is committed.
 - **This repository is public.** No iNaturalist logins, no coordinates, no private notes.
 - **Credit every program.** `build_info.json` and `run_info.json` record program versions;
   `docs/methods.md` cites them.

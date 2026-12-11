@@ -64,6 +64,8 @@ Phase 2 prototype. Two genera are built and benchmarked: *Clitocybula*
   (example: `examples/worker_demo/`; what each number means: `docs/reading-a-result.md`).
 - Jobs from mycoview.com/explorer/placement/ run on the Mac Studio with
   `mycoview-placement worker`; set-up in `docs/worker.md`.
+- Backups: four copies (GitHub, the Mac Studio with Time Machine, Google Drive, Zenodo),
+  checked monthly; see `docs/backups.md`.
 
 ## Credits
 
