@@ -52,7 +52,26 @@ def tree_agrees(verdict: str, name: str, ctx: dict) -> bool:
 DOCUMENTED = {"type", "published", "expert_vouchered", "expert_unvouchered"}
 # How far up the tree to look for documented neighbours: the smallest clade holding at least this many.
 CONTEXT_MIN_DOCUMENTED = 3
-TIP_FIELDS = ["id", "name", "provenance", "role", "specimen", "source", "copies"]
+TIP_FIELDS = ["id", "name", "provenance", "role", "specimen", "source", "copies", "bp", "ambiguous"]
+
+# Approximate ages in the viewer: tree distance (substitutions per site, from a node down to its tips) divided by an ITS
+# substitution rate. Ryberg & Matheny (2012) estimated ITS1-5.8S-ITS2 rates for six Agaricales lineages: means from 1.42
+# (Hydnangiaceae) to 5.84 (Cortinarius) substitutions per site per billion years, median 3.1. No rate has been measured
+# for this genus, so the viewer shows the median with the lowest and highest lineage means as the range.
+CLOCK = dict(
+    marker="ITS", rate_per_site_per_myr=0.0031, rate_low=0.00142, rate_high=0.00584,
+    source="Ryberg M, Matheny PB (2012) Asynchronous origins of ectomycorrhizal clades of Agaricales. Proc R Soc B "
+           "279:2003-2011, Table 3 (ITS1-5.8S-ITS2 rates in six Agaricales lineages)",
+    url="https://doi.org/10.1098/rspb.2011.2428",
+    caveat="A rough guide, not a dated tree. The rate was measured in other Agaricales, not in this genus; this is a "
+           "maximum-likelihood tree without a clock, so its branches do not line up in time; and the oldest branching "
+           "points are the least reliable: ITS is hard to line up across a whole genus (which adds differences) and changes "
+           "pile up on old branches (which hides them), so deep ages can be off several-fold either way.")
+SUPPORT = dict(
+    format="SH-aLRT/UFBoot", program="IQ-TREE",
+    thresholds="A branch is well supported at SH-aLRT >= 80 and UFBoot >= 95 (IQ-TREE documentation; Guindon et al. 2010, "
+               "Hoang et al. 2018).",
+    url="https://iqtree.github.io/doc/Frequently-Asked-Questions#how-do-i-interpret-ultrafast-bootstrap-ufboot-support-values")
 
 
 def read_tsv(p: Path):
@@ -241,6 +260,100 @@ def main() -> int:
         for r in read_tsv(copies_file):
             copies.setdefault(r["copy_of_tip"], []).append([r["seq_id"], r["name"], r["provenance"]])
 
+    # The tree's tips.tsv keeps the provenance as it was when the tree was built; curation since then (identifier
+    # registry, corrections) lives in refset.tsv. Review the current curation, and say how many tips it changed.
+    refreshed = 0
+    for t in tips:
+        r = refset.get(t["seq_id"])
+        if r and r["provenance"] and r["provenance"] != t["provenance"]:
+            t["provenance"] = r["provenance"]
+            refreshed += 1
+
+    # GenBank often keeps "Unpublished" on records whose paper came out later. reference-data/published_titles.tsv
+    # lists GenBank reference titles checked against the published paper; those records count as published.
+    titles_file = a.data / "published_titles.tsv"
+    if not titles_file.exists():
+        titles_file = ROOT / "reference-data" / "published_titles.tsv"
+    published_titles = {r["genbank_title"]: r for r in read_tsv(titles_file)} if titles_file.exists() else {}
+    tip_notes, via_title = {}, 0
+    for t in tips:
+        if t["provenance"] != "unknown" or not t["seq_id"].startswith("genbank:"):
+            continue
+        m = re.search(r"ref: (.*)$", refset.get(t["seq_id"], {}).get("note", ""))
+        hit = published_titles.get(m.group(1).strip()) if m else None
+        if hit:
+            t["provenance"] = "published"
+            via_title += 1
+            tip_notes[t["tip_label"]] = (f"Published: {hit['citation']} ({hit['doi_or_url']}). GenBank still lists this "
+                                         f"record as unpublished; matched by its reference title ({hit['match']}).")
+
+    # Sequence tables from published papers (reference-data/published_tables/): an expert used this record in a tree.
+    tables_dir = a.data / "published_tables"
+    if not tables_dir.exists():
+        tables_dir = ROOT / "reference-data" / "published_tables"
+    used_in = {}
+    for f in sorted(tables_dir.glob("*.tsv")) if tables_dir.exists() else []:
+        lines = f.read_text(encoding="utf-8").splitlines()
+        cite = lines[0].lstrip("# ").strip()
+        url = lines[1].lstrip("# ").strip()
+        for r in csv.DictReader([l for l in lines if not l.startswith("#")], delimiter="\t"):
+            used_in.setdefault(r["accession"], []).append((r["name_in_paper"], cite, url))
+    paper_name = {}
+    norm = lambda n: " ".join(n.replace("P. ", f"{genus} ", 1).split()).lower()
+    for t in tips:
+        if t["provenance"] != "unknown" or not t["seq_id"].startswith("genbank:"):
+            continue
+        uses = used_in.get(t["seq_id"].split(":")[1].split(".")[0], [])
+        named = [u for u in uses if name_kind(u[0], genus) == "named"]
+        if named and all(norm(u[0]) == norm(t["name"]) for u in named):
+            t["provenance"] = "published"
+            via_title += 1
+            tip_notes[t["tip_label"]] = "Used under this name in " + "; ".join(f"{c} ({u})" for _, c, u in named) + "."
+        elif named:
+            paper_name[t["tip_label"]] = named[0]
+
+    # Paper links for blue tips (type or published): the paper the GenBank record cites, with its DOI when
+    # reference-data/paper_dois.tsv has one (Crossref title match), plus what kind of type it is.
+    dois_file = a.data / "paper_dois.tsv"
+    if not dois_file.exists():
+        dois_file = ROOT / "reference-data" / "paper_dois.tsv"
+    dois = {r["genbank_citation"]: r for r in read_tsv(dois_file)} if dois_file.exists() else {}
+    papers = {}
+    for t in tips:
+        if t["provenance"] not in ("type", "published"):
+            continue
+        note = refset.get(t["seq_id"], {}).get("note", "")
+        entry = {}
+        m = re.search(r"GenBank cites: (.*?)(;|$)", note)
+        if m:
+            cite = m.group(1).strip()
+            entry["cite"] = cite
+            d = dois.get(cite)
+            if d and d["doi"]:
+                entry["url"] = "https://doi.org/" + d["doi"]
+        elif re.search(r"ref: (.*)$", note) and "ref: Direct Submission" not in note:
+            title = re.search(r"ref: (.*)$", note).group(1).strip()
+            d = dois.get(title) or next((r for c, r in dois.items() if c.startswith(title + ",")), None)
+            entry["cite"] = d["genbank_citation"] if d else title
+            if d and d["doi"]:
+                entry["url"] = "https://doi.org/" + d["doi"]
+        if "url" not in entry and t["tip_label"] in tip_notes:
+            hit = re.search(r"\((https://[^)\s]+)\)", tip_notes[t["tip_label"]])
+            if hit:
+                entry["url"] = hit.group(1)
+        ty = re.search(r"TYPE MATERIAL: ([^;(]+)", note)
+        if ty:
+            entry["type"] = ty.group(1).strip()
+        if entry:
+            papers[t["tip_label"]] = entry
+
+    sections_file = gdir / "sections.tsv"
+    sections = []
+    if sections_file.exists():
+        for r in read_tsv(sections_file):
+            sections.append(dict(name=r["section"], indicators=[n.strip() for n in r["indicator_species"].split(",")],
+                                 source=r["source"], url=r["url"]))
+
     info = {t["tip_label"]: t for t in tips}
     root = parse_newick(tree_text)
     nodes = {t.name: t for t in tips_below(root)}
@@ -249,22 +362,43 @@ def main() -> int:
         raise SystemExit(f"tips.tsv and the tree disagree on {len(missing)} tips, e.g. {sorted(missing)[:3]}")
     depth = depth_map(root)
 
+    documented_count = Counter(t["name"] for t in tips if t["provenance"] in DOCUMENTED)
     review = {}
     for t in tips:
-        if not (t["seq_id"].startswith("genbank:") and t["provenance"] == "unknown" and t["role"] == "ingroup"):
+        if not (t["seq_id"].startswith("genbank:") and t["role"] == "ingroup"):
+            continue
+        documented = t["provenance"] in DOCUMENTED
+        if not documented and t["provenance"] != "unknown":
             continue
         row = refset.get(t["seq_id"], {"seq_id": t["seq_id"], "source_url": t["source_url"], "note": ""})
         ctx = context(nodes[t["tip_label"]], info, depth, max_clade=max(60, len(tips) // 20))
         kind = name_kind(t["name"], genus)
         verdict, concern, suggestion = assess(t["name"], kind, ctx, genus)
+        # A documented record (type, publication, expert) is trusted unless the tree catches a likely error:
+        # it sits with another genus, or no documented sequence of its name is anywhere near it.
+        # A type or the only documented sequence of its name cannot disagree with "its own" name elsewhere.
+        if documented and not (verdict == "other_genus" or (kind == "named" and verdict == "conflicts"
+                                                           and t["provenance"] != "type"
+                                                           and documented_count[t["name"]] > 1)):
+            continue
+        why = (f"Documented record ({t['provenance'].replace('_', ' ')}), but the tree disagrees with its name, so it may be a "
+               f"mix-up or a name that has since changed." if documented else
+               f"GenBank record whose name rests on nothing independent: {why_unknown(row.get('note', ''))}.")
+        if t["tip_label"] in paper_name:
+            pn, pc, pu = paper_name[t["tip_label"]]
+            why += f" Note: {pc} used this sequence as {pn} ({pu})."
+            suggestion = f"The paper calls it {pn}. If you agree, say \"the name is wrong: it is {pn}\"."
         review[t["tip_label"]] = dict(
-            seq_id=t["seq_id"], name=t["name"], specimen=t["specimen"], assessment=verdict,
-            why_flagged=f"GenBank record whose name rests on nothing independent: {why_unknown(row.get('note', ''))}.",
+            seq_id=t["seq_id"], name=t["name"], specimen=t["specimen"], assessment=verdict, documented=documented,
+            why_flagged=why,
             concern=concern, suggestion=suggestion, context=ctx, links=links_for(row, t),
             copies=copies.get(t["tip_label"], []), tree_agrees=tree_agrees(verdict, t["name"], ctx))
 
+    def seq_stats(seq_id):
+        seq = refset.get(seq_id, {}).get("sequence", "").upper().replace("-", "")
+        return len(seq), sum(c not in "ACGT" for c in seq)
     tip_rows = [[t["tip_label"], t["name"], t["provenance"], t["role"], t["specimen"], t["seq_id"].split(":")[0],
-                 len(copies.get(t["tip_label"], []))] for t in tips]
+                 len(copies.get(t["tip_label"], [])), *seq_stats(t["seq_id"])] for t in tips]
     tree_sha = hashlib.sha256((gdir / "tree" / "tree.treefile").read_bytes()).hexdigest()
     built = build["built"][:10]
     bundle = dict(
@@ -276,15 +410,20 @@ def main() -> int:
         exporter=f"mycoview-placement {__version__} scripts/export_tree_review.py",
         source=f"https://github.com/donnbialik/mycoview-placement/tree/main/reference-data/{a.genus}",
         status="computationally generated",
-        counts=dict(tips=len(tips), needs_review=len(review), tree_agrees=sum(r["tree_agrees"] for r in review.values()),
+        counts=dict(tips=len(tips), needs_review=len(review), documented_but_disagrees=sum(r["documented"] for r in review.values()),
+                    provenance_refreshed_from_refset=refreshed, published_via_papers=via_title, tree_agrees=sum(r["tree_agrees"] for r in review.values()),
                     by_assessment=dict(Counter(r["assessment"] for r in review.values()).most_common())),
         provenance={p.value: EXPLANATION[p] for p in Provenance},
-        rule="Needs review: GenBank records in the tree whose name rests on nothing independent (provenance unknown). "
-             "Only names backed by independent evidence count as support.",
+        rule="Needs review: GenBank records in the tree whose name rests on nothing independent (provenance unknown), and "
+             "documented records (type, publication, expert) that the tree disagrees with (no documented sequence of their "
+             "name near them, or sitting with another genus). Only names backed by independent evidence count as support.",
         rule_tree_agrees=TREE_AGREES_RULE,
-        tip_fields=TIP_FIELDS, tips=tip_rows, review=review, newick=tree_text,
+        tip_fields=TIP_FIELDS, tips=tip_rows, review=review, tip_notes=tip_notes, papers=papers,
+        sections=sections, clock=CLOCK, support=SUPPORT, newick=tree_text,
         credits=[
             "Tree: ITSx 1.1.3, MAFFT, trimAl, IQ-TREE (versions in 'programs'); MycoView placement pipeline",
+            "Paper DOIs: Crossref REST API (title match, reference-data/paper_dois.tsv)",
+            "Ages: ITS rates from Ryberg & Matheny 2012 (doi:10.1098/rspb.2011.2428)",
             "Viewer drawing: Dikarya tree viewer by Alan Rockefeller (MIT), built on phylotree.js (MIT) and D3 (ISC)",
         ],
     )

@@ -62,10 +62,24 @@ it and links to check it, and answers: use it, the name is wrong (and what it is
 3. Send the reviewer the link `/explorer/tree/?id=<id>`; add `&tip=<tip label>` to open one tip.
 4. Download the answers from the same section (contract `mv-tree-answers/1`) to bring decisions back here.
 
-Tips the tree strongly agrees with (only documented name nearby is their own, at least 2 documented sequences of it, nearest within 0.01 substitutions per site) are shown light green: a hint so reviewers can confirm them in batches, never support (Donn decided 2026-12-11). When re-exporting the same build with new notes, pass `--revision 2` (3, ...) so the id changes; the website refuses a second upload under the same id.
+Tips the tree strongly agrees with (only documented name nearby is their own, at least 2 documented sequences of it, nearest within 0.01 substitutions per site) are shown light green: a hint so reviewers can confirm them in batches, never support (Donn decided 2026-12-11). Records GenBank still calls unpublished are counted as published when their reference title matches a paper listed in `published_titles.tsv` (checked by hand, with link), or when a paper's sequence table in `published_tables/` used them under the same name; a different name in the paper is shown to the reviewer as a suggestion. Documented records (not types) whose name the tree disagrees with are also sent for review (Donn, 2026-12-11: review published data only when errors or newer names are caught). The export uses the current provenance in refset.tsv, not the copy frozen in tree/tips.tsv. When re-exporting the same build with new notes, pass `--revision 2` (3, ...) so the id changes; the website refuses a second upload under the same id.
 
 Each answer records the tree's SHA-256, so it always says which build it was given on. After a rebuild,
 export and upload again; answers on the old build stay with the old build.
+
+### Reading aids in the viewer, and the files behind them
+
+- **Paper links on blue tips.** `paper_dois.tsv` maps each paper a GenBank record cites to its DOI. DOIs were looked up on
+  Crossref and kept only when Crossref's title is the start of GenBank's citation (a few checked by hand; the `match`
+  column says how). A paper with no DOI found still shows its citation. Types also link to Index Fungorum for the name.
+  Add rows when new papers appear; re-export to pick them up.
+- **Colour sections.** `<genus>/sections.tsv` lists each section with indicator species from a published classification
+  (Pluteus: Justo et al. 2011). The viewer shades the clade holding that section's documented indicator sequences. A genus
+  without the file gets its well-supported major clades instead.
+- **Approximate ages.** Tree distance divided by an ITS rate (Ryberg & Matheny 2012: 1.42-5.84 substitutions per site per
+  billion years in six Agaricales lineages, median 3.1). A rough guide only; the exporter's `CLOCK` holds the wording.
+- **Support advice.** Uses SH-aLRT/UFBoot thresholds from the IQ-TREE documentation (80/95), the branch length, and the
+  per-tip sequence length and ambiguous-base count the exporter now writes (`bp`, `ambiguous`).
 
 ## How to update a tree
 

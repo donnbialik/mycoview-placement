@@ -1,0 +1,10 @@
+# Ševčíková H et al. (2022) Pluteus insidiosus complex. J Fungi 8:623, Table 1
+# https://doi.org/10.3390/jof8060623
+# Only the rows whose accession was a red (needs review) tip on 2026-12-11.
+accession	name_in_paper	collection
+KF306027	Pluteus cf. thomsonii	UC1859868
+FJ816665	Pluteus dominicanus var. hyalinus	SP393695
+MN597451	Pluteus reisneri	BRNM788198
+MN597450	Pluteus reisneri	BRNM788196
+KR022011	Pluteus sp.	AJ 606 (NBM-F-009111)
+KM983712	Pluteus sp.	AJ491 (NBM-F-009112)
