@@ -1,4 +1,4 @@
-# Methods (rules 0.4.0, draft)
+# Methods (rules 0.5.0, draft)
 
 This page is written for people learning the process as much as for reviewers.
 Every result records the rules version, reference-set version and program versions.
@@ -37,6 +37,30 @@ on that forgiveness).
 
 Deliberate differences from adjusted-identity (inputs it would mishandle and off-by-default
 options only) are listed in `docs/identity-parity.md`.
+
+## Finding the group (orientation, rules 0.5.0)
+
+`src/mycoview_placement/orient.py`; explained for learners in `docs/reading-a-result.md#finding-the-group`.
+Lets the tool start from nothing but a sequence.
+
+- Reference: NCBI RefSeq Targeted Loci, fungal ITS (BioProject PRJNA177353; Schoch et al. 2014,
+  Database 2014: bau061), with NCBI taxonomy, built by `scripts/build_orientation_db.py` into
+  `reference-data/orientation/` (date, record count and SHA-256 in `build_info.json`; every result
+  records the version used). Records from type material are flagged from NCBI's title.
+- Prefilter: the 300 records sharing the most 8-base words with the query (either strand).
+- Identity: adjusted identity, the same MycoBLAST rules as everywhere else.
+- Pool: matches covering at least 60% of the query within 1 percentage point of the best; type material
+  counts twice.
+- A rank is named when at least 70% of the pool agrees and the best identity reaches the rank's
+  threshold from Vu et al. 2019 (Stud. Mycol. 92: 135-154): genus 94.3%, family 88.5%, order 81.2%.
+- Tree choice in automatic mode (`run.choose_tree`): a named genus with a tree; else, if the named genus
+  has no tree and its match beats every built tree, no tree (logged as wanted on the analysis computer,
+  `~/mycoview/wanted_genera.tsv`); else the closest built tree from the genus check (85% floor); else none.
+- The orientation never names a species and never decides a verdict. With a chosen genus it is shown
+  as evidence and the result says when it disagrees with the chosen tree.
+
+Not yet: UNITE species hypotheses as a second orientation source (needs its release download and
+licence note), and a benchmark of the orientation step itself.
 
 ## Reference trees
 

@@ -1,0 +1,12 @@
+{
+ "source": "NCBI RefSeq Targeted Loci, fungal ITS",
+ "query": "PRJNA177353[BioProject]",
+ "records": 20388,
+ "type_material": 20310,
+ "built": "2026-12-12T07:11:37Z",
+ "citation": "Schoch C.L. et al. 2014. Finding needles in haystacks: linking scientific names, reference specimens and molecular data for Fungi. Database 2014: bau061. doi:10.1093/database/bau061",
+ "files": {
+  "refseq_its_fungi.fasta.gz": "29e3ee1274b8264cf30f2e495323eeec0fb426eb054ded235c48c2c0fa948881",
+  "refseq_its_fungi.tsv.gz": "f5fe6c1879278d898d7b1096025a152aaeed8804d12b830da466104bc728acbd"
+ }
+}

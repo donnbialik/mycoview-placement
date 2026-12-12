@@ -128,6 +128,12 @@ CITATIONS = {
                 "SH-aLRT (Guindon S. et al. 2010. Syst. Biol. 59: 307-321. doi:10.1093/sysbio/syq010)"),
     "ITSx": ("Bengtsson-Palme J. et al. 2013. ITSx. Methods Ecol. Evol. 4: 914-919. doi:10.1111/2041-210X.12073; "
              "uses HMMER (Eddy S.R. 2011. PLoS Comput. Biol. 7: e1002195. doi:10.1371/journal.pcbi.1002195)"),
+    "NCBI RefSeq fungal ITS": ("Schoch C.L. et al. 2014. Finding needles in haystacks: linking scientific names, "
+                               "reference specimens and molecular data for Fungi. Database 2014: bau061. "
+                               "doi:10.1093/database/bau061 (NCBI RefSeq Targeted Loci, BioProject PRJNA177353)"),
+    "rank thresholds": ("Vu D. et al. 2019. Large-scale generation and analysis of filamentous fungal DNA barcodes "
+                        "boosts coverage for kingdom fungi and reveals thresholds for fungal species and higher taxon "
+                        "delimitation. Stud. Mycol. 92: 135-154. doi:10.1016/j.simyco.2018.05.001"),
     ENGINE_NAME: "MycoView placement engine, https://github.com/donnbialik/mycoview-placement (BSD 3-Clause)",
 }
 ASAP_SOURCE = "command-line C source, iTaxoTools ASAPy commit 7cd38ba"
@@ -365,6 +371,56 @@ def build_result(job: dict, labels: list[str], results_rows: list[dict], details
         run=dict(started=run_info.get("built"), seed=run_info.get("seed"),
                  placement_model=run_info.get("placement_model"), mptp_minbr=run_info.get("mptp_minbr"),
                  calibration=run_info.get("calibration")),
+    )
+    if paper_files is not None:
+        result["paper_files"] = paper_files
+    result["notes"] = [EXPLORATORY_NOTE] + list(notes or [])
+    return result
+
+
+def merge_results(job: dict, parts: list[dict], queries: list[dict], orient_version: str, edlib_version: str,
+                  commit: str = "", paper_files: list[dict] | None = None, notes: list[str] | None = None,
+                  auto: bool = False) -> dict:
+    """One result from the per-tree results of a job (one per genus tree used), plus the sequences no tree
+    fitted. queries is already in the job's order."""
+    seen, ms = set(), []
+    for part in parts:
+        for m in part["methods"]:
+            key = (m["name"], m["version"], m.get("used_for"))
+            if key not in seen:
+                seen.add(key)
+                ms.append(m)
+    if not parts:
+        ms = [dict(name=n, version=str(v), citation=CITATIONS[n], used_for=u) for n, v, u in (
+            (ENGINE_NAME, f"{__version__} (rules {RULES_VERSION})", "this engine: choosing where to look"),
+            ("adjusted identity", f"MycoView identity rules {RULES_VERSION}", "identity to every reference"),
+            ("edlib", edlib_version, "identity alignment"))]
+    if orient_version:
+        ms += [dict(name="NCBI RefSeq fungal ITS", version=orient_version[:100], citation=CITATIONS["NCBI RefSeq fungal ITS"],
+                    used_for="finding the family and genus (orientation)"),
+               dict(name="rank thresholds", version="Vu et al. 2019 (genus 94.3%, family 88.5%, order 81.2%)",
+                    citation=CITATIONS["rank thresholds"], used_for="naming a rank only when the best match reaches it")]
+    if len(parts) == 1:
+        rs = dict(parts[0]["reference_set"])
+    elif parts:
+        rs = dict(genus=" + ".join(p["reference_set"]["genus"] for p in parts),
+                  version=("; ".join(f"{p['reference_set']['genus']} tree "
+                                     f"{p['reference_set'].get('files_sha256_16', {}).get('tree/tree.treefile', '?')}"
+                                     for p in parts) + f"; rules {RULES_VERSION}")[:200],
+                  trees=[p["reference_set"] for p in parts])
+    else:
+        rs = dict(genus="none (no curated tree fits)", version=(orient_version or "none")[:200])
+    rs["mode"] = "automatic" if auto else "chosen genus"
+    if orient_version:
+        rs["orientation"] = orient_version
+    result = dict(
+        contract=RESULT_CONTRACT,
+        engine=dict(name=ENGINE_NAME, version=__version__, rules_version=RULES_VERSION, **({"commit": commit} if commit else {})),
+        reference_set=rs,
+        methods=ms,
+        options=dict(job.get("options") or {}),
+        queries=queries,
+        run=(parts[0]["run"] if len(parts) == 1 else {p["reference_set"]["genus"]: p["run"] for p in parts}),
     )
     if paper_files is not None:
         result["paper_files"] = paper_files

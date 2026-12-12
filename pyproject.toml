@@ -12,6 +12,7 @@ license = "BSD-3-Clause"
 dependencies = [
   "biopython>=1.84",
   "edlib>=1.3.9",
+  "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
