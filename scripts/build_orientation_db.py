@@ -1,0 +1,148 @@
+"""Build the orientation reference: NCBI's curated fungal ITS RefSeq set with full taxonomy.
+
+The orientation step (src/mycoview_placement/orient.py) uses it to say which family and genus a
+sequence belongs to before any genus tree is chosen, so the tool can start from nothing but a
+sequence.
+
+Source: NCBI RefSeq Targeted Loci, fungal ITS (BioProject PRJNA177353; Schoch et al. 2014,
+Database 2014: bau061). Curated by NCBI; many records are from type material, which NCBI marks in
+the title ("from TYPE material").
+
+    python scripts/build_orientation_db.py                 # writes reference-data/orientation/
+    python scripts/build_orientation_db.py --email you@x   # NCBI asks for a contact address
+
+Writes (dated, so every result can say which version it used):
+  reference-data/orientation/refseq_its_fungi.fasta.gz   >accession, sequence
+  reference-data/orientation/refseq_its_fungi.tsv.gz     accession, name, taxid, kingdom..genus, type_material
+  reference-data/orientation/build_info.json             date, record count, query, SHA-256 of both files
+Runs in a few minutes; uses only the Python standard library.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "reference-data" / "orientation"
+E = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+QUERY = "PRJNA177353[BioProject]"
+RANKS = ("kingdom", "phylum", "class", "order", "family", "genus")
+BATCH = 400
+
+
+def get(endpoint: str, params: dict, email: str, tries: int = 5) -> bytes:
+    params = dict(params, tool="mycoview-placement", **({"email": email} if email else {}))
+    data = urllib.parse.urlencode(params).encode()
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(E + endpoint, data=data), timeout=120) as r:
+                body = r.read()
+            time.sleep(0.4)  # NCBI asks for at most 3 requests a second without an API key
+            return body
+        except Exception as e:  # network hiccup or NCBI busy: wait and try again
+            if i == tries - 1:
+                raise
+            print(f"  retry {endpoint} after {e}", file=sys.stderr)
+            time.sleep(3 * (i + 1))
+    raise RuntimeError("unreachable")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--email", default=os.environ.get("NCBI_EMAIL", ""),
+                    help="contact address NCBI asks for (default: NCBI_EMAIL)")
+    ap.add_argument("--out", default=str(OUT))
+    a = ap.parse_args(argv)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    s = json.loads(get("esearch.fcgi", dict(db="nuccore", term=QUERY, usehistory="y", retmax=0, retmode="json"), a.email))
+    n = int(s["esearchresult"]["count"])
+    web, key = s["esearchresult"]["webenv"], s["esearchresult"]["querykey"]
+    print(f"{n} records for {QUERY}", file=sys.stderr)
+
+    seqs: dict[str, str] = {}
+    meta: dict[str, dict] = {}
+    for start in range(0, n, BATCH):
+        fa = get("efetch.fcgi", dict(db="nuccore", WebEnv=web, query_key=key, retstart=start, retmax=BATCH,
+                                     rettype="fasta", retmode="text"), a.email).decode()
+        acc = None
+        for line in fa.splitlines():
+            if line.startswith(">"):
+                acc = line[1:].split()[0]
+                seqs[acc] = ""
+            elif acc:
+                seqs[acc] += line.strip().upper()
+        sm = json.loads(get("esummary.fcgi", dict(db="nuccore", WebEnv=web, query_key=key, retstart=start,
+                                                  retmax=BATCH, retmode="json"), a.email))["result"]
+        for uid in sm.get("uids", []):
+            d = sm[uid]
+            meta[d["accessionversion"]] = dict(title=d["title"], taxid=str(d["taxid"]))
+        print(f"  {min(start + BATCH, n)}/{n}", file=sys.stderr)
+
+    taxids = sorted({m["taxid"] for m in meta.values()})
+    lineage: dict[str, dict] = {}
+    for i in range(0, len(taxids), 200):
+        xml = get("efetch.fcgi", dict(db="taxonomy", id=",".join(taxids[i:i + 200]), retmode="xml"), a.email)
+        for t in ET.fromstring(xml).findall("Taxon"):
+            tid = t.findtext("TaxId")
+            row = {r: "" for r in RANKS}
+            for x in t.findall("LineageEx/Taxon"):
+                r = x.findtext("Rank")
+                if r in row:
+                    row[r] = x.findtext("ScientificName") or ""
+            if t.findtext("Rank") in row:
+                row[t.findtext("Rank")] = t.findtext("ScientificName") or ""
+            row["species"] = t.findtext("ScientificName") or ""
+            lineage[tid] = row
+        print(f"  taxonomy {min(i + 200, len(taxids))}/{len(taxids)}", file=sys.stderr)
+
+    rows = []
+    for acc, sq in seqs.items():
+        m = meta.get(acc)
+        if not m or not sq:
+            continue
+        lin = lineage.get(m["taxid"], {})
+        name = lin.get("species") or re.sub(r"\s+ITS region.*$", "", m["title"])
+        rows.append(dict(accession=acc, name=name, taxid=m["taxid"], **{r: lin.get(r, "") for r in RANKS},
+                         type_material="yes" if "type material" in m["title"].lower() else "no",
+                         title=m["title"]))
+    rows.sort(key=lambda r: r["accession"])
+
+    fasta_path, tsv_path = out / "refseq_its_fungi.fasta.gz", out / "refseq_its_fungi.tsv.gz"
+    with gzip.GzipFile(fasta_path, "wb", mtime=0) as fh:
+        fh.write("".join(f">{r['accession']}\n{seqs[r['accession']]}\n" for r in rows).encode())
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    with gzip.GzipFile(tsv_path, "wb", mtime=0) as fh:
+        fh.write(buf.getvalue().encode())
+    info = dict(
+        source="NCBI RefSeq Targeted Loci, fungal ITS",
+        query=QUERY, records=len(rows), type_material=sum(r["type_material"] == "yes" for r in rows),
+        built=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        citation=("Schoch C.L. et al. 2014. Finding needles in haystacks: linking scientific names, reference "
+                  "specimens and molecular data for Fungi. Database 2014: bau061. doi:10.1093/database/bau061"),
+        files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (fasta_path, tsv_path)},
+    )
+    (out / "build_info.json").write_text(json.dumps(info, indent=1) + "\n")
+    print(json.dumps(info, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

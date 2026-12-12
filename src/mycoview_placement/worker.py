@@ -201,6 +201,7 @@ def handle(http: Http, s: dict, claim: dict) -> str:
         (folder / "error.txt").write_text(traceback.format_exc())
         return fail(http, jid, f"the analysis computer hit an unexpected error ({type(e).__name__}: {e}); "
                                f"details are in {folder / 'error.txt'} on the Mac", jobs)
+    log_wanted(result, jid)
     st, b = http.post(f"/jobs/{jid}/result", result)
     (jobs / "current.json").unlink(missing_ok=True)
     if st == 201:
@@ -212,6 +213,28 @@ def handle(http: Http, s: dict, claim: dict) -> str:
         return fail(http, jid, "the website refused the result: " + "; ".join(map(str, problems))[:3500], jobs)
     log(f"job {jid}: result not stored: {explain(st, b)}")
     return "not stored"
+
+
+WANTED = HOME / "wanted_genera.tsv"
+
+
+def log_wanted(result: dict, jid, path: Path | None = None) -> None:
+    """Append the genera people submitted sequences of but the tool has no tree for (date, job, genus,
+    how many sequences). This list says which genus to build next."""
+    path = path or WANTED
+    counts: dict[str, int] = {}
+    for q in result.get("queries", []):
+        if q.get("wanted_genus"):
+            counts[q["wanted_genus"]] = counts.get(q["wanted_genus"], 0) + 1
+    if not counts:
+        return
+    new = not path.exists()
+    with open(path, "a") as fh:
+        if new:
+            fh.write("date\tjob\tgenus\tsequences\n")
+        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        for g, n in sorted(counts.items()):
+            fh.write(f"{day}\t{jid}\t{g}\t{n}\n")
 
 
 def fail(http: Http, jid, reason: str, jobs: Path) -> str:

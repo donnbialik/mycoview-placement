@@ -11,3 +11,4 @@ work/
 *.bionj
 *.uniqueseq.phy
 *.model.gz
+reference-data/orientation/.index_*.npz

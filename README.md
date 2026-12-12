@@ -15,7 +15,13 @@ Design spec: see the "MycoView Workbench: Provisional Placement Tool — Design 
 
 ## How it decides
 
-Three lines of evidence feed every verdict:
+**Start from nothing but a sequence.** Leave the genus out and the tool first finds where each
+sequence belongs: it compares it with NCBI's curated fungal ITS set (about 20,000 records, nearly all
+from type material) and names the family and genus the closest matches agree on (Vu et al. 2019
+thresholds). Each sequence then goes to the reference tree that fits it; a sequence no built tree fits
+gets a result saying where it belongs, and its genus is logged as wanted.
+
+Three lines of evidence then feed every verdict:
 
 1. **Identity** — MycoBLAST-style adjusted identity (default output matches
    MycoBLAST / adjusted-identity), always shown beside raw identity and a count of
@@ -64,7 +70,10 @@ Phase 2 prototype. Two genera are built and benchmarked: *Clitocybula*
   It screens every built genus by identity, then places the sequence on the closest
   genus's tree. Example: `examples/find_genus_demo/`.
 - Full verdict with its evidence, in the website's format:
-  `mycoview-placement run my.fasta --genus Clitocybula --out results/run1`
+  `mycoview-placement run my.fasta --out results/run1` (the tool decides the genus for each sequence), or
+  `mycoview-placement run my.fasta --genus Clitocybula --out results/run1` to use one genus's tree.
+- Refresh NCBI's curated fungal ITS set (the orientation reference): `python scripts/build_orientation_db.py`
+  (about 6 minutes; writes `reference-data/orientation/`).
   (example: `examples/worker_demo/`; what each number means: `docs/reading-a-result.md`).
 - Jobs from mycoview.com/explorer/placement/ run on the Mac Studio with
   `mycoview-placement worker`; set-up in `docs/worker.md`.

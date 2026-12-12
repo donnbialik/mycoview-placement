@@ -1,0 +1,96 @@
+"""Orientation (finding the group) and automatic tree choice, on a small hand-made reference set."""
+import gzip
+import json
+
+import pytest
+
+from mycoview_placement import orient as O
+from mycoview_placement import run as R
+from mycoview_placement.result import check_result
+
+# Two made-up "genera": A sequences share one backbone, B another.
+BACK_A = ("TCCGTAGGTGAACCTGCGGAAGGATCATTACTGAAGAAATGACAGAGTTGAGCTGACTCCCTTTAAGGAGTATGTGCTCGCTCCGTCGCTTTTTCT"
+          "ACTTCTCCCCTGTGAACCCTTTGTAGGCTTTTTATGGAATTTTGTGGGGGGACTTTCAGGGCCTTGGCCTTGTTGTGTTATCTCTCATTTCCATGG")
+BACK_B = ("TTGAATATACAACATGGGGGGATGTTGCTGACTGTTCATCCATTGTATGGTAATGTGCACTCCCCCCTATTATTCATAATTCCACCTGTGCACAT"
+          "AGAGTAGGCGTGGATTCAGTTCCTCGCCTATGTTATTACACACATGCTCTGTGAAAGATTGTTTATATATAAAAAGAATATTACAACTTTCAAC")
+
+
+def mutate(s, n, start=5, step=13):
+    b = list(s)
+    for i in range(n):
+        j = start + step * i
+        b[j] = {"A": "C", "C": "G", "G": "T", "T": "A"}[b[j]]
+    return "".join(b)
+
+
+@pytest.fixture()
+def db(tmp_path):
+    rows = [("NR_1.1", "Alpha one", "Alpha", "Alphaceae", "yes", mutate(BACK_A, 1)),
+            ("NR_2.1", "Alpha two", "Alpha", "Alphaceae", "no", mutate(BACK_A, 2, 9)),
+            ("NR_3.1", "Alpha three", "Alpha", "Alphaceae", "no", mutate(BACK_A, 3, 11)),
+            ("NR_4.1", "Beta one", "Beta", "Betaceae", "yes", mutate(BACK_B, 1)),
+            ("NR_5.1", "Beta two", "Beta", "Betaceae", "no", mutate(BACK_B, 2, 7))]
+    with gzip.open(tmp_path / "refseq_its_fungi.fasta.gz", "wt") as fh:
+        fh.write("".join(f">{a}\n{s}\n" for a, *_, s in rows))
+    with gzip.open(tmp_path / "refseq_its_fungi.tsv.gz", "wt") as fh:
+        fh.write("accession\tname\ttaxid\tkingdom\tphylum\tclass\torder\tfamily\tgenus\ttype_material\ttitle\n")
+        for a, n, g, f, t, _ in rows:
+            fh.write(f"{a}\t{n}\t1\tFungi\tBasidiomycota\tAgaricomycetes\tAgaricales\t{f}\t{g}\t{t}\t{n} ITS\n")
+    (tmp_path / "build_info.json").write_text(json.dumps(dict(records=5, built="2026-12-12T00:00:00Z",
+                                                              files={"refseq_its_fungi.fasta.gz": "ab" * 32})))
+    return O.load_db(tmp_path)
+
+
+def test_names_genus_when_pool_agrees_and_close(db):
+    o = O.orient_one(db, BACK_A)
+    assert O.named_genus(o) == "Alpha" and O.named_family(o) == "Alphaceae"
+    assert o["best_identity"] > 0.99
+    assert "genus Alpha" in o["summary"]
+
+
+def test_reverse_complement_is_found(db):
+    o = O.orient_one(db, O.revcomp(BACK_B))
+    assert O.named_genus(o) == "Beta"
+
+
+def test_far_sequence_names_no_genus(db):
+    far = mutate(BACK_A, 21, 3, 9)    # about 90% identical: below the genus threshold, above family
+    o = O.orient_one(db, far)
+    assert O.named_genus(o) == ""
+    assert O.named_family(o) == "Alphaceae"
+    assert "below the genus threshold" in o["summary"]
+
+
+def test_choose_tree_rules():
+    built = {"Clitocybula": "clitocybula"}
+    o_built = {"best_identity": 0.99, "ranks": {"genus": {"name": "Clitocybula"}}}
+    o_other = {"best_identity": 0.97, "ranks": {"genus": {"name": "Hydropus"}, "family": {"name": "Porotheleaceae"}}}
+    close_screen = {"tree": "clitocybula", "candidate_genus": "Clitocybula", "by_genus": "Clitocybula 99.50% (X)"}
+    far_screen = {"tree": "", "candidate_genus": "none", "by_genus": "Clitocybula 83.00% (X)"}
+    # closest reference overall is a labelled neighbour (another genus) at 96%, the tree's own genus only 92%
+    neighbour_screen = {"tree": "clitocybula", "candidate_genus": "unclear", "by_genus": "Clitocybula 92.00% (X)"}
+    assert R.choose_tree(far_screen, o_built, built)[0] == "clitocybula"
+    assert R.choose_tree(far_screen, o_other, built)[0] == ""            # belongs to a genus with no tree
+    assert R.choose_tree(close_screen, o_other, built)[0] == "clitocybula"  # built tree is closer than NCBI
+    assert R.choose_tree(far_screen, {}, built)[0] == ""
+    assert R.choose_tree(neighbour_screen, o_other, built)[0] == ""    # 97% Hydropus beats 92% own references
+
+
+def test_auto_job_with_no_tree_gives_a_valid_result(db, tmp_path, monkeypatch):
+    """A sequence no built tree fits: no placement programs are needed, and the result says where it
+    belongs, lists NCBI's nearest records with provenance, logs the wanted genus and passes the website's checks."""
+    monkeypatch.setattr(O, "load_db", lambda *a, **k: db)
+    job = dict(contract=R.JOB_CONTRACT, genus="Auto", title="t", options={},
+               queries=[dict(label="far_one", sequence=BACK_B)])
+    res = R.run_job(job, tmp_path / "run")
+    q = res["queries"][0]
+    assert q["verdict"] == "unresolved" and q["tree"] is None and q["wanted_genus"] == "Beta"
+    assert "genus Beta" in q["verdict_reason"]
+    assert R._where({"best_identity": 0.84, "ranks": {"genus": {"name": ""}, "family": {"name": ""},
+                                                       "order": {"name": "Agaricales"}}}).startswith("the order Agaricales")
+    assert q["nearest"][0]["accession"] == "NR_4.1" and q["nearest"][0]["provenance"] == "type_material"
+    assert res["reference_set"]["mode"] == "automatic" and res["wanted_genera"] == ["Beta"]
+    assert check_result(res, job) == []
+    from mycoview_placement.worker import log_wanted
+    log_wanted(res, 7, tmp_path / "wanted.tsv")
+    assert (tmp_path / "wanted.tsv").read_text().splitlines()[1].split("\t")[1:] == ["7", "Beta", "1"]
