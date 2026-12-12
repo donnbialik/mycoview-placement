@@ -363,6 +363,18 @@ def main() -> int:
     depth = depth_map(root)
 
     documented_count = Counter(t["name"] for t in tips if t["provenance"] in DOCUMENTED)
+    # Open curator questions (<genus>/curator_questions.tsv, e.g. the benchmark's wrong calls checked against papers):
+    # the record goes up for review with the question's evidence and recommendation, whatever its provenance.
+    questions_file = gdir / "curator_questions.tsv"
+    questions = {}
+    if questions_file.exists():
+        tip_of = {t["seq_id"]: t["tip_label"] for t in tips}
+        for tip, cs in copies.items():
+            for c in cs:
+                tip_of.setdefault(c[0], tip)
+        for r in read_tsv(questions_file):
+            if r["status"].startswith("open") and r["seq_id"] in tip_of:
+                questions.setdefault(tip_of[r["seq_id"]], []).append(r)
     review = {}
     for t in tips:
         if not (t["seq_id"].startswith("genbank:") and t["role"] == "ingroup"):
@@ -377,7 +389,8 @@ def main() -> int:
         # A documented record (type, publication, expert) is trusted unless the tree catches a likely error:
         # it sits with another genus, or no documented sequence of its name is anywhere near it.
         # A type or the only documented sequence of its name cannot disagree with "its own" name elsewhere.
-        if documented and not (verdict == "other_genus" or (kind == "named" and verdict == "conflicts"
+        question = questions.get(t["tip_label"])
+        if documented and not question and not (verdict == "other_genus" or (kind == "named" and verdict == "conflicts"
                                                            and t["provenance"] != "type"
                                                            and documented_count[t["name"]] > 1)):
             continue
@@ -388,11 +401,19 @@ def main() -> int:
             pn, pc, pu = paper_name[t["tip_label"]]
             why += f" Note: {pc} used this sequence as {pn} ({pu})."
             suggestion = f"The paper calls it {pn}. If you agree, say \"the name is wrong: it is {pn}\"."
+        if question:
+            q = question[0]
+            acc = q["seq_id"].split(":", 1)[1]
+            why = (f"Curator question ({q['kind']}): {acc} is filed as {q['name_as_filed']}; the benchmark said "
+                   f"\"{q['benchmark_said']}\". Evidence: {q['evidence']}. Likely: {q['likely_explanation']}."
+                   + (f" Source: {q['source']}." if q["source"] else ""))
+            suggestion = q["recommendation"]
         review[t["tip_label"]] = dict(
             seq_id=t["seq_id"], name=t["name"], specimen=t["specimen"], assessment=verdict, documented=documented,
+            curator_question=bool(question),
             why_flagged=why,
             concern=concern, suggestion=suggestion, context=ctx, links=links_for(row, t),
-            copies=copies.get(t["tip_label"], []), tree_agrees=tree_agrees(verdict, t["name"], ctx))
+            copies=copies.get(t["tip_label"], []), tree_agrees=not question and tree_agrees(verdict, t["name"], ctx))
 
     def seq_stats(seq_id):
         seq = refset.get(seq_id, {}).get("sequence", "").upper().replace("-", "")
@@ -411,6 +432,7 @@ def main() -> int:
         source=f"https://github.com/donnbialik/mycoview-placement/tree/main/reference-data/{a.genus}",
         status="computationally generated",
         counts=dict(tips=len(tips), needs_review=len(review), documented_but_disagrees=sum(r["documented"] for r in review.values()),
+                    curator_questions=sum(1 for r in review.values() if r["curator_question"]),
                     provenance_refreshed_from_refset=refreshed, published_via_papers=via_title, tree_agrees=sum(r["tree_agrees"] for r in review.values()),
                     by_assessment=dict(Counter(r["assessment"] for r in review.values()).most_common())),
         provenance={p.value: EXPLANATION[p] for p in Provenance},
