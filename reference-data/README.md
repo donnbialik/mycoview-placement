@@ -67,6 +67,20 @@ Tips the tree strongly agrees with (only documented name nearby is their own, at
 Each answer records the tree's SHA-256, so it always says which build it was given on. After a rebuild,
 export and upload again; answers on the old build stay with the old build.
 
+### Reading aids in the viewer, and the files behind them
+
+- **Paper links on blue tips.** `paper_dois.tsv` maps each paper a GenBank record cites to its DOI. DOIs were looked up on
+  Crossref and kept only when Crossref's title is the start of GenBank's citation (a few checked by hand; the `match`
+  column says how). A paper with no DOI found still shows its citation. Types also link to Index Fungorum for the name.
+  Add rows when new papers appear; re-export to pick them up.
+- **Colour sections.** `<genus>/sections.tsv` lists each section with indicator species from a published classification
+  (Pluteus: Justo et al. 2011). The viewer shades the clade holding that section's documented indicator sequences. A genus
+  without the file gets its well-supported major clades instead.
+- **Approximate ages.** Tree distance divided by an ITS rate (Ryberg & Matheny 2012: 1.42-5.84 substitutions per site per
+  billion years in six Agaricales lineages, median 3.1). A rough guide only; the exporter's `CLOCK` holds the wording.
+- **Support advice.** Uses SH-aLRT/UFBoot thresholds from the IQ-TREE documentation (80/95), the branch length, and the
+  per-tip sequence length and ambiguous-base count the exporter now writes (`bp`, `ambiguous`).
+
 ## How to update a tree
 
 1. **New data:** fetch again with `scripts/fetch/fetch_sources.js` (built-in browser), then

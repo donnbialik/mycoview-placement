@@ -54,6 +54,16 @@ def test_megacollybia_export_is_complete_and_consistent(tmp_path):
             assert prov[tip] != "type" and r["assessment"] in ("conflicts", "other_genus")
     assert set(b["tip_notes"]) <= set(prov)
     assert b["credits"]
+    # Paper links only for blue tips (type or published), DOIs only as https links.
+    assert b["papers"] and set(b["papers"]) <= {t for t, p in prov.items() if p in ("type", "published")}
+    assert all(p["url"].startswith("https://") for p in b["papers"].values() if "url" in p)
+    assert any(p["url"].startswith("https://doi.org/") for p in b["papers"].values() if "url" in p)
+    # Sequence length per tip; the clock range brackets its middle value and names its source.
+    F = b["tip_fields"]
+    assert F[-2:] == ["bp", "ambiguous"] and all(t[F.index("bp")] >= 0 for t in b["tips"])
+    c = b["clock"]
+    assert 0 < c["rate_low"] <= c["rate_per_site_per_myr"] <= c["rate_high"] and c["url"].startswith("https://doi.org/")
+    assert b["support"]["format"] == "SH-aLRT/UFBoot"
 
 
 def test_export_keeps_personal_data_out(tmp_path):

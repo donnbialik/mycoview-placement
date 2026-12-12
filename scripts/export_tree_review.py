@@ -52,7 +52,26 @@ def tree_agrees(verdict: str, name: str, ctx: dict) -> bool:
 DOCUMENTED = {"type", "published", "expert_vouchered", "expert_unvouchered"}
 # How far up the tree to look for documented neighbours: the smallest clade holding at least this many.
 CONTEXT_MIN_DOCUMENTED = 3
-TIP_FIELDS = ["id", "name", "provenance", "role", "specimen", "source", "copies"]
+TIP_FIELDS = ["id", "name", "provenance", "role", "specimen", "source", "copies", "bp", "ambiguous"]
+
+# Approximate ages in the viewer: tree distance (substitutions per site, from a node down to its tips) divided by an ITS
+# substitution rate. Ryberg & Matheny (2012) estimated ITS1-5.8S-ITS2 rates for six Agaricales lineages: means from 1.42
+# (Hydnangiaceae) to 5.84 (Cortinarius) substitutions per site per billion years, median 3.1. No rate has been measured
+# for this genus, so the viewer shows the median with the lowest and highest lineage means as the range.
+CLOCK = dict(
+    marker="ITS", rate_per_site_per_myr=0.0031, rate_low=0.00142, rate_high=0.00584,
+    source="Ryberg M, Matheny PB (2012) Asynchronous origins of ectomycorrhizal clades of Agaricales. Proc R Soc B "
+           "279:2003-2011, Table 3 (ITS1-5.8S-ITS2 rates in six Agaricales lineages)",
+    url="https://doi.org/10.1098/rspb.2011.2428",
+    caveat="A rough guide, not a dated tree. The rate was measured in other Agaricales, not in this genus; this is a "
+           "maximum-likelihood tree without a clock, so its branches do not line up in time; and the oldest branching "
+           "points are the least reliable: ITS is hard to line up across a whole genus (which adds differences) and changes "
+           "pile up on old branches (which hides them), so deep ages can be off several-fold either way.")
+SUPPORT = dict(
+    format="SH-aLRT/UFBoot", program="IQ-TREE",
+    thresholds="A branch is well supported at SH-aLRT >= 80 and UFBoot >= 95 (IQ-TREE documentation; Guindon et al. 2010, "
+               "Hoang et al. 2018).",
+    url="https://iqtree.github.io/doc/Frequently-Asked-Questions#how-do-i-interpret-ultrafast-bootstrap-ufboot-support-values")
 
 
 def read_tsv(p: Path):
@@ -293,6 +312,48 @@ def main() -> int:
         elif named:
             paper_name[t["tip_label"]] = named[0]
 
+    # Paper links for blue tips (type or published): the paper the GenBank record cites, with its DOI when
+    # reference-data/paper_dois.tsv has one (Crossref title match), plus what kind of type it is.
+    dois_file = a.data / "paper_dois.tsv"
+    if not dois_file.exists():
+        dois_file = ROOT / "reference-data" / "paper_dois.tsv"
+    dois = {r["genbank_citation"]: r for r in read_tsv(dois_file)} if dois_file.exists() else {}
+    papers = {}
+    for t in tips:
+        if t["provenance"] not in ("type", "published"):
+            continue
+        note = refset.get(t["seq_id"], {}).get("note", "")
+        entry = {}
+        m = re.search(r"GenBank cites: (.*?)(;|$)", note)
+        if m:
+            cite = m.group(1).strip()
+            entry["cite"] = cite
+            d = dois.get(cite)
+            if d and d["doi"]:
+                entry["url"] = "https://doi.org/" + d["doi"]
+        elif re.search(r"ref: (.*)$", note) and "ref: Direct Submission" not in note:
+            title = re.search(r"ref: (.*)$", note).group(1).strip()
+            d = dois.get(title) or next((r for c, r in dois.items() if c.startswith(title + ",")), None)
+            entry["cite"] = d["genbank_citation"] if d else title
+            if d and d["doi"]:
+                entry["url"] = "https://doi.org/" + d["doi"]
+        if "url" not in entry and t["tip_label"] in tip_notes:
+            hit = re.search(r"\((https://[^)\s]+)\)", tip_notes[t["tip_label"]])
+            if hit:
+                entry["url"] = hit.group(1)
+        ty = re.search(r"TYPE MATERIAL: ([^;(]+)", note)
+        if ty:
+            entry["type"] = ty.group(1).strip()
+        if entry:
+            papers[t["tip_label"]] = entry
+
+    sections_file = gdir / "sections.tsv"
+    sections = []
+    if sections_file.exists():
+        for r in read_tsv(sections_file):
+            sections.append(dict(name=r["section"], indicators=[n.strip() for n in r["indicator_species"].split(",")],
+                                 source=r["source"], url=r["url"]))
+
     info = {t["tip_label"]: t for t in tips}
     root = parse_newick(tree_text)
     nodes = {t.name: t for t in tips_below(root)}
@@ -333,8 +394,11 @@ def main() -> int:
             concern=concern, suggestion=suggestion, context=ctx, links=links_for(row, t),
             copies=copies.get(t["tip_label"], []), tree_agrees=tree_agrees(verdict, t["name"], ctx))
 
+    def seq_stats(seq_id):
+        seq = refset.get(seq_id, {}).get("sequence", "").upper().replace("-", "")
+        return len(seq), sum(c not in "ACGT" for c in seq)
     tip_rows = [[t["tip_label"], t["name"], t["provenance"], t["role"], t["specimen"], t["seq_id"].split(":")[0],
-                 len(copies.get(t["tip_label"], []))] for t in tips]
+                 len(copies.get(t["tip_label"], [])), *seq_stats(t["seq_id"])] for t in tips]
     tree_sha = hashlib.sha256((gdir / "tree" / "tree.treefile").read_bytes()).hexdigest()
     built = build["built"][:10]
     bundle = dict(
@@ -354,9 +418,12 @@ def main() -> int:
              "documented records (type, publication, expert) that the tree disagrees with (no documented sequence of their "
              "name near them, or sitting with another genus). Only names backed by independent evidence count as support.",
         rule_tree_agrees=TREE_AGREES_RULE,
-        tip_fields=TIP_FIELDS, tips=tip_rows, review=review, tip_notes=tip_notes, newick=tree_text,
+        tip_fields=TIP_FIELDS, tips=tip_rows, review=review, tip_notes=tip_notes, papers=papers,
+        sections=sections, clock=CLOCK, support=SUPPORT, newick=tree_text,
         credits=[
             "Tree: ITSx 1.1.3, MAFFT, trimAl, IQ-TREE (versions in 'programs'); MycoView placement pipeline",
+            "Paper DOIs: Crossref REST API (title match, reference-data/paper_dois.tsv)",
+            "Ages: ITS rates from Ryberg & Matheny 2012 (doi:10.1098/rspb.2011.2428)",
             "Viewer drawing: Dikarya tree viewer by Alan Rockefeller (MIT), built on phylotree.js (MIT) and D3 (ISC)",
         ],
     )
