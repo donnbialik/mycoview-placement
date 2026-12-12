@@ -65,6 +65,24 @@ Lets the tool start from nothing but a sequence.
 Not yet: UNITE species hypotheses as a second orientation source (needs its release download and
 licence note), and a benchmark of the orientation step itself.
 
+## On-the-fly reference sets and tree excerpts (rules 0.6.0)
+
+- **Orientation margin.** A rank is named only if the closest record of any other name at that rank is at least
+  2 points further away; otherwise the result says the two are too close to separate. The 12 Dec 2026 test
+  (iNat 362549098: 95.6% to one *Agrocybe*, 94.2% to *Hebeloma*) had been called "genus *Agrocybe*, 100% agree".
+  A name resting on one record says "1 record", not a percentage.
+- **On-the-fly set** (`src/mycoview_placement/ondemand.py`): candidate genera within 3 points of the best
+  RefSeq match (at most 3); GenBank (esearch/efetch, every type record plus up to 3,000 per genus) and
+  iNaturalist (observations with DNA Barcode ITS, up to 1,000 per genus); UNITE not fetched. Then the curated
+  pipeline unchanged: `build_refset.py`, `assign_provenance.py`, selection of the 150 nearest + up to 40 type
+  records (at least 10 per genus where available, identical sequences once), outgroup = nearest RefSeq type of
+  another family, `build_tree.py`, `place_queries.py`. Calibration: identity 98.41% (Vu et al. 2019), pendant
+  cutoff 0.15, marked "not benchmarked". Nothing is written to `reference-data/`.
+- **Tree excerpt** (`src/mycoview_placement/excerpt.py`): from the grafted tree; smallest clade round the query
+  with ≥ 6 references, plus one level if that adds ≤ 6; zero-length branches drawn as one fork; UFBoot ≥ 70
+  shown; the EPA-ng fork carries no support; groups away from the query with > 3 records folded; "=" when
+  adjusted identity is 100% over the overlap. Drawn independently of Synnemata's code; the format credits theirs.
+
 ## Reference trees
 
 Built by `scripts/build_tree.py --genus clitocybula`. Each step is explained for learners in

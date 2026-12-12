@@ -33,6 +33,8 @@ from pathlib import Path
 
 from .genus import ROOT, list_genera, load_genus
 from . import orient as orient_mod
+from . import excerpt as excerpt_mod
+from . import ondemand
 from .result import (JOB_CONTRACT, _link, build_result, check_result, dumps, merge_results,
                      walkthrough)
 
@@ -308,11 +310,62 @@ def _no_tree_query(label: str, o: dict | None, screen_row: dict, why: str, built
                 nearest=_orientation_nearest(o), tree=None, wanted_genus=g or None)
 
 
+def _read_fasta(p: Path) -> dict:
+    out, k = {}, None
+    if not p.exists():
+        return out
+    for line in p.read_text().splitlines():
+        if line.startswith(">"):
+            k = line[1:].split()[0]
+            out[k] = []
+        elif k:
+            out[k].append(line.strip())
+    return {k: "".join(v).upper() for k, v in out.items()}
+
+
+def tree_excerpts(G, pdirs: list, labels: list, tree_kind: str, rooted_on: str) -> dict:
+    """label -> {text, caption, records} for every query placed in these placement folders."""
+    tips = {r["tip_label"]: r for r in read_tsv(G.path("tree", "tips.tsv"))}
+    its = _read_fasta(G.path("tree", "its.fasta"))
+    ref_text = G.path("tree", "tree.treefile").read_text()
+    from . import RULES_VERSION
+    out = {}
+    for pdir in pdirs:
+        gf = pdir / "setA_grafted.newick"
+        if not gf.exists():
+            continue
+        grafted = gf.read_text()
+        rows = [r for r in read_tsv(pdir / "results.tsv") if r.get("set") in ("A", "query")]
+        qtips = {r["query"] for r in rows}
+        for r in rows:
+            k = r["seq_id"].split(":", 1)[-1]
+            if not k.isdigit():
+                continue
+            lab = labels[int(k) - 1]
+            try:
+                d = excerpt_mod.draw(grafted, ref_text, r["query"], tips, its, f"this sequence ({lab})", qtips)
+            except Exception as e:            # a drawing problem must never stop a result
+                out[lab] = dict(text="", caption=f"The tree excerpt could not be drawn ({type(e).__name__}).")
+                continue
+            try:
+                w = float(r.get("best_lwr") or "nan")
+                w = None if w != w else w
+            except ValueError:
+                w = None
+            out[lab] = dict(text=d["text"], records=len(d["tips"]), clade_references=d["clade_refs"],
+                            tree_references=d["whole_tree_refs"],
+                            caption=excerpt_mod.caption(tree_kind=tree_kind, placement_weight=w,
+                                                        rooted_on=rooted_on, rules=RULES_VERSION))
+    return out
+
+
 def _place_on_tree(job: dict, slug: str, keys: list, labels: list, seqs: dict, out: Path, *, threads: int,
-                   bin_dir: str, asap: str, screen_rows: dict, notes: list, paper_files, progress) -> dict:
+                   bin_dir: str, asap: str, screen_rows: dict, notes: list, paper_files, progress,
+                   root: Path | None = None, tree_kind: str = "curated reference tree") -> dict:
     """Placement, mPTP, ASAP and identity on one genus tree for the sequences in keys; the result
-    object for those sequences (checked as a whole later)."""
-    G = load_genus(slug)
+    object for those sequences (checked as a whole later). root: where the genus folder lives
+    (an on-the-fly reference set lives in the job's folder)."""
+    G = load_genus(slug, root)
     sub_labels = {labels[int(k) - 1] for k in keys}
     same = {lab: v for lab, v in same_records(job, G).items() if lab in sub_labels}
     for lab, (tip, how) in same.items():
@@ -321,7 +374,9 @@ def _place_on_tree(job: dict, slug: str, keys: list, labels: list, seqs: dict, o
     groups = [("", [k for k in keys if labels[int(k) - 1] not in same])]
     groups += [(same[labels[int(k) - 1]][0], [k]) for k in keys if labels[int(k) - 1] in same]
     env = dict(os.environ, PATH=search_path(bin_dir))   # every program is found by name, bin_dir first
-    rows, details, run_info = [], [], None
+    if root:
+        env["MYCOVIEW_DATA_ROOT"] = str(root)
+    rows, details, run_info, pdirs = [], [], None, []
     gout = out / slug
     gout.mkdir(parents=True, exist_ok=True)
     for i, (hide, ks) in enumerate(g for g in groups if g[1]):
@@ -341,16 +396,23 @@ def _place_on_tree(job: dict, slug: str, keys: list, labels: list, seqs: dict, o
         if p.returncode:
             tail = (gout / f"place_{i}.log").read_text().strip().splitlines()[-5:]
             raise JobError("the placement step stopped: " + " | ".join(tail)[-1500:])
+        pdirs.append(pdir)
         rows += read_tsv(pdir / "results.tsv")
         details += json.load(open(pdir / "query_details.json"))
         info = json.load(open(pdir / "run_info.json"))
         if run_info is None or not hide:
             run_info = info
-    return build_result(
+    part = build_result(
         job, labels, rows, details, run_info, json.load(open(G.path("tree", "build_info.json"))),
         json.load(open(G.path("benchmark", "calibration.json"))) if G.path("benchmark", "calibration.json").exists() else {},
         G.dir, screen_rows, _edlib_version(), commit=_commit(), paper_files=paper_files, notes=[],
         hidden={lab: v for lab, v in same.items()})
+    og = next((tips["name"] for tips in read_tsv(G.path("tree", "tips.tsv")) if tips.get("role") == "outgroup"), "the outgroup")
+    ex = tree_excerpts(G, pdirs, labels, tree_kind, og)
+    for q in part["queries"]:
+        if ex.get(q["label"], {}).get("text"):
+            q["tree_excerpt"] = ex[q["label"]]
+    return part
 
 
 def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: str = "",
@@ -413,7 +475,8 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
     for k in seqs:
         by_tree.setdefault(targets[k], []).append(k)
     parts = {}
-    if any(by_tree):           # the placement programs are needed only when some sequence has a tree
+    fly_wanted = auto and bool(by_tree.get("")) and not os.environ.get("MYCOVIEW_NO_FETCH")
+    if any(by_tree) or fly_wanted:   # the placement programs are needed only when some sequence gets a tree
         bin_dir, asap = find_tools(bin_dir, asap)
     for slug, keys in by_tree.items():
         if slug:
@@ -421,16 +484,72 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                                          asap=asap, screen_rows=screen_rows, notes=notes, paper_files=paper_files,
                                          progress=progress)
 
+    # no curated tree fits: build a reference set and tree for the job from GenBank and iNaturalist (rules 0.6.0)
+    fly, fly_skip = {}, {}
+    if auto and by_tree.get(""):
+        groups: dict[tuple, list] = {}
+        for k in by_tree[""]:
+            try:
+                groups.setdefault(tuple(ondemand.candidate_genera(orientation.get(k) or {})), []).append(k)
+            except ondemand.Skip as e:
+                fly_skip[k] = str(e)
+        for i, (genera, keys) in enumerate(groups.items()):
+            fdir = out / f"onthefly_{i + 1}"
+            try:
+                progress(f"no curated tree fits: building a reference set for {', '.join(genera)}")
+                o = orientation[keys[0]]
+                info = ondemand.build([(orientation[k] or {}).get("_query") or seqs[k] for k in keys], o, fdir,
+                                      threads=threads, bin_path=bin_dir, progress=progress)
+                part = _place_on_tree(job, ondemand.SLUG, keys, labels, seqs, fdir, threads=threads, bin_dir=bin_dir,
+                                      asap=asap, screen_rows=screen_rows, notes=notes, paper_files=paper_files,
+                                      progress=progress, root=Path(info["root"]),
+                                      tree_kind="on-the-fly reference set built for this job, not curated")
+                parts[f"onthefly_{i + 1}"] = part
+                for k in keys:
+                    fly[k] = info
+            except ondemand.Skip as e:
+                for k in keys:
+                    fly_skip[k] = str(e)
+            except Exception as e:       # a failed fetch or build leaves the orientation-only result
+                for k in keys:
+                    fly_skip[k] = f"building it failed ({str(e)[:300]})"
+
     by_label = {}
     for slug, part in parts.items():
         for q in part["queries"]:
-            q["tree"] = load_genus(slug).name
+            q["tree"] = load_genus(slug).name if not slug.startswith("onthefly_") else None
             by_label[q["label"]] = q
     wanted = []
     for k in seqs:
         lab = labels[int(k) - 1]
         o = orientation.get(k)
-        if targets[k]:
+        if k in fly:
+            info = fly[k]
+            q = by_label[lab]
+            q["tree"] = info["name"]
+            q["reference_mode"] = "on_the_fly"
+            st = info["stats"]
+            q["evidence"].insert(0, dict(
+                method="On-the-fly reference set (no curated tree for this group)",
+                result=(f"Built for this job from {info['genbank']} GenBank and {info['inat']} iNaturalist ITS records of "
+                        f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}); kept the {st['kept']} nearest "
+                        f"usable records ({st['types']} from type material; identity {st['farthest']:.1%} to "
+                        f"{st['nearest']:.1%}), rooted on {info['outgroup']}. Names are as filed, not curated, and "
+                        f"the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one "
+                        f"calibrated for these genera."),
+                explanation_url=_link(ref, "on-the-fly-reference-set")))
+            q["evidence"].insert(0, dict(
+                method="Choosing the tree",
+                result=f"No curated tree fits ({whys[k]}), so a tree was built for this job.",
+                explanation_url=_link(ref, "choosing-the-tree")))
+            if o:
+                q["evidence"].insert(0, _orientation_evidence(o, ref))
+            q["verdict_reason"] = (q["verdict_reason"].rstrip().rstrip(".") + ". Read this as provisional: the tree was built for this job "
+                                   "from records as filed (names not curated, no benchmark).")
+            g = orient_mod.named_genus(o or {})
+            if g:
+                wanted.append(g)
+        elif targets[k]:
             q = by_label[lab]
             q["evidence"].insert(0 if auto else 1, dict(
                 method="Choosing the tree", result=f"Placed on the {load_genus(targets[k]).name} tree: {whys[k]}.",
@@ -438,7 +557,8 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
             if o:
                 q["evidence"].insert(0, _orientation_evidence(o, ref))
         else:
-            q = _no_tree_query(lab, o, screen_rows[lab], whys[k], built, ref)
+            why = whys[k] + (f"; no on-the-fly tree either: {fly_skip[k]}" if k in fly_skip else "")
+            q = _no_tree_query(lab, o, screen_rows[lab], why, built, ref)
             if q["wanted_genus"]:
                 wanted.append(q["wanted_genus"])
             by_label[lab] = q

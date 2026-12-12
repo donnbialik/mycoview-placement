@@ -26,12 +26,20 @@ genus.json keys (all but "genus" optional):
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_ROOT = ROOT / "reference-data"
+
+
+def data_root() -> Path:
+    """Where genus folders are read from: reference-data/, or MYCOVIEW_DATA_ROOT for a job's on-the-fly
+    reference set (src/mycoview_placement/ondemand.py), which lives in the job's own folder."""
+    env = os.environ.get("MYCOVIEW_DATA_ROOT")
+    return Path(env) if env else DATA_ROOT
 
 
 @dataclass
@@ -96,9 +104,9 @@ def tip_label(seq_id: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]", "_", s)
 
 
-def load_genus(slug: str) -> Genus:
+def load_genus(slug: str, root: Path | None = None) -> Genus:
     slug = slug.lower()
-    d = DATA_ROOT / slug
+    d = Path(root or data_root()) / slug
     cfg_path = d / "genus.json"
     if not cfg_path.exists():
         raise FileNotFoundError(f"{cfg_path} not found: add a genus.json (see src/mycoview_placement/genus.py)")

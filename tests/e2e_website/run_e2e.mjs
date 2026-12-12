@@ -60,7 +60,7 @@ const as = async (method, p, body, extra = {}) => {
 const worker = (extraArgs = [], env = {}) => new Promise(resolve => {
   const p = spawn(process.env.PYTHON || 'python3', ['-m', 'mycoview_placement.cli', 'worker', ...extraArgs], { cwd: ENGINE, env: { ...process.env, PYTHONPATH: path.join(ENGINE, 'src'), MYCOVIEW_HOME: state,
     MYCOVIEW_URL: `http://127.0.0.1:${ACCESS_PORT}`, CF_ACCESS_CLIENT_ID: CLIENT_ID, CF_ACCESS_CLIENT_SECRET: SECRET,
-    MYCOVIEW_JOBS: path.join(state, 'jobs'), NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1', ...env } });
+    MYCOVIEW_JOBS: path.join(state, 'jobs'), MYCOVIEW_NO_FETCH: process.env.MYCOVIEW_NO_FETCH ?? '1', NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1', ...env } });
   let stdout = '', stderr = ''; p.stdout.on('data', d => stdout += d); p.stderr.on('data', d => stderr += d);
   p.on('close', status => resolve({ status, stdout, stderr }));
 });

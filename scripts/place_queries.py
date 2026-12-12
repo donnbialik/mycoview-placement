@@ -71,7 +71,10 @@ def set_genus(slug):
     return G
 
 
-set_genus("clitocybula")
+try:
+    set_genus("clitocybula")
+except FileNotFoundError:      # an on-the-fly reference set (MYCOVIEW_DATA_ROOT) has no clitocybula; --genus sets it
+    pass
 SEED = "20261206"
 SUPPORT_SH, SUPPORT_UF = 80.0, 95.0      # spec: supported at SH-aLRT >= 80 and UFBoot >= 95
 CUM_LWR = 0.95                           # placements kept until 95% of the weight is covered
