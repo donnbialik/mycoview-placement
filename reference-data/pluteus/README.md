@@ -106,19 +106,19 @@ The run started before Sigrid Jakob was confirmed as an expert, so her two recor
 All 30 are in `curator_questions.tsv`, each with the evidence, the likely explanation and a
 recommendation, following Justo's latest papers where they cover the case. In short:
 
-- **15 are probably the record's name, not the tool.** The test record carries an old or unrevised
+- **11 are probably the record's name, not the tool.** The test record carries an old or unrevised
   name and is identical to a species described or re-defined later, mostly by Justo and co-authors:
   e.g. JN021073/JN021077 "*P. cervinus*" (2011 barcoding study) = *P. elaphinus* / *P. hibbettii*
   (described by Justo et al. 2014); FJ774078 "*P. pellitus*" (Russia, 2009) = *P. leucoborealis*;
   JF908630 "*P. lutescens*" = *P. romellii* (a synonym, Ševčíková et al. 2022); five Italian
   herbarium barcodes (Osmundson et al. 2013) under unrevised names. Two more (KJ009728, KJ009686)
   are knock-on: they are scored wrong only because a mislabelled record is identical to them.
-- **8 are names ITS may not split** (identical ITS under two names): *P. laricinus* /
+- **9 are names ITS may not split** (identical ITS under two names): *P. laricinus* /
   *P. atromarginatus*, *P. luctuosus* / *P. phlebophorus*, *P. granularis* / *P. umbrosus*,
   *P. minor* / *P. hubregtseorum*, *P. albostipitatus* / *P. septocystidiatus* / the *P. phaeoleucus*
   holotype, and three in the *P. semibulbosus* complex (two 2025 holotypes identical to
   "semibulbosus" records). Flagged as questions, not forced into "A or B" pairs.
-- **7 are a named species against a provisional lineage.** Three look like provisional names for
+- **8 are a named species against a provisional lineage.** Three look like provisional names for
   species described since: the *P. parvisporus* holotype is identical to 'romellii-IN01';
   *P. inflatus* = 'SE102'; *P. californicus* = 'cinereofuscus-CA01'. The rest are North American
   records under European names (*P. thomsonii*, *P. umbrosus*, *P. nanus*, *P. pouzarianus*).
