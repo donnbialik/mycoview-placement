@@ -172,14 +172,14 @@ def draw(grafted_text: str, ref_text: str, query: str, info: dict, seqs: dict, q
 
     shown = []
 
-    def block(n: N, depth: int):
+    def block(n: N, depth: int, away: int = 0):
         """lines (each a list of segments, the first being the leaf's dash run) and the anchor index."""
         if not n.children:
             if n.name == query:
                 return [["LEAF", depth, f"◀ {query_text}"]], 0
             shown.append(n.name)
             return [["LEAF", depth, tip_text(n.name, info)]], 0
-        if id(n) not in path and len(n.tips()) > FOLD_OVER:
+        if id(n) not in path and len(n.tips()) > FOLD_OVER and away >= 2:
             names = Counter((info.get(t) or {}).get("name") or t for t in n.tips())
             s = ", ".join(f"{k} ({v})" if v > 1 else k for k, v in names.most_common(3))
             more = len(names) - 3
@@ -202,7 +202,7 @@ def draw(grafted_text: str, ref_text: str, query: str, info: dict, seqs: dict, q
             kids = [onpath] + [c for c in kids if c is not onpath]
         blocks = []
         for c in kids:
-            b, a = block(c, depth + 1)
+            b, a = block(c, depth + 1, 0 if id(c) in path else away + 1)
             for t in eq.get(c.name, []):
                 shown.append(t)
                 b.append(["EQ", depth + 1, "= " + tip_text(t, info)])

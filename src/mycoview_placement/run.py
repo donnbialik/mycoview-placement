@@ -335,7 +335,7 @@ def tree_excerpts(G, pdirs: list, labels: list, tree_kind: str, rooted_on: str) 
         if not gf.exists():
             continue
         grafted = gf.read_text()
-        rows = [r for r in read_tsv(pdir / "results.tsv") if r.get("set") == "A"]
+        rows = [r for r in read_tsv(pdir / "results.tsv") if r.get("set") in ("A", "query")]
         qtips = {r["query"] for r in rows}
         for r in rows:
             k = r["seq_id"].split(":", 1)[-1]
@@ -544,7 +544,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                 explanation_url=_link(ref, "choosing-the-tree")))
             if o:
                 q["evidence"].insert(0, _orientation_evidence(o, ref))
-            q["verdict_reason"] = (q["verdict_reason"] + " Read this as provisional: the tree was built for this job "
+            q["verdict_reason"] = (q["verdict_reason"].rstrip().rstrip(".") + ". Read this as provisional: the tree was built for this job "
                                    "from records as filed (names not curated, no benchmark).")
             g = orient_mod.named_genus(o or {})
             if g:
