@@ -56,7 +56,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
 from mycoview_placement import RULES_VERSION, __version__  # noqa: E402
-from mycoview_placement.provenance import Provenance, counts_as_support  # noqa: E402
+from mycoview_placement.provenance import Provenance, apply_shared_tips, counts_as_support  # noqa: E402
 from mycoview_placement.genus import load_genus, iqtree_to_raxml  # noqa: E402
 
 # genus settings (reference-data/<genus>/genus.json); main() switches them with --genus
@@ -514,7 +514,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         return (f"Same as {x}: mPTP and ASAP both group it with documented {x}, and it is "
                 f"{_pct(ident['doc'][x])} identical to a documented {x} (calibrated range >= {_pct(cut)}){note}")
     if len(within) > 1 or rivals:
-        close = sorted(set(within) | set(rivals), key=lambda n: -ident["any"].get(n, 0.0))
+        close = sorted(set(within) | set(rivals), key=lambda n: (-ident["any"].get(n, 0.0), n))
         listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in close)
         if len(close) == 1:
             return (f"Unresolved: its closest described species is {listed}, but no documented {close[0]} reference "
@@ -624,7 +624,8 @@ def identity_hits(qseq, refs, tipinfo, skip_specimen=None, k=3):
     out = []
     for ident, cov, tip, r in hits[:k]:
         info = tipinfo[tip]
-        out.append(f"{ident:.2%} {info['name']} [{info['provenance']}] {tip} (query covered {cov:.0%})")
+        extra = f", +{len(COPIES[tip])} identical copies" if COPIES.get(tip) else ""
+        out.append(f"{ident:.2%} {info['name']} [{info['provenance']}] {tip} (query covered {cov:.0%}{extra})")
     return out, hits[0] if hits else None, hits
 
 
@@ -638,6 +639,9 @@ def detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial, k=10):
                  source_url=t.get("source_url", ""))
         if ident is not None:
             d.update(identity=round(ident, 6), query_covered=round(cov, 4))
+        if COPIES.get(tip):
+            # same name, identical ITS: these records share this tip (genus.json share_identical_tips)
+            d["identical_copies"] = COPIES[tip]
         return d
     best_doc = {}
     for ident, cov, tip, _r in allhits:
@@ -655,6 +659,15 @@ def detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial, k=10):
         asap_mates=None if a_mates is None else sorted(a_mates),
         asap_second_best_mates=None if a2 is None else sorted(a2),
     )
+
+
+_LOO = None
+COPIES = {}   # tip -> records with the same name and identical ITS that share it (identical_copies.tsv)
+
+
+def _run_loo(q):
+    """One leave-one-out test in a worker process (forked, so it shares main()'s set-up)."""
+    return _LOO(q)
 
 
 def parse_mptp(path):
@@ -677,6 +690,8 @@ def main():
     ap.add_argument("--genus", default="clitocybula", help="folder under reference-data (default clitocybula)")
     ap.add_argument("--out", default="")
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="leave-one-out tests run at the same time (each uses --threads); default 1")
     ap.add_argument("--bin", default="", help="folder holding the programs (default: PATH)")
     ap.add_argument("--asap", default="", help="path to an ASAP binary (optional)")
     ap.add_argument("--query", default="",
@@ -735,6 +750,12 @@ def main():
     for r in tips + log_rows:
         r["provenance"] = prov_now.get(r["seq_id"], r["provenance"])
     tipinfo = {t["tip_label"]: t for t in tips}
+    if (TREE / "identical_copies.tsv").exists():
+        apply_shared_tips(tips, read_tsv(TREE / "identical_copies.tsv"), prov_now)
+        for r in read_tsv(TREE / "identical_copies.tsv"):
+            COPIES.setdefault(r["copy_of_tip"], []).append(dict(
+                seq_id=r["seq_id"], name=r["name"], provenance=prov_now.get(r["seq_id"], r["provenance"]),
+                specimen=r["specimen"], source_url=r["source_url"]))
     neighbours = [t["tip_label"] for t in tips if t["role"] == G.neighbour_role]
     aln_full = read_fasta(TREE / "alignment.fasta")
     its = read_fasta(TREE / "its.fasta")
@@ -779,7 +800,7 @@ def main():
     write_fasta(work / "queries.raw.fasta", {q["query"]: q["sequence"] for q in queries})
     with open(work / "mafft.out", "w") as fh:
         run([B("mafft"), "--addfragments", work / "queries.raw.fasta", "--keeplength",
-             "--adjustdirection", "--thread", a.threads, work / "ref.full.fasta"], log, stdout=fh)
+             "--adjustdirection", "--thread", a.threads * a.jobs, work / "ref.full.fasta"], log, stdout=fh)
     merged = read_fasta(work / "mafft.out")
     q_aln = {}
     for k, v in merged.items():
@@ -869,6 +890,11 @@ def main():
             p = subprocess.run([a.asap, "-o", str(wdir), str(wdir / "asap.fasta")],
                                stdout=fh, stderr=subprocess.STDOUT, cwd=wdir)
         log.write(f"$ {a.asap} -o {wdir} {wdir / 'asap.fasta'}  (exit {p.returncode})\n")
+        log.flush()
+        if p.returncode != 0:
+            # An ASAP that was asked for but failed must stop the run: carrying on would
+            # silently drop ASAP from every verdict.
+            raise RuntimeError(f"ASAP failed (exit {p.returncode}) in {wdir}; see {wdir / 'asap.log'}")
         out_ = {}
         for rank in (1, 2):
             f = wdir / f"asap.fasta.Partition_{rank}.csv"
@@ -952,8 +978,9 @@ def main():
             row["_detail"] = detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial_of(row["sequence"]))
             results.append(row)
 
-    # ---- set B: leave one out, one run each
-    for q in set_b:
+    # ---- set B: leave one out, one run each. The tests are independent, so with --jobs N they run
+    #      N at a time (separate processes; each test's programs use --threads). Order of results is kept.
+    def loo(q):
         tip = q["tip_label"]
         ref_b = RefTree(tree_text, exclude=[tip])
         bdir = work / f"loo_{tip}"
@@ -1002,10 +1029,20 @@ def main():
         else:
             r1, r2 = row["mptp_same_group_as_before"], row["asap_same_group_as_before"]
             row["came_back_right"] = "yes" if r1 == r2 == "yes" else ("partly" if "yes" in (r1, r2) or "partly" in (r1, r2) else "no")
-        results.append(row)
+        return row
+
+    global _LOO
+    _LOO = loo
+    if a.jobs > 1 and len(set_b) > 1:
+        import multiprocessing as mp
+        log.flush()   # so forked workers don't each write the parent's unflushed log lines
+        with mp.get_context("fork").Pool(a.jobs) as pool:
+            results.extend(pool.map(_run_loo, set_b, chunksize=1))
+    else:
+        results.extend(loo(q) for q in set_b)
 
     asap_note = "not run" if not a.asap else dict(
-        binary=Path(a.asap).name, distance="Jukes-Cantor (ASAP default)", partition_used="rank 1 (best ASAP score)",
+        binary=Path(a.asap).name, distance="Jukes-Cantor (ASAP default)", seed="clock (this ASAP build ignores -x; see docs/methods.md)", partition_used="rank 1 (best ASAP score)",
         reference_only_groups=len(set(base_asap[1].values())) if base_asap else None)
     fields = ["query", "set", "seq_id", "name", "name_as_filed", "provenance", "specimen", "why_chosen", "leaning",
               "came_back_right", "reversed", "aligned_bases", "landing", "lands_among", "best_lwr",

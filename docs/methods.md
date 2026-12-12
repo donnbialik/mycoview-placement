@@ -102,6 +102,12 @@ results, in `reference-data/clitocybula/placement/README.md`.
    model; *Clitocybula* groups are the same with or without them.
 4. ASAP (Jukes-Cantor distances, default settings) on the *Clitocybula* sequences plus the
    query. The best-scoring grouping decides; the second best is shown.
+   ASAP's statistical test uses random numbers seeded from the clock. Its `-x` (seed) option
+   does not work in this build (iTaxoTools ASAPy 7cd38ba: `x` is missing from the option list,
+   and the code would fall through into `-u`), so two runs can differ slightly. Measured
+   2026-12-08 on *Megacollybia* (145 tests, identical code and data): 1 best grouping and about
+   20 second-best groupings changed between runs; no verdict changed. If ASAP is asked for and
+   exits with an error, the run now stops instead of carrying on without it.
 5. Adjusted identity to every reference, shown with provenance. With a calibration file
    (`benchmark/calibration.json`) it takes part in the verdict.
 6. Leaning, following the spec's verdict table: Same as *X* (both methods group it with
@@ -174,8 +180,8 @@ mycoview.com with a Cloudflare Access service token and posts the results ([work
 
 | Program | Version | Use |
 | --- | --- | --- |
-| IQ-TREE | 3.1.4 | reference trees, with ModelFinder (Kalyaanamoorthy et al. 2017), UFBoot2 (Hoang et al. 2018) and SH-aLRT (Guindon et al. 2010); Wong et al. 2026 |
-| MAFFT | 7.526 | alignment, L-INS-i (Katoh & Standley 2013) |
+| IQ-TREE | 3.1.4 | reference trees, with ModelFinder (Kalyaanamoorthy et al. 2017), UFBoot2 (Hoang et al. 2018) and SH-aLRT (Guindon et al. 2010); Wong et al. 2026. A genus can fix the model instead (genus.json `tree_model`; Pluteus uses GTR+G as Justo et al. 2011 did) |
+| MAFFT | 7.526 | alignment, L-INS-i (Katoh & Standley 2013); `--auto` (FFT-NS-2) for genera of thousands of sequences (genus.json `mafft_strategy`; Pluteus) |
 | ITSx | 1.1.3 | ITS extraction (Bengtsson-Palme et al. 2013), with HMMER 3.4 |
 | trimAl | 1.5.1 | alignment trimming (Capella-Gutiérrez et al. 2009) |
 | edlib | 1.3.9 | identity alignment (Šošić & Šikić 2017) |

@@ -89,8 +89,8 @@ def test_explanation_anchors_exist():
 # ----------------------------------------------------------------------------- jobs
 
 def test_unknown_genus_is_a_plain_reason():
-    with pytest.raises(RUN.JobError, match="no reference tree for Pluteus yet; built genera: Clitocybula, Megacollybia"):
-        RUN.genus_slug("Pluteus")
+    with pytest.raises(RUN.JobError, match="no reference tree for Hydropus yet; built genera: Clitocybula, Megacollybia, Pluteus"):
+        RUN.genus_slug("Hydropus")
     assert RUN.genus_slug("clitocybula") == "clitocybula"
 
 

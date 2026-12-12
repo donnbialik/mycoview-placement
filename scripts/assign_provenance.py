@@ -50,6 +50,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.genus import load_genus  # noqa: E402
 
 EXPERTS_FILE = ROOT / "reference-data" / "confirmed_experts.tsv"
+NOT_EXPERTS_FILE = ROOT / "reference-data" / "not_experts.tsv"
 
 PROVISIONAL = re.compile(r"'[^']+'?|\bsp\. [A-Z]{2,4}\d{2}\b")
 HERBARIUM = re.compile(r"^(?:[A-Z]{2,}(?:[-: ]?F)?[-: ]?\d|[A-Z]+:|PRM|PDD)")
@@ -70,11 +71,43 @@ def confirmed_experts() -> list[dict]:
     return list(csv.DictReader(open(EXPERTS_FILE), delimiter="\t")) if EXPERTS_FILE.exists() else []
 
 
-def is_confirmed(identifier: str, experts: list[dict]) -> str:
-    """The confirming record for an identifier (matched by surname as a whole word), or ''."""
+def _first_initial(name: str, surname: str) -> str:
+    """First letter of the given name: 'Russell, Stephen D' -> 's'; 'D. Jean Lodge' -> 'd'."""
+    if "," in name:
+        rest = name.split(",", 1)[1].strip()
+    else:
+        rest = re.sub(rf"\b{re.escape(surname)}\b", "", name, flags=re.I).strip()
+    m = re.search(r"[A-Za-z]", rest)
+    return m.group(0).lower() if m else ""
+
+
+def expert_record(identifier: str, experts: list[dict]) -> dict | None:
+    """The matching row of confirmed_experts.tsv (same matching as is_confirmed), or None."""
     for e in experts:
-        if re.search(rf"\b{re.escape(e['surname'])}\b", identifier, re.I):
-            return f"experts confirmed by {e['confirmed_by']} ({e['date']})"
+        sur = e["surname"]
+        if not re.search(rf"\b{re.escape(sur)}\b", identifier, re.I):
+            continue
+        a, b = _first_initial(identifier, sur), _first_initial(e.get("name_as_seen", ""), sur)
+        if a and b and a != b:
+            continue
+        return e
+    return None
+
+
+def is_confirmed(identifier: str, experts: list[dict]) -> str:
+    """The confirming record for an identifier, or ''.
+
+    Matched by surname as a whole word, and, when both names give one, by the first initial too:
+    'Stephen Russell' matches the confirmed 'Stephen D. Russell', but 'Penny Cooper' does not match
+    the confirmed 'J.A. Cooper' (added 2026-12-08, when Pluteus brought a second Cooper)."""
+    for e in experts:
+        sur = e["surname"]
+        if not re.search(rf"\b{re.escape(sur)}\b", identifier, re.I):
+            continue
+        a, b = _first_initial(identifier, sur), _first_initial(e.get("name_as_seen", ""), sur)
+        if a and b and a != b:
+            continue
+        return f"experts confirmed by {e.get('confirmed_by') or e.get('decided_by')} ({e['date']})"
     return ""
 
 
@@ -84,6 +117,9 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
     DATE = date or G.provenance_rules_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     CURATOR = f"Claude, rule-based ({DATE}); not yet checked by a person"
     experts = confirmed_experts()
+    # people judged not to be experts (reference-data/not_experts.tsv), so notes can say so
+    not_experts = (list(csv.DictReader(open(NOT_EXPERTS_FILE), delimiter="\t"))
+                   if NOT_EXPERTS_FILE.exists() else [])
     last_logged = {}
     if (D / "provenance_log.tsv").exists():
         for lr in csv.DictReader(open(D / "provenance_log.tsv"), delimiter="\t"):
@@ -142,8 +178,18 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
         unconfirmed = ""
         if prov.startswith("expert_") and r["seq_id"] not in fixed and not is_confirmed(g["identified_by"], experts):
             unconfirmed = g["identified_by"]
-            prov, why = "unknown", (f"identifier {unconfirmed} not yet confirmed as an expert "
+            judged = is_confirmed(unconfirmed, not_experts)
+            prov, why = "unknown", (f"identifier {unconfirmed} judged not an expert "
+                                    f"({judged.replace('experts confirmed by', 'decided by')}, reference-data/not_experts.tsv)" if judged else
+                                    f"identifier {unconfirmed} not yet confirmed as an expert "
                                     f"(would be {prov} once confirmed)")
+        if prov.startswith("expert_"):
+            # Donn Bialik (2026-12-08): a published amateur weighs about the same as an expert,
+            # "especially in the Genera in which they have published". Say so in the evidence.
+            e = expert_record(g["identified_by"], experts)
+            genera = [x.strip() for x in (e or {}).get("published_on", "").split(";") if x.strip()]
+            if G.name in genera:
+                why += f"; the identifier has published on {G.name}"
         old = r["provenance"]
         r["provenance"] = prov
         if r["seq_id"] in fixed:
