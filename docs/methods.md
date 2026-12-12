@@ -56,6 +56,9 @@ Lets the tool start from nothing but a sequence.
 - Tree choice in automatic mode (`run.choose_tree`): a named genus with a tree; else, if the named genus
   has no tree and its match beats every built tree, no tree (logged as wanted on the analysis computer,
   `~/mycoview/wanted_genera.tsv`); else the closest built tree from the genus check (85% floor); else none.
+- RefSeq copies: `refseq_sources.tsv.gz` maps each RefSeq record (NR_...) to the GenBank record(s) NCBI says it is
+  identical to or derived from (from each record's REFSEQ comment). The check that leaves a submitted record out of
+  its own comparison (`run.same_records`) treats the two numbers as one record, in both directions.
 - The orientation never names a species and never decides a verdict. With a chosen genus it is shown
   as evidence and the result says when it disagrees with the chosen tree.
 

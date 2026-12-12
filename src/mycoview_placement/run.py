@@ -131,12 +131,31 @@ ACCESSION = re.compile(r"(?<![A-Za-z0-9])([A-Z]{1,2}_?\d{5,8}|UDB\d{6,9})(?:\.\d
 INAT = re.compile(r"(?:inat[a-z]*[:_ #]*|observations/)(\d{6,10})(?!\d)|(?<!\d)(\d{8,10})(?!\d)", re.I)
 
 
+def refseq_aliases() -> dict:
+    """Accession (no version) -> the other accessions of the same record: a RefSeq copy (NR_...) and the GenBank
+    record(s) NCBI says it is identical to, both ways (reference-data/orientation/refseq_sources.tsv.gz)."""
+    path = orient_mod.DB_DIR / "refseq_sources.tsv.gz"
+    out: dict[str, set] = {}
+    if not path.exists():
+        return out
+    import gzip
+    with gzip.open(path, "rt") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            nr = r["refseq"].split(".")[0].upper()
+            for src in filter(None, r["source"].split(",")):
+                g = src.split(".")[0].upper()
+                out.setdefault(nr, set()).add(g)
+                out.setdefault(g, set()).add(nr)
+    return out
+
+
 def same_records(job: dict, G) -> dict:
     """label -> (tip, how) for submitted sequences that are themselves references of the tree.
 
     A record already in the tree would otherwise be compared with itself (100% to its own copy). It is
     recognised by its GenBank/UNITE accession or iNaturalist number in the label, or, for a one-sequence
-    job, in the title; the reference must also be at least 99% identical, so a typo can't hide another record."""
+    job, in the title; a RefSeq copy (NR_...) and the GenBank record it was copied from count as the same
+    record. The reference must also be at least 99% identical, so a typo can't hide another record."""
     from .identity import IdentityParams, align_and_score
     tips = read_tsv(G.path("tree", "tips.tsv"))
     its = {}
@@ -149,10 +168,14 @@ def same_records(job: dict, G) -> dict:
         elif name:
             its[name].append(line)
     its = {k: "".join(v) for k, v in its.items()}
-    by_acc, by_inat = {}, {}
+    by_acc, by_inat, alias_of = {}, {}, {}
+    aliases = refseq_aliases()
     for t in tips:
-        acc = t["seq_id"].split(":", 1)[-1].split(".")[0]
-        by_acc[acc.upper()] = t["tip_label"]
+        acc = t["seq_id"].split(":", 1)[-1].split(".")[0].upper()
+        by_acc[acc] = t["tip_label"]
+        for other in aliases.get(acc, ()):
+            by_acc.setdefault(other, t["tip_label"])
+            alias_of[other] = acc
         for m in re.finditer(r"inat[:_](\d+)", t["seq_id"] + " " + t["specimen"] + " " + t["tip_label"], re.I):
             by_inat[m.group(1)] = t["tip_label"]
     out = {}
@@ -161,8 +184,10 @@ def same_records(job: dict, G) -> dict:
         text = q["label"] + (" " + (job.get("title") or "") if len(qs) == 1 else "")
         cands = []
         for m in ACCESSION.finditer(text):
-            if m.group(1).upper() in by_acc:
-                cands.append((by_acc[m.group(1).upper()], f"accession {m.group(1)}"))
+            a = m.group(1).upper()
+            if a in by_acc:
+                how = f"accession {m.group(1)}" + (f", a copy of {alias_of[a]} (NCBI RefSeq)" if a in alias_of else "")
+                cands.append((by_acc[a], how))
         for m in INAT.finditer(text):
             n = m.group(1) or m.group(2)
             if n in by_inat:
