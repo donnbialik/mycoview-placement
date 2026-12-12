@@ -15,4 +15,5 @@ def test_identity_command(tmp_path, capsys):
 
 def test_version(capsys):
     assert cli.main(["version"]) == 0
-    assert "identity rules 0.4.0" in capsys.readouterr().out
+    from mycoview_placement import RULES_VERSION
+    assert f"identity rules {RULES_VERSION}" in capsys.readouterr().out

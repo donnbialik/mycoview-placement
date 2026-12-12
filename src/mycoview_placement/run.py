@@ -1,11 +1,15 @@
 """One command from sequences to the full verdict: `mycoview-placement run`.
 
+    mycoview-placement run my.fasta --out results/run1                       # the tool decides the genus
     mycoview-placement run my.fasta --genus Clitocybula --out results/run1
     mycoview-placement run job.json --out results/run1          # an mv-placement-job/1 from the website
 
 Steps, each explained for learners in docs/reading-a-result.md:
+  0. Finding the group (orient.py): adjusted identity to NCBI's curated fungal ITS set names the
+     family and genus the closest matches agree on (Vu et al. 2019 thresholds).
   1. Genus check: adjusted identity of each sequence to every genus the tool has built
-     (scripts/find_genus.py). Shown as evidence; the genus the person chose is the tree used.
+     (scripts/find_genus.py). With a chosen genus, that tree is used; without one (automatic), each
+     sequence goes to the tree that fits it (choose_tree), or to none, with a result saying where it belongs.
   2. Placement and species groups on that genus's tree (scripts/place_queries.py --query):
      EPA-ng placement, mPTP, ASAP, adjusted identity inside the calibrated range.
   3. The answer as an mv-placement-result/1 object (result.json), checked with the website's own
@@ -28,7 +32,11 @@ import sys
 from pathlib import Path
 
 from .genus import ROOT, list_genera, load_genus
-from .result import JOB_CONTRACT, build_result, check_result, dumps
+from . import orient as orient_mod
+from . import excerpt as excerpt_mod
+from . import ondemand
+from .result import (JOB_CONTRACT, _link, build_result, check_result, dumps, merge_results,
+                     walkthrough)
 
 PROGRAMS = ("mafft", "trimal", "raxml-ng", "epa-ng", "gappa", "mptp")
 OPTIONS = ("count_boundary_substitutions", "learn_mode")
@@ -125,12 +133,31 @@ ACCESSION = re.compile(r"(?<![A-Za-z0-9])([A-Z]{1,2}_?\d{5,8}|UDB\d{6,9})(?:\.\d
 INAT = re.compile(r"(?:inat[a-z]*[:_ #]*|observations/)(\d{6,10})(?!\d)|(?<!\d)(\d{8,10})(?!\d)", re.I)
 
 
+def refseq_aliases() -> dict:
+    """Accession (no version) -> the other accessions of the same record: a RefSeq copy (NR_...) and the GenBank
+    record(s) NCBI says it is identical to, both ways (reference-data/orientation/refseq_sources.tsv.gz)."""
+    path = orient_mod.DB_DIR / "refseq_sources.tsv.gz"
+    out: dict[str, set] = {}
+    if not path.exists():
+        return out
+    import gzip
+    with gzip.open(path, "rt") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            nr = r["refseq"].split(".")[0].upper()
+            for src in filter(None, r["source"].split(",")):
+                g = src.split(".")[0].upper()
+                out.setdefault(nr, set()).add(g)
+                out.setdefault(g, set()).add(nr)
+    return out
+
+
 def same_records(job: dict, G) -> dict:
     """label -> (tip, how) for submitted sequences that are themselves references of the tree.
 
     A record already in the tree would otherwise be compared with itself (100% to its own copy). It is
     recognised by its GenBank/UNITE accession or iNaturalist number in the label, or, for a one-sequence
-    job, in the title; the reference must also be at least 99% identical, so a typo can't hide another record."""
+    job, in the title; a RefSeq copy (NR_...) and the GenBank record it was copied from count as the same
+    record. The reference must also be at least 99% identical, so a typo can't hide another record."""
     from .identity import IdentityParams, align_and_score
     tips = read_tsv(G.path("tree", "tips.tsv"))
     its = {}
@@ -143,10 +170,14 @@ def same_records(job: dict, G) -> dict:
         elif name:
             its[name].append(line)
     its = {k: "".join(v) for k, v in its.items()}
-    by_acc, by_inat = {}, {}
+    by_acc, by_inat, alias_of = {}, {}, {}
+    aliases = refseq_aliases()
     for t in tips:
-        acc = t["seq_id"].split(":", 1)[-1].split(".")[0]
-        by_acc[acc.upper()] = t["tip_label"]
+        acc = t["seq_id"].split(":", 1)[-1].split(".")[0].upper()
+        by_acc[acc] = t["tip_label"]
+        for other in aliases.get(acc, ()):
+            by_acc.setdefault(other, t["tip_label"])
+            alias_of[other] = acc
         for m in re.finditer(r"inat[:_](\d+)", t["seq_id"] + " " + t["specimen"] + " " + t["tip_label"], re.I):
             by_inat[m.group(1)] = t["tip_label"]
     out = {}
@@ -155,8 +186,10 @@ def same_records(job: dict, G) -> dict:
         text = q["label"] + (" " + (job.get("title") or "") if len(qs) == 1 else "")
         cands = []
         for m in ACCESSION.finditer(text):
-            if m.group(1).upper() in by_acc:
-                cands.append((by_acc[m.group(1).upper()], f"accession {m.group(1)}"))
+            a = m.group(1).upper()
+            if a in by_acc:
+                how = f"accession {m.group(1)}" + (f", a copy of {alias_of[a]} (NCBI RefSeq)" if a in alias_of else "")
+                cands.append((by_acc[a], how))
         for m in INAT.finditer(text):
             n = m.group(1) or m.group(2)
             if n in by_inat:
@@ -185,72 +218,380 @@ def check_job(job: dict) -> None:
         raise JobError("unknown options: " + ", ".join(sorted(extra)))
 
 
+AUTO_WORDS = ("", "auto", "automatic")
+
+
+def is_auto(job: dict) -> bool:
+    return str(job.get("genus") or "").strip().lower() in AUTO_WORDS
+
+
+def built_genera() -> dict:
+    """genus name -> slug, for every genus with a built tree."""
+    return {load_genus(s).name: s for s in list_genera() if load_genus(s).path("tree", "tips.tsv").exists()}
+
+
+def choose_tree(screen_row: dict, orientation: dict | None, built: dict) -> tuple[str, str]:
+    """(slug or '', why) for one sequence in automatic mode.
+
+    1. NCBI's curated set names a genus that has a built tree: that tree.
+    2. NCBI's curated set names a genus with no tree, and its match is closer than any built genus's own
+       references (labelled neighbours don't count: they are other genera): no tree (the sequence belongs
+       elsewhere; the genus is logged as wanted).
+    3. Otherwise the built tree the genus check found (its labelled neighbours are there to judge
+       membership), if any reference in it is within the check's floor.
+    4. Otherwise no tree."""
+    g = orient_mod.named_genus(orientation or {})
+    best_orient = (orientation or {}).get("best_identity", 0.0)
+    best_built = _best_built_identity(screen_row)
+    if g and g in built:
+        return built[g], f"NCBI's curated set names the genus {g}, which has a reference tree"
+    if g and best_orient > best_built:
+        return "", f"NCBI's curated set names the genus {g} ({best_orient:.1%}), which has no reference tree yet"
+    if screen_row.get("tree"):
+        name = load_genus(screen_row["tree"]).name
+        return screen_row["tree"], (f"closest built tree: {name} (genus check: {screen_row['candidate_genus'].split('; placing on the ')[0]})")
+    return "", f"no built tree is close enough; NCBI's curated set places it in {_where(orientation or {})}"
+
+
+def _where(o: dict) -> str:
+    """The finest rank the orientation could name, in words."""
+    for rk in ("genus", "family", "order"):
+        n = ((o.get("ranks") or {}).get(rk) or {}).get("name", "")
+        if n:
+            closer = "" if rk == "genus" else f" (no closer rank can be named: best match {o.get('best_identity', 0):.1%})"
+            return f"the {rk} {n}{closer}"
+    return "a group NCBI's curated set can't name"
+
+
+def _best_built_identity(screen_row: dict) -> float:
+    """Best identity to any built genus's own (ingroup) references, from the genus check's by_genus text."""
+    vals = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)% \(", screen_row.get("by_genus", ""))]
+    return max(vals) / 100 if vals else 0.0
+
+
+def _orientation_evidence(o: dict, ref: str) -> dict:
+    from .result import _link
+    return dict(method="Finding the group: adjusted identity to NCBI's curated fungal ITS set (RefSeq)",
+                result=o["summary"], explanation_url=_link(ref, "finding-the-group"))
+
+
+def _orientation_nearest(o: dict, k: int = 5) -> list[dict]:
+    out = []
+    for h in o.get("top", [])[:k]:
+        out.append(dict(name=h["name"], accession=h["accession"],
+                        provenance="type_material" if h["type_material"] else "unknown",
+                        counts_as_support=bool(h["type_material"]), identity=h["identity"],
+                        query_covered=h["query_covered"], role="orientation reference (NCBI RefSeq ITS)",
+                        source_url=f"https://www.ncbi.nlm.nih.gov/nuccore/{h['accession']}",
+                        lineage="; ".join(x for x in (h.get("order"), h.get("family"), h.get("genus")) if x),
+                        why_listed="closest in NCBI's curated fungal ITS set"))
+    return out
+
+
+def _no_tree_query(label: str, o: dict | None, screen_row: dict, why: str, built: dict, ref: str) -> dict:
+    from .result import _link
+    o = o or {}
+    g = orient_mod.named_genus(o)
+    where = _where(o)
+    ev = []
+    if o:
+        ev.append(_orientation_evidence(o, ref))
+    ev.append(dict(method="Genus check: adjusted identity to every genus the tool has built",
+                   result=(f"Closest genus: {screen_row['candidate_genus']}. Best per genus: "
+                           f"{screen_row['by_genus'] or 'none'}. Closest single reference: "
+                           f"{screen_row['closest_reference']}."),
+                   explanation_url=_link(ref, "genus-check")))
+    ev.append(dict(method="Choosing the tree", result=f"No tree used: {why}.",
+                   explanation_url=_link(ref, "choosing-the-tree")))
+    reason = (f"No curated tree for this group yet: the closest references place it in {where}. The tool judges "
+              f"species only on a genus it has built (built: {', '.join(sorted(built)) or 'none'}), so this "
+              f"is where to look, not a verdict on the species.")
+    return dict(label=label, verdict="unresolved", verdict_reason=reason, evidence=ev,
+                nearest=_orientation_nearest(o), tree=None, wanted_genus=g or None)
+
+
+def _mptp_mode_text(info: dict) -> str:
+    """How mPTP's mode was chosen for an on-the-fly tree (from the placement's run_info.json)."""
+    try:
+        ri = json.load(open(Path(info["root"]).parent / "onthefly" / "placement" / "run_info.json"))
+    except (OSError, ValueError, KeyError):
+        return ""
+    sc = ri.get("mptp_mode_scores") or {}
+    if not sc:
+        return ""
+    part = "; ".join(f"{m}: {v['groups']} group{'s' if v['groups'] != 1 else ''}, {v['agreement']:.0%} of {v['pairs']} documented-record pairs right"
+                     for m, v in sc.items() if v.get("agreement") is not None)
+    return (f"mPTP mode {ri.get('mptp_mode')}, chosen on the reference tree alone by agreement with documented "
+            f"names ({part}). " if part else "")
+
+
+def _read_fasta(p: Path) -> dict:
+    out, k = {}, None
+    if not p.exists():
+        return out
+    for line in p.read_text().splitlines():
+        if line.startswith(">"):
+            k = line[1:].split()[0]
+            out[k] = []
+        elif k:
+            out[k].append(line.strip())
+    return {k: "".join(v).upper() for k, v in out.items()}
+
+
+def tree_excerpts(G, pdirs: list, labels: list, tree_kind: str, rooted_on: str) -> dict:
+    """label -> {text, caption, records} for every query placed in these placement folders."""
+    tips = {r["tip_label"]: r for r in read_tsv(G.path("tree", "tips.tsv"))}
+    its = _read_fasta(G.path("tree", "its.fasta"))
+    ref_text = G.path("tree", "tree.treefile").read_text()
+    from . import RULES_VERSION
+    out = {}
+    for pdir in pdirs:
+        gf = pdir / "setA_grafted.newick"
+        if not gf.exists():
+            continue
+        grafted = gf.read_text()
+        rows = [r for r in read_tsv(pdir / "results.tsv") if r.get("set") in ("A", "query")]
+        qtips = {r["query"] for r in rows}
+        for r in rows:
+            k = r["seq_id"].split(":", 1)[-1]
+            if not k.isdigit():
+                continue
+            lab = labels[int(k) - 1]
+            try:
+                d = excerpt_mod.draw(grafted, ref_text, r["query"], tips, its, f"this sequence ({lab})", qtips)
+            except Exception as e:            # a drawing problem must never stop a result
+                out[lab] = dict(text="", caption=f"The tree excerpt could not be drawn ({type(e).__name__}).")
+                continue
+            try:
+                w = float(r.get("best_lwr") or "nan")
+                w = None if w != w else w
+            except ValueError:
+                w = None
+            out[lab] = dict(text=d["text"], records=len(d["tips"]), clade_references=d["clade_refs"],
+                            tree_references=d["whole_tree_refs"],
+                            caption=excerpt_mod.caption(tree_kind=tree_kind, placement_weight=w,
+                                                        rooted_on=rooted_on, rules=RULES_VERSION))
+    return out
+
+
+def _place_on_tree(job: dict, slug: str, keys: list, labels: list, seqs: dict, out: Path, *, threads: int,
+                   bin_dir: str, asap: str, screen_rows: dict, notes: list, paper_files, progress,
+                   root: Path | None = None, tree_kind: str = "curated reference tree") -> dict:
+    """Placement, mPTP, ASAP and identity on one genus tree for the sequences in keys; the result
+    object for those sequences (checked as a whole later). root: where the genus folder lives
+    (an on-the-fly reference set lives in the job's folder)."""
+    G = load_genus(slug, root)
+    sub_labels = {labels[int(k) - 1] for k in keys}
+    same = {lab: v for lab, v in same_records(job, G).items() if lab in sub_labels}
+    for lab, (tip, how) in same.items():
+        notes.append(f"{lab}: this record ({how}) is already reference {tip} of the {G.name} tree, so that "
+                     f"reference was left out for this sequence, as the benchmark does, instead of comparing it with itself")
+    groups = [("", [k for k in keys if labels[int(k) - 1] not in same])]
+    groups += [(same[labels[int(k) - 1]][0], [k]) for k in keys if labels[int(k) - 1] in same]
+    env = dict(os.environ, PATH=search_path(bin_dir))   # every program is found by name, bin_dir first
+    if root:
+        env["MYCOVIEW_DATA_ROOT"] = str(root)
+    rows, details, run_info, pdirs = [], [], None, []
+    gout = out / slug
+    gout.mkdir(parents=True, exist_ok=True)
+    for i, (hide, ks) in enumerate(g for g in groups if g[1]):
+        progress(f"placing on the {G.name} tree (EPA-ng, mPTP, ASAP, identity)"
+                 + (f", with reference {hide} left out" if hide else ""))
+        pdir = gout / ("placement" if i == 0 else f"placement_{i}")
+        fa = gout / f"queries_{i}.fasta"
+        fa.write_text("".join(f">{k}\n{seqs[k]}\n" for k in ks))
+        cmd = [sys.executable, str(ROOT / "scripts" / "place_queries.py"), "--genus", slug, "--query", str(fa),
+               "--out", str(pdir), "--threads", str(threads), "--asap", asap]
+        if hide:
+            cmd += ["--hide", hide]
+        if (job.get("options") or {}).get("count_boundary_substitutions"):
+            cmd.append("--count-boundary-substitutions")
+        with open(gout / f"place_{i}.log", "w") as log:
+            p = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
+        if p.returncode:
+            tail = (gout / f"place_{i}.log").read_text().strip().splitlines()[-5:]
+            raise JobError("the placement step stopped: " + " | ".join(tail)[-1500:])
+        pdirs.append(pdir)
+        rows += read_tsv(pdir / "results.tsv")
+        details += json.load(open(pdir / "query_details.json"))
+        info = json.load(open(pdir / "run_info.json"))
+        if run_info is None or not hide:
+            run_info = info
+    part = build_result(
+        job, labels, rows, details, run_info, json.load(open(G.path("tree", "build_info.json"))),
+        json.load(open(G.path("benchmark", "calibration.json"))) if G.path("benchmark", "calibration.json").exists() else {},
+        G.dir, screen_rows, _edlib_version(), commit=_commit(), paper_files=paper_files, notes=[],
+        hidden={lab: v for lab, v in same.items()})
+    og = next((tips["name"] for tips in read_tsv(G.path("tree", "tips.tsv")) if tips.get("role") == "outgroup"), "the outgroup")
+    ex = tree_excerpts(G, pdirs, labels, tree_kind, og)
+    for q in part["queries"]:
+        if ex.get(q["label"], {}).get("text"):
+            q["tree_excerpt"] = ex[q["label"]]
+    return part
+
+
 def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: str = "",
             paper_files: list[dict] | None = None, progress=lambda note: None) -> dict:
-    """Run a whole job and return the mv-placement-result/1 object (also written to out/result.json)."""
+    """Run a whole job and return the mv-placement-result/1 object (also written to out/result.json).
+
+    With a genus, every sequence goes on that genus's tree (as before). Without one ("automatic"),
+    each sequence is first oriented with NCBI's curated fungal ITS set and the genus check, then placed on
+    the tree that fits it; sequences no built tree fits get a result that says where they belong."""
     check_job(job)
-    slug = genus_slug(job.get("genus", ""))
-    G = load_genus(slug)
-    bin_dir, asap = find_tools(bin_dir, asap)
+    auto = is_auto(job)
+    built = built_genera()
+    chosen = "" if auto else genus_slug(job.get("genus", ""))
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "job.json").write_text(json.dumps(job, indent=1) + "\n")
     labels = [q["label"] for q in job["queries"]]
     seqs = {str(i): q["sequence"].upper() for i, q in enumerate(job["queries"], 1)}
     # sequences are numbered, so labels with odd characters can't break a program
-    opts = job.get("options") or {}
+    ref = _commit() or "main"
 
     progress(f"checking which genus each of {len(labels)} sequences is closest to")
     fg = _find_genus_module()
     screen = fg.screen(seqs, fg.load_refs())
+    screen_by_key = {r["query"]: r for r in screen}
+    screen_rows = {}
     for r in screen:
-        # find_genus.py says which tree it would use next; here the tree is the one the person chose
+        r = dict(r)
         r["candidate_genus"] = r["candidate_genus"].split("; placing on the ")[0]
-    screen_rows = {labels[int(r["query"]) - 1]: r for r in screen}
-    notes = []
-    for lab, r in screen_rows.items():
-        if r["tree"] != slug:
-            notes.append(f"{lab}: placed on the {G.name} tree as asked, but the genus check says: {r['candidate_genus']}")
+        screen_rows[labels[int(r["query"]) - 1]] = r
 
-    same = same_records(job, G)
-    for lab, (tip, how) in same.items():
-        notes.append(f"{lab}: this record ({how}) is already reference {tip} of the {G.name} tree, so that "
-                     f"reference was left out for this sequence, as the benchmark does, instead of comparing it with itself")
-    # one placement run for all ordinary sequences, plus one per sequence that is itself a reference
-    groups = [("", [k for k, lab in zip(seqs, labels) if lab not in same])]
-    groups += [(same[lab][0], [k]) for k, lab in zip(seqs, labels) if lab in same]
-    env = dict(os.environ, PATH=search_path(bin_dir))   # every program is found by name, bin_dir first
-    rows, details, run_info = [], [], None
-    for i, (hide, keys) in enumerate(g for g in groups if g[1]):
-        progress(f"placing on the {G.name} tree (EPA-ng, mPTP, ASAP, identity)"
-                 + (f", with reference {hide} left out" if hide else ""))
-        pdir = out / ("placement" if i == 0 else f"placement_{i}")
-        fa = out / f"queries_{i}.fasta"
-        fa.write_text("".join(f">{k}\n{seqs[k]}\n" for k in keys))
-        cmd = [sys.executable, str(ROOT / "scripts" / "place_queries.py"), "--genus", slug, "--query", str(fa),
-               "--out", str(pdir), "--threads", str(threads), "--asap", asap]
-        if hide:
-            cmd += ["--hide", hide]
-        if opts.get("count_boundary_substitutions"):
-            cmd.append("--count-boundary-substitutions")
-        with open(out / f"place_{i}.log", "w") as log:
-            p = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
-        if p.returncode:
-            tail = (out / f"place_{i}.log").read_text().strip().splitlines()[-5:]
-            raise JobError("the placement step stopped: " + " | ".join(tail)[-1500:])
-        rows += read_tsv(pdir / "results.tsv")
-        details += json.load(open(pdir / "query_details.json"))
-        info = json.load(open(pdir / "run_info.json"))
-        if run_info is None or not hide:
-            run_info = info
-    order = {k: i for i, k in enumerate(seqs)}
-    rows.sort(key=lambda r: order[r["query"].split("_", 2)[2]])
+    notes, orientation, orient_version = [], {}, ""
+    try:
+        progress("finding the family and genus with NCBI's curated fungal ITS set")
+        db = orient_mod.load_db()
+        orientation = orient_mod.orient(seqs, db)
+        orient_version = db.version
+    except FileNotFoundError:
+        if auto:
+            raise JobError("the orientation reference (NCBI's curated fungal ITS set) is missing on the analysis "
+                           "computer; run scripts/setup_mac.sh to fetch the latest code, which includes it")
+        notes.append("The orientation step was skipped: NCBI's curated fungal ITS set is not on the analysis computer.")
 
-    result = build_result(
-        job, labels, rows, details, run_info, json.load(open(G.path("tree", "build_info.json"))),
-        json.load(open(G.path("benchmark", "calibration.json"))) if G.path("benchmark", "calibration.json").exists() else {},
-        G.dir, screen_rows, _edlib_version(), commit=_commit(), paper_files=paper_files, notes=notes,
-        hidden={labels[int(k) - 1]: v for k, v in ((k, same.get(labels[int(k) - 1])) for k in seqs) if v})
+    targets, whys = {}, {}
+    for k in seqs:
+        if auto:
+            targets[k], whys[k] = choose_tree(screen_by_key[k], orientation.get(k), built)
+        else:
+            targets[k], whys[k] = chosen, f"the genus chosen for this job ({load_genus(chosen).name})"
+            r = screen_by_key[k]
+            if r["tree"] != chosen:
+                notes.append(f"{labels[int(k) - 1]}: placed on the {load_genus(chosen).name} tree as asked, but the "
+                             f"genus check says: {screen_rows[labels[int(k) - 1]]['candidate_genus']}")
+            g = orient_mod.named_genus(orientation.get(k) or {})
+            if g and g != load_genus(chosen).name:
+                notes.append(f"{labels[int(k) - 1]}: NCBI's curated fungal ITS set names the genus {g}, not "
+                             f"{load_genus(chosen).name}; the verdict below is on the {load_genus(chosen).name} tree as asked")
+
+    by_tree: dict[str, list] = {}
+    for k in seqs:
+        by_tree.setdefault(targets[k], []).append(k)
+    parts = {}
+    fly_wanted = auto and bool(by_tree.get("")) and not os.environ.get("MYCOVIEW_NO_FETCH")
+    if any(by_tree) or fly_wanted:   # the placement programs are needed only when some sequence gets a tree
+        bin_dir, asap = find_tools(bin_dir, asap)
+    for slug, keys in by_tree.items():
+        if slug:
+            parts[slug] = _place_on_tree(job, slug, keys, labels, seqs, out, threads=threads, bin_dir=bin_dir,
+                                         asap=asap, screen_rows=screen_rows, notes=notes, paper_files=paper_files,
+                                         progress=progress)
+
+    # no curated tree fits: build a reference set and tree for the job from GenBank and iNaturalist (rules 0.6.0)
+    fly, fly_skip = {}, {}
+    if auto and by_tree.get(""):
+        groups: dict[tuple, list] = {}
+        for k in by_tree[""]:
+            try:
+                groups.setdefault(tuple(ondemand.candidate_genera(orientation.get(k) or {})), []).append(k)
+            except ondemand.Skip as e:
+                fly_skip[k] = str(e)
+        for i, (genera, keys) in enumerate(groups.items()):
+            fdir = out / f"onthefly_{i + 1}"
+            try:
+                progress(f"no curated tree fits: building a reference set for {', '.join(genera)}")
+                o = orientation[keys[0]]
+                info = ondemand.build([(orientation[k] or {}).get("_query") or seqs[k] for k in keys], o, fdir,
+                                      threads=threads, bin_path=bin_dir, progress=progress)
+                part = _place_on_tree(job, ondemand.SLUG, keys, labels, seqs, fdir, threads=threads, bin_dir=bin_dir,
+                                      asap=asap, screen_rows=screen_rows, notes=notes, paper_files=paper_files,
+                                      progress=progress, root=Path(info["root"]),
+                                      tree_kind="on-the-fly reference set built for this job, not curated")
+                parts[f"onthefly_{i + 1}"] = part
+                for k in keys:
+                    fly[k] = info
+            except ondemand.Skip as e:
+                for k in keys:
+                    fly_skip[k] = str(e)
+            except Exception as e:       # a failed fetch or build leaves the orientation-only result
+                for k in keys:
+                    fly_skip[k] = f"building it failed ({str(e)[:300]})"
+
+    by_label = {}
+    for slug, part in parts.items():
+        for q in part["queries"]:
+            q["tree"] = load_genus(slug).name if not slug.startswith("onthefly_") else None
+            by_label[q["label"]] = q
+    wanted = []
+    for k in seqs:
+        lab = labels[int(k) - 1]
+        o = orientation.get(k)
+        if k in fly:
+            info = fly[k]
+            q = by_label[lab]
+            q["tree"] = info["name"]
+            q["reference_mode"] = "on_the_fly"
+            st = info["stats"]
+            q["evidence"].insert(0, dict(
+                method="On-the-fly reference set (no curated tree for this group)",
+                result=(f"Built for this job from {info['genbank']} GenBank and {info['inat']} iNaturalist ITS records of "
+                        f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}); kept the {st['kept']} nearest "
+                        f"usable records ({st['types']} from type material; identity {st['farthest']:.1%} to "
+                        f"{st['nearest']:.1%}), rooted on {info['outgroup']}. Species groups are judged inside "
+                        f"{st.get('ingroup', '?')}, the genus of the nearest record ({st.get('ingroup_records', '?')} records); "
+                        f"the other genera stay on the tree as neighbours. {_mptp_mode_text(info)}Names are as filed, not curated, and "
+                        f"the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one "
+                        f"calibrated for these genera."),
+                explanation_url=_link(ref, "on-the-fly-reference-set")))
+            q["evidence"].insert(0, dict(
+                method="Choosing the tree",
+                result=f"No curated tree fits ({whys[k]}), so a tree was built for this job.",
+                explanation_url=_link(ref, "choosing-the-tree")))
+            if o:
+                q["evidence"].insert(0, _orientation_evidence(o, ref))
+            q["verdict_reason"] = (q["verdict_reason"].rstrip().rstrip(".") + ". Read this as provisional: the tree was built for this job "
+                                   "from records as filed (names not curated, no benchmark).")
+            g = orient_mod.named_genus(o or {})
+            if g:
+                wanted.append(g)
+        elif targets[k]:
+            q = by_label[lab]
+            q["evidence"].insert(0 if auto else 1, dict(
+                method="Choosing the tree", result=f"Placed on the {load_genus(targets[k]).name} tree: {whys[k]}.",
+                explanation_url=_link(ref, "choosing-the-tree")))
+            if o:
+                q["evidence"].insert(0, _orientation_evidence(o, ref))
+        else:
+            why = whys[k] + (f"; no on-the-fly tree either: {fly_skip[k]}" if k in fly_skip else "")
+            q = _no_tree_query(lab, o, screen_rows[lab], why, built, ref)
+            if q["wanted_genus"]:
+                wanted.append(q["wanted_genus"])
+            by_label[lab] = q
+    queries = [by_label[lab] for lab in labels]
+    if (job.get("options") or {}).get("learn_mode"):
+        for q in queries:
+            if "walkthrough" not in q:
+                q["walkthrough"] = walkthrough(q)
+
+    result = merge_results(job, list(parts.values()), queries, orient_version, _edlib_version(), _commit(),
+                           paper_files, notes, auto)
+    if wanted:
+        result["wanted_genera"] = sorted(set(wanted))
+        notes_line = ("No curated tree yet for: " + ", ".join(sorted(set(wanted)))
+                      + ". Logged on the analysis computer as wanted genera.")
+        result["notes"].append(notes_line)
     problems = check_result(result, job)
     if problems:
         raise JobError("the result would be refused by the website: " + "; ".join(problems[:10]))
@@ -262,7 +603,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="mycoview-placement run", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("input", help="FASTA of sequences, or an mv-placement-job/1 JSON file")
-    ap.add_argument("--genus", default="", help="genus tree to use (needed with FASTA; a job names its own)")
+    ap.add_argument("--genus", default="", help="genus tree to use; leave out to let the tool decide for each sequence")
     ap.add_argument("--out", required=True, help="folder for this run (result.json and the working files)")
     ap.add_argument("--threads", type=int, default=int(os.environ.get("MYCOVIEW_THREADS", "4")))
     ap.add_argument("--bin", default="", help="folder holding the programs (default: MYCOVIEW_BIN, then PATH)")
@@ -274,9 +615,7 @@ def main(argv: list[str] | None = None) -> int:
     if path.suffix.lower() == ".json":
         job = json.load(open(path))
     else:
-        if not a.genus:
-            ap.error("--genus is needed with a FASTA file (for example --genus Clitocybula)")
-        job = job_from_fasta(path, a.genus, dict(count_boundary_substitutions=a.count_boundary_substitutions,
+        job = job_from_fasta(path, a.genus or "Auto", dict(count_boundary_substitutions=a.count_boundary_substitutions,
                                                 learn_mode=a.learn_mode))
     try:
         result = run_job(job, Path(a.out), threads=a.threads, bin_dir=a.bin, asap=a.asap,
@@ -285,6 +624,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"stopped: {e}", file=sys.stderr)
         return 2
     for q in result["queries"]:
-        print(f"{q['label']}\t{q['verdict']}\t{q['verdict_reason']}")
+        print(f"{q['label']}\t{q.get('tree') or 'no tree'}\t{q['verdict']}\t{q['verdict_reason']}")
     print(f"\nfull result: {Path(a.out) / 'result.json'}", file=sys.stderr)
     return 0

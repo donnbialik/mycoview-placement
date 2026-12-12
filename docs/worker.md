@@ -89,6 +89,8 @@ yet" (a *Gerronema* sample, which lands among the neighbouring genera). The expe
 - **Status and recent log:** `bash ~/mycoview/mycoview-placement/scripts/install_worker_mac.sh --status`
 - **Stop it:** `... install_worker_mac.sh --stop` (jobs wait on the website until it's started again)
 - **Update the code:** run `setup_mac.sh` again, then `install_worker_mac.sh` again to restart the worker.
+- **Wanted genera:** when a job has sequences from a genus with no reference tree, the worker adds a line to
+  `~/mycoview/wanted_genera.tsv` (date, job, genus, number of sequences). It shows which genus to build next.
 - **Each job's files** (the job, every program's output, the result) are kept in
   `~/mycoview/jobs/job-<number>/`; the newest 100 are kept.
 - **If a job fails**, the website shows the reason in plain words (for example "the tool has no

@@ -91,7 +91,55 @@ Verdicts on the *Pluteus* tree are not calibrated until the benchmark finishes.
 
 ## Benchmark
 
-(filled in after the Mac Studio run)
+Leave-one-out over 969 documented *Pluteus* records, run on the Mac Studio (19.3 h; details and
+files in `benchmark/README.md`). Calibrated pass: **351 right, 30 wrong, 588 unresolved**.
+Learned cut-offs: identity range >= 99.84%, pendant length 0.24. Identity alone cannot separate
+*Pluteus* species: many different names share identical ITS.
+
+Not reviewed yet; *Pluteus* verdicts should not be trusted until the curator questions below are
+answered and the benchmark is re-run (Donn's Mac worker has not been updated to use this tree).
+The run started before Sigrid Jakob was confirmed as an expert, so her two records
+(PP850286, OP028435) were not tested; they join the next run.
+
+### The 30 wrong calls (decided overnight-style by Claude 2026-12-12, pending Donn's review)
+
+All 30 are in `curator_questions.tsv`, each with the evidence, the likely explanation and a
+recommendation, following Justo's latest papers where they cover the case. In short:
+
+- **11 are probably the record's name, not the tool.** The test record carries an old or unrevised
+  name and is identical to a species described or re-defined later, mostly by Justo and co-authors:
+  e.g. JN021073/JN021077 "*P. cervinus*" (2011 barcoding study) = *P. elaphinus* / *P. hibbettii*
+  (described by Justo et al. 2014); FJ774078 "*P. pellitus*" (Russia, 2009) = *P. leucoborealis*;
+  JF908630 "*P. lutescens*" = *P. romellii* (a synonym, Ševčíková et al. 2022); five Italian
+  herbarium barcodes (Osmundson et al. 2013) under unrevised names. Two more (KJ009728, KJ009686)
+  are knock-on: they are scored wrong only because a mislabelled record is identical to them.
+- **9 are names ITS may not split** (identical ITS under two names): *P. laricinus* /
+  *P. atromarginatus*, *P. luctuosus* / *P. phlebophorus*, *P. granularis* / *P. umbrosus*,
+  *P. minor* / *P. hubregtseorum*, *P. albostipitatus* / *P. septocystidiatus* / the *P. phaeoleucus*
+  holotype, and three in the *P. semibulbosus* complex (two 2025 holotypes identical to
+  "semibulbosus" records). Flagged as questions, not forced into "A or B" pairs.
+- **8 are a named species against a provisional lineage.** Three look like provisional names for
+  species described since: the *P. parvisporus* holotype is identical to 'romellii-IN01';
+  *P. inflatus* = 'SE102'; *P. californicus* = 'cinereofuscus-CA01'. The rest are North American
+  records under European names (*P. thomsonii*, *P. umbrosus*, *P. nanus*, *P. pouzarianus*).
+
+### The 588 unresolved
+
+312 are "within range of more than one species": at 99.84% identity, documented records under
+different names are identical. The biggest sources are *P. hongoi* vs documented "*P. cervinus*"
+(42), *P. petasatus* vs "*P. cervinus*" and "*P. pellitus*" (22 each), *P. cervinus* vs *P. exilis*
+(22) and *P. americanus* vs *P. salicinus* / *P. griseodiscus*. These are the look-alike groups of
+Justo et al. 2014 (sect. *Pluteus*: "separation of the species based on morphology alone is
+challenging"), where tef1 separates species better than ITS. Fixing the mislabelled documented
+records (above, and the 47 flagged in the tree review) should resolve many of them. 7 more are only
+a spelling: *P. fulvobadius* is Murrill's *P. fulvibadius* written two ways.
+
+### Look-alike groups
+
+`lookalike_groups.tsv` lists 83 names in 13 groups whose species can't safely be told apart by eye
+or by ITS (sources per row: Justo et al. 2014, 2025; Ševčíková et al. 2022, 2023; Qi et al. 2025;
+this benchmark). It is used by the "field identifier" rule: a strong field identifier's name
+counts as support only for species outside these groups (Donn, 2026-12-08, about John Plischke).
 
 ## Credits
 

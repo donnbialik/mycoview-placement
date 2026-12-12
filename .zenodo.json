@@ -1,0 +1,10 @@
+{
+  "title": "MycoView Workbench placement tool and reference trees",
+  "upload_type": "software",
+  "description": "<p>The MycoView Workbench placement tool places provisional fungal species on curated ITS reference trees and judges whether they match a known species, belong with another provisional, or look new. Every verdict shows its evidence and provenance.</p><p>This archive also holds the reference trees and everything needed to use, check and rebuild them, in <code>reference-data/</code>: dated source downloads (GenBank, UNITE, iNaturalist), reference sets, alignments, trees, benchmarks and the decisions behind them. <code>reference-data/CATALOGUE.tsv</code> lists every tree; <code>docs/methods.md</code> credits every method and program used.</p>",
+  "creators": [
+    { "name": "Bialik, Donn" }
+  ],
+  "license": "bsd-3-clause",
+  "keywords": ["fungi", "ITS", "phylogenetic placement", "reference tree", "species delimitation", "mycology", "DNA barcoding"]
+}

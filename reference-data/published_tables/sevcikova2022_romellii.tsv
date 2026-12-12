@@ -1,0 +1,116 @@
+# Ševčíková H et al. (2022) Holarctic species in the Pluteus romellii clade. J Fungi 8:773, Table S1
+# https://doi.org/10.3390/jof8080773
+# All ITS rows of Table S1 read from the supplement PDF; rows printed over two lines may be missing.
+accession	name_in_paper	collection
+HM562054	Pluteus aff. romellii	AJ 215
+ON864083	Pluteus aff. romellii	BRNM 792987
+ON864082	Pluteus aff. romellii	LB 15121104
+ON864086	Pluteus aff. romellii	LE 215032
+FJ774073	Pluteus aff. romellii	LE 217944
+KX216326	Pluteus aff. romellii	LE 303660
+ON864081	Pluteus aff. romellii	LE 312975
+ON864084	Pluteus aff. romellii	LE 313340
+ON864085	Pluteus aff. romellii	LE 313355
+ON864087	Pluteus aff. romellii	LE 313599
+ON864088	Pluteus aff. romellii	OKA-TR0820
+ON864090	Pluteus aff. romellii	OKA-TR21
+ON864091	Pluteus aff. romellii	OKA-TR438
+ON864089	Pluteus aff. romellii	OKA-TR821
+HM562123	Pluteus aff. romellii	TNS-F-12387
+HM562041	Pluteus aurantiorugosus	AJ 219
+KM983697	Pluteus aurantiorugosus	AJ 598
+HM562072	Pluteus aurantiorugosus	Bigelow 19232
+UDB023616	Pluteus aurantiorugosus	Environmental
+ON864102	Pluteus aurantiorugosus	FG 10-2011
+MK791275	Pluteus aurantiorugosus	GDGM41547
+ON864101	Pluteus aurantiorugosus	GM 2580
+ON864100	Pluteus aurantiorugosus	GM 2692
+HM562074	Pluteus aurantiorugosus	Hoseny 1740
+HM562081	Pluteus aurantiorugosus	ILLS 42433
+ON006971	Pluteus aurantiorugosus	iNaturalist
+ON864105	Pluteus aurantiorugosus	LE 312803
+ON864103	Pluteus aurantiorugosus	LE 312815
+ON864104	Pluteus aurantiorugosus	LE 313555
+ON006945	Pluteus aurantiorugosus	Mushroom
+HM562121	Pluteus aurantiorugosus	TNS-F 12391
+JF908613	Pluteus aurantiorugosus	Voucher 2847
+JF908608	Pluteus aurantiorugosus	Voucher 880
+HQ654907	Pluteus aurantiorugosus	TO AVPP211
+HQ654908	Pluteus aurantiorugosus	TO AVPP212
+FJ816663	Pluteus aureovenatus	SP 393697
+HM562160	Pluteus aureovenatus	SP 394388
+KM983702	Pluteus aureovenatus	SP 416735
+KM983701	Pluteus austrofulvus	AJ 857
+KM983699	Pluteus austrofulvus	AJ 860
+KM983700	Pluteus austrofulvus	AJ 864
+ON864095	Pluteus austrofulvus	iNaturalist
+ON864096	Pluteus austrofulvus	iNaturalist
+ON864097	Pluteus austrofulvus	iNaturalist
+ON006963	Pluteus austrofulvus	iNaturalist
+HM562183	Pluteus austrofulvus	Minnis 6
+HM562105	Pluteus austrofulvus	Sundberg X
+MT611237	Pluteus castaneorugosus	LE 313071
+KM983698	Pluteus fulvibadius	AJ 815
+ON864094	Pluteus fulvibadius	HRL3391
+MK634598	Pluteus fulvibadius	JLF 4229
+ON864093	Pluteus fulvibadius	MO 270623
+HM562078	Pluteus fulvibadius	R.L. Shaffer 3715
+MG953973	Pluteus fulvibadius	UBC-F-33234
+KC147675	Pluteus fulvibadius	UC 1861229
+ON864092	Pluteus fulvibadius	UCSC-F-00818
+JQ065030	Pluteus globiger	ICN139025
+KM983704	Pluteus iguazuensis	NK I10
+ON864073	Pluteus pallescens	K (M) 93678
+ON864114	Pluteus parvicarpus	LE 313357
+ON864115	Pluteus parvicarpus	LE 313631
+ON864099	Pluteus parvisporus	AJ 855
+ON864098	Pluteus parvisporus	iNaturalist
+ON007017	Pluteus parvisporus	iNaturalist
+HM562173	Pluteus paucicystidiatus	SP 394383
+MN738636	Pluteus pauperculus	JAC11068
+MN738621	Pluteus pauperculus	JAC9790
+HM562039	Pluteus phlebophorus	AJ81
+HM562062	Pluteus romellii	AJ 232
+ON864065	Pluteus romellii	BRNM 761731
+ON864063	Pluteus romellii	BRNM 816205
+ON864072	Pluteus romellii	BRNM 817530
+ON864066	Pluteus romellii	BRNM 825844
+ON864070	Pluteus romellii	BRNM 825845
+ON864067	Pluteus romellii	BRNM 825846
+UDB015327	Pluteus romellii	Environmental
+UDB011747	Pluteus romellii	Environmental
+ON864069	Pluteus romellii	FG 121020175
+ON864068	Pluteus romellii	FG 1404201017
+ON864062	Pluteus romellii	GM 2555
+ON864071	Pluteus romellii	LE 262701
+ON864078	Pluteus romellii	OKA-TR1445
+ON864079	Pluteus romellii	OKA-TR1446
+ON864076	Pluteus romellii	OKA-TR161
+ON864077	Pluteus romellii	OKA-TR162
+ON864080	Pluteus romellii	OKA-TR447
+ON864075	Pluteus romellii	OKA-TRAB8
+ON864074	Pluteus romellii	OK-TR740
+ON864064	Pluteus romellii	PC 0714852
+KM035790	Pluteus romellii f. albidus	MCVE 28336
+LT838190	Pluteus romellii	var. BRNM 788199
+ON864113	Pluteus siccus	LE 313356
+JN603201	Pluteus stenotrichus	AJ 352
+ON864116	Pluteus sternbergii	PRM 154258
+FJ816667	Pluteus sublaevigatus	SP 393694
+ON864108	Pluteus vellingae	BRNM 817769
+AY854065	Pluteus vellingae	ECV 3201
+ON818995	Pluteus vellingae	FG 07102019011
+ON818996	Pluteus vellingae	FG 111120177
+ON818997	Pluteus vellingae	FG 14102018268
+ON864112	Pluteus vellingae	FG02092019008
+ON864107	Pluteus vellingae	GM 3260
+ON864111	Pluteus vellingae	HRL1462
+ON006951	Pluteus vellingae	iNaturalist
+OM972345	Pluteus vellingae	iNaturalist
+ON864106	Pluteus vellingae	Mushroom
+MK564587	Pluteus vellingae	MycoMap 6997
+ON813300	Pluteus vellingae	OKA-TR512
+ON864110	Pluteus vellingae	OKA-TROKA1
+ON864109	Pluteus vellingae	OK-TRBA
+KM983705	Pluteus sp.	AJ 842
+KM983703	Pluteus sp.	SP 416739

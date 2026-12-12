@@ -60,7 +60,7 @@ const as = async (method, p, body, extra = {}) => {
 const worker = (extraArgs = [], env = {}) => new Promise(resolve => {
   const p = spawn(process.env.PYTHON || 'python3', ['-m', 'mycoview_placement.cli', 'worker', ...extraArgs], { cwd: ENGINE, env: { ...process.env, PYTHONPATH: path.join(ENGINE, 'src'), MYCOVIEW_HOME: state,
     MYCOVIEW_URL: `http://127.0.0.1:${ACCESS_PORT}`, CF_ACCESS_CLIENT_ID: CLIENT_ID, CF_ACCESS_CLIENT_SECRET: SECRET,
-    MYCOVIEW_JOBS: path.join(state, 'jobs'), NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1', ...env } });
+    MYCOVIEW_JOBS: path.join(state, 'jobs'), MYCOVIEW_NO_FETCH: process.env.MYCOVIEW_NO_FETCH ?? '1', NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1', ...env } });
   let stdout = '', stderr = ''; p.stdout.on('data', d => stdout += d); p.stderr.on('data', d => stderr += d);
   p.on('close', status => resolve({ status, stdout, stderr }));
 });
@@ -116,6 +116,25 @@ try {
     const j = await as('GET', `placement/jobs/${bad.body.id}`);
     assert.equal(j.body.status, 'failed');
     assert.match(j.body.events.at(-1).detail.reason, /no reference tree for Pluteus/);
+  });
+  await step('automatic genus: each sequence goes to the tree that fits, or none, with where it belongs', async () => {
+    // three public iNaturalist sequences: a Hydropus (no tree, NCBI names only the order), a short Clitocybula
+    // oculus (the Clitocybula tree) and a Gerronema (no tree; Gerronema logged as wanted)
+    const seqs = fs.readFileSync(path.join(ENGINE, 'tests/data/auto_demo.fasta'), 'utf8');
+    const a = await as('POST', 'placement/jobs', { genus: '', title: 'e2e automatic', sequences_text: seqs });
+    assert.equal(a.status, 201, a.text);
+    const r = await worker(['--once']);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const j = await as('GET', `placement/jobs/${a.body.id}`);
+    assert.equal(j.body.job.genus, 'Auto');
+    assert.equal(j.body.status, 'done', JSON.stringify(j.body.events));
+    const by = Object.fromEntries(j.body.result.queries.map(q => [q.label.split('_')[0], q]));
+    assert.equal(by.iNat254321161.tree, 'Clitocybula'); assert.equal(by.iNat254321161.verdict, 'matches_known');
+    assert.equal(by.iNat401480266.tree, null); assert.match(by.iNat401480266.verdict_reason, /order Agaricales/);
+    assert.equal(by.iNat329886497.tree, null); assert.equal(by.iNat329886497.wanted_genus, 'Gerronema');
+    assert.ok(j.body.result.queries.every(q => /Finding the group/.test(q.evidence[0].method)));
+    assert.equal(j.body.result.reference_set.mode, 'automatic');
+    assert.match(fs.readFileSync(path.join(state, 'wanted_genera.tsv'), 'utf8'), /\tGerronema\t1/);
   });
   await step('a restart in the middle of a job reports it as failed instead of leaving it running', async () => {
     const again = await as('POST', 'placement/jobs', { genus: 'Clitocybula', sequences_text: pick });
