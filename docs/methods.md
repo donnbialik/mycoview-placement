@@ -78,6 +78,15 @@ licence note), and a benchmark of the orientation step itself.
   records (at least 10 per genus where available, identical sequences once), outgroup = nearest RefSeq type of
   another family, `build_tree.py`, `place_queries.py`. Calibration: identity 98.41% (Vu et al. 2019), pendant
   cutoff 0.15, marked "not benchmarked". Nothing is written to `reference-data/`.
+- **One genus is the ingroup.** The genus of the record nearest the sequence is the ingroup; the other candidate
+  genera stay on the tree as labelled neighbours, as on a curated tree, so mPTP and ASAP delimit species inside
+  one genus. A sequence that really belongs to a neighbour lands among the neighbours and the result says so.
+- **mPTP mode chosen per tree** (`mptp_mode: "auto"` in genus.json). Both modes run on the reference tree alone;
+  the one whose groups agree best with the documented names (pairs of type, published or expert records: same
+  name together, different names apart) is used, and the result reports both scores. Why: on the first test
+  (141 *Agrocybe* records, 12 Dec 2026) multi made 1 group (12% of documented pairs right) and single 20 groups
+  (93%). On the curated genera the same rule picks multi, the mode their benchmarks used: *Clitocybula* multi
+  94.9% vs single 94.3%; *Megacollybia* 87.2% vs 86.9%. Curated genera keep `"multi"` fixed.
 - **Tree excerpt** (`src/mycoview_placement/excerpt.py`): from the grafted tree; smallest clade round the query
   with ≥ 6 references, plus one level if that adds ≤ 6; zero-length branches drawn as one fork; UFBoot ≥ 70
   shown; the EPA-ng fork carries no support; groups away from the query with > 3 records folded; "=" when

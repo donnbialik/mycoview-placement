@@ -310,6 +310,21 @@ def _no_tree_query(label: str, o: dict | None, screen_row: dict, why: str, built
                 nearest=_orientation_nearest(o), tree=None, wanted_genus=g or None)
 
 
+def _mptp_mode_text(info: dict) -> str:
+    """How mPTP's mode was chosen for an on-the-fly tree (from the placement's run_info.json)."""
+    try:
+        ri = json.load(open(Path(info["root"]).parent / "onthefly" / "placement" / "run_info.json"))
+    except (OSError, ValueError, KeyError):
+        return ""
+    sc = ri.get("mptp_mode_scores") or {}
+    if not sc:
+        return ""
+    part = "; ".join(f"{m}: {v['groups']} group{'s' if v['groups'] != 1 else ''}, {v['agreement']:.0%} of {v['pairs']} documented-record pairs right"
+                     for m, v in sc.items() if v.get("agreement") is not None)
+    return (f"mPTP mode {ri.get('mptp_mode')}, chosen on the reference tree alone by agreement with documented "
+            f"names ({part}). " if part else "")
+
+
 def _read_fasta(p: Path) -> dict:
     out, k = {}, None
     if not p.exists():
@@ -534,7 +549,9 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                 result=(f"Built for this job from {info['genbank']} GenBank and {info['inat']} iNaturalist ITS records of "
                         f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}); kept the {st['kept']} nearest "
                         f"usable records ({st['types']} from type material; identity {st['farthest']:.1%} to "
-                        f"{st['nearest']:.1%}), rooted on {info['outgroup']}. Names are as filed, not curated, and "
+                        f"{st['nearest']:.1%}), rooted on {info['outgroup']}. Species groups are judged inside "
+                        f"{st.get('ingroup', '?')}, the genus of the nearest record ({st.get('ingroup_records', '?')} records); "
+                        f"the other genera stay on the tree as neighbours. {_mptp_mode_text(info)}Names are as filed, not curated, and "
                         f"the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one "
                         f"calibrated for these genera."),
                 explanation_url=_link(ref, "on-the-fly-reference-set")))
