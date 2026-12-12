@@ -10,10 +10,12 @@ How (rules 0.5.0):
   2. Adjusted identity (the same MycoBLAST rules as everywhere else in the tool) to each of them.
   3. Pool: matches covering at least 60% of the query, within 1 percentage point of the best.
      A record from type material counts twice.
-  4. A rank (genus, family, order) is named when at least 70% of the pool agrees on it AND the best
+  4. A rank (genus, family, order) is named when at least 70% of the pool agrees on it, the best
      identity reaches that rank's threshold from Vu et al. 2019 (Stud. Mycol. 92: 135-154): genus 94.3%,
-     family 88.5%, order 81.2%. Otherwise the result says which names the pool is split between, or
-     that the sequence is too far from every reference to name that rank.
+     family 88.5%, order 81.2%, AND the closest record of any other name at that rank is at least 2
+     points further away (rules 0.6.0: on 12 Dec 2026 a sequence 95.6% to one Agrocybe and 94.2% to
+     three Hebeloma was called "genus Agrocybe, 100% agree"). Otherwise the result says which names
+     are too close to separate, or that the sequence is too far from every reference to name that rank.
 
 The orientation never names a species and never decides a verdict on its own: it chooses where to
 look, and it is shown as evidence with every result.
@@ -39,7 +41,9 @@ MIN_COVER = 0.60
 POOL_WINDOW = 0.01
 AGREE = 0.70
 TYPE_WEIGHT = 2.0
-HINT_WINDOW = 0.02   # say which name a rank leans to only when the best match is within 2 points of its threshold
+HINT_WINDOW = 0.02
+MARGIN = 0.02        # a named rank must beat the closest record of any other name at that rank by 2 points
+NEAR_WINDOW = 0.03   # candidate genera for an on-the-fly reference set: within 3 points of the best match   # say which name a rank leans to only when the best match is within 2 points of its threshold
 THRESHOLDS = {"genus": 0.943, "family": 0.885, "order": 0.812}   # Vu et al. 2019
 RANKS = ("genus", "family", "order")
 VU2019 = ("Vu D. et al. 2019. Large-scale generation and analysis of filamentous fungal DNA barcodes boosts "
@@ -175,15 +179,29 @@ def orient_one(db: OrientDB, s: str, params: IdentityParams | None = None) -> di
         name, w = ordered[0]
         share = w / total if total else 0.0
         reaches = best >= THRESHOLDS[rk]
-        named = reaches and share >= AGREE and name != "(not named)"
-        ranks[rk] = dict(name=name if named else "", share=round(share, 3), reaches_threshold=reaches,
-                         threshold=THRESHOLDS[rk], split=[(n, round(v / total, 3)) for n, v in ordered[:4]])
-    return dict(best_identity=best, pool=pool, ranks=ranks, top=covered[:10], summary=summary_text(best, pool, ranks))
+        rival = next((h for h in covered if h[rk] and h[rk] != name), None)
+        clear = rival is None or best - rival["identity"] >= MARGIN
+        n_rec = sum(1 for h in pool if h[rk] == name)
+        named = reaches and share >= AGREE and name != "(not named)" and clear
+        ranks[rk] = dict(name=name if named else "", leading=name, share=round(share, 3), records=n_rec,
+                         reaches_threshold=reaches, threshold=THRESHOLDS[rk], clear_of_rival=clear,
+                         rival=(dict(name=rival[rk], identity=rival["identity"]) if rival else None),
+                         split=[(n, round(v / total, 3)) for n, v in ordered[:4]])
+    near = [h for h in covered if h["identity"] >= best - NEAR_WINDOW][:80]
+    return dict(best_identity=best, pool=pool, ranks=ranks, top=covered[:10], near=near, top_all=covered, _query=s,
+                summary=summary_text(best, pool, ranks))
 
 
 def _rank_text(rk: str, r: dict, best: float) -> str:
     if r["name"]:
-        return f"{rk} {r['name']} ({r['share']:.0%} of the closest matches agree)"
+        rec = r.get("records", 0)
+        agree = (f"1 record, {r['share']:.0%} of the closest matches" if rec == 1
+                 else f"{r['share']:.0%} of the {rec} closest matches agree")
+        rv = r.get("rival")
+        return f"{rk} {r['name']} ({agree}" + (f"; nearest other {rk}: {rv['name']} {rv['identity']:.1%})" if rv else ")")
+    if r.get("reaches_threshold") and r.get("clear_of_rival") is False and r.get("rival"):
+        return (f"{rk} not named: {r['leading']} ({best:.1%}) and {r['rival']['name']} "
+                f"({r['rival']['identity']:.1%}) are too close to separate (less than {MARGIN:.0%} apart)")
     if not r["reaches_threshold"]:
         lean = r["split"][0] if r["split"] else None
         hint = (f"; the closest matches are {'all' if lean[1] >= 0.999 else f'{lean[1]:.0%}'} in {lean[0]}"

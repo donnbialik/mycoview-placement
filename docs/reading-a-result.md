@@ -64,6 +64,29 @@ If you leave the genus empty, it chooses for each sequence:
 If you choose a genus, that tree is used, and the result tells you if the evidence points elsewhere.
 A job can hold sequences from different genera; each goes to its own tree.
 
+## On-the-fly reference set
+
+When no curated tree fits the sequence, the tool builds one for the job (rules 0.6.0). It takes every genus
+among NCBI's curated records within 3 points of the best match (at most 3, so a sequence sitting between
+*Agrocybe* and *Hebeloma* is judged on a tree holding both), fetches their ITS records from GenBank and
+iNaturalist, keeps the 150 nearest plus every type record (up to 40), roots the tree on the nearest type
+record of another family, and then runs the same steps as on a curated tree. Three things are weaker than on
+a curated tree, and every such result says so: the names are as filed, not checked by a curator; there is
+no benchmark; and the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one
+measured for these genera. Treat the verdict as a lead to check. The reference list, alignment and tree are
+kept with the job on the analysis computer.
+
+## Tree excerpt
+
+The part of the tree around your sequence, drawn in text, the same idea as the excerpts Synnemata (Harte
+Singer and Joshua Walker) posts with its identifications. Read it from your sequence (◀) outwards: the records
+on the fork next to it are its closest relatives on the tree. Numbers are UFBoot support (out of 100) for the
+branch to their right, shown when 70 or more; your sequence was added after the tree was built (EPA-ng), so
+its own fork has no number: its placement weight is in the caption. "=" joins records identical where they
+overlap. ▸ folds a group further away into one line. [type], [published] and [expert] mark names backed by
+independent evidence. Branch lengths are not drawn. "Copy for iNaturalist" puts the verdict, the closest
+references, the excerpt and this caption into a comment you can paste on the observation.
+
 ## Genus check
 
 Before placing, the tool compares your sequence with every reference in every genus it has built,
