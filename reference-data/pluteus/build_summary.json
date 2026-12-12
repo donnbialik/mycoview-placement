@@ -1,0 +1,27 @@
+{
+  "fetched": "2026-12-08T05:13:54Z",
+  "sources": {
+    "genbank": "NCBI E-utilities esearch/efetch nucleotide; term: Pluteus[Organism] AND (ITS OR \"internal transcribed spacer\" OR 5.8S); type flag: sequence_from_type[Filter] and /type_material",
+    "inat": "iNaturalist API v1 observations taxon_id=60783 with observation field DNA Barcode ITS",
+    "unite": "UNITE 10.2 SH search, threshold 1.5%, taxon Pluteus (UNITE taxon id 127614), SH pages",
+    "note": "iNat observer logins and coordinates removed from this snapshot; see each observation page"
+  },
+  "input": {
+    "genbank": 3706,
+    "genbank_refseq_NR": 66,
+    "inat": 3303,
+    "unite_sh": 420,
+    "unique_sequences": 5340
+  },
+  "output_rows": 6645,
+  "rows_by_source": {
+    "genbank": 3649,
+    "inat": 2504,
+    "unite": 492
+  },
+  "refseq_folded": 57,
+  "inat_folded_into_genbank": 901,
+  "type_material_rows": 120,
+  "rows_with_unite_sh": 3357,
+  "rows_with_specimen": 5740
+}

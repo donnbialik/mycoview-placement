@@ -44,3 +44,29 @@ EXPLANATION: dict[Provenance, str] = {
     Provenance.PIPELINE_OVERRIDE: "Named by an automated tool. Shown for context, never counted as support.",
     Provenance.UNKNOWN: "We don't know what this name rests on yet. Not counted until a curator sets it.",
 }
+
+
+# Strongest first: which provenance a shared tip takes when its identical copies differ.
+RANK = [Provenance.TYPE, Provenance.PUBLISHED, Provenance.EXPERT_VOUCHERED, Provenance.EXPERT_UNVOUCHERED,
+        Provenance.SEQUENCE_DERIVED, Provenance.PIPELINE_OVERRIDE, Provenance.UNKNOWN]
+
+
+def apply_shared_tips(tips: list[dict], copies: list[dict], prov_now: dict[str, str]) -> None:
+    """A tip that stands for identical copies (same name, identical ITS; tree/identical_copies.tsv)
+    rests on the strongest evidence among itself and its copies, as it stands now in refset.tsv.
+
+    The tree picks the best-documented copy as the tip when it is built, but a curator decision
+    made later (an identifier confirmed as expert, a corrected citation) can make another copy the
+    better documented one. Without this the shared tip would keep the weaker evidence until the
+    tree is rebuilt. Sets t["provenance"] and, when a copy supplied it, t["provenance_from"]."""
+    by_tip: dict[str, list[dict]] = {}
+    for c in copies:
+        by_tip.setdefault(c["copy_of_tip"], []).append(c)
+    for t in tips:
+        best, src = t["provenance"], ""
+        for c in by_tip.get(t["tip_label"], []):
+            p = prov_now.get(c["seq_id"], c["provenance"])
+            if RANK.index(Provenance(p)) < RANK.index(Provenance(best)):
+                best, src = p, c["seq_id"]
+        if src:
+            t["provenance"], t["provenance_from"] = best, src
