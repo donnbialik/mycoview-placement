@@ -94,3 +94,20 @@ def test_auto_job_with_no_tree_gives_a_valid_result(db, tmp_path, monkeypatch):
     from mycoview_placement.worker import log_wanted
     log_wanted(res, 7, tmp_path / "wanted.tsv")
     assert (tmp_path / "wanted.tsv").read_text().splitlines()[1].split("\t")[1:] == ["7", "Beta", "1"]
+
+
+def test_refseq_copy_is_recognised_as_its_genbank_original():
+    """NR_119695.1 is NCBI's RefSeq copy of EU623761, the Megacollybia rodmanii type, which is a tree reference
+    under its GenBank number. Submitted under the NR_ number, it must still be left out of its own comparison."""
+    from pathlib import Path
+    from mycoview_placement.genus import load_genus
+    if not (O.DB_DIR / "refseq_sources.tsv.gz").exists():
+        pytest.skip("refseq_sources.tsv.gz not built")
+    lines = (Path(__file__).parent / "data" / "refseq_copy_NR_119695.fasta").read_text().split("\n")
+    seq = "".join(l.strip() for l in lines[1:])
+    label = "NR_119695.1_Megacollybia_rodmanii"
+    out = R.same_records(dict(title="", queries=[dict(label=label, sequence=seq)]), load_genus("megacollybia"))
+    assert label in out
+    tip, how = out[label]
+    assert "EU623761" in tip and "copy of EU623761" in how
+    assert "NR_119695" in R.refseq_aliases()["EU623761"]

@@ -11,6 +11,11 @@ the title ("from TYPE material").
     python scripts/build_orientation_db.py                 # writes reference-data/orientation/
     python scripts/build_orientation_db.py --email you@x   # NCBI asks for a contact address
 
+Also writes refseq_sources.tsv.gz: for each RefSeq record (NR_...), the GenBank record(s) it is a copy of, from
+NCBI's own comment ("The reference sequence is identical to EU623761"). The engine uses it to recognise a submitted
+NR_ record whose original is already a tree reference under its GenBank number (and the other way round).
+    python scripts/build_orientation_db.py --sources-only   # just that table, from the existing record list
+
 Writes (dated, so every result can say which version it used):
   reference-data/orientation/refseq_its_fungi.fasta.gz   >accession, sequence
   reference-data/orientation/refseq_its_fungi.tsv.gz     accession, name, taxid, kingdom..genus, type_material
@@ -60,14 +65,52 @@ def get(endpoint: str, params: dict, email: str, tries: int = 5) -> bytes:
     raise RuntimeError("unreachable")
 
 
+SOURCE_RE = re.compile(r"(?:identical to|derived from)\s+((?:[A-Z]{1,2}_?\d{5,8}(?:\.\d+)?(?:\s*(?:,|and)\s*)?)+)")
+ACC_RE = re.compile(r"[A-Z]{1,2}_?\d{5,8}(?:\.\d+)?")
+
+
+def refseq_sources(accessions: list[str], email: str) -> dict[str, list[str]]:
+    """NR_ accession -> the GenBank accession(s) NCBI says it is identical to or derived from."""
+    out: dict[str, list[str]] = {}
+    for i in range(0, len(accessions), 200):
+        gb = get("efetch.fcgi", dict(db="nuccore", id=",".join(accessions[i:i + 200]), rettype="gb", retmode="text"), email).decode()
+        for rec in gb.split("\n//"):
+            v = re.search(r"^VERSION\s+(\S+)", rec, re.M)
+            c = re.search(r"^COMMENT(.*?)(?=^\S)", rec + "\nEND", re.M | re.S)
+            if not v or not c:
+                continue
+            m = SOURCE_RE.search(" ".join(c.group(1).split()))
+            if m:
+                out[v.group(1)] = ACC_RE.findall(m.group(1))
+        print(f"  sources {min(i + 200, len(accessions))}/{len(accessions)}", file=sys.stderr)
+    return out
+
+
+def write_sources(out: Path, src: dict[str, list[str]]) -> Path:
+    path = out / "refseq_sources.tsv.gz"
+    with gzip.GzipFile(path, "wb", mtime=0) as fh:
+        fh.write(("refseq\tsource\n" + "".join(f"{k}\t{','.join(v)}\n" for k, v in sorted(src.items()))).encode())
+    return path
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--email", default=os.environ.get("NCBI_EMAIL", ""),
                     help="contact address NCBI asks for (default: NCBI_EMAIL)")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--sources-only", action="store_true", help="only (re)build refseq_sources.tsv.gz")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.sources_only:
+        with gzip.open(out / "refseq_its_fungi.tsv.gz", "rt") as fh:
+            accs = [r["accession"] for r in csv.DictReader(fh, delimiter="\t")]
+        path = write_sources(out, refseq_sources(accs, a.email))
+        info = json.loads((out / "build_info.json").read_text())
+        info.setdefault("files", {})[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        (out / "build_info.json").write_text(json.dumps(info, indent=1) + "\n")
+        print(f"wrote {path}", file=sys.stderr)
+        return 0
 
     s = json.loads(get("esearch.fcgi", dict(db="nuccore", term=QUERY, usehistory="y", retmax=0, retmode="json"), a.email))
     n = int(s["esearchresult"]["count"])
@@ -131,13 +174,14 @@ def main(argv=None) -> int:
     w.writerows(rows)
     with gzip.GzipFile(tsv_path, "wb", mtime=0) as fh:
         fh.write(buf.getvalue().encode())
+    src_path = write_sources(out, refseq_sources([r["accession"] for r in rows], a.email))
     info = dict(
         source="NCBI RefSeq Targeted Loci, fungal ITS",
         query=QUERY, records=len(rows), type_material=sum(r["type_material"] == "yes" for r in rows),
         built=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         citation=("Schoch C.L. et al. 2014. Finding needles in haystacks: linking scientific names, reference "
                   "specimens and molecular data for Fungi. Database 2014: bau061. doi:10.1093/database/bau061"),
-        files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (fasta_path, tsv_path)},
+        files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (fasta_path, tsv_path, src_path)},
     )
     (out / "build_info.json").write_text(json.dumps(info, indent=1) + "\n")
     print(json.dumps(info, indent=1))
