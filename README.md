@@ -1,5 +1,9 @@
 # MycoView Placement
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25076804.svg)](https://doi.org/10.5281/zenodo.25076804)
+
+Archived on Zenodo: [10.5281/zenodo.25076804](https://doi.org/10.5281/zenodo.25076804) always points to the newest snapshot; each monthly snapshot also has its own DOI (the first, `snapshot-2026-12-11`, is [10.5281/zenodo.25076805](https://doi.org/10.5281/zenodo.25076805)). To cite a tree, cite the snapshot you used. Every snapshot's DOI is listed in [`docs/zenodo-dois.tsv`](docs/zenodo-dois.tsv), added automatically.
+
 A tool for the MycoView Workbench (mycoview.com) that answers one question about a
 provisional fungal species: **is it the same as something already known, a merge
 candidate with another provisional, or something new?**
@@ -11,7 +15,13 @@ Design spec: see the "MycoView Workbench: Provisional Placement Tool — Design 
 
 ## How it decides
 
-Three lines of evidence feed every verdict:
+**Start from nothing but a sequence.** Leave the genus out and the tool first finds where each
+sequence belongs: it compares it with NCBI's curated fungal ITS set (about 20,000 records, nearly all
+from type material) and names the family and genus the closest matches agree on (Vu et al. 2019
+thresholds). Each sequence then goes to the reference tree that fits it; a sequence no built tree fits
+gets a result saying where it belongs, and its genus is logged as wanted.
+
+Three lines of evidence then feed every verdict:
 
 1. **Identity** — MycoBLAST-style adjusted identity (default output matches
    MycoBLAST / adjusted-identity), always shown beside raw identity and a count of
@@ -42,7 +52,7 @@ src/mycoview_placement/   the pipeline package
   result.py               the answer in the website's format (mv-placement-result/1)
   worker.py               `mycoview-placement worker`: collects jobs from mycoview.com
 tests/                    tests, including the identity compatibility check
-reference-data/<genus>/   curated reference sets, versioned
+reference-data/<genus>/   curated reference sets and trees, versioned (start at reference-data/README.md)
 docker/                   pinned container for the full pipeline
 docs/                     methods page and learning material
 ```
@@ -60,10 +70,15 @@ Phase 2 prototype. Two genera are built and benchmarked: *Clitocybula*
   It screens every built genus by identity, then places the sequence on the closest
   genus's tree. Example: `examples/find_genus_demo/`.
 - Full verdict with its evidence, in the website's format:
-  `mycoview-placement run my.fasta --genus Clitocybula --out results/run1`
+  `mycoview-placement run my.fasta --out results/run1` (the tool decides the genus for each sequence), or
+  `mycoview-placement run my.fasta --genus Clitocybula --out results/run1` to use one genus's tree.
+- Refresh NCBI's curated fungal ITS set (the orientation reference): `python scripts/build_orientation_db.py`
+  (about 6 minutes; writes `reference-data/orientation/`).
   (example: `examples/worker_demo/`; what each number means: `docs/reading-a-result.md`).
 - Jobs from mycoview.com/explorer/placement/ run on the Mac Studio with
   `mycoview-placement worker`; set-up in `docs/worker.md`.
+- Backups: four copies (GitHub, the Mac Studio with Time Machine, Google Drive, Zenodo),
+  checked monthly; see `docs/backups.md`.
 
 ## Credits
 

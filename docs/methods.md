@@ -1,4 +1,4 @@
-# Methods (rules 0.4.0, draft)
+# Methods (rules 0.5.0, draft)
 
 This page is written for people learning the process as much as for reviewers.
 Every result records the rules version, reference-set version and program versions.
@@ -37,6 +37,60 @@ on that forgiveness).
 
 Deliberate differences from adjusted-identity (inputs it would mishandle and off-by-default
 options only) are listed in `docs/identity-parity.md`.
+
+## Finding the group (orientation, rules 0.5.0)
+
+`src/mycoview_placement/orient.py`; explained for learners in `docs/reading-a-result.md#finding-the-group`.
+Lets the tool start from nothing but a sequence.
+
+- Reference: NCBI RefSeq Targeted Loci, fungal ITS (BioProject PRJNA177353; Schoch et al. 2014,
+  Database 2014: bau061), with NCBI taxonomy, built by `scripts/build_orientation_db.py` into
+  `reference-data/orientation/` (date, record count and SHA-256 in `build_info.json`; every result
+  records the version used). Records from type material are flagged from NCBI's title.
+- Prefilter: the 300 records sharing the most 8-base words with the query (either strand).
+- Identity: adjusted identity, the same MycoBLAST rules as everywhere else.
+- Pool: matches covering at least 60% of the query within 1 percentage point of the best; type material
+  counts twice.
+- A rank is named when at least 70% of the pool agrees and the best identity reaches the rank's
+  threshold from Vu et al. 2019 (Stud. Mycol. 92: 135-154): genus 94.3%, family 88.5%, order 81.2%.
+- Tree choice in automatic mode (`run.choose_tree`): a named genus with a tree; else, if the named genus
+  has no tree and its match beats every built tree, no tree (logged as wanted on the analysis computer,
+  `~/mycoview/wanted_genera.tsv`); else the closest built tree from the genus check (85% floor); else none.
+- RefSeq copies: `refseq_sources.tsv.gz` maps each RefSeq record (NR_...) to the GenBank record(s) NCBI says it is
+  identical to or derived from (from each record's REFSEQ comment). The check that leaves a submitted record out of
+  its own comparison (`run.same_records`) treats the two numbers as one record, in both directions.
+- The orientation never names a species and never decides a verdict. With a chosen genus it is shown
+  as evidence and the result says when it disagrees with the chosen tree.
+
+Not yet: UNITE species hypotheses as a second orientation source (needs its release download and
+licence note), and a benchmark of the orientation step itself.
+
+## On-the-fly reference sets and tree excerpts (rules 0.6.0)
+
+- **Orientation margin.** A rank is named only if the closest record of any other name at that rank is at least
+  2 points further away; otherwise the result says the two are too close to separate. The 12 Dec 2026 test
+  (iNat 362549098: 95.6% to one *Agrocybe*, 94.2% to *Hebeloma*) had been called "genus *Agrocybe*, 100% agree".
+  A name resting on one record says "1 record", not a percentage.
+- **On-the-fly set** (`src/mycoview_placement/ondemand.py`): candidate genera within 3 points of the best
+  RefSeq match (at most 3); GenBank (esearch/efetch, every type record plus up to 3,000 per genus) and
+  iNaturalist (observations with DNA Barcode ITS, up to 1,000 per genus); UNITE not fetched. Then the curated
+  pipeline unchanged: `build_refset.py`, `assign_provenance.py`, selection of the 150 nearest + up to 40 type
+  records (at least 10 per genus where available, identical sequences once), outgroup = nearest RefSeq type of
+  another family, `build_tree.py`, `place_queries.py`. Calibration: identity 98.41% (Vu et al. 2019), pendant
+  cutoff 0.15, marked "not benchmarked". Nothing is written to `reference-data/`.
+- **One genus is the ingroup.** The genus of the record nearest the sequence is the ingroup; the other candidate
+  genera stay on the tree as labelled neighbours, as on a curated tree, so mPTP and ASAP delimit species inside
+  one genus. A sequence that really belongs to a neighbour lands among the neighbours and the result says so.
+- **mPTP mode chosen per tree** (`mptp_mode: "auto"` in genus.json). Both modes run on the reference tree alone;
+  the one whose groups agree best with the documented names (pairs of type, published or expert records: same
+  name together, different names apart) is used, and the result reports both scores. Why: on the first test
+  (141 *Agrocybe* records, 12 Dec 2026) multi made 1 group (12% of documented pairs right) and single 20 groups
+  (93%). On the curated genera the same rule picks multi, the mode their benchmarks used: *Clitocybula* multi
+  94.9% vs single 94.3%; *Megacollybia* 87.2% vs 86.9%. Curated genera keep `"multi"` fixed.
+- **Tree excerpt** (`src/mycoview_placement/excerpt.py`): from the grafted tree; smallest clade round the query
+  with ≥ 6 references, plus one level if that adds ≤ 6; zero-length branches drawn as one fork; UFBoot ≥ 70
+  shown; the EPA-ng fork carries no support; groups away from the query with > 3 records folded; "=" when
+  adjusted identity is 100% over the overlap. Drawn independently of Synnemata's code; the format credits theirs.
 
 ## Reference trees
 

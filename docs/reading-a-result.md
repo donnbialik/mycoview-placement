@@ -4,7 +4,8 @@ Every verdict the tool gives comes with the evidence behind it. This page explai
 plain words, one section per number, so you can check the verdict yourself. The website's "what
 this means" links point here.
 
-The tool asks three independent questions about your sequence, then reads the answers together:
+First the tool finds out where your sequence belongs (family and genus) and picks the reference
+tree for it. Then it asks three independent questions, and reads the answers together:
 
 1. **Where does it sit on the tree of known sequences?** (placement)
 2. **Which species group does it fall into?** (two methods: mPTP from the tree, ASAP from DNA distances)
@@ -29,12 +30,68 @@ Names count as support only when they rest on independent evidence: a type speci
 study, or a specialist's identification. Names that come only from a DNA match (sequence-derived)
 or from nowhere we know (unknown) are shown but never counted, so a name can't support itself.
 
+## Finding the group
+
+You don't need to know the genus. Before anything else, the tool compares your sequence with
+NCBI's curated set of fungal ITS sequences (RefSeq, about 20,000 records, many of them from type
+specimens) using adjusted identity (below). It then asks which **family and genus the closest
+matches agree on**, not just what the single best match is called, because one mislabelled record
+should not decide where a sequence goes.
+
+- The pool is every match within 1 percentage point of the best one that covers at least 60% of
+  your sequence. A match from a type specimen counts twice.
+- A rank is named only when at least 70% of the pool agrees on it **and** the best match is close
+  enough for that rank: 94.3% for genus, 88.5% for family, 81.2% for order. These thresholds come
+  from a study of about 9,000 fungal barcodes (Vu et al. 2019, *Studies in Mycology* 92).
+- If the pool is split, the result says between which names. If the best match is too far, it says
+  that rank can't be named yet.
+
+This step never names a species and never decides a verdict. It only says where to look.
+
+## Choosing the tree
+
+The tool judges species only on a genus it has built (a curated reference tree with a benchmark).
+If you leave the genus empty, it chooses for each sequence:
+
+1. If NCBI's set names a genus that has a tree, that tree.
+2. If NCBI's set names a genus with no tree, and that match is closer than anything in the built
+   trees, no tree: the result says where the sequence belongs, lists the nearest named records and
+   where their names come from, and the genus is logged as wanted. That list decides which genus is
+   built next.
+3. Otherwise, the built tree whose references are closest (see the genus check), because those
+   trees also hold the neighbouring genera, so they can tell whether a sequence belongs or not.
+
+If you choose a genus, that tree is used, and the result tells you if the evidence points elsewhere.
+A job can hold sequences from different genera; each goes to its own tree.
+
+## On-the-fly reference set
+
+When no curated tree fits the sequence, the tool builds one for the job (rules 0.6.0). It takes every genus
+among NCBI's curated records within 3 points of the best match (at most 3, so a sequence sitting between
+*Agrocybe* and *Hebeloma* is judged on a tree holding both), fetches their ITS records from GenBank and
+iNaturalist, keeps the 150 nearest plus every type record (up to 40), roots the tree on the nearest type
+record of another family, and then runs the same steps as on a curated tree. Three things are weaker than on
+a curated tree, and every such result says so: the names are as filed, not checked by a curator; there is
+no benchmark; and the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one
+measured for these genera. Treat the verdict as a lead to check. The reference list, alignment and tree are
+kept with the job on the analysis computer.
+
+## Tree excerpt
+
+The part of the tree around your sequence, drawn in text, the same idea as the excerpts Synnemata (Harte
+Singer and Joshua Walker) posts with its identifications. Read it from your sequence (◀) outwards: the records
+on the fork next to it are its closest relatives on the tree. Numbers are UFBoot support (out of 100) for the
+branch to their right, shown when 70 or more; your sequence was added after the tree was built (EPA-ng), so
+its own fork has no number: its placement weight is in the caption. "=" joins records identical where they
+overlap. ▸ folds a group further away into one line. [type], [published] and [expert] mark names backed by
+independent evidence. Branch lengths are not drawn. "Copy for iNaturalist" puts the verdict, the closest
+references, the excerpt and this caption into a comment you can paste on the observation.
+
 ## Genus check
 
 Before placing, the tool compares your sequence with every reference in every genus it has built,
 using adjusted identity (below). The genus with the closest reference of its own is the
-candidate. The tree used is the genus you chose; if the check points elsewhere, the result says so.
-Below 85% to everything, the tool has no tree for that group yet.
+candidate. Below 85% to everything, the tool has no tree for that group yet.
 
 ## Query sequence
 

@@ -71,7 +71,10 @@ def set_genus(slug):
     return G
 
 
-set_genus("clitocybula")
+try:
+    set_genus("clitocybula")
+except FileNotFoundError:      # an on-the-fly reference set (MYCOVIEW_DATA_ROOT) has no clitocybula; --genus sets it
+    pass
 SEED = "20261206"
 SUPPORT_SH, SUPPORT_UF = 80.0, 95.0      # spec: supported at SH-aLRT >= 80 and UFBoot >= 95
 CUM_LWR = 0.95                           # placements kept until 95% of the weight is covered
@@ -338,6 +341,7 @@ def describe(tipset, tipinfo, limit=4):
 
 
 FAR_PENDANT = 0.2   # placeholder until a benchmark calibration exists (see load_calibration)
+RANGE = "calibrated range"   # wording; "general species threshold" when calibration.json has source "general"
 CAL = {}            # {"cut": identity range lower bound, "far": pendant cut-off}, from the benchmark
 
 
@@ -349,6 +353,9 @@ def load_calibration(path):
     c = json.load(open(path))
     FAR_PENDANT = c["pendant"]["cutoff"]
     CAL.update(cut=c["identity"]["range_lower_bound"], far=FAR_PENDANT, file=str(Path(path).name))
+    if c.get("source") == "general":         # on-the-fly sets: a general threshold, not a benchmark
+        global RANGE
+        RANGE = "general species threshold"
     return CAL
 
 
@@ -465,9 +472,9 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
     if not m_mates and not a_mates:
         if best_doc[1] >= cut:
             return (f"Unresolved: mPTP and ASAP keep it on its own, but it is {_pct(best_doc[1])} identical "
-                    f"to documented {best_doc[0]}, inside the calibrated range (>= {_pct(cut)})")
+                    f"to documented {best_doc[0]}, inside the {RANGE} (>= {_pct(cut)})")
         return (f"Sister but distinct: mPTP and ASAP both keep it on its own, and its closest documented "
-                f"reference ({best_doc[0] or 'none'}, {_pct(best_doc[1])}) is below the calibrated range "
+                f"reference ({best_doc[0] or 'none'}, {_pct(best_doc[1])}) is below the {RANGE} "
                 f"(>= {_pct(cut)}); an exploratory reading: on ITS alone this is not evidence of a new species")
     dm, pm = _names(m_mates, tipinfo)
     da, pa = _names(a_mates, tipinfo)
@@ -494,7 +501,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         both = " or ".join(sorted(close_all))
         listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in sorted(close_all))
         return (f"Same as {both} (a pair ITS can't split): mPTP and ASAP group it with documented {x}, "
-                f"and it is {_pct(ident['doc'][x])} identical to a documented {x} (calibrated range >= "
+                f"and it is {_pct(ident['doc'][x])} identical to a documented {x} ({RANGE} >= "
                 f"{_pct(cut)}), but it is also within range of the other ({listed}); "
                 f"{pair['decided_by']} decided ITS can't tell these two apart")
     if len(within) == 1 and not rivals and partial:
@@ -512,7 +519,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         note = (f"; its group also holds {', '.join(others)}, but identity to those is below the range"
                 if others else "")
         return (f"Same as {x}: mPTP and ASAP both group it with documented {x}, and it is "
-                f"{_pct(ident['doc'][x])} identical to a documented {x} (calibrated range >= {_pct(cut)}){note}")
+                f"{_pct(ident['doc'][x])} identical to a documented {x} ({RANGE} >= {_pct(cut)}){note}")
     if len(within) > 1 or rivals:
         close = sorted(set(within) | set(rivals), key=lambda n: (-ident["any"].get(n, 0.0), n))
         listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in close)
@@ -554,12 +561,12 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         note = ("; its group also holds documented " + ", ".join(f"{n} ({_pct(ident['doc'].get(n, 0.0))})" for n in below)
                 + ", below the range" if below else "")
         return (f"Same as provisional {show(x)}: mPTP and ASAP both group it with {show(x)}, and it is "
-                f"{_pct(ident['any'][x])} identical to a {show(x)} reference (calibrated range >= {_pct(cut)}){note}. "
+                f"{_pct(ident['any'][x])} identical to a {show(x)} reference ({RANGE} >= {_pct(cut)}){note}. "
                 f"Provisional names never count as support. An exploratory reading: a curator may want to compare them, but an ITS grouping alone is no reason to merge")
     if shared:
         x = max(shared, key=lambda n: ident["doc"].get(n, 0.0))
         return (f"Unresolved: mPTP and ASAP group it with documented {x}, but identity to it is only "
-                f"{_pct(ident['doc'].get(x, 0.0))}, below the calibrated range (>= {_pct(cut)})")
+                f"{_pct(ident['doc'].get(x, 0.0))}, below the {RANGE} (>= {_pct(cut)})")
     pshared = sorted(set(pm) & set(pa))
     if not dm and not da and pshared:
         return "Same as provisional " + ", ".join(pshared) + ": mPTP and ASAP agree"
@@ -866,7 +873,7 @@ def main():
                      "--outgroup", OUTGROUP], log, stdout=fh)
             m = re.findall(r"should be set to ([0-9.eE-]+)", open(str(prefix) + ".minbr.log").read())
             minbr_cache["minbr"] = m[-1]
-        run(["mptp", "--ml", "--multi", "--tree_file", str(prefix) + ".tree", "--output_file", prefix,
+        run(["mptp", "--ml", "--" + minbr_cache.get("mode", "multi"), "--tree_file", str(prefix) + ".tree", "--output_file", prefix,
              "--outgroup", OUTGROUP, "--outgroup_crop", "--minbr", minbr_cache["minbr"],
              "--seed", SEED], log)
         return parse_mptp(str(prefix) + ".txt")
@@ -931,7 +938,29 @@ def main():
     # ---- baseline: mPTP on the reference tree alone
     base_dir = work / "baseline"
     base_dir.mkdir()
-    base_groups = mptp(to_newick(ref_full.root) + ";", neighbours, base_dir / "mptp")
+    if G.mptp_mode in ("single", "multi"):
+        minbr_cache["mode"] = G.mptp_mode
+        base_groups = mptp(to_newick(ref_full.root) + ";", neighbours, base_dir / "mptp")
+    else:
+        # "auto" (on-the-fly sets, no benchmark): run both mPTP modes on the reference tree alone and keep the
+        # one whose groups agree best with the documented names (pairs of documented records: same name together,
+        # different names apart). On 12 Dec 2026, 141 Agrocybe records: multi 1 group (11.8% of pairs right),
+        # single 18 groups (92.6%).
+        scores = {}
+        for mode in ("multi", "single"):
+            minbr_cache["mode"] = mode
+            g = mptp(to_newick(ref_full.root) + ";", neighbours, base_dir / f"mptp_{mode}")
+            doc = [t for t in g if t in tipinfo and firm_name(tipinfo[t]["name"])
+                   and counts_as_support(Provenance(tipinfo[t]["provenance"]))]
+            pairs = [(x, y) for i, x in enumerate(doc) for y in doc[i + 1:]]
+            right = sum((tipinfo[x]["name"] == tipinfo[y]["name"]) == (g[x] == g[y]) for x, y in pairs)
+            scores[mode] = dict(groups=len(set(g.values())), documented_records=len(doc),
+                                pairs=len(pairs), agreement=round(right / len(pairs), 3) if pairs else None)
+        best = max(("multi", "single"), key=lambda m: (scores[m]["agreement"] or 0, m == "multi"))
+        minbr_cache["mode"], minbr_cache["mode_scores"] = best, scores
+        for f in Path(base_dir).glob(f"mptp_{best}.*"):
+            shutil.copy(str(f), str(base_dir / f.name.replace(f"mptp_{best}", "mptp")))
+        base_groups = parse_mptp(str(base_dir / "mptp.txt"))
     shutil.copy(str(base_dir / "mptp.txt"), out / "mptp_reference_only.txt")
     base_asap = asap({}, base_dir / "asap")
     if base_asap:
@@ -1081,6 +1110,7 @@ def main():
         identity_options=dict(count_boundary_substitutions=IDENTITY_PARAMS.count_boundary_substitutions),
         set_a=len(set_a), set_b=len(set_b), seed=SEED, alignment_columns=len(cols),
         mptp_minbr=minbr_cache.get("minbr"), mptp_reference_species=len(bg),
+        mptp_mode=minbr_cache.get("mode", "multi"), mptp_mode_scores=minbr_cache.get("mode_scores"),
         far_pendant_threshold=FAR_PENDANT, cumulative_lwr=CUM_LWR,
         calibration=dict(CAL) or "none (identity shown, not used)",
         placement_model=(f"{placement_model}" + (f" (from the tree's {tree_model})" if not G.placement_model else "")
