@@ -78,6 +78,8 @@ export and upload again; answers on the old build stay with the old build.
   without the file gets its well-supported major clades instead.
 - **Approximate ages.** Tree distance divided by an ITS rate (Ryberg & Matheny 2012: 1.42-5.84 substitutions per site per
   billion years in six Agaricales lineages, median 3.1). A rough guide only; the exporter's `CLOCK` holds the wording.
+- **Curator questions.** Open rows in `<genus>/curator_questions.tsv` (e.g. the benchmark's wrong calls checked against
+  papers) put that record up for review, red, with the question's evidence and recommendation, whatever its provenance.
 - **Support advice.** Uses SH-aLRT/UFBoot thresholds from the IQ-TREE documentation (80/95), the branch length, and the
   per-tip sequence length and ambiguous-base count the exporter now writes (`bp`, `ambiguous`).
 
