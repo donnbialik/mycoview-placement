@@ -228,7 +228,8 @@ def evidence(row: dict, det: dict, screen_row: dict | None, calibration: dict, g
     ev.append(dict(
         method="Adjusted identity (MycoBLAST rules) to every reference",
         result=(boundary + f"Closest: {near_text or 'none'}. "
-                + (f"{genus}'s calibrated same-species range is {_pct(cut)} or more."
+                + ((f"General fungal species threshold (Vu et al. 2019): {_pct(cut)} or more; not calibrated for this group."
+                    if calibration.get("source") == "general" else f"{genus}'s calibrated same-species range is {_pct(cut)} or more.")
                    if cut else "No calibration for this genus: identity shown, not used in the verdict.")),
         explanation_url=_link(ref, "identity")))
     acc = calibration.get("accuracy_by_verdict", {})

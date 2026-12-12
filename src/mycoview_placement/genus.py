@@ -59,6 +59,8 @@ class Genus:
     known_misfits: dict = field(default_factory=dict)
     raw_snapshot: str = ""
     inseparable_pairs: list = field(default_factory=list)
+    mptp_mode: str = "multi"     # "multi" (curated genera, benchmarked), "single", or "auto": the mode whose
+                                 # reference-only groups agree best with the tree's documented names (on-the-fly sets)
 
     def pair_for(self, names) -> dict | None:
         """The curator's inseparable pair that holds every one of these names, if any."""

@@ -332,7 +332,7 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     name = " + ".join(genera) + " (on-the-fly)"
     (gdir / "genus.json").write_text(json.dumps(dict(
         genus=name, outgroup=[outgroup["seq_id"]], outgroup_decided_by=outgroup["curator"],
-        raw_snapshot="raw/sources.json.gz", neighbour_files=[]), indent=1))
+        raw_snapshot="raw/sources.json.gz", neighbour_files=[], mptp_mode="auto"), indent=1))
     env = dict(os.environ, MYCOVIEW_DATA_ROOT=str(root),
                PATH=(bin_path + os.pathsep if bin_path else "") + os.environ.get("PATH", ""))
     log = gdir / "build.log"
@@ -344,9 +344,23 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     keep, stats = select(rows, queries, genera)
     if len(keep) < 4:
         raise Skip(f"only {len(keep)} usable records found for {', '.join(genera)}: too few to build a tree")
+    # the genus of the record nearest the sequence is the ingroup; the other candidate genera stay on the tree as
+    # labelled neighbours (as on a curated tree), so mPTP and ASAP delimit species inside one genus only
+    ingroup = keep_genus = max(keep, key=lambda r: r["_id"])["_genus"]
+    inner = [r for r in keep if r["_genus"] == ingroup]
+    outer = [r for r in keep if r["_genus"] != ingroup]
+    if len(inner) < 4:
+        raise Skip(f"only {len(inner)} usable records of {ingroup}: too few to build a tree")
+    stats.update(ingroup=keep_genus, ingroup_records=len(inner), neighbour_records=len(outer))
     (gdir / "refset_fetched.tsv").write_bytes((gdir / "refset.tsv").read_bytes())
-    _write_tsv(gdir / "refset.tsv", keep, cols)
+    _write_tsv(gdir / "refset.tsv", inner, cols)
+    _write_tsv(gdir / "neighbour_lineages.tsv", outer, cols)
     _write_tsv(gdir / "outgroup_candidates.tsv", [outgroup], cols)
+    others = [g for g in genera if g != ingroup]
+    name = f"{ingroup} (on-the-fly" + (f"; neighbours {', '.join(others)})" if others else ")")
+    cfg = json.loads((gdir / "genus.json").read_text())
+    cfg.update(genus=name, neighbour_files=["neighbour_lineages.tsv"] if outer else [])
+    (gdir / "genus.json").write_text(json.dumps(cfg, indent=1))
     progress(f"building the tree ({len(keep)} references, outgroup {outgroup['name']})")
     _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", SLUG, "--threads", str(threads)], env, log)
     (gdir / "benchmark").mkdir(exist_ok=True)
