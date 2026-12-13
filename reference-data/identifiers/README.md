@@ -19,6 +19,16 @@ judgment."
 | `not_expert` | Serious amateurs, collectors, sequencing programs. | Not counted: the name on the record is shown but does not support anything. |
 | *(not listed)* | Anyone we have not looked at yet. | Not counted until Donn confirms them (Donn, 2026-12-08: "I would not automatically assume they are experts"). |
 
+**Genus specialist** (Donn, 2026-12-13): on top of their level, an expert can be named a
+specialist in a genus: someone whose published work defines how that genus's species are
+told apart, such as its monographer. Alfredo Justo is the genus specialist for *Pluteus*
+(he is writing the monograph). Every record a specialist identified in that genus says so.
+It is listed per genus in `specialist_in`; it needs evidence naming the genus, and the person
+must be an expert. In other genera they are an ordinary expert.
+
+The registry applies to every genus, including ones added later: it is one shared list,
+and `scripts/assign_provenance.py` reads it for whichever genus it runs on.
+
 Why a published amateur counts like a professional: Donn, 2026-12-08, "a published amateur
 should be weighted pretty close to the same as an expert, especially in the Genera in which
 they have published."
@@ -49,6 +59,7 @@ python scripts/identifiers.py show Plischke
 python scripts/identifiers.py add "Jane Doe" --level expert --background published_amateur \
     --published-on "Pluteus" --by "Donn Bialik" --reason "described two Pluteus species"
 python scripts/identifiers.py set Plischke level=field_identifier --by "Donn Bialik" --reason "..."
+python scripts/identifiers.py set Justo specialist_in=Pluteus --by "Donn Bialik" --reason "writing the monograph"
 python scripts/identifiers.py evidence Jakob --kind publication --genera Inocybe \
     --statement "co-author, Six newly described Inocybaceae from North America" --source <DOI> --by Claude
 python scripts/identifiers.py todo --genus pluteus   # who still needs research or review
