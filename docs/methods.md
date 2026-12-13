@@ -65,6 +65,29 @@ Lets the tool start from nothing but a sequence.
 Not yet: UNITE species hypotheses as a second orientation source (needs its release download and
 licence note), and a benchmark of the orientation step itself.
 
+## ITS region first, and a tree for every sequence (rules 0.7.0)
+
+- **ITS cut out first** (`src/mycoview_placement/trim.py`): every submitted sequence goes through ITSx
+  (`-t F --partial 50`, the settings `build_tree.py` uses for references) and, where the region is found
+  (at least 150 bases, a plain stretch of the submission), ITS1 through ITS2 is what the orientation, genus
+  check, identity and placement use. SSU and LSU flanks are left out and the evidence says how many bases.
+  Why: on 12 Dec 2026 a 913-base Helotiales sequence (job 9) carried 398 bases of SSU with an insertion
+  (likely a group I intron). Whole, its best RefSeq match was 85.4%, below the family threshold, so no tree
+  was attempted. Its ITS region alone matched at 93.9% (*Neometulocladosporiella seifertii*, type).
+- **GenBank length filter for on-the-fly sets**: `AND 100:10000[SLEN]` in the search, and records outside
+  that length dropped. The ITS term also matched *Botrytis* genome and chromosome records; one sequence
+  field over 131,072 characters stopped `assign_provenance.py`, so the same job also lost its on-the-fly tree.
+- **Broad tree as last resort** (`ondemand.build_broad`): when no curated tree fits and the on-the-fly set is
+  skipped or fails, a tree is built from NCBI's curated set alone (local, nothing fetched). It holds the 60
+  nearest records by adjusted identity (records covering under 60% of the query only if fewer than 6 do), at
+  most 3 per genus, identical sequences once. It is rooted on the nearest type record whose order (else
+  class, else phylum) is *named* and differs from the one 70% of the nearest 10 share. A record with that rank
+  blank is never taken as outside, because it may sit inside. The tree is built with `build_tree.py` and
+  placed on with `place_queries.py`, as for any tree. The verdict is set to *unresolved* whatever mPTP and
+  ASAP say, because with a few records per genus their groups say nothing about species. Their reading is
+  quoted only as a pointer. `reference_mode` is `"broad"`. If the tree programs are missing or a step fails,
+  the orientation-only result remains, naming every reason.
+
 ## On-the-fly reference sets and tree excerpts (rules 0.6.0)
 
 - **Orientation margin.** A rank is named only if the closest record of any other name at that rank is at least
@@ -74,7 +97,7 @@ licence note), and a benchmark of the orientation step itself.
 - **On-the-fly set** (`src/mycoview_placement/ondemand.py`): candidate genera within 3 points of the best
   RefSeq match (at most 3); GenBank (esearch/efetch, every type record, then every other record through the
   E-utilities history server) and iNaturalist (every observation with DNA Barcode ITS, read to the last page);
-  UNITE not fetched. Until engine 0.8.0 these stopped at 3,000 and ~1,000 records per genus (see rules 0.7.0
+  UNITE not fetched. Until engine 0.8.0 these stopped at 3,000 and ~1,000 records per genus (see rules 0.8.0
   below). Then the curated
   pipeline unchanged: `build_refset.py`, `assign_provenance.py`, selection of the 150 nearest + up to 40 type
   records (at least 10 per genus where available, identical sequences once), outgroup = nearest RefSeq type of
@@ -155,6 +178,17 @@ Curator decisions are kept apart from the source data: `name_corrections.tsv` (n
 `provenance_corrections.tsv` (evidence; applied by `scripts/assign_provenance.py`,
 logged in `provenance_log.tsv`).
 
+### Who identified it
+
+A record's named identifier counts only as the identifier registry allows
+(`reference-data/identifiers/`, explained in its README; updated with
+`scripts/identifiers.py`, every change logged). Experts (professionals and published
+amateurs, Donn 2026-12-08) count everywhere; field identifiers count only for species
+outside the genus's look-alike groups (`lookalike_groups.tsv`); anyone else, or anyone not
+yet reviewed, does not count. The record's note says which applied. The registry is shared
+by every genus, including ones added later. An expert can also be a **genus specialist** for
+a genus (Donn, 2026-12-13; Alfredo Justo for *Pluteus*); their records in that genus say so.
+
 ### Benchmark and calibration
 
 `--benchmark` hides each truth-set sequence in turn (every documented *Clitocybula*
@@ -222,7 +256,7 @@ mycoview.com with a Cloudflare Access service token and posts the results ([work
 | ASAP | command-line C source, iTaxoTools ASAPy commit 7cd38ba | species boundaries from distances (Puillandre et al. 2021); includes BIONJ (Gascuel 1997) |
 | BLAST+ | to pin | see spec |
 
-## Rules 0.7.0 (engine 0.8.0): fetch everything, compare like with like, say which is closest
+## Rules 0.8.0 (engine 0.8.0): read every record, say which in-range name is closest
 
 Prompted by iNat 417378280 (13 Dec 2026). The Placement Check said "groups with provisional *Ramaria* sp. 'AZ02'
 (98.6%, 91% coverage)"; Synnemata said *Ramaria* sp. 'PNW10' (99.8%, 100% coverage). Synnemata was right: over
@@ -232,14 +266,10 @@ ITS the sequence differs from the PNW10 record (iNat 329926759) by 1 base and fr
   records. *Ramaria* had 2,355 iNat records with ITS; the job read 1,188 and never saw the newest 1,167, PNW10
   among them. Both fetches now read to the end (safety ceiling 25,000 per source and genus; a fetch that reaches
   it says in the result how many records were left out). The result says "every record found was read".
-- **Identity over the same stretch of DNA.** References are the ITS region cut out by ITSx (`build_tree.py`), and
-  the leave-one-out benchmarks that calibrated the identity ranges compare those cut sequences. A submitted
-  sequence was compared whole, with its SSU/LSU ends, so coverage read ~90% and the overhang could add
-  alignment-edge artefacts (417378280 vs PZ349520: 98.65% whole, 98.98% ITS to ITS). `place_queries.py` now cuts
-  each submitted sequence with the same ITSx options before identity is scored and says so ("Compared over
-  ITS1-5.8S-ITS2, cut by ITSx as for the references"); if ITSx finds no ITS the whole sequence is compared and the
-  result says that instead. Placement still uses the whole sequence. Benchmarks are unaffected (they already
-  compared ITS to ITS). The adjusted-identity rules themselves are unchanged.
+- **Identity over the same stretch of DNA** was fixed separately in rules 0.7.0 ("ITS region first",
+  above): the submitted sequence is now cut to ITS before anything is compared. On 417378280 that turns
+  98.65% at 91% coverage (whole sequence vs ITS-only references, with alignment-edge artefacts) into 98.98%
+  ITS to ITS at 100% coverage.
 - **Which in-range name is closest.** When more than one species is inside the identity range, the result now
   names the closest and gives the adjusted differences to each (417378280: PNW10 1 difference over 591 bases,
   AZ02 6). The verdict stays Unresolved: on an uncalibrated on-the-fly tree the general 98.41% range can't

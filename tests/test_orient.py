@@ -77,15 +77,24 @@ def test_choose_tree_rules():
 
 
 def test_auto_job_with_no_tree_gives_a_valid_result(db, tmp_path, monkeypatch):
-    """A sequence no built tree fits: no placement programs are needed, and the result says where it
-    belongs, lists NCBI's nearest records with provenance, logs the wanted genus and passes the website's checks."""
+    """A sequence no tree can be built for (on-the-fly and broad tree both skipped): the result says where it
+    belongs, names both reasons, lists NCBI's nearest records with provenance, logs the wanted genus and passes
+    the website's checks."""
+    from mycoview_placement import ondemand
+
+    def no_broad(*a, **k):
+        raise ondemand.Skip("made-up reason for the test")
     monkeypatch.setattr(O, "load_db", lambda *a, **k: db)
+    monkeypatch.setattr(ondemand, "build_broad", no_broad)
     job = dict(contract=R.JOB_CONTRACT, genus="Auto", title="t", options={},
                queries=[dict(label="far_one", sequence=BACK_B)])
     res = R.run_job(job, tmp_path / "run")
     q = res["queries"][0]
     assert q["verdict"] == "unresolved" and q["tree"] is None and q["wanted_genus"] == "Beta"
     assert "genus Beta" in q["verdict_reason"]
+    choosing = next(e["result"] for e in q["evidence"] if e["method"] == "Choosing the tree")
+    assert "no broad tree either: made-up reason for the test" in choosing
+    assert q["evidence"][0]["method"].startswith("Preparing the sequence")
     assert R._where({"best_identity": 0.84, "ranks": {"genus": {"name": ""}, "family": {"name": ""},
                                                        "order": {"name": "Agaricales"}}}).startswith("the order Agaricales")
     assert q["nearest"][0]["accession"] == "NR_4.1" and q["nearest"][0]["provenance"] == "type_material"

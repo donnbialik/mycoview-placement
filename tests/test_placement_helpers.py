@@ -164,7 +164,7 @@ def test_one_provisional_written_two_ways_is_one_species():
 
 
 def test_two_provisionals_in_range_name_the_closest():
-    """Rules 0.7.0 (iNat 417378280): PNW10 1 difference, AZ02 8, both above the general 98.41%."""
+    """Rules 0.8.0 (iNat 417378280): PNW10 1 difference, AZ02 8, both above the general 98.41%."""
     info = _info()
     info["x1"] = dict(name="Ramaria sp. 'PNW10'", provenance="sequence_derived", role="ingroup", specimen="")
     info["y1"] = dict(name="Ramaria sp. 'AZ02'", provenance="sequence_derived", role="ingroup", specimen="")
@@ -196,10 +196,3 @@ def test_wide_mixed_group_gets_a_note_but_keeps_its_verdict():
     # a small group: no note
     assert "Note:" not in place.leaning(ROW, ["p1"], ["p1"], info, _ident({}, {"Clitocybula sp. 'NSW01'": 0.995}), 0.9841)
 
-
-def test_query_falls_back_to_whole_sequence_without_itsx(tmp_path):
-    qs = [dict(query="Q_1_x", sequence="ACGT" * 60)]
-    with open(tmp_path / "log", "w") as log:
-        place.trim_to_its(qs, tmp_path, lambda p: str(tmp_path / "no-such-ITSx"), 1, log)
-    assert qs[0]["identity_sequence"] == "ACGT" * 60
-    assert qs[0]["identity_region"].startswith("the whole sequence as submitted (ITSx could not run")

@@ -15,11 +15,13 @@ Design spec: see the "MycoView Workbench: Provisional Placement Tool — Design 
 
 ## How it decides
 
-**Start from nothing but a sequence.** Leave the genus out and the tool first finds where each
+**Start from nothing but a sequence.** The tool first cuts out the ITS region with ITSx, as the reference
+trees are built, so flanking SSU or LSU doesn't skew any comparison. Leave the genus out and it then finds where each
 sequence belongs: it compares it with NCBI's curated fungal ITS set (about 20,000 records, nearly all
 from type material) and names the family and genus the closest matches agree on (Vu et al. 2019
-thresholds). Each sequence then goes to the reference tree that fits it; a sequence no built tree fits
-gets a result saying where it belongs, and its genus is logged as wanted.
+thresholds). Each sequence then goes to the reference tree that fits it. A sequence no built tree fits gets a
+tree built for the job from GenBank and iNaturalist (on-the-fly), or, failing that, a broad tree of its
+nearest NCBI records that shows its lineage but never judges its species. Either way its genus is logged as wanted.
 
 Three lines of evidence then feed every verdict:
 
@@ -39,7 +41,8 @@ and other evidence. Every result carries a note saying so.
 
 Every reference sequence records **what its name rests on** (type, vouchered expert
 determination, published study, unvouchered expert determination, sequence-derived,
-pipeline override). Only independent evidence counts as support.
+pipeline override). Only independent evidence counts as support. Who counts as an expert
+identifier, and why, is kept in the identifier registry (`reference-data/identifiers/`).
 
 ## Layout
 

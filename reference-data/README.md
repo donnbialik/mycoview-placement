@@ -38,7 +38,7 @@ Using *Megacollybia* as the example:
 | `benchmark/` | Leave-one-out test: each well-documented sequence is hidden and placed back on the tree; `scores.tsv` says if it came back right; `calibration.json` holds the cut-offs learned from it; `run_info.json` records which tree it ran on | Tells us how far to trust verdicts on this tree, and sets the cut-offs the verdicts use. |
 | `README.md` | Plain-language story of this genus: choices, problems, open questions | For learners and for the next person (or Claude) who picks it up. |
 
-Shared across genera: `confirmed_experts.tsv` (identifiers Donn has confirmed as experts).
+Shared across genera: `identifiers/`, the identifier registry (who counts as an expert identifier and why; see its README).
 
 ## How to use a tree ("draw from it")
 

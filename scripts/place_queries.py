@@ -31,9 +31,7 @@ Other modes: --benchmark (leave one out over the whole truth set, see score_benc
 and --query FILE --out DIR (place submitted sequences; find_genus.py calls this after it
 has picked the genus).
 
-Needs ITSx, mafft, trimal, raxml-ng, epa-ng, gappa and mptp on PATH (or --bin); asap optional.
-ITSx cuts submitted sequences to ITS before identity is scored (rules 0.7.0); without it the whole
-sequence is compared and the result says so.
+Needs mafft, trimal, raxml-ng, epa-ng, gappa and mptp on PATH (or --bin); asap optional.
 
     python scripts/place_queries.py --genus clitocybula --threads 4
     python scripts/place_queries.py --genus clitocybula --query my.fasta --out results/ --asap /path/asap
@@ -457,7 +455,7 @@ def name_identity(hits, tipinfo):
 
 
 def closest_note(names, ident, show=lambda n: n):
-    """Rules 0.7.0: when several names are inside the range, say which is closest and by how many differences
+    """Rules 0.8.0: when several names are inside the range, say which is closest and by how many differences
     (iNat 417378280: 1 difference to Ramaria sp. 'PNW10', 8 to 'AZ02', both above the general 98.41%)."""
     diffs = ident.get("diffs") or {}
     have = [n for n in names if n in diffs]
@@ -595,11 +593,11 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
 
 
 MIX_DOCUMENTED = 3   # a species group holding this many documented species ...
-MIX_NAMES = 8        # ... or this many names is wider than one species (rules 0.7.0)
+MIX_NAMES = 8        # ... or this many names is wider than one species (rules 0.8.0)
 
 
 def mixture_note(m_mates, a_mates, tipinfo):
-    """Rules 0.7.0: say when an mPTP or ASAP group is a mixture of many names. In iNat 417378280's job mPTP put
+    """Rules 0.8.0: say when an mPTP or ASAP group is a mixture of many names. In iNat 417378280's job mPTP put
     the query in a group of 65 records under ~26 names (incl. documented R. botrytis, R. parabotrytis,
     R. rubrievanescens), so "mPTP groups it with AZ02" was weak evidence. Wording only; the verdict is unchanged."""
     parts = []
@@ -622,7 +620,7 @@ def mixture_note(m_mates, a_mates, tipinfo):
 
 
 def leaning(row, m_mates, a_mates, tipinfo, ident=None, cut=None, partial=None):
-    """The leaning, plus a note when a species group is a wide mixture of names (rules 0.7.0)."""
+    """The leaning, plus a note when a species group is a wide mixture of names (rules 0.8.0)."""
     out = _leaning(row, m_mates, a_mates, tipinfo, ident, cut, partial)
     if m_mates is None or a_mates is None or out.startswith(("Not ", "Unresolved: fits nowhere", "Unresolved: lands between")):
         return out
@@ -692,36 +690,6 @@ def identity_hits(qseq, refs, tipinfo, skip_specimen=None, k=3):
     return out, hits[0] if hits else None, hits
 
 
-ITS_REGION = "ITS1-5.8S-ITS2, cut by ITSx as for the references"
-
-
-def trim_to_its(queries, work, B, threads, log):
-    """Identity compares like with like (rules 0.7.0). The references are the ITS region that ITSx cut out
-    (build_tree.py), and the leave-one-out benchmark that calibrated the identity range uses those same cut
-    sequences. A submitted sequence keeps its SSU/LSU ends, which made coverage read ~90% and could add
-    alignment-edge artefacts (iNat 417378280 vs PZ349520: 98.65% as submitted, 98.98% ITS to ITS). So each
-    query is cut with the same ITSx options before identity is scored. Placement still uses the whole sequence.
-    Sets q["identity_sequence"] and q["identity_region"]."""
-    if not queries:
-        return
-    raw = work / "queries.itsx_input.fasta"
-    write_fasta(raw, {q["query"]: q["sequence"] for q in queries})
-    its, why = {}, "ITSx found no ITS region in it"
-    try:
-        run([B("ITSx"), "-i", raw, "-o", work / "queries_itsx", "-t", "F", "--cpu", threads,
-             "--preserve", "T", "--partial", "50", "--save_regions", "all"], log)
-        f = work / "queries_itsx.full_and_partial.fasta"
-        its = read_fasta(f) if f.exists() else {}
-    except (OSError, subprocess.CalledProcessError) as e:
-        why = f"ITSx could not run ({str(e)[:80]})"
-    for q in queries:
-        s = its.get(q["query"], "").replace("-", "").upper()
-        if s:
-            q["identity_sequence"], q["identity_region"] = s, ITS_REGION
-        else:
-            q["identity_sequence"], q["identity_region"] = q["sequence"], f"the whole sequence as submitted ({why})"
-
-
 def detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial, k=10):
     """What the job runner needs beyond results.tsv: the closest references with their seq_id,
     name, provenance and role, and the best identity to each documented name."""
@@ -743,7 +711,6 @@ def detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial, k=10):
             best_doc[t["name"]] = ref(tip, ident, cov)
     return dict(
         leaning=row["leaning"],
-        identity_region=row.get("identity_region", ""),
         identity_range_lower_bound=CAL.get("cut"),
         pendant_cutoff=FAR_PENDANT,
         partial=dict(query_bases=partial[0], median_reference_bases=partial[1]) if partial else None,
@@ -888,8 +855,6 @@ def main():
     queries = set_a + set_b
     for q in set_b:
         q["sequence"] = its[q["tip_label"]]
-        q["identity_sequence"], q["identity_region"] = q["sequence"], ITS_REGION
-    trim_to_its(set_a, work, B, a.threads, log)
 
     # 1. align every query onto the untrimmed reference alignment, then apply the column map
     write_fasta(work / "ref.full.fasta", aln_full)
@@ -1087,13 +1052,13 @@ def main():
             else:
                 m_mates = a_mates = a2 = None
             fill_methods(row, m_mates, a_mates, a2)
-            hits, top, allhits = identity_hits(row["identity_sequence"], its, tipinfo)
+            hits, top, allhits = identity_hits(row["sequence"], its, tipinfo)
             row["top_identity_hits"] = " | ".join(hits)
             row["top_identity"] = f"{top[0]:.4f}" if top else ""
             row["leaning"] = leaning(row, m_mates, a_mates, tipinfo,
                                      name_identity(allhits, tipinfo) if CAL else None, CAL.get("cut"),
-                                     partial_of(row["identity_sequence"]))
-            row["_detail"] = detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial_of(row["identity_sequence"]))
+                                     partial_of(row["sequence"]))
+            row["_detail"] = detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial_of(row["sequence"]))
             results.append(row)
 
     # ---- set B: leave one out, one run each. The tests are independent, so with --jobs N they run
@@ -1169,7 +1134,7 @@ def main():
               "mptp_group_size", "mptp_group", "mptp_same_group_as_before",
               "asap_group_size", "asap_group", "asap_same_group_as_before",
               "asap_second_best_group_size", "asap_second_best_group",
-              "top_identity", "top_identity_hits", "identity_region"]
+              "top_identity", "top_identity_hits"]
     write_tsv(out / "results.tsv", results, fields)
     if a.query:
         # machine-readable details for the job runner (mycoview_placement.result builds mv-placement-result/1)
@@ -1205,10 +1170,7 @@ def main():
         placement_model=(f"{placement_model}" + (f" (from the tree's {tree_model})" if not G.placement_model else "")
                          + ", parameters re-estimated by RAxML-NG --evaluate on the reference tree"),
         asap=asap_note,
-        identity_region=("submitted sequences cut to ITS with ITSx (same options as the references); "
-                         "leave-one-out tests use the references' own ITS") if set_a else "references' own ITS",
         programs=dict(
-            ITSx=(first_line([B("ITSx"), "--help"]) if set_a else "not used"),
             MAFFT=first_line([B("mafft"), "--version"]),
             trimAl=first_line([B("trimal"), "--version"]),
             RAxML_NG=first_line([B("raxml-ng"), "--version"]),

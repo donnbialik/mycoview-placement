@@ -5,7 +5,8 @@ group, this module builds a reference set for the job, with the same scripts tha
 
   1. Candidate genera: every genus among the NCBI RefSeq records within 3 points of the best match
      (at most 3), so a sequence that sits between two genera is judged on a tree holding both.
-  2. Fetch: every ITS record of those genera from GenBank (E-utilities) and every iNaturalist observation
+  2. Fetch: every ITS record of those genera from GenBank (E-utilities; 100 to 10,000 bases, so genome and
+     chromosome records are left out) and every iNaturalist observation
      with a DNA Barcode ITS field (API v1), in the same raw format as scripts/fetch/fetch_sources.js.
      Both are read to the end (engine 0.8.0: the old stop after ~1,000 iNat records missed every newer one,
      e.g. Ramaria sp. 'PNW10' for iNat 417378280). Only past a safety ceiling (MAX_*_PER_GENUS) is a fetch cut
@@ -21,6 +22,10 @@ group, this module builds a reference set for the job, with the same scripts tha
   7. Placement, mPTP, ASAP and identity as for a curated genus. There is no benchmark for an on-the-fly set,
      so identity uses the general fungal species threshold of Vu et al. 2019 (98.41%), and every result says
      the reference set is uncurated and the identity range uncalibrated.
+
+If no such set can be had (the best match is below the family threshold, fetching is off, too few records, or a
+step fails), build_broad() makes a broad tree from NCBI's curated set alone (rules 0.7.0, end of this file), so
+every sequence is placed on some tree; the verdict on a broad tree is always unresolved.
 
 Everything is written to the job's folder (MYCOVIEW_DATA_ROOT points the scripts there); nothing is added to
 reference-data/. With MYCOVIEW_NO_FETCH=1 (tests, or no network) no set is built and the result says so.
@@ -51,6 +56,7 @@ MIN_PER_GENUS = 10
 MAX_GENBANK_PER_GENUS = 25000      # safety ceilings only; a fetch that reaches one says so in the result
 MAX_INAT_PER_GENUS = 25000
 GENBANK_BATCH = 200
+MIN_SLEN, MAX_SLEN = 100, 10000   # GenBank records outside this length are not ITS records
 SPECIES_THRESHOLD = 0.9841          # Vu et al. 2019, general fungal species threshold (ITS)
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 INAT = "https://api.inaturalist.org/v1/"
@@ -140,7 +146,10 @@ class Net:
 def fetch_genbank(genus: str, net: Net, report: dict | None = None) -> list[dict]:
     """Every ITS record of the genus: type records first, then the rest through the E-utilities history server
     (esearch alone stops at 10,000 ids). report, if given, gets {total, fetched, complete}."""
-    term = f'{genus}[Organism] AND (ITS OR "internal transcribed spacer" OR 5.8S)'
+    # SLEN: ITS records (with SSU/LSU flanks or the whole rDNA operon) are well under 10,000 bases; the "ITS"
+    # term also matches genome and chromosome records (Botrytis has many), which are not wanted and once broke
+    # the reference-set step (a field over 131,072 characters; 12 Dec 2026)
+    term = f'{genus}[Organism] AND (ITS OR "internal transcribed spacer" OR 5.8S) AND {MIN_SLEN}:{MAX_SLEN}[SLEN]'
     search = lambda t, n, **kw: json.loads(net.get(EUTILS + "esearch.fcgi?" + urllib.parse.urlencode(
         dict(db="nucleotide", retmode="json", retmax=n, term=t, **kw))))["esearchresult"]
     type_ids = search(f"({term}) AND sequence_from_type[Filter]", 10000)["idlist"]
@@ -170,6 +179,8 @@ def fetch_genbank(genus: str, net: Net, report: dict | None = None) -> list[dict
             refs = [f"{r.findtext('GBReference_title') or ''} | {r.findtext('GBReference_journal') or ''} | "
                     f"{r.findtext('GBReference_pubmed') or ''} | " for r in s.findall("GBSeq_references/GBReference")]
             gi = next((x.text[3:] for x in s.findall("GBSeq_other-seqids/GBSeqid") if (x.text or "").startswith("gi|")), "")
+            if not MIN_SLEN <= len(txt("GBSeq_sequence")) <= MAX_SLEN:
+                continue
             out.append(dict(acc=txt("GBSeq_accession-version"), gi=gi, def_=txt("GBSeq_definition"),
                             org=txt("GBSeq_organism"), voucher=quals.get("specimen_voucher", ""),
                             isolate=quals.get("isolate", ""), strain=quals.get("strain", ""),
@@ -250,7 +261,7 @@ def pack(genbank: list, inat: list, genera: list, taxon_ids: dict, fetched: str)
         ina.append({**o, "fields": fields, "its": idx(o["its"])})
     return {"fetched": fetched, "sources": {
         "genbank": "NCBI E-utilities esearch/efetch nucleotide; term: <genus>[Organism] AND (ITS OR \"internal "
-                   f"transcribed spacer\" OR 5.8S), every record (safety ceiling {MAX_GENBANK_PER_GENUS} per genus); genera: {', '.join(genera)}",
+                   f"transcribed spacer\" OR 5.8S) AND {MIN_SLEN}:{MAX_SLEN}[SLEN], every record (safety ceiling {MAX_GENBANK_PER_GENUS} per genus); genera: {', '.join(genera)}",
         "inat": f"iNaturalist API v1 observations with DNA Barcode ITS, every page (safety ceiling {MAX_INAT_PER_GENUS} per genus); taxa {taxon_ids}",
         "unite": "not fetched for on-the-fly sets",
         "note": "fetched for one placement job; iNat observer logins and coordinates not kept"},
@@ -400,4 +411,143 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
                 outgroup_accession=outgroup["seq_id"], fetched=fetched, genbank=len(genbank), inat=len(inat),
                 inat_taxa=taxa, coverage=coverage)
     (gdir / "onthefly.json").write_text(json.dumps(info, indent=1))
+    return info
+
+
+# ----------------------------------------------------------------------------- broad tree (last resort, rules 0.7.0)
+#
+# When no genus-level tree can be had (the curated trees don't fit, and the on-the-fly set was skipped or
+# failed), the sequence still gets a tree: one built from NCBI's curated fungal ITS set alone, which is on the
+# analysis computer, so nothing is fetched. It shows which named lineages the sequence sits nearest. It is not
+# a tree to judge species on: records are few per genus and span genera or families, so every result placed
+# on it is "unresolved" and says why (run.py).
+
+BROAD_SLUG = "broadtree"
+BROAD_MAX = 60             # records on the tree (besides the outgroup)
+BROAD_PER_GENUS = 3        # at most this many per genus, so the tree spans the neighbourhood
+BROAD_MIN = 6
+BROAD_PROGRAMS = ("ITSx", "hmmscan", "mafft", "trimal", "iqtree3")
+
+
+def _scored(queries: list[str], db, n: int = 300) -> list[dict]:
+    """The n nearest records of NCBI's set to any query (adjusted identity), best identity first. Records
+    covering under 60% of the query are kept only if nothing covers more (a sequence far from everything)."""
+    best: dict[int, dict] = {}
+    for q in queries:
+        cands, strand = orient_mod._candidates(db, q, n)
+        for i in cands:
+            a = align_and_score(strand, db.seqs[i], IdentityParams())
+            if i not in best or a.identity > best[i]["identity"]:
+                best[i] = dict(i=i, identity=a.identity, cover=a.coverage_a)
+    rows = sorted(best.values(), key=lambda h: (-h["identity"], h["i"]))
+    covered = [h for h in rows if h["cover"] >= orient_mod.MIN_COVER]
+    return covered if len(covered) >= BROAD_MIN else rows
+
+
+def _refrow(m: dict, s: str, why: str) -> dict:
+    typ = m.get("type_material") == "yes"
+    return dict(seq_id=f"genbank:{m['accession']}", name=m["name"], provenance="type" if typ else "unknown",
+                specimen="", source_url=f"https://www.ncbi.nlm.nih.gov/nuccore/{m['accession']}",
+                curator=f"broad tree (NCBI RefSeq ITS; {why})",
+                note=("TYPE MATERIAL (NCBI RefSeq); " if typ else "NCBI RefSeq; ")
+                + "; ".join(x for x in (m.get("class"), m.get("order"), m.get("family")) if x) + f"; {m['title']}",
+                sequence=s)
+
+
+def broad_select(queries: list[str], db) -> tuple[list[dict], dict, str, str]:
+    """(records, outgroup record, rank, lineage name): the nearest records of NCBI's set, at most
+    BROAD_PER_GENUS per genus, and the nearest type record outside the lineage they share, as outgroup."""
+    hits = _scored(queries, db)
+    if len(hits) < BROAD_MIN:
+        raise Skip(f"only {len(hits)} records of NCBI's curated set share enough with this sequence to build a tree")
+    per_genus: dict[str, int] = {}
+    picked, seen = [], set()
+    for h in hits:
+        m, s = db.meta[h["i"]], db.seqs[h["i"]]
+        g = m.get("genus") or m["name"].split()[0]
+        if per_genus.get(g, 0) >= BROAD_PER_GENUS or s in seen:
+            continue
+        per_genus[g] = per_genus.get(g, 0) + 1
+        seen.add(s)
+        picked.append(h)
+        if len(picked) >= BROAD_MAX:
+            break
+    # the lineage the nearest records share: the finest of order, class, phylum that most of the nearest 10 agree on
+    near = [db.meta[h["i"]] for h in picked[:10]]
+    rank, lineage = "kingdom", "Fungi"
+    for rk in ("order", "class", "phylum"):
+        names = [m.get(rk) for m in near if m.get(rk)]
+        if names:
+            top = max(set(names), key=names.count)
+            if names.count(top) >= 0.7 * len(near):
+                rank, lineage = rk, top
+                break
+    # outgroup: the nearest type record outside that lineage (one rank up if possible), scored against the query
+    up = {"order": "class", "class": "phylum", "phylum": None}.get(rank)
+    anchor = next((m.get(up) for m in near if up and m.get(up)), "") if up else ""
+    chosen = {h["i"] for h in picked}
+    def outside(m):   # a record counts as outside only if it names a different lineage at that rank (a blank
+        return rank == "kingdom" or (m.get(rank) and m.get(rank) != lineage)   # rank may well sit inside it)
+    pool = [i for i, m in enumerate(db.meta) if m.get("type_material") == "yes" and i not in chosen
+            and outside(m) and (not anchor or m.get(up) == anchor)]
+    if not pool:
+        pool = [i for i, m in enumerate(db.meta) if m.get("type_material") == "yes" and i not in chosen and outside(m)]
+    q = queries[0]
+    cands, strand = orient_mod._candidates(db, q, 2000)
+    pool_set = set(pool)
+    order = [i for i in cands if i in pool_set][:200] or pool[:200]
+    best_og = None
+    for i in order:
+        a = align_and_score(strand, db.seqs[i], IdentityParams())
+        if a.coverage_a >= orient_mod.MIN_COVER and (best_og is None or a.identity > best_og[1]):
+            best_og = (i, a.identity)
+    if best_og is None:          # nothing outside covers enough: root on the farthest picked record instead
+        far = picked.pop()
+        best_og = (far["i"], far["identity"])
+    og = _refrow(db.meta[best_og[0]], db.seqs[best_og[0]], f"outgroup: nearest type record outside the {rank} {lineage}")
+    recs = [_refrow(db.meta[h["i"]], db.seqs[h["i"]], f"{h['identity']:.1%} to the sequence") | {"_id": h["identity"]}
+            for h in picked]
+    return recs, og, rank, lineage
+
+
+def build_broad(queries: list[str], workdir: Path, *, threads: int = 4, bin_path: str = "", db=None,
+                progress=lambda s: None) -> dict:
+    """Build the broad tree from NCBI's curated set for one group of sequences. Returns the same kind of
+    dict as build(); raises Skip (no tree: the reason) or RuntimeError (a step failed)."""
+    import shutil
+    search = (bin_path + os.pathsep if bin_path else "") + os.environ.get("PATH", "")
+    missing = [p for p in BROAD_PROGRAMS if not shutil.which(p, path=search)]
+    if missing:
+        raise Skip("the tree programs are not installed on the analysis computer (" + ", ".join(missing) + ")")
+    db = db or orient_mod.load_db()
+    recs, og, rank, lineage = broad_select(queries, db)
+    root = Path(workdir) / "broad_root"
+    gdir = root / BROAD_SLUG
+    gdir.mkdir(parents=True, exist_ok=True)
+    cols = ["seq_id", "name", "provenance", "specimen", "source_url", "curator", "note", "sequence"]
+    _write_tsv(gdir / "refset.tsv", recs, cols)
+    _write_tsv(gdir / "outgroup_candidates.tsv", [og], cols)
+    name = f"{lineage} (broad tree from NCBI RefSeq)"
+    (gdir / "genus.json").write_text(json.dumps(dict(
+        genus=name, outgroup=[og["seq_id"]], outgroup_decided_by=og["curator"], neighbour_files=[],
+        mptp_mode="auto"), indent=1))
+    env = dict(os.environ, MYCOVIEW_DATA_ROOT=str(root), PATH=search)
+    log = gdir / "build.log"
+    progress(f"no genus-level tree: building a broad tree of the {len(recs)} nearest NCBI RefSeq records "
+             f"({rank} {lineage}), outgroup {og['name']}")
+    _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", BROAD_SLUG, "--threads", str(threads)], env, log)
+    (gdir / "benchmark").mkdir(exist_ok=True)
+    (gdir / "benchmark" / "calibration.json").write_text(json.dumps(dict(
+        genus=name, source="general",
+        note=("Not benchmarked: a broad tree of NCBI RefSeq records across genera, for orientation only. The identity "
+              "range is the general fungal species threshold of Vu et al. 2019 (98.41%)."),
+        identity=dict(range_lower_bound=SPECIES_THRESHOLD, source="Vu et al. 2019, general"),
+        pendant=dict(cutoff=0.15, source="tool default")), indent=1))
+    ids = [r["_id"] for r in recs]
+    genera = sorted({r["name"].split()[0] for r in recs})
+    info = dict(root=str(root), slug=BROAD_SLUG, name=name, kind="broad", rank=rank, lineage=lineage,
+                records=len(recs), types=sum(r["provenance"] == "type" for r in recs), genera=genera,
+                nearest=max(ids), farthest=min(ids), outgroup=og["name"], outgroup_accession=og["seq_id"],
+                orientation_db=getattr(db, "version", ""))
+    (gdir / "broad.json").write_text(json.dumps(info, indent=1))
     return info

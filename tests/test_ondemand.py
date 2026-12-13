@@ -88,7 +88,7 @@ class _FakeNet:
                 accs = [f"A{i}.1" for i in range(start, min(start + int(q["retmax"]), self.n_gb))]
                 accs = ["T1.1" if a == "A0.1" else a for a in accs]   # the type record comes back again
             body = "".join(f"<GBSeq><GBSeq_accession-version>{a}</GBSeq_accession-version>"
-                           f"<GBSeq_sequence>acgt</GBSeq_sequence></GBSeq>" for a in accs)
+                           f"<GBSeq_sequence>{_seq(300, 7)}</GBSeq_sequence></GBSeq>" for a in accs)
             return f"<GBSet>{body}</GBSet>".encode()
         raise AssertionError(url)
 
