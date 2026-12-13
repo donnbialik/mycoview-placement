@@ -442,14 +442,31 @@ def _say(method, mates, tipinfo):
 
 def name_identity(hits, tipinfo):
     """Best adjusted identity per species name: to documented references, and to any reference."""
-    doc, anyp = {}, {}
-    for ident, _cov, tip, _r in hits:
+    doc, anyp, diffs = {}, {}, {}
+    for ident, _cov, tip, r in hits:
         t = tipinfo[tip]
         nm = t["name"]
+        if ident > anyp.get(nm, -1.0) and r is not None:
+            diffs[nm] = (r.edits, r.scored_positions)    # adjusted differences behind the best identity
         anyp[nm] = max(anyp.get(nm, 0.0), ident)
         if counts_as_support(Provenance(t["provenance"])):
             doc[nm] = max(doc.get(nm, 0.0), ident)
-    return dict(doc=doc, any=anyp)
+    return dict(doc=doc, any=anyp, diffs=diffs)
+
+
+def closest_note(names, ident, show=lambda n: n):
+    """Rules 0.8.0: when several names are inside the range, say which is closest and by how many differences
+    (iNat 417378280: 1 difference to Ramaria sp. 'PNW10', 8 to 'AZ02', both above the general 98.41%)."""
+    diffs = ident.get("diffs") or {}
+    have = [n for n in names if n in diffs]
+    if len(have) < 2:
+        return ""
+    have.sort(key=lambda n: (-ident["any"].get(n, 0.0), n))
+    x = have[0]
+    e, sc = diffs[x]
+    rest = ", ".join(f"{show(n)} {diffs[n][0]}" for n in have[1:])
+    return (f". Closest is {show(x)}: {e} adjusted difference{'s' if e != 1 else ''} over {sc} compared bases "
+            f"(differences to the others: {rest}); the range alone can't separate them, so a curator should judge")
 
 
 def _pct(x):
@@ -526,7 +543,8 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         if len(close) == 1:
             return (f"Unresolved: its closest described species is {listed}, but no documented {close[0]} reference "
                     f"is left in its group to anchor the name")
-        return "Unresolved: within the calibrated identity range of more than one species (" + listed + ")"
+        return ("Unresolved: within the calibrated identity range of more than one species (" + listed + ")"
+                + closest_note(close, ident))
     # Same as provisional when the numbers back it (Donn Bialik, 2026-12-08): both methods group it with a
     # provisional species, it is inside the calibrated range of that provisional's references, and no named
     # species in its group is inside the range. The methods can lump close sisters (C. intervenosa,
@@ -549,7 +567,8 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
     if close_prov:
         if len(close_prov) > 1:
             listed = ", ".join(f"{show(n)} {_pct(ident['any'][n])}" for n in close_prov)
-            return "Unresolved: within the calibrated identity range of more than one provisional species (" + listed + ")"
+            return ("Unresolved: within the calibrated identity range of more than one provisional species (" + listed + ")"
+                    + closest_note(close_prov, ident, show))
         x = close_prov[0]
         wide = sorted((n for n, v in ident["any"].items() if v >= cut and firm_name(n)), key=lambda n: -ident["any"][n])
         if partial and wide:
@@ -573,7 +592,42 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
     return None   # fall back to the method-only reading
 
 
+MIX_DOCUMENTED = 3   # a species group holding this many documented species ...
+MIX_NAMES = 8        # ... or this many names is wider than one species (rules 0.8.0)
+
+
+def mixture_note(m_mates, a_mates, tipinfo):
+    """Rules 0.8.0: say when an mPTP or ASAP group is a mixture of many names. In iNat 417378280's job mPTP put
+    the query in a group of 65 records under ~26 names (incl. documented R. botrytis, R. parabotrytis,
+    R. rubrievanescens), so "mPTP groups it with AZ02" was weak evidence. Wording only; the verdict is unchanged."""
+    parts = []
+    for label, mates in (("mPTP", m_mates), ("ASAP", a_mates)):
+        if not mates:
+            continue
+        names = {CODED_SP.sub(r"sp. '\1'", tipinfo[t]["name"]) for t in mates}
+        documented, _ = _names(mates, tipinfo)
+        if len(documented) >= MIX_DOCUMENTED or len(names) >= MIX_NAMES:
+            parts.append((label, f"{len(mates)} references under {len(names)} names "
+                                 f"({len(documented)} documented species)"))
+    if not parts:
+        return ""
+    if len(parts) == 2 and parts[0][1] == parts[1][1]:
+        said = f"mPTP's and ASAP's groups each hold {parts[0][1]}"
+    else:
+        said = "; ".join(f"{label}'s group holds {d}" for label, d in parts)
+    return (". Note: " + said + ", wider than one species, so sharing that group is weak evidence "
+            "on its own; the placement and identity carry more weight here")
+
+
 def leaning(row, m_mates, a_mates, tipinfo, ident=None, cut=None, partial=None):
+    """The leaning, plus a note when a species group is a wide mixture of names (rules 0.8.0)."""
+    out = _leaning(row, m_mates, a_mates, tipinfo, ident, cut, partial)
+    if m_mates is None or a_mates is None or out.startswith(("Not ", "Unresolved: fits nowhere", "Unresolved: lands between")):
+        return out
+    return out + mixture_note(m_mates, a_mates, tipinfo)
+
+
+def _leaning(row, m_mates, a_mates, tipinfo, ident=None, cut=None, partial=None):
     """What the evidence points to, following the spec's verdict table.
 
     With a calibration (cut = identity range from the benchmark) identity takes part in the

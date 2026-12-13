@@ -95,8 +95,10 @@ licence note), and a benchmark of the orientation step itself.
   (iNat 362549098: 95.6% to one *Agrocybe*, 94.2% to *Hebeloma*) had been called "genus *Agrocybe*, 100% agree".
   A name resting on one record says "1 record", not a percentage.
 - **On-the-fly set** (`src/mycoview_placement/ondemand.py`): candidate genera within 3 points of the best
-  RefSeq match (at most 3); GenBank (esearch/efetch, every type record plus up to 3,000 per genus) and
-  iNaturalist (observations with DNA Barcode ITS, up to 1,000 per genus); UNITE not fetched. Then the curated
+  RefSeq match (at most 3); GenBank (esearch/efetch, every type record, then every other record through the
+  E-utilities history server) and iNaturalist (every observation with DNA Barcode ITS, read to the last page);
+  UNITE not fetched. Until engine 0.8.0 these stopped at 3,000 and ~1,000 records per genus (see rules 0.8.0
+  below). Then the curated
   pipeline unchanged: `build_refset.py`, `assign_provenance.py`, selection of the 150 nearest + up to 40 type
   records (at least 10 per genus where available, identical sequences once), outgroup = nearest RefSeq type of
   another family, `build_tree.py`, `place_queries.py`. Calibration: identity 98.41% (Vu et al. 2019), pendant
@@ -253,3 +255,29 @@ mycoview.com with a Cloudflare Access service token and posts the results ([work
 | mPTP | 0.2.4 | species boundaries from the tree (Kapli et al. 2017); placement + PTP as in EPA-PTP (Zhang et al. 2013) |
 | ASAP | command-line C source, iTaxoTools ASAPy commit 7cd38ba | species boundaries from distances (Puillandre et al. 2021); includes BIONJ (Gascuel 1997) |
 | BLAST+ | to pin | see spec |
+
+## Rules 0.8.0 (engine 0.8.0): read every record, say which in-range name is closest
+
+Prompted by iNat 417378280 (13 Dec 2026). The Placement Check said "groups with provisional *Ramaria* sp. 'AZ02'
+(98.6%, 91% coverage)"; Synnemata said *Ramaria* sp. 'PNW10' (99.8%, 100% coverage). Synnemata was right: over
+ITS the sequence differs from the PNW10 record (iNat 329926759) by 1 base and from AZ02 by 8 substitutions.
+
+- **Every record is fetched.** The on-the-fly iNat fetch read oldest first and stopped after ~1,000 usable
+  records. *Ramaria* had 2,355 iNat records with ITS; the job read 1,188 and never saw the newest 1,167, PNW10
+  among them. Both fetches now read to the end (safety ceiling 25,000 per source and genus; a fetch that reaches
+  it says in the result how many records were left out). The result says "every record found was read".
+- **Identity over the same stretch of DNA** was fixed separately in rules 0.7.0 ("ITS region first",
+  above): the submitted sequence is now cut to ITS before anything is compared. On 417378280 that turns
+  98.65% at 91% coverage (whole sequence vs ITS-only references, with alignment-edge artefacts) into 98.98%
+  ITS to ITS at 100% coverage.
+- **Which in-range name is closest.** When more than one species is inside the identity range, the result now
+  names the closest and gives the adjusted differences to each (417378280: PNW10 1 difference over 591 bases,
+  AZ02 6). The verdict stays Unresolved: on an uncalibrated on-the-fly tree the general 98.41% range can't
+  separate two provisionals ~1% apart, so a curator judges.
+- **Wide groups are flagged.** When an mPTP or ASAP group holds 3 or more documented species or 8 or more names,
+  the result adds a note that the group is wider than one species, so sharing it is weak evidence on its own
+  (417378280's mPTP group: 65 records under ~26 names). Wording only; verdicts are unchanged.
+
+Rerun of 417378280 with the missed records added and these rules: placement next to PNW10 (weight 1.0), identity
+PNW10 99.8% and AZ02 99.0% at 100% coverage, "Unresolved ... Closest is *Ramaria* sp. 'PNW10'".
+
