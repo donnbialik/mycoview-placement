@@ -35,6 +35,7 @@ from .genus import ROOT, list_genera, load_genus
 from . import orient as orient_mod
 from . import excerpt as excerpt_mod
 from . import ondemand
+from . import trim as trim_mod
 from .result import (JOB_CONTRACT, _link, build_result, check_result, dumps, merge_results,
                      walkthrough)
 
@@ -310,6 +311,41 @@ def _no_tree_query(label: str, o: dict | None, screen_row: dict, why: str, built
                 nearest=_orientation_nearest(o), tree=None, wanted_genus=g or None)
 
 
+def _broad_query(q: dict, info: dict, o: dict | None, why: str, fly_skip: str, ref: str) -> dict:
+    """A sequence placed on the broad tree: the placement is kept as evidence of the lineage, and the verdict is
+    unresolved whatever mPTP and ASAP said, because a tree of a few records per genus cannot judge species."""
+    o = o or {}
+    placed = q.get("verdict_reason", "").strip().rstrip(".")
+    q["tree"] = info["name"]
+    q["reference_mode"] = "broad"
+    q["wanted_genus"] = orient_mod.named_genus(o) or None
+    span = f"{info['records']} records from {len(info['genera'])} genera"
+    q["evidence"].insert(0, dict(
+        method="Broad tree (no genus-level tree could be built)",
+        result=(f"Built for this job from NCBI's curated fungal ITS set alone (nothing fetched): the {span} nearest "
+                f"the sequence ({info['types']} from type material; identity {info['farthest']:.1%} to "
+                f"{info['nearest']:.1%}), at most {ondemand.BROAD_PER_GENUS} per genus so the tree spans the "
+                f"neighbourhood, rooted on {info['outgroup']} (the nearest type record outside the {info['rank']} "
+                f"{info['lineage']}). It shows which named lineages the sequence sits nearest. It is not a tree to "
+                "judge species on: each genus has only a few records, so the species groups that mPTP and ASAP "
+                "draw on it, and the verdict they would give, are not used."),
+        explanation_url=_link(ref, "broad-tree")))
+    q["evidence"].insert(0, dict(
+        method="Choosing the tree",
+        result=(f"No genus-level tree: {why}" + (f"; no on-the-fly tree either: {fly_skip}" if fly_skip else "")
+                + ". So a broad tree was built instead."),
+        explanation_url=_link(ref, "choosing-the-tree")))
+    if o:
+        q["evidence"].insert(0, _orientation_evidence(o, ref))
+    q["verdict"] = "unresolved"
+    q["verdict_reason"] = (
+        f"Placed on a broad tree only ({span} in the {info['rank']} {info['lineage']}), because no genus-level "
+        f"tree could be built. Use it to see which named lineages the sequence sits nearest, not to judge the "
+        f"species; on its own terms the tree read: {placed[:1500]}. Treat that reading as a pointer to the "
+        f"genera to build a proper tree for, nothing more.")
+    return q
+
+
 def _mptp_mode_text(info: dict) -> str:
     """How mPTP's mode was chosen for an on-the-fly tree (from the placement's run_info.json)."""
     try:
@@ -443,11 +479,17 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
     chosen = "" if auto else genus_slug(job.get("genus", ""))
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    notes: list[str] = []
     (out / "job.json").write_text(json.dumps(job, indent=1) + "\n")
     labels = [q["label"] for q in job["queries"]]
     seqs = {str(i): q["sequence"].upper() for i, q in enumerate(job["queries"], 1)}
     # sequences are numbered, so labels with odd characters can't break a program
     ref = _commit() or "main"
+
+    # the ITS region only, as the reference trees are built (trim.py, rules 0.7.0)
+    progress("cutting out the ITS region of each sequence (ITSx)")
+    seqs, trim_info = trim_mod.trim_queries(seqs, out / "its_region", search_path(bin_dir or os.environ.get("MYCOVIEW_BIN", "")),
+                                            threads=max(1, min(threads, 4)))
 
     progress(f"checking which genus each of {len(labels)} sequences is closest to")
     fg = _find_genus_module()
@@ -459,7 +501,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
         r["candidate_genus"] = r["candidate_genus"].split("; placing on the ")[0]
         screen_rows[labels[int(r["query"]) - 1]] = r
 
-    notes, orientation, orient_version = [], {}, ""
+    orientation, orient_version, db = {}, "", None
     try:
         progress("finding the family and genus with NCBI's curated fungal ITS set")
         db = orient_mod.load_db()
@@ -490,9 +532,14 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
     for k in seqs:
         by_tree.setdefault(targets[k], []).append(k)
     parts = {}
-    fly_wanted = auto and bool(by_tree.get("")) and not os.environ.get("MYCOVIEW_NO_FETCH")
-    if any(by_tree) or fly_wanted:   # the placement programs are needed only when some sequence gets a tree
+    tools_missing = ""
+    if any(by_tree):                 # the placement programs are needed only when some sequence gets a tree
         bin_dir, asap = find_tools(bin_dir, asap)
+    elif auto and by_tree.get(""):   # every sequence needs a tree built for it; without the programs, say so
+        try:
+            bin_dir, asap = find_tools(bin_dir, asap)
+        except JobError as e:
+            tools_missing = f"the placement programs are not installed ({str(e)[:300]})"
     for slug, keys in by_tree.items():
         if slug:
             parts[slug] = _place_on_tree(job, slug, keys, labels, seqs, out, threads=threads, bin_dir=bin_dir,
@@ -501,7 +548,10 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
 
     # no curated tree fits: build a reference set and tree for the job from GenBank and iNaturalist (rules 0.6.0)
     fly, fly_skip = {}, {}
-    if auto and by_tree.get(""):
+    if auto and by_tree.get("") and tools_missing:
+        for k in by_tree[""]:
+            fly_skip[k] = tools_missing
+    elif auto and by_tree.get(""):
         groups: dict[tuple, list] = {}
         for k in by_tree[""]:
             try:
@@ -529,10 +579,41 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                 for k in keys:
                     fly_skip[k] = f"building it failed ({str(e)[:300]})"
 
+    # still no tree: a broad tree from NCBI's curated set, which is on this computer (ondemand.build_broad).
+    # It shows the lineage, never a species, so the verdict on it is always unresolved.
+    broad, broad_skip = {}, {}
+    rest = [k for k in by_tree.get("", []) if k not in fly] if auto else []
+    if rest and tools_missing:
+        for k in rest:
+            broad_skip[k] = tools_missing
+    elif rest:
+        bgroups: dict[str, list] = {}
+        for k in rest:
+            lead = (((orientation.get(k) or {}).get("ranks") or {}).get("order") or {}).get("leading") or "?"
+            bgroups.setdefault(lead, []).append(k)
+        for i, keys in enumerate(bgroups.values()):
+            bdir = out / f"broad_{i + 1}"
+            try:
+                info = ondemand.build_broad([(orientation.get(k) or {}).get("_query") or seqs[k] for k in keys], bdir,
+                                            threads=threads, bin_path=bin_dir, db=db, progress=progress)
+                part = _place_on_tree(job, ondemand.BROAD_SLUG, keys, labels, seqs, bdir, threads=threads,
+                                      bin_dir=bin_dir, asap=asap, screen_rows=screen_rows, notes=notes,
+                                      paper_files=paper_files, progress=progress, root=Path(info["root"]),
+                                      tree_kind="broad tree of NCBI RefSeq records, for the lineage only, not species")
+                parts[f"broad_{i + 1}"] = part
+                for k in keys:
+                    broad[k] = info
+            except ondemand.Skip as e:
+                for k in keys:
+                    broad_skip[k] = str(e)
+            except Exception as e:       # a failed build leaves the orientation-only result
+                for k in keys:
+                    broad_skip[k] = f"building it failed ({str(e)[:300]})"
+
     by_label = {}
     for slug, part in parts.items():
         for q in part["queries"]:
-            q["tree"] = load_genus(slug).name if not slug.startswith("onthefly_") else None
+            q["tree"] = load_genus(slug).name if not slug.startswith(("onthefly_", "broad_")) else None
             by_label[q["label"]] = q
     wanted = []
     for k in seqs:
@@ -566,6 +647,10 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
             g = orient_mod.named_genus(o or {})
             if g:
                 wanted.append(g)
+        elif k in broad:
+            q = _broad_query(by_label[lab], broad[k], o, whys[k], fly_skip.get(k, ""), ref)
+            if q["wanted_genus"]:
+                wanted.append(q["wanted_genus"])
         elif targets[k]:
             q = by_label[lab]
             q["evidence"].insert(0 if auto else 1, dict(
@@ -574,12 +659,16 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
             if o:
                 q["evidence"].insert(0, _orientation_evidence(o, ref))
         else:
-            why = whys[k] + (f"; no on-the-fly tree either: {fly_skip[k]}" if k in fly_skip else "")
+            why = (whys[k] + (f"; no on-the-fly tree either: {fly_skip[k]}" if k in fly_skip else "")
+                   + (f"; no broad tree either: {broad_skip[k]}" if k in broad_skip else ""))
             q = _no_tree_query(lab, o, screen_rows[lab], why, built, ref)
             if q["wanted_genus"]:
                 wanted.append(q["wanted_genus"])
             by_label[lab] = q
     queries = [by_label[lab] for lab in labels]
+    for k, q in zip(seqs, queries):
+        q["evidence"].insert(0, dict(method="Preparing the sequence: ITS region cut out with ITSx",
+                                     result=trim_mod.describe(trim_info[k]), explanation_url=_link(ref, "preparing-the-sequence")))
     if (job.get("options") or {}).get("learn_mode"):
         for q in queries:
             if "walkthrough" not in q:

@@ -65,6 +65,29 @@ Lets the tool start from nothing but a sequence.
 Not yet: UNITE species hypotheses as a second orientation source (needs its release download and
 licence note), and a benchmark of the orientation step itself.
 
+## ITS region first, and a tree for every sequence (rules 0.7.0)
+
+- **ITS cut out first** (`src/mycoview_placement/trim.py`): every submitted sequence goes through ITSx
+  (`-t F --partial 50`, the settings `build_tree.py` uses for references) and, where the region is found
+  (at least 150 bases, a plain stretch of the submission), ITS1 through ITS2 is what the orientation, genus
+  check, identity and placement use. SSU and LSU flanks are left out and the evidence says how many bases.
+  Why: on 12 Dec 2026 a 913-base Helotiales sequence (job 9) carried 398 bases of SSU with an insertion
+  (likely a group I intron). Whole, its best RefSeq match was 85.4%, below the family threshold, so no tree
+  was attempted. Its ITS region alone matched at 93.9% (*Neometulocladosporiella seifertii*, type).
+- **GenBank length filter for on-the-fly sets**: `AND 100:10000[SLEN]` in the search, and records outside
+  that length dropped. The ITS term also matched *Botrytis* genome and chromosome records; one sequence
+  field over 131,072 characters stopped `assign_provenance.py`, so the same job also lost its on-the-fly tree.
+- **Broad tree as last resort** (`ondemand.build_broad`): when no curated tree fits and the on-the-fly set is
+  skipped or fails, a tree is built from NCBI's curated set alone (local, nothing fetched). It holds the 60
+  nearest records by adjusted identity (records covering under 60% of the query only if fewer than 6 do), at
+  most 3 per genus, identical sequences once. It is rooted on the nearest type record whose order (else
+  class, else phylum) is *named* and differs from the one 70% of the nearest 10 share. A record with that rank
+  blank is never taken as outside, because it may sit inside. The tree is built with `build_tree.py` and
+  placed on with `place_queries.py`, as for any tree. The verdict is set to *unresolved* whatever mPTP and
+  ASAP say, because with a few records per genus their groups say nothing about species. Their reading is
+  quoted only as a pointer. `reference_mode` is `"broad"`. If the tree programs are missing or a step fails,
+  the orientation-only result remains, naming every reason.
+
 ## On-the-fly reference sets and tree excerpts (rules 0.6.0)
 
 - **Orientation margin.** A rank is named only if the closest record of any other name at that rank is at least

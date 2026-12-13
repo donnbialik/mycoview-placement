@@ -30,6 +30,17 @@ Names count as support only when they rest on independent evidence: a type speci
 study, or a specialist's identification. Names that come only from a DNA match (sequence-derived)
 or from nowhere we know (unknown) are shown but never counted, so a name can't support itself.
 
+## Preparing the sequence
+
+Before anything is compared, the tool cuts out the ITS region (ITS1, 5.8S and ITS2) with ITSx, the same
+program and settings used to build every reference tree (rules 0.7.0). Many submitted sequences also carry
+part of the neighbouring genes, SSU before ITS1 and LSU after ITS2. Those stretches are left out because
+the references usually lack them, and they can hold insertions the references don't have. In many
+Leotiomycetes, for example, the end of the SSU carries an intron a few hundred bases long. Compared whole, one
+such 913-base sequence matched its nearest relative at 85.4%. Its ITS region alone matched at 94%. The
+result lists the regions ITSx found and how many bases were left out. If ITSx finds no ITS region, or the
+region is shorter than 150 bases, the sequence is used as submitted, and the result says so.
+
 ## Finding the group
 
 You don't need to know the genus. Before anything else, the tool compares your sequence with
@@ -60,6 +71,8 @@ If you leave the genus empty, it chooses for each sequence:
    built next.
 3. Otherwise, the built tree whose references are closest (see the genus check), because those
    trees also hold the neighbouring genera, so they can tell whether a sequence belongs or not.
+4. If no built tree fits, a tree is built for the job: the on-the-fly reference set (below), or,
+   when even that can't be had, the broad tree (below). Every sequence ends up on some tree.
 
 If you choose a genus, that tree is used, and the result tells you if the evidence points elsewhere.
 A job can hold sequences from different genera; each goes to its own tree.
@@ -75,6 +88,22 @@ a curated tree, and every such result says so: the names are as filed, not check
 no benchmark; and the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one
 measured for these genera. Treat the verdict as a lead to check. The reference list, alignment and tree are
 kept with the job on the analysis computer.
+
+## Broad tree
+
+The last resort, so that every sequence gets a tree (rules 0.7.0). It is used when no curated tree fits and
+no on-the-fly set can be built. That happens when the best match in NCBI's set is below the family
+threshold (too far from any named record to choose genera to fetch), when fetching is switched off or
+fails, or when too few records turn up. The tool then builds a tree from NCBI's curated set alone. That set
+is on the analysis computer, so nothing is fetched. The tree holds the 60 records nearest the sequence, at
+most 3 per genus so it spans the neighbourhood rather than one crowded genus. It is rooted on the nearest
+type record of a different named order (or class) from the one the nearest records share.
+
+Read it for the **lineage**: which named genera and families the sequence sits beside, and how well
+supported that group is. Don't read it for the species. With only a few records per genus, the species
+groups that mPTP and ASAP draw on it mean little. So the verdict on a broad tree is always *unresolved*,
+whatever they say, and the result shows what they said only as a pointer. The useful next step is a
+proper tree for the genera the sequence lands beside.
 
 ## Tree excerpt
 
