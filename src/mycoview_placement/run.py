@@ -310,6 +310,20 @@ def _no_tree_query(label: str, o: dict | None, screen_row: dict, why: str, built
                 nearest=_orientation_nearest(o), tree=None, wanted_genus=g or None)
 
 
+def _fetch_coverage_text(info: dict) -> str:
+    """Whether every record was fetched (engine 0.7.1). Older on-the-fly sets carry no coverage: say nothing new."""
+    cov = info.get("coverage") or {}
+    short = []
+    for g, c in sorted(cov.items()):
+        for src, label in (("genbank", "GenBank"), ("inat", "iNaturalist")):
+            r = c.get(src) or {}
+            if r and not r.get("complete", True):
+                short.append(f"only {r['fetched']} of {r['total']} {label} records of {g} (the rest were not read)")
+    if short:
+        return "; ".join(short)
+    return "every record found was read" if cov else "how complete the fetch was was not recorded"
+
+
 def _mptp_mode_text(info: dict) -> str:
     """How mPTP's mode was chosen for an on-the-fly tree (from the placement's run_info.json)."""
     try:
@@ -547,7 +561,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
             q["evidence"].insert(0, dict(
                 method="On-the-fly reference set (no curated tree for this group)",
                 result=(f"Built for this job from {info['genbank']} GenBank and {info['inat']} iNaturalist ITS records of "
-                        f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}); kept the {st['kept']} nearest "
+                        f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}; {_fetch_coverage_text(info)}); kept the {st['kept']} nearest "
                         f"usable records ({st['types']} from type material; identity {st['farthest']:.1%} to "
                         f"{st['nearest']:.1%}), rooted on {info['outgroup']}. Species groups are judged inside "
                         f"{st.get('ingroup', '?')}, the genus of the nearest record ({st.get('ingroup_records', '?')} records); "

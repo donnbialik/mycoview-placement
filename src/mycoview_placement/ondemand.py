@@ -7,6 +7,9 @@ group, this module builds a reference set for the job, with the same scripts tha
      (at most 3), so a sequence that sits between two genera is judged on a tree holding both.
   2. Fetch: every ITS record of those genera from GenBank (E-utilities) and every iNaturalist observation
      with a DNA Barcode ITS field (API v1), in the same raw format as scripts/fetch/fetch_sources.js.
+     Both are read to the end (engine 0.8.0: the old stop after ~1,000 iNat records missed every newer one,
+     e.g. Ramaria sp. 'PNW10' for iNat 417378280). Only past a safety ceiling (MAX_*_PER_GENUS) is a fetch cut
+     short, and then the result says how many records were left out.
      UNITE is not fetched (its pages are slow to read); the methods say so.
   3. build_refset.py and assign_provenance.py, unchanged: one row per physical record, NR_ copies folded
      into their GenBank records, the same rule-based provenance (type, published, expert, sequence-derived,
@@ -45,8 +48,9 @@ MAX_GENERA = 3
 MAX_REFS = 150
 MAX_TYPES = 40
 MIN_PER_GENUS = 10
-MAX_GENBANK_PER_GENUS = 3000
-MAX_INAT_PER_GENUS = 1000
+MAX_GENBANK_PER_GENUS = 25000      # safety ceilings only; a fetch that reaches one says so in the result
+MAX_INAT_PER_GENUS = 25000
+GENBANK_BATCH = 200
 SPECIES_THRESHOLD = 0.9841          # Vu et al. 2019, general fungal species threshold (ITS)
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 INAT = "https://api.inaturalist.org/v1/"
@@ -133,19 +137,28 @@ class Net:
         raise RuntimeError("unreachable")
 
 
-def fetch_genbank(genus: str, net: Net) -> list[dict]:
+def fetch_genbank(genus: str, net: Net, report: dict | None = None) -> list[dict]:
+    """Every ITS record of the genus: type records first, then the rest through the E-utilities history server
+    (esearch alone stops at 10,000 ids). report, if given, gets {total, fetched, complete}."""
     term = f'{genus}[Organism] AND (ITS OR "internal transcribed spacer" OR 5.8S)'
-    q = lambda t, n: json.loads(net.get(EUTILS + "esearch.fcgi?" + urllib.parse.urlencode(
-        dict(db="nucleotide", retmode="json", retmax=n, term=t))))["esearchresult"]["idlist"]
-    type_ids = q(f"({term}) AND sequence_from_type[Filter]", 10000)
-    ids = list(dict.fromkeys(type_ids + q(term, MAX_GENBANK_PER_GENUS)))   # every type record, then the rest
+    search = lambda t, n, **kw: json.loads(net.get(EUTILS + "esearch.fcgi?" + urllib.parse.urlencode(
+        dict(db="nucleotide", retmode="json", retmax=n, term=t, **kw))))["esearchresult"]
+    type_ids = search(f"({term}) AND sequence_from_type[Filter]", 10000)["idlist"]
+    hist = search(term, 0, usehistory="y")
+    total = int(hist.get("count", 0))
+    batches = [dict(id=",".join(type_ids[i:i + GENBANK_BATCH])) for i in range(0, len(type_ids), GENBANK_BATCH)]
+    batches += [dict(WebEnv=hist["webenv"], query_key=hist["querykey"], retstart=i, retmax=GENBANK_BATCH)
+                for i in range(0, min(total, MAX_GENBANK_PER_GENUS), GENBANK_BATCH)]
     type_ids = set(type_ids)
-    out = []
-    for i in range(0, len(ids), 100):
+    out, seen = [], set()
+    for batch in batches:
         xml = net.get(EUTILS + "efetch.fcgi?" + urllib.parse.urlencode(
-            dict(db="nucleotide", rettype="gb", retmode="xml", id=",".join(ids[i:i + 100]))))
+            dict(db="nucleotide", rettype="gb", retmode="xml", **batch)))
         for s in ET.fromstring(xml).findall("GBSeq"):
             txt = lambda tag: (s.findtext(tag) or "").strip()
+            if txt("GBSeq_accession-version") in seen:
+                continue
+            seen.add(txt("GBSeq_accession-version"))
             quals = {}
             for f in s.findall("GBSeq_feature-table/GBFeature"):
                 if f.findtext("GBFeature_key") != "source":
@@ -168,6 +181,8 @@ def fetch_genbank(genus: str, net: Net) -> list[dict]:
                             ncbi_type_filter="yes" if gi in type_ids else ""))
     for g in out:                                   # the JS fetch writes "def"; keep the same key
         g["def"] = g.pop("def_")
+    if report is not None:
+        report.update(total=max(total, len(out)), fetched=len(out), complete=total <= MAX_GENBANK_PER_GENUS)
     return out
 
 
@@ -179,15 +194,21 @@ def inat_taxon_id(genus: str, net: Net) -> int | None:
     return None
 
 
-def fetch_inat(taxon_id: int, net: Net, field: str = "DNA Barcode ITS") -> list[dict]:
-    out, above = [], 0
-    while len(out) < MAX_INAT_PER_GENUS:
+def fetch_inat(taxon_id: int, net: Net, field: str = "DNA Barcode ITS", report: dict | None = None) -> list[dict]:
+    """Every observation of the taxon with the ITS field, oldest first, read to the last page.
+    report, if given, gets {total, fetched, complete} (fetched counts observations read, usable or not)."""
+    out, above, read, total, complete = [], 0, 0, None, False
+    while read < MAX_INAT_PER_GENUS:
         page = json.loads(net.get(INAT + "observations?" + urllib.parse.urlencode(
             {"taxon_id": taxon_id, f"field:{field}": "", "per_page": 200, "order_by": "id", "order": "asc",
              "id_above": above})))
+        if total is None:
+            total = int(page.get("total_results") or 0)
         res = page.get("results", [])
         if not res:
+            complete = True
             break
+        read += len(res)
         for o in res:
             fields = {}
             for ofv in o.get("ofvs", []):
@@ -205,6 +226,10 @@ def fetch_inat(taxon_id: int, net: Net, field: str = "DNA Barcode ITS") -> list[
                             place=o.get("place_guess") or "", n_ids=len(o.get("identifications") or []),
                             fields=fields, its=its["seq"]))
         above = res[-1]["id"]
+    else:
+        complete = read >= (total or 0)
+    if report is not None:
+        report.update(total=max(total or 0, read), fetched=read, complete=complete)
     return out
 
 
@@ -225,8 +250,8 @@ def pack(genbank: list, inat: list, genera: list, taxon_ids: dict, fetched: str)
         ina.append({**o, "fields": fields, "its": idx(o["its"])})
     return {"fetched": fetched, "sources": {
         "genbank": "NCBI E-utilities esearch/efetch nucleotide; term: <genus>[Organism] AND (ITS OR \"internal "
-                   f"transcribed spacer\" OR 5.8S), at most {MAX_GENBANK_PER_GENUS} per genus; genera: {', '.join(genera)}",
-        "inat": f"iNaturalist API v1 observations with DNA Barcode ITS; taxa {taxon_ids}",
+                   f"transcribed spacer\" OR 5.8S), every record (safety ceiling {MAX_GENBANK_PER_GENUS} per genus); genera: {', '.join(genera)}",
+        "inat": f"iNaturalist API v1 observations with DNA Barcode ITS, every page (safety ceiling {MAX_INAT_PER_GENUS} per genus); taxa {taxon_ids}",
         "unite": "not fetched for on-the-fly sets",
         "note": "fetched for one placement job; iNat observer logins and coordinates not kept"},
         "seqs": seqs, "genbank": gb, "inat": ina, "unite": []}
@@ -318,14 +343,15 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     root = Path(workdir) / "onthefly_root"
     gdir = root / SLUG
     (gdir / "raw").mkdir(parents=True, exist_ok=True)
-    genbank, inat, taxa = [], [], {}
+    genbank, inat, taxa, coverage = [], [], {}, {}
     for g in genera:
         progress(f"fetching {g} records from GenBank and iNaturalist")
-        genbank += fetch_genbank(g, net)
+        coverage[g] = dict(genbank={}, inat={})
+        genbank += fetch_genbank(g, net, coverage[g]["genbank"])
         tid = inat_taxon_id(g, net)
         taxa[g] = tid
         if tid:
-            inat += fetch_inat(tid, net)
+            inat += fetch_inat(tid, net, report=coverage[g]["inat"])
     fetched = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     (gdir / "raw" / "sources.json.gz").write_bytes(gzip.compress(json.dumps(pack(genbank, inat, genera, taxa, fetched),
                                                                              separators=(",", ":")).encode(), mtime=0))
@@ -372,6 +398,6 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
         pendant=dict(cutoff=0.15, source="tool default")), indent=1))
     info = dict(root=str(root), slug=SLUG, name=name, genera=genera, stats=stats, outgroup=outgroup["name"],
                 outgroup_accession=outgroup["seq_id"], fetched=fetched, genbank=len(genbank), inat=len(inat),
-                inat_taxa=taxa)
+                inat_taxa=taxa, coverage=coverage)
     (gdir / "onthefly.json").write_text(json.dumps(info, indent=1))
     return info

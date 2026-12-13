@@ -57,3 +57,70 @@ def test_excerpt_draws_query_with_support_and_identical_records():
     t = d["text"]
     assert "◀ this sequence" in t and "┤ 99" in t and "[type]" in t
     assert "= Sp B" in t or "= Sp A" in t or "Sp B" in t
+
+
+class _FakeNet:
+    """Answers the iNat and E-utilities calls of fetch_inat / fetch_genbank from made-up pages."""
+    def __init__(self, n_inat=0, n_gb=0):
+        self.n_inat, self.n_gb, self.urls = n_inat, n_gb, []
+
+    def get(self, url):
+        import json
+        import urllib.parse
+        self.urls.append(url)
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+        if "observations" in url:
+            above = int(q["id_above"])
+            ids = [i for i in range(1, self.n_inat + 1) if i > above][:int(q["per_page"])]
+            return json.dumps({"total_results": self.n_inat, "results": [dict(
+                id=i, taxon=dict(name="Ramaria sp.", rank="species"), quality_grade="needs_id",
+                ofvs=[dict(name="DNA Barcode ITS", value=_seq(300, i))]) for i in ids]}).encode()
+        if "esearch" in url:
+            if "sequence_from_type" in q["term"]:
+                return json.dumps({"esearchresult": {"idlist": ["1"], "count": "1"}}).encode()
+            return json.dumps({"esearchresult": {"idlist": [], "count": str(self.n_gb),
+                                                 "webenv": "W", "querykey": "1"}}).encode()
+        if "efetch" in url:
+            if "id" in q:
+                accs = [f"T{x}.1" for x in q["id"].split(",")]
+            else:
+                start = int(q["retstart"])
+                accs = [f"A{i}.1" for i in range(start, min(start + int(q["retmax"]), self.n_gb))]
+                accs = ["T1.1" if a == "A0.1" else a for a in accs]   # the type record comes back again
+            body = "".join(f"<GBSeq><GBSeq_accession-version>{a}</GBSeq_accession-version>"
+                           f"<GBSeq_sequence>acgt</GBSeq_sequence></GBSeq>" for a in accs)
+            return f"<GBSet>{body}</GBSet>".encode()
+        raise AssertionError(url)
+
+
+def test_fetch_inat_reads_every_page():
+    """Engine 0.8.0: the old stop after ~1,000 iNat records missed every newer one (Ramaria sp. 'PNW10')."""
+    rep = {}
+    out = ondemand.fetch_inat(48707, _FakeNet(n_inat=2355), report=rep)
+    assert len(out) == 2355 and out[-1]["id"] == 2355
+    assert rep == dict(total=2355, fetched=2355, complete=True)
+
+
+def test_fetch_inat_ceiling_is_reported(monkeypatch):
+    monkeypatch.setattr(ondemand, "MAX_INAT_PER_GENUS", 400)
+    rep = {}
+    out = ondemand.fetch_inat(48707, _FakeNet(n_inat=1000), report=rep)
+    assert len(out) == 400 and rep == dict(total=1000, fetched=400, complete=False)
+
+
+def test_fetch_genbank_pages_past_esearch_and_keeps_types_once():
+    rep = {}
+    out = ondemand.fetch_genbank("Ramaria", _FakeNet(n_gb=450), rep)
+    accs = [g["acc"] for g in out]
+    assert accs[0] == "T1.1" and accs.count("T1.1") == 1 and len(accs) == 450
+    assert rep["complete"] and rep["total"] == 450
+
+
+def test_coverage_text_says_when_records_were_left_out():
+    from mycoview_placement import run
+    full = dict(coverage={"Ramaria": dict(genbank=dict(total=10, fetched=10, complete=True),
+                                          inat=dict(total=20, fetched=20, complete=True))})
+    assert run._fetch_coverage_text(full) == "every record found was read"
+    short = dict(coverage={"Ramaria": dict(genbank=dict(total=10, fetched=10, complete=True),
+                                           inat=dict(total=30000, fetched=25000, complete=False))})
+    assert "only 25000 of 30000 iNaturalist records of Ramaria" in run._fetch_coverage_text(short)
