@@ -40,7 +40,7 @@ from mycoview_placement.genus import load_genus  # noqa: E402
 from mycoview_placement.provenance import Provenance, counts_as_support  # noqa: E402
 
 COLUMNS = ["seq_id", "name", "provenance", "specimen", "source_url", "curator", "note", "sequence"]
-RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "expert_unvouchered": 3}
+RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "specialist_unvouchered": 2.5, "expert_unvouchered": 3}
 
 
 def read_tsv(p):

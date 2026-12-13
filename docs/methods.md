@@ -162,7 +162,9 @@ amateurs, Donn 2026-12-08) count everywhere; field identifiers count only for sp
 outside the genus's look-alike groups (`lookalike_groups.tsv`); anyone else, or anyone not
 yet reviewed, does not count. The record's note says which applied. The registry is shared
 by every genus, including ones added later. An expert can also be a **genus specialist** for
-a genus (Donn, 2026-12-13; Alfredo Justo for *Pluteus*); their records in that genus say so.
+a genus (Donn, 2026-12-13; Alfredo Justo for *Pluteus*); their records in that genus say so,
+and there an identification with no kept specimen counts as fully as one on a kept specimen
+(`specialist_unvouchered`).
 
 ### Benchmark and calibration
 

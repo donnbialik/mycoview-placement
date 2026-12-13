@@ -13,6 +13,9 @@ class Provenance(str, Enum):
     TYPE = "type"                          # holotype, isotype, epitype, ex-type ...
     EXPERT_VOUCHERED = "expert_vouchered"  # specialist's determination on a kept specimen
     PUBLISHED = "published"                # identified in a peer-reviewed study
+    # a genus specialist's identification in their own genus with no kept specimen: full weight
+    # (Donn Bialik, 2026-12-13), ranked with vouchered expert identifications
+    SPECIALIST_UNVOUCHERED = "specialist_unvouchered"
     EXPERT_UNVOUCHERED = "expert_unvouchered"
     SEQUENCE_DERIVED = "sequence_derived"  # named because it matched another record
     PIPELINE_OVERRIDE = "pipeline_override"  # written by an automated tool, ours or anyone's
@@ -24,6 +27,7 @@ SUPPORT_WEIGHT: dict[Provenance, float] = {
     Provenance.TYPE: 1.0,
     Provenance.EXPERT_VOUCHERED: 1.0,
     Provenance.PUBLISHED: 1.0,
+    Provenance.SPECIALIST_UNVOUCHERED: 1.0,
     Provenance.EXPERT_UNVOUCHERED: 0.5,
     Provenance.SEQUENCE_DERIVED: 0.0,
     Provenance.PIPELINE_OVERRIDE: 0.0,
@@ -39,6 +43,8 @@ EXPLANATION: dict[Provenance, str] = {
     Provenance.TYPE: "DNA from the specimen the name is anchored to. The strongest evidence a name can have.",
     Provenance.EXPERT_VOUCHERED: "A specialist identified a kept specimen, so anyone can re-examine it.",
     Provenance.PUBLISHED: "Identified in a peer-reviewed study.",
+    Provenance.SPECIALIST_UNVOUCHERED: ("Identified by the recognised specialist in this genus. No specimen was kept, "
+                                        "but their identification counts as fully as one on a kept specimen."),
     Provenance.EXPERT_UNVOUCHERED: "A specialist's identification, but no specimen was kept to check it against.",
     Provenance.SEQUENCE_DERIVED: "Named only because its DNA matched another record. Counting it would let a name support itself.",
     Provenance.PIPELINE_OVERRIDE: "Named by an automated tool. Shown for context, never counted as support.",
@@ -47,7 +53,8 @@ EXPLANATION: dict[Provenance, str] = {
 
 
 # Strongest first: which provenance a shared tip takes when its identical copies differ.
-RANK = [Provenance.TYPE, Provenance.PUBLISHED, Provenance.EXPERT_VOUCHERED, Provenance.EXPERT_UNVOUCHERED,
+RANK = [Provenance.TYPE, Provenance.PUBLISHED, Provenance.EXPERT_VOUCHERED, Provenance.SPECIALIST_UNVOUCHERED,
+        Provenance.EXPERT_UNVOUCHERED,
         Provenance.SEQUENCE_DERIVED, Provenance.PIPELINE_OVERRIDE, Provenance.UNKNOWN]
 
 

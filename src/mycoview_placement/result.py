@@ -41,6 +41,8 @@ CONTRACT_PROVENANCE = {
     "published": "published",
     "expert_vouchered": "expert_vouchered",
     "expert_unvouchered": "expert_unvouchered",
+    # no word of its own on the website yet: shown as expert_unvouchered with provenance_detail
+    "specialist_unvouchered": "expert_unvouchered",
     "sequence_derived": "sequence_derived",
     "pipeline_override": "sequence_derived",   # written by an automated tool: never support either way
     "unknown": "unknown",

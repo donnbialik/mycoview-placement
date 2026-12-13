@@ -35,8 +35,11 @@ they have published."
 
 What "counts" means in numbers: a counted identification on a kept specimen
 (`expert_vouchered`) carries the same weight as a type or a published study (1.0); without a
-kept specimen (`expert_unvouchered`) it carries half (0.5). See
-`src/mycoview_placement/provenance.py`.
+kept specimen (`expert_unvouchered`) it carries half (0.5). A genus specialist's
+identification in their own genus counts fully even without a kept specimen
+(`specialist_unvouchered`, 1.0; Donn, 2026-12-13). See `src/mycoview_placement/provenance.py`.
+In practice a counted identification always counts as support; the weight decides which
+record stands for a species when several could (stronger evidence first).
 
 ## The files
 
