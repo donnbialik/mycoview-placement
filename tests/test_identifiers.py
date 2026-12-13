@@ -1,0 +1,82 @@
+"""The identifier registry (reference-data/identifiers/) and how it decides what counts."""
+import subprocess
+import sys
+from pathlib import Path
+
+from mycoview_placement.identifiers import (Person, Registry, field_identifier_counts, load_registry,
+                                            name_matches)
+
+ROOT = Path(__file__).resolve().parents[1]
+CLI = ROOT / "scripts" / "identifiers.py"
+
+
+def test_committed_registry_is_consistent():
+    reg = load_registry()
+    assert reg.problems() == []
+    # Donn's decisions of 2026-12-08
+    assert reg.get("Plischke").level == "field_identifier"
+    jakob = reg.get("Sigrid Jakob")
+    assert jakob.level == "expert" and jakob.background == "published_amateur"
+    assert reg.get("John Cook").level == "not_expert"
+    assert reg.get("Alfredo Justo").published_in("Pluteus")
+
+
+def test_matching_by_surname_and_first_initial():
+    assert name_matches("Russell, Stephen D", "Russell", "Stephen D. Russell")
+    assert name_matches("S.D. Russell", "Russell", "Stephen D. Russell")
+    assert not name_matches("Penny Cooper", "Cooper", "J.A. Cooper")
+    assert not name_matches("Russ Smith", "Russell", "Stephen D. Russell")
+    reg = load_registry()
+    assert reg.match("Penny Cooper") is None
+    assert reg.match("Cooper, Jerry A.").person_id == "jerry-a-cooper"
+
+
+def test_field_identifier_needs_a_lookalike_list(tmp_path):
+    ok, why = field_identifier_counts("Pluteus cervinus", tmp_path)
+    assert not ok and "no look-alike list" in why
+    (tmp_path / "lookalike_groups.tsv").write_text(
+        "group_id\tname\tsource\tnote\ncervinus\tPluteus cervinus\tJusto et al. 2011\t\n"
+        "cervinus\tPluteus hongoi\tJusto et al. 2011\t\n")
+    ok, why = field_identifier_counts("Pluteus cervinus", tmp_path)
+    assert not ok and "look-alike group cervinus" in why
+    ok, why = field_identifier_counts("Pluteus aurantiorugosus", tmp_path)
+    assert ok
+
+
+def test_check_flags_ambiguous_names():
+    a = Person("a", "J.A. Cooper", "Cooper", ["J.A. Cooper"], "expert", "professional", [], "confirmed", "Donn", "2026-12-05", "x")
+    b = Person("b", "Jim Cooper", "Cooper", ["Jim Cooper"], "not_expert", "amateur", [], "confirmed", "Donn", "2026-12-08", "x")
+    probs = Registry([a, b], [], []).problems()
+    assert any("also matches" in p for p in probs)
+
+
+def _cli(tmp, *args):
+    return subprocess.run([sys.executable, str(CLI), *args], capture_output=True, text=True,
+                          env={"MYCOVIEW_IDENTIFIERS_DIR": str(tmp), "PATH": "/usr/bin:/bin"})
+
+
+def test_cli_add_set_evidence_logs_every_change(tmp_path):
+    Registry([], [], [], dir=tmp_path).save()
+    r = _cli(tmp_path, "add", "Jane Q. Doe", "--level", "expert", "--background", "published_amateur",
+             "--published-on", "Pluteus", "--by", "Donn Bialik", "--reason", "described two species", "--date", "2026-12-09")
+    assert r.returncode == 0, r.stderr + r.stdout
+    r = _cli(tmp_path, "set", "Doe", "level=field_identifier", "--by", "Donn Bialik", "--reason", "eye only",
+             "--date", "2026-12-10")
+    assert r.returncode == 0, r.stderr + r.stdout
+    r = _cli(tmp_path, "evidence", "Doe", "--kind", "publication", "--statement", "a paper", "--source", "doi:x",
+             "--genera", "Pluteus", "--by", "Claude", "--date", "2026-12-10")
+    assert r.returncode == 0, r.stderr + r.stdout
+    reg = load_registry(tmp_path)
+    p = reg.get("Doe")
+    assert p.level == "field_identifier" and p.status == "confirmed" and p.date == "2026-12-10"
+    assert [c["field"] for c in reg.changes] == ["(all)", "level", "evidence"]
+    assert reg.changes[1]["old"] == "expert" and reg.changes[1]["reason"] == "eye only"
+    # a bad value is refused and nothing is saved
+    r = _cli(tmp_path, "set", "Doe", "level=guru", "--by", "Claude")
+    assert r.returncode != 0
+    assert load_registry(tmp_path).get("Doe").level == "field_identifier"
+
+
+def test_accents_do_not_block_a_match():
+    assert name_matches("H. Ševčíková", "Sevcikova", "H. Sevcikova")
+    assert load_registry().get("Ševčíková").person_id == load_registry().get("Sevcikova").person_id
