@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.identifiers import (  # noqa: E402
-    BACKGROUNDS, KINDS, LEVELS, PEOPLE_COLUMNS, STATUSES, Person, Registry, load_registry, slugify)
+    BACKGROUNDS, KINDS, LEVELS, SPECIALIST_LABEL, PEOPLE_COLUMNS, STATUSES, Person, Registry, load_registry, slugify)
 
 SETTABLE = [c for c in PEOPLE_COLUMNS if c != "person_id"]
 
@@ -56,6 +56,7 @@ def show(reg: Registry, p: Person) -> str:
              f"  level:        {p.level} - {LEVELS.get(p.level, '?')}",
              f"  background:   {p.background} - {BACKGROUNDS.get(p.background, '?')}",
              f"  published on: {', '.join(p.published_on) or '-'}",
+             f"  {SPECIALIST_LABEL}: {', '.join(p.specialist_in) or '-'}",
              f"  status:       {p.status} - {STATUSES.get(p.status, '?')}",
              f"  decided by:   {p.decision}",
              f"  on records:   {'; '.join(p.names_seen)}",
@@ -95,6 +96,7 @@ def main(argv: list[str] | None = None, registry_dir: Path | None = None) -> int
     s.add_argument("--level", required=True, choices=list(LEVELS))
     s.add_argument("--background", default="unknown", choices=list(BACKGROUNDS))
     s.add_argument("--published-on", default="", help="genera they have published on, ';'-separated")
+    s.add_argument("--specialist-in", default="", help="genera they are a genus specialist for, ';'-separated")
     s.add_argument("--status", choices=list(STATUSES), help="default: confirmed if --by is Donn, else pending_review")
     s.add_argument("--summary", default="")
     s = sub.add_parser("set", help="change fields of a person, e.g. level=field_identifier")
@@ -124,7 +126,8 @@ def main(argv: list[str] | None = None, registry_dir: Path | None = None) -> int
         for p in reg.people:
             if (a.level and p.level != a.level) or (a.status and p.status != a.status):
                 continue
-            print(f"{p.name:32s} {p.level:17s} {p.background:18s} {p.status:15s} {', '.join(p.published_on)}")
+            spec = f" [{SPECIALIST_LABEL}: {', '.join(p.specialist_in)}]" if p.specialist_in else ""
+            print(f"{p.name:32s} {p.level:17s} {p.background:18s} {p.status:15s} {', '.join(p.published_on)}{spec}")
         return 0
     if a.cmd == "check":
         probs = reg.problems()
@@ -163,7 +166,7 @@ def main(argv: list[str] | None = None, registry_dir: Path | None = None) -> int
         status = a.status or ("confirmed" if a.by.lower().startswith("donn") else "pending_review")
         p = Person(pid, a.name, surname, seen, a.level, a.background,
                    [x.strip() for x in a.published_on.split(";") if x.strip()], status, a.by, date,
-                   a.summary or a.reason)
+                   a.summary or a.reason, [x.strip() for x in a.specialist_in.split(";") if x.strip()])
         reg.people.append(p)
         log(reg, pid, "(all)", "", f"level={a.level}", a.by, a.reason or "added", date)
     elif a.cmd == "set":

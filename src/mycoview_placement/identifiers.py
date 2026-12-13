@@ -29,6 +29,10 @@ Trust levels (LEVELS) decide what a record identified by the person can count as
                     not count, because we cannot tell which species are safe.
   not_expert        never counts (serious amateurs, collectors, sequencing programs).
 
+On top of the level, a person can be a genus specialist (specialist_in) for one or more
+genera (Donn, 2026-12-13; Alfredo Justo for Pluteus). Every record they identified in that
+genus says so. They must be experts, with evidence naming the genus.
+
 A person not in the registry does not count either, until Donn confirms them (2026-12-08:
 "I would not automatically assume they are experts").
 """
@@ -43,7 +47,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_DIR = ROOT / "reference-data" / "identifiers"
 
-PEOPLE_COLUMNS = ["person_id", "name", "surname", "names_seen", "level", "background", "published_on",
+PEOPLE_COLUMNS = ["person_id", "name", "surname", "names_seen", "level", "background", "published_on", "specialist_in",
                   "status", "decided_by", "date", "summary"]
 EVIDENCE_COLUMNS = ["person_id", "kind", "genera", "statement", "source", "added_by", "date"]
 CHANGES_COLUMNS = ["date", "person_id", "field", "old", "new", "by", "reason"]
@@ -71,6 +75,13 @@ STATUSES: dict[str, str] = {
     "confirmed": "Donn decided this",
     "pending_review": "Claude researched this; waiting for Donn's review",
 }
+# A person who specializes in one genus (Donn, 2026-12-13: "a special designation for a person who
+# specializes in a given Genus", e.g. Alfredo Justo for Pluteus). Per genus, on top of the level.
+SPECIALIST_LABEL = "genus specialist"
+SPECIALIST_EXPLANATION = ("A recognised specialist in this genus: someone whose published work defines how its "
+                          "species are told apart (for example its monographer). Their identifications in this "
+                          "genus are the reference others are checked against.")
+
 KINDS = ["publication", "role", "donn_statement", "profile", "record", "other"]
 
 
@@ -87,11 +98,13 @@ class Person:
     decided_by: str = ""
     date: str = ""
     summary: str = ""
+    specialist_in: list[str] = field(default_factory=list)  # genera they are a genus specialist for
 
     def row(self) -> dict:
         return dict(person_id=self.person_id, name=self.name, surname=self.surname,
                     names_seen="; ".join(self.names_seen), level=self.level, background=self.background,
-                    published_on="; ".join(self.published_on), status=self.status,
+                    published_on="; ".join(self.published_on), specialist_in="; ".join(self.specialist_in),
+                    status=self.status,
                     decided_by=self.decided_by, date=self.date, summary=self.summary)
 
     @classmethod
@@ -99,7 +112,8 @@ class Person:
         split = lambda s: [x.strip() for x in (s or "").split(";") if x.strip()]  # noqa: E731
         return cls(person_id=r["person_id"], name=r["name"], surname=r["surname"],
                    names_seen=split(r["names_seen"]), level=r["level"], background=r["background"] or "unknown",
-                   published_on=split(r["published_on"]), status=r["status"], decided_by=r["decided_by"],
+                   published_on=split(r["published_on"]), specialist_in=split(r.get("specialist_in", "")),
+                   status=r["status"], decided_by=r["decided_by"],
                    date=r["date"], summary=r["summary"])
 
     @property
@@ -109,6 +123,9 @@ class Person:
 
     def published_in(self, genus: str) -> bool:
         return genus in self.published_on
+
+    def specialist_for(self, genus: str) -> bool:
+        return genus in self.specialist_in
 
 
 def slugify(name: str) -> str:
@@ -217,6 +234,11 @@ class Registry:
                 others = [h.person_id for h in hits if h is not p]
                 if others:
                     out.append(f"{at}: name as seen {seen!r} also matches {', '.join(others)}")
+            for g in p.specialist_in:
+                if p.level != "expert":
+                    out.append(f"{at}: {SPECIALIST_LABEL} for {g} but level is {p.level!r} (must be expert)")
+                if not any(g in (e["genera"] or "") for e in self.evidence_for(p.person_id)):
+                    out.append(f"{at}: {SPECIALIST_LABEL} for {g} but no evidence row names {g}")
             if p.published_on and p.background == "amateur":
                 out.append(f"{at}: published on {', '.join(p.published_on)} but background is 'amateur' "
                            "(use published_amateur)")

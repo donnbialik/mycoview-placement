@@ -80,3 +80,61 @@ def test_cli_add_set_evidence_logs_every_change(tmp_path):
 def test_accents_do_not_block_a_match():
     assert name_matches("H. Ševčíková", "Sevcikova", "H. Sevcikova")
     assert load_registry().get("Ševčíková").person_id == load_registry().get("Sevcikova").person_id
+
+
+def _fake_genus(root, genus, ident, name, lookalikes=None):
+    """A one-record genus that no one has built, to show the registry applies to any genus."""
+    import gzip
+    import json
+    d = root / genus.lower()
+    (d / "raw").mkdir(parents=True)
+    (d / "genus.json").write_text(json.dumps({"genus": genus, "provenance_rules_date": "2026-12-13"}))
+    rec = dict(acc="XX000001.1", identified_by=ident, voucher="", type_material="", refs="Direct Submission |")
+    (d / "raw" / "sources_2026-12-13.json.gz").write_bytes(
+        gzip.compress(json.dumps(dict(genbank=[rec], inat=[], unite=[])).encode()))
+    (d / "refset.tsv").write_text("seq_id\tname\tprovenance\tspecimen\tsource_url\tcurator\tnote\tsequence\n"
+                                  f"genbank:XX000001.1\t{name}\tunknown\t\t\t\t\tACGT\n")
+    if lookalikes is not None:
+        (d / "lookalike_groups.tsv").write_text("group_id\tname\tsource\tnote\n" + "".join(
+            f"g1\t{n}\ttest\t\n" for n in lookalikes))
+    return d
+
+
+def _run(monkeypatch, root, genus):
+    import csv
+    import importlib.util
+    monkeypatch.setenv("MYCOVIEW_DATA_ROOT", str(root))
+    spec = importlib.util.spec_from_file_location("ap", ROOT / "scripts" / "assign_provenance.py")
+    ap = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ap)
+    ap.main(genus.lower())
+    return next(csv.DictReader(open(root / genus.lower() / "refset.tsv"), delimiter="\t"))
+
+
+def test_registry_applies_to_a_new_genus(tmp_path, monkeypatch):
+    # an expert counts in a genus that was never built before
+    _fake_genus(tmp_path, "Inocybe", "Sigrid Jakob", "Inocybe lincoffii")
+    r = _run(monkeypatch, tmp_path, "Inocybe")
+    assert r["provenance"] == "expert_unvouchered" and "has published on Inocybe" in r["note"]
+    # a field identifier counts there only outside that genus's look-alike groups
+    _fake_genus(tmp_path, "Amanita", "John Plischke", "Amanita jacksonii", lookalikes=["Amanita muscaria"])
+    assert _run(monkeypatch, tmp_path, "Amanita")["provenance"] == "expert_unvouchered"
+    # someone not in the registry does not count, whatever the genus
+    _fake_genus(tmp_path, "Russula", "Somebody Unknown", "Russula emetica")
+    assert _run(monkeypatch, tmp_path, "Russula")["provenance"] == "unknown"
+
+
+def test_genus_specialist_is_named_in_their_genus_only(tmp_path, monkeypatch):
+    assert load_registry().get("Justo").specialist_for("Pluteus")
+    _fake_genus(tmp_path, "Pluteus", "Alfredo Justo", "Pluteus cervinus")
+    assert "genus specialist for Pluteus" in _run(monkeypatch, tmp_path, "Pluteus")["note"]
+    _fake_genus(tmp_path, "Volvopluteus", "Alfredo Justo", "Volvopluteus gloiocephalus")
+    note = _run(monkeypatch, tmp_path, "Volvopluteus")["note"]
+    assert "genus specialist" not in note and "has published on Volvopluteus" in note
+
+
+def test_specialist_must_be_an_expert_with_evidence():
+    p = Person("x", "A. Person", "Person", ["A. Person"], "field_identifier", "amateur", [], "confirmed",
+               "Donn", "2026-12-13", "x", specialist_in=["Pluteus"])
+    probs = Registry([p], [], []).problems()
+    assert any("must be expert" in x for x in probs) and any("no evidence row names Pluteus" in x for x in probs)

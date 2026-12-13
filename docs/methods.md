@@ -160,7 +160,9 @@ A record's named identifier counts only as the identifier registry allows
 `scripts/identifiers.py`, every change logged). Experts (professionals and published
 amateurs, Donn 2026-12-08) count everywhere; field identifiers count only for species
 outside the genus's look-alike groups (`lookalike_groups.tsv`); anyone else, or anyone not
-yet reviewed, does not count. The record's note says which applied.
+yet reviewed, does not count. The record's note says which applied. The registry is shared
+by every genus, including ones added later. An expert can also be a **genus specialist** for
+a genus (Donn, 2026-12-13; Alfredo Justo for *Pluteus*); their records in that genus say so.
 
 ### Benchmark and calibration
 

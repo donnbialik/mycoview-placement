@@ -49,7 +49,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.genus import load_genus  # noqa: E402
-from mycoview_placement.identifiers import Registry, field_identifier_counts, load_registry  # noqa: E402
+from mycoview_placement.identifiers import (SPECIALIST_LABEL, Registry, field_identifier_counts,  # noqa: E402
+                                            load_registry)
 
 PROVISIONAL = re.compile(r"'[^']+'?|\bsp\. [A-Z]{2,4}\d{2}\b")
 HERBARIUM = re.compile(r"^(?:[A-Z]{2,}(?:[-: ]?F)?[-: ]?\d|[A-Z]+:|PRM|PDD)")
@@ -155,7 +156,10 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
                     prov, why = "unknown", (f"identifier {ident} is a field identifier ({person.decision}), trusted "
                                             f"only outside look-alike groups, and {because} (would be {prov} "
                                             "otherwise)")
-        if prov.startswith("expert_") and person is not None and person.published_in(G.name):
+        if prov.startswith("expert_") and person is not None and person.specialist_for(G.name):
+            # Donn Bialik (2026-12-13): a special designation for a person who specializes in a genus
+            why += f"; the identifier is a {SPECIALIST_LABEL} for {G.name} (reference-data/identifiers)"
+        elif prov.startswith("expert_") and person is not None and person.published_in(G.name):
             # Donn Bialik (2026-12-08): a published amateur weighs about the same as an expert,
             # "especially in the Genera in which they have published". Say so in the evidence.
             why += f"; the identifier has published on {G.name}"
