@@ -28,7 +28,8 @@ FOLD_OVER = 3
 SHOW_SUPPORT = 70.0
 ZERO = 2e-6
 PROV_TAG = {"type": "type", "type_material": "type", "published": "published",
-            "expert_vouchered": "expert", "expert_unvouchered": "expert"}
+            "expert_vouchered": "expert", "specialist_unvouchered": "expert",
+            "expert_unvouchered": "expert"}
 
 
 class N:

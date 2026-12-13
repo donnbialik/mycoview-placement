@@ -127,10 +127,21 @@ def test_registry_applies_to_a_new_genus(tmp_path, monkeypatch):
 def test_genus_specialist_is_named_in_their_genus_only(tmp_path, monkeypatch):
     assert load_registry().get("Justo").specialist_for("Pluteus")
     _fake_genus(tmp_path, "Pluteus", "Alfredo Justo", "Pluteus cervinus")
-    assert "genus specialist for Pluteus" in _run(monkeypatch, tmp_path, "Pluteus")["note"]
+    r = _run(monkeypatch, tmp_path, "Pluteus")
+    # Donn, 2026-12-13: in their own genus a specialist's ID with no kept specimen counts fully
+    assert "genus specialist for Pluteus" in r["note"] and r["provenance"] == "specialist_unvouchered"
     _fake_genus(tmp_path, "Volvopluteus", "Alfredo Justo", "Volvopluteus gloiocephalus")
-    note = _run(monkeypatch, tmp_path, "Volvopluteus")["note"]
-    assert "genus specialist" not in note and "has published on Volvopluteus" in note
+    r = _run(monkeypatch, tmp_path, "Volvopluteus")
+    assert "genus specialist" not in r["note"] and "has published on Volvopluteus" in r["note"]
+    assert r["provenance"] == "expert_unvouchered"
+
+
+def test_specialist_unvouchered_counts_fully_and_ranks_with_vouchered():
+    from mycoview_placement.provenance import RANK, SUPPORT_WEIGHT, Provenance as P
+    from mycoview_placement.result import contract_provenance
+    assert SUPPORT_WEIGHT[P.SPECIALIST_UNVOUCHERED] == SUPPORT_WEIGHT[P.EXPERT_VOUCHERED] == 1.0
+    assert RANK.index(P.EXPERT_VOUCHERED) < RANK.index(P.SPECIALIST_UNVOUCHERED) < RANK.index(P.EXPERT_UNVOUCHERED)
+    assert contract_provenance("specialist_unvouchered") == "expert_unvouchered"
 
 
 def test_specialist_must_be_an_expert_with_evidence():

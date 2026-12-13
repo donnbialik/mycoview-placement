@@ -258,7 +258,7 @@ def edge_clades(jplace_tree_text, outgroup):
 
 # ----------------------------------------------------------------------------- query sets
 
-PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "expert_unvouchered": 3,
+PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "specialist_unvouchered": 2.5, "expert_unvouchered": 3,
              "sequence_derived": 4, "unknown": 5}
 
 

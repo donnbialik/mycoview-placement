@@ -18,6 +18,8 @@ can check or overturn any row. The rules apply in order, and the first that fits
                        (an institutional code such as TENN, PDD or AMB).
   6. expert_unvouchered GenBank names the identifier but gives no herbarium voucher
                        (only an iNat or Mushroom Observer number, or nothing).
+     specialist_unvouchered  as 6, when the identifier is the genus specialist for this
+                       genus (reference-data/identifiers, specialist_in): counts fully (Donn, 2026-12-13).
   7. sequence_derived  UNITE-only sequence: the name shown is UNITE's, taken from
                        its species hypothesis.
   8. unknown           Nothing in the record says what the name rests on. This covers
@@ -157,8 +159,12 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
                                             f"only outside look-alike groups, and {because} (would be {prov} "
                                             "otherwise)")
         if prov.startswith("expert_") and person is not None and person.specialist_for(G.name):
-            # Donn Bialik (2026-12-13): a special designation for a person who specializes in a genus
+            # Donn Bialik (2026-12-13): a special designation for a person who specializes in a genus,
+            # and ("yes") their identification in that genus counts fully even with no kept specimen
             why += f"; the identifier is a {SPECIALIST_LABEL} for {G.name} (reference-data/identifiers)"
+            if prov == "expert_unvouchered":
+                prov = "specialist_unvouchered"
+                why += ", so it counts as fully as a kept specimen (Donn, 2026-12-13)"
         elif prov.startswith("expert_") and person is not None and person.published_in(G.name):
             # Donn Bialik (2026-12-08): a published amateur weighs about the same as an expert,
             # "especially in the Genera in which they have published". Say so in the evidence.
@@ -167,7 +173,7 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
         r["provenance"] = prov
         if r["seq_id"] in fixed:
             r["curator"] = fixed[r["seq_id"]]["decided_by"]
-        elif prov.startswith("expert_"):
+        elif prov.startswith(("expert_", "specialist_")):
             ok = (f"experts confirmed by {person.decision}" if person.level == "expert" else
                   f"field identifier confirmed by {person.decision}")
             r["curator"] = f"Claude, rule-based ({DATE}); {ok}"

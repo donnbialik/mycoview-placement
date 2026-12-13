@@ -49,7 +49,7 @@ def tree_agrees(verdict: str, name: str, ctx: dict) -> bool:
     docs, near = ctx.get("documented") or {}, ctx.get("nearest_documented")
     return (verdict == "agrees" and list(docs) == [name] and docs[name] >= TREE_AGREES_MIN_DOCUMENTED
             and bool(near) and near["name"] == name and near["distance"] <= TREE_AGREES_MAX_DISTANCE)
-DOCUMENTED = {"type", "published", "expert_vouchered", "expert_unvouchered"}
+DOCUMENTED = {"type", "published", "expert_vouchered", "specialist_unvouchered", "expert_unvouchered"}
 # How far up the tree to look for documented neighbours: the smallest clade holding at least this many.
 CONTEXT_MIN_DOCUMENTED = 3
 TIP_FIELDS = ["id", "name", "provenance", "role", "specimen", "source", "copies", "bp", "ambiguous"]

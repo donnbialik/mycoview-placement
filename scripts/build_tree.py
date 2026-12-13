@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement.genus import load_genus, tip_label as label  # noqa: E402
 MIN_COVERAGE = 0.80
 MAX_AMBIGUOUS = 0.01
-PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "expert_unvouchered": 3,
+PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "specialist_unvouchered": 2.5, "expert_unvouchered": 3,
              "sequence_derived": 4, "unknown": 5}
 
 
