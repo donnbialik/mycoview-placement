@@ -71,7 +71,10 @@ INAT = "https://api.inaturalist.org/v1/"
 BLAST = "https://blast.ncbi.nlm.nih.gov/Blast.cgi"
 BLAST_DB = "core_nt"               # NCBI's default nucleotide database for web BLAST since 2024
 BLAST_HITS = 100
-BLAST_MAX_WAIT = 900               # seconds; NCBI asks that one search be polled at most once a minute
+BLAST_MAX_WAIT = 300               # seconds per search; NCBI asks that one search be polled at most once a minute
+BLAST_TRIES = 2                    # a search still waiting is dropped and sent once more (searches can stall at
+                                   # NCBI: two from the Mac on 14 Dec 2026 stayed WAITING over 30 minutes, while
+                                   # the same search sent again was READY in 1.3 minutes)
 BLAST_MIN_COVER = 0.6              # a BLAST hit must cover this share of the query to count as a lead
 CANDIDATE_WINDOW = 0.03            # genera within 3 points of the best lead go on the tree
 
@@ -126,10 +129,29 @@ class BlastError(Exception):
     pass
 
 
-def blast_hits(query: str, net: "Net", *, sleep=time.sleep, max_wait: int = BLAST_MAX_WAIT) -> dict:
+def blast_hits(query: str, net: "Net", *, sleep=time.sleep, max_wait: int = BLAST_MAX_WAIT,
+               tries: int = BLAST_TRIES) -> dict:
     """NCBI BLAST (URL API) of the sequence against GenBank's nucleotide records of fungi: megablast, core_nt,
-    Fungi[Organism]. Returns {rid, database, searched, hits: [{accession, name, genus, identity, cover}]},
-    best first. Polls as NCBI's guidelines ask (no sooner than the estimate, then once a minute)."""
+    Fungi[Organism]. Returns {rid, database, searched, hits: [{accession, name, genus, identity, cover}], tries},
+    best first. Polls as NCBI's guidelines ask (no sooner than the estimate, then once a minute); a search with
+    no answer after max_wait is dropped and sent again, up to tries searches in all."""
+    stalled = []
+    for i in range(tries):
+        try:
+            out = _blast_once(query, net, sleep=sleep, max_wait=max_wait)
+            out["tries"] = i + 1
+            return out
+        except _Stalled as e:
+            stalled.append(str(e))
+    raise BlastError(f"NCBI BLAST gave no answer: searches {', '.join(stalled)} each waited "
+                     f"{max_wait // 60} minutes")
+
+
+class _Stalled(Exception):
+    pass
+
+
+def _blast_once(query: str, net: "Net", *, sleep, max_wait: int) -> dict:
     put = net.get(BLAST + "?" + urllib.parse.urlencode(dict(
         CMD="Put", PROGRAM="blastn", MEGABLAST="on", DATABASE=BLAST_DB, ENTREZ_QUERY="Fungi[Organism]",
         HITLIST_SIZE=BLAST_HITS, QUERY=query, TOOL="mycoview-placement"))).decode("utf-8", "replace")
@@ -150,7 +172,7 @@ def blast_hits(query: str, net: "Net", *, sleep=time.sleep, max_wait: int = BLAS
         if st != "WAITING":
             raise BlastError(f"NCBI BLAST search {rid} ended with status {st}")
         if waited >= max_wait:
-            raise BlastError(f"NCBI BLAST search {rid} gave no answer in {max_wait // 60} minutes")
+            raise _Stalled(rid)
         sleep(60)
         waited += 60
     j = json.loads(net.get(BLAST + "?" + urllib.parse.urlencode(dict(CMD="Get", FORMAT_TYPE="JSON2_S", RID=rid))))

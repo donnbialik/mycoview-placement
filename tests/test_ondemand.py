@@ -177,6 +177,25 @@ def test_blast_hits_polls_and_parses():
     assert out["hits"][-1]["cover"] < 0.6 or any(h["cover"] < 0.6 for h in out["hits"])
 
 
+def test_stalled_blast_is_sent_again():
+    """14 Dec 2026: two searches stayed WAITING at NCBI for over 30 minutes; the same search sent again was READY."""
+    class Net(_FakeBlastNet):
+        puts = 0
+        def get(self, url):
+            if "CMD=Put" in url:
+                self.puts += 1
+                return f"RID = R{self.puts}\n RTOE = 20".encode()
+            if "SearchInfo" in url:
+                return b"Status=WAITING" if "RID=R1" in url else b"Status=READY"
+            return super().get(url)
+    net = Net(_CAMAROPHYLLOPSIS)
+    out = ondemand.blast_hits("A" * 600, net, sleep=lambda s: None, max_wait=120)
+    assert out["rid"] == "R2" and out["tries"] == 2 and net.puts == 2
+    always = _FakeBlastNet([], waits=10 ** 6)
+    with pytest.raises(ondemand.BlastError, match="TESTRID, TESTRID"):
+        ondemand.blast_hits("A", always, sleep=lambda s: None, max_wait=120)
+
+
 def test_blast_failure_is_an_error():
     with pytest.raises(ondemand.BlastError, match="FAILED"):
         ondemand.blast_hits("ACGT", _FakeBlastNet([], waits=1, status="FAILED"), sleep=lambda s: None)

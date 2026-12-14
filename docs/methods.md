@@ -131,8 +131,10 @@ licence note), and a benchmark of the orientation step itself.
   in the label (`iNat_<n>_<Genus>...` or `<accession>_<Genus>...`, as the website writes them). Genera within 3
   points of the best lead (at most 3) are fetched, if that best lead reaches the family threshold (88.5%); the
   filed genus is always fetched. Words that are not genera (Uncultured, Fungal, names ending -aceae, -ales,
-  -mycetes ...) are ignored. If BLAST fails or times out (15 minutes), the result says so and the other leads
-  are used. When RefSeq reaches the genus threshold nothing changes.
+  -mycetes ...) are ignored. If BLAST fails or gives no answer (two searches of 5 minutes each), the result says so and the other leads
+  are used. A search still waiting after 5 minutes is dropped and sent once more (two searches from the Mac
+  stalled at NCBI for over 30 minutes on 14 Dec 2026; the same search sent again answered in 1.3 minutes).
+  When RefSeq reaches the genus threshold nothing changes.
 - **Outgroup.** For a candidate genus with no RefSeq record, its family is read from NCBI Taxonomy, so the
   outgroup is a RefSeq type record of another family (*Camarophyllopsis*: Clavariaceae, not *Clavulinopsis*).
 - **Polling.** One BLAST request at most every 10 s, the result polled no sooner than NCBI's estimate and then
