@@ -87,24 +87,43 @@ gloiocephalus* HM562202.1 is flagged as closest to a neighbour, not a *Pluteus*,
 "between *Pluteus* and its neighbours"; FJ774088.1 "*P. cervinus*" is 84% to every reference
 (below the 85% floor), so the tool says it has no tree close enough. That record is a
 low-quality read (dropped by the filters; 190 *P. cervinus* tips are in the tree).
-Verdicts on the *Pluteus* tree are not calibrated until the benchmark finishes.
+
 
 ## Benchmark
 
-Leave-one-out over 969 documented *Pluteus* records, run on the Mac Studio (19.3 h; details and
-files in `benchmark/README.md`). Calibrated pass: **351 right, 30 wrong, 588 unresolved**.
-Learned cut-offs: identity range >= 99.84%, pendant length 0.24. Identity alone cannot separate
-*Pluteus* species: many different names share identical ITS.
+Leave-one-out over 963 documented *Pluteus* records (962 *Pluteus* plus 1 neighbour), run on the
+Mac Studio after the curator answers of 2026-12-14 (9.0 h; details and files in
+`benchmark/README.md`). Calibrated pass: **417 right, 2 wrong, 544 unresolved**. Learned
+cut-offs, unchanged from the first run: identity range >= 99.84%, pendant length 0.24. When the
+tool says "Same as" a described species it was right 409 times out of 410 (99.8%). Identity alone
+still cannot separate *Pluteus* species: the best single identity cut-off is right 83.4% of the
+time (78.7% in the first run).
 
-Not reviewed yet; *Pluteus* verdicts should not be trusted until the curator questions below are
-answered and the benchmark is re-run (Donn's Mac worker has not been updated to use this tree).
-The run started before Sigrid Jakob was confirmed as an expert, so her two records
-(PP850286, OP028435) were not tested; they join the next run.
+The first run (2026-12-08, 969 tests) gave 351 right, 30 wrong, 588 unresolved; its 30 wrong calls
+became the curator questions below, which Claude answered from Justo's papers on 2026-12-14
+(pending Donn's review). Sigrid Jakob's two records (PP850286 *P. seticeps*, OP028435
+*P. rangifer*) have ITS identical to records already in the tree, so they share those tips
+(HM562199, ON787716); both of those tips were tested and came back right.
 
-### The 30 wrong calls (decided overnight-style by Claude 2026-12-12, pending Donn's review)
+### The 2 wrong calls in the rerun (Claude, 2026-12-14, pending Donn's review)
 
-All 30 are in `curator_questions.tsv`, each with the evidence, the likely explanation and a
-recommendation, following Justo's latest papers where they cover the case. In short:
+- **KJ009772 *P. laricinus* was called "Same as *P. atromarginatus*".** It is the only documented
+  *P. laricinus*, so leaving it out leaves the tool no *P. laricinus* to find, and its ITS is
+  100% identical to documented *P. atromarginatus*. The curator answers made these two a pair ITS
+  can't split (Justo et al. 2014), so with the record in the tree a matching query gets "Same as
+  *P. atromarginatus* or *P. laricinus*". This is a limit of the leave-one-out test, not a rule to
+  change.
+- **KR673442 "*P. cervinus*" (Korea, regional flora list 2015) was called "Sister but distinct".**
+  Its ITS is clean (589 bases) but no documented *P. cervinus* comes near it; the closest is
+  *P. rangifer* at 96.8%. The verdict is likely right and the name wrong, so its provenance is now
+  "unknown" (`provenance_corrections.tsv`); it drops out of the tests at the next run.
+
+### Curator questions from the first run
+
+All 30 are in `curator_questions.tsv`, each with the evidence and the answer. Claude answered all
+30 on 2026-12-14 from Justo's published work (pending Donn's review): 73 name corrections
+(`name_corrections.tsv`), 5 records set to provenance "unknown" (`provenance_corrections.tsv`) and
+one pair ITS can't split, *P. atromarginatus* / *P. laricinus* (`genus.json`). In short, the 30 were:
 
 - **11 are probably the record's name, not the tool.** The test record carries an old or unrevised
   name and is identical to a species described or re-defined later, mostly by Justo and co-authors:
@@ -117,22 +136,26 @@ recommendation, following Justo's latest papers where they cover the case. In sh
   *P. atromarginatus*, *P. luctuosus* / *P. phlebophorus*, *P. granularis* / *P. umbrosus*,
   *P. minor* / *P. hubregtseorum*, *P. albostipitatus* / *P. septocystidiatus* / the *P. phaeoleucus*
   holotype, and three in the *P. semibulbosus* complex (two 2025 holotypes identical to
-  "semibulbosus" records). Flagged as questions, not forced into "A or B" pairs.
+  "semibulbosus" records). Only *P. atromarginatus* / *P. laricinus* became a pair (Justo et al.
+2014); the others were settled as synonyms or re-identifications where Justo's papers say so.
 - **8 are a named species against a provisional lineage.** Three look like provisional names for
   species described since: the *P. parvisporus* holotype is identical to 'romellii-IN01';
   *P. inflatus* = 'SE102'; *P. californicus* = 'cinereofuscus-CA01'. The rest are North American
   records under European names (*P. thomsonii*, *P. umbrosus*, *P. nanus*, *P. pouzarianus*).
 
-### The 588 unresolved
+### The unresolved
 
-312 are "within range of more than one species": at 99.84% identity, documented records under
-different names are identical. The biggest sources are *P. hongoi* vs documented "*P. cervinus*"
+In the rerun 544 are unresolved (588 in the first run). 267 of them (312 in the first run) are
+"within range of more than one species": at 99.84% identity, documented records under different
+names are identical. In the first run the biggest sources were *P. hongoi* vs documented "*P. cervinus*"
 (42), *P. petasatus* vs "*P. cervinus*" and "*P. pellitus*" (22 each), *P. cervinus* vs *P. exilis*
 (22) and *P. americanus* vs *P. salicinus* / *P. griseodiscus*. These are the look-alike groups of
 Justo et al. 2014 (sect. *Pluteus*: "separation of the species based on morphology alone is
-challenging"), where tef1 separates species better than ITS. Fixing the mislabelled documented
-records (above, and the 47 flagged in the tree review) should resolve many of them. 7 more are only
-a spelling: *P. fulvobadius* is Murrill's *P. fulvibadius* written two ways.
+challenging"), where tef1 separates species better than ITS. After the name corrections there are
+45 fewer. The spelling fix (*P. fulvobadius* = Murrill's *P. fulvibadius*) did not free the
+*P. fulvibadius* tests: 6 of the 9 are now held up because undocumented records filed as
+"*P. romellii*" (a European species) have identical ITS, and an undocumented name still counts as
+a rival. Most of the rest are the look-alike groups below, which ITS alone can't settle.
 
 ### Look-alike groups
 

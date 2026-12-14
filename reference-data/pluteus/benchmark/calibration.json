@@ -1,131 +1,65 @@
 {
   "genus": "Pluteus",
   "truth_set": {
-    "documented_pluteus": 968,
+    "documented_pluteus": 962,
     "neighbours": 1
   },
   "outcomes": {
-    "unresolved": 588,
-    "wrong": 30,
-    "right": 351
+    "unresolved": 544,
+    "right": 417,
+    "wrong": 2
   },
   "outcomes_documented": {
-    "unresolved": 588,
-    "wrong": 30,
-    "right": 350
+    "unresolved": 544,
+    "right": 416,
+    "wrong": 2
   },
   "outcomes_neighbours": {
     "right": 1
   },
   "accuracy_by_verdict": {
     "Unresolved": {
-      "n": 588,
+      "n": 544,
       "right": 0,
       "wrong": 0,
-      "unresolved": 588,
+      "unresolved": 544,
       "right_pct": 0.0,
       "right_pct_95ci": [
         0.0,
-        0.6
+        0.7
       ]
     },
     "Same as (a described species)": {
-      "n": 369,
-      "right": 347,
-      "wrong": 22,
-      "unresolved": 0,
-      "right_pct": 94.0,
-      "right_pct_95ci": [
-        91.1,
-        96.0
-      ]
-    },
-    "Same as provisional Pluteus sp. 'thomsonii-IN02'": {
-      "n": 1,
-      "right": 0,
+      "n": 410,
+      "right": 409,
       "wrong": 1,
       "unresolved": 0,
-      "right_pct": 0.0,
+      "right_pct": 99.8,
       "right_pct_95ci": [
-        0.0,
-        79.3
+        98.6,
+        100.0
       ]
     },
-    "Same as provisional Pluteus sp. 'aff. umbrosus-01'": {
-      "n": 1,
-      "right": 0,
-      "wrong": 1,
+    "Same as a pair ITS can't split": {
+      "n": 2,
+      "right": 2,
+      "wrong": 0,
       "unresolved": 0,
-      "right_pct": 0.0,
+      "right_pct": 100.0,
       "right_pct_95ci": [
-        0.0,
-        79.3
-      ]
-    },
-    "Same as provisional Pluteus sp. 'IN30'": {
-      "n": 1,
-      "right": 0,
-      "wrong": 1,
-      "unresolved": 0,
-      "right_pct": 0.0,
-      "right_pct_95ci": [
-        0.0,
-        79.3
+        34.2,
+        100.0
       ]
     },
     "Sister but distinct": {
-      "n": 4,
-      "right": 3,
+      "n": 6,
+      "right": 5,
       "wrong": 1,
       "unresolved": 0,
-      "right_pct": 75.0,
+      "right_pct": 83.3,
       "right_pct_95ci": [
-        30.1,
-        95.4
-      ]
-    },
-    "Same as provisional Pluteus sp. 'romellii-IN01'": {
-      "n": 1,
-      "right": 0,
-      "wrong": 1,
-      "unresolved": 0,
-      "right_pct": 0.0,
-      "right_pct_95ci": [
-        0.0,
-        79.3
-      ]
-    },
-    "Same as provisional Pluteus sp. 'nanus-CA01'": {
-      "n": 1,
-      "right": 0,
-      "wrong": 1,
-      "unresolved": 0,
-      "right_pct": 0.0,
-      "right_pct_95ci": [
-        0.0,
-        79.3
-      ]
-    },
-    "Same as provisional Pluteus sp. 'SE102'": {
-      "n": 1,
-      "right": 0,
-      "wrong": 1,
-      "unresolved": 0,
-      "right_pct": 0.0,
-      "right_pct_95ci": [
-        0.0,
-        79.3
-      ]
-    },
-    "Same as provisional Pluteus sp. 'cinereofuscus-CA01'": {
-      "n": 1,
-      "right": 0,
-      "wrong": 1,
-      "unresolved": 0,
-      "right_pct": 0.0,
-      "right_pct_95ci": [
-        0.0,
-        79.3
+        43.6,
+        97.0
       ]
     },
     "Not Pluteus": {
@@ -149,14 +83,14 @@
     "previous_placeholder": 0.2
   },
   "identity": {
-    "pairs_same_species": 883,
-    "pairs_other_species": 968,
+    "pairs_same_species": 881,
+    "pairs_other_species": 962,
     "lowest_same_species": 0.8163,
     "highest_other_species": 1.0,
-    "other_species_at_or_above_lowest_same": 968,
+    "other_species_at_or_above_lowest_same": 962,
     "range_lower_bound": 0.9984,
     "range_rule": "halfway between the lowest same-species identity and the highest other-species identity, rounded down to 0.1%; if they overlapped, the single cut-off with the best accuracy",
     "best_single_cutoff": 0.9984,
-    "best_single_cutoff_accuracy_pct": 78.7
+    "best_single_cutoff_accuracy_pct": 83.4
   }
 }

@@ -19,7 +19,7 @@ fails if it falls out of date.
 | *Clitocybula* | `clitocybula/tree-roottest/` (3 outgroups, for checking the root only) | 305 | 2026-12-06 | not used for verdicts | on `main` |
 | *Clitocybula* | `clitocybula/published/antonin2019/` (our rebuild of Antonín et al. 2019, Fig. 1; reference only) | 103 | 2026-12-08 (ML), 2026-12-09 (bootstrap) | not used for verdicts | on `main`; MrBayes still running on the Mac Studio |
 | *Megacollybia* | `megacollybia/tree/` | 376 | 2026-12-08 | 125 / 0 / 20 | on `main` |
-| *Pluteus* | `pluteus/tree/` | 4,037 | 2026-12-08 (Mac Studio) | 351 / 30 / 588 | tree in pull request #21 (not merged yet); benchmark here |
+| *Pluteus* | `pluteus/tree/` | 4,037 | 2026-12-08 (Mac Studio) | 417 / 2 / 544 (rerun 2026-12-14 after the curator answers) | on `main` |
 
 Copies elsewhere are only copies. For example, `workbench-pages/clitocybula-reference-tree-TEST.nwk`
 in the project's shared files is byte-for-byte `clitocybula/tree/tree.named.treefile`.

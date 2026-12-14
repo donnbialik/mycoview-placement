@@ -6,13 +6,13 @@ L_FJ774074.1	B	genbank:FJ774074.1	Pluteus ephebeus	Pluteus ephebeus	published	LE
 L_FJ774075.1	B	genbank:FJ774075.1	Pluteus atromarginatus	Pluteus atromarginatus	published	LE 246081	truth set: documented described species
 L_FJ774076.1	B	genbank:FJ774076.1	Pluteus plautus	Pluteus plautus	published	LE 213024	truth set: documented described species
 L_FJ774077.1	B	genbank:FJ774077.1	Pluteus aurantiorugosus	Pluteus aurantiorugosus	published	LE 216873	truth set: documented described species
-L_FJ774078.1	B	genbank:FJ774078.1	Pluteus pellitus	Pluteus pellitus	published	LE 217548	truth set: documented described species
+L_FJ774078.1	B	genbank:FJ774078.1	Pluteus leucoborealis	Pluteus pellitus	published	LE 217548	truth set: documented described species
 L_FJ774079.1	B	genbank:FJ774079.1	Pluteus leoninus	Pluteus leoninus	published	LE 212090	truth set: documented described species
 L_FJ774080.1	B	genbank:FJ774080.1	Pluteus semibulbosus	Pluteus semibulbosus	published	LE 227534	truth set: documented described species
-L_FJ774081.1	B	genbank:FJ774081.1	Pluteus nanus	Pluteus nanus	published	LE 213093	truth set: documented described species
+L_FJ774081.1	B	genbank:FJ774081.1	Pluteus cinereofuscus	Pluteus nanus	published	LE 213093	truth set: documented described species
 L_FJ774082.1	B	genbank:FJ774082.1	Pluteus fenzlii	Pluteus fenzlii	published	LE 246083	truth set: documented described species
 L_FJ774084.1	B	genbank:FJ774084.1	Pluteus thomsonii	Pluteus thomsonii	published	LE 234787	truth set: documented described species
-L_FJ774085.1	B	genbank:FJ774085.1	Pluteus podospileus	Pluteus podospileus	published	LE 213015	truth set: documented described species
+L_FJ774085.1	B	genbank:FJ774085.1	Pluteus eludens	Pluteus podospileus	published	LE 213015	truth set: documented described species
 L_FJ774086.1	B	genbank:FJ774086.1	Pluteus granulatus	Pluteus granulatus	published	LE 212990	truth set: documented described species
 L_FJ774087.1	B	genbank:FJ774087.1	Pluteus salicinus	Pluteus salicinus	published	LE 215427	truth set: documented described species
 L_GU551941.1	B	genbank:GU551941.1	Pluteus nevadensis	Pluteus nevadensis	published		truth set: documented described species
@@ -43,11 +43,10 @@ L_HM562058.1	B	genbank:HM562058.1	Pluteus heteromarginatus	Pluteus heteromargina
 L_HM562059.1	B	genbank:HM562059.1	Pluteus atropungens	Pluteus atropungens	published	62033	truth set: documented described species
 L_HM562060.1	B	genbank:HM562060.1	Pluteus leucoborealis	Pluteus leucoborealis	published	AHS42452	truth set: documented described species
 L_HM562062.1	B	genbank:HM562062.1	Pluteus romellii	Pluteus romellii	published	AJ232	truth set: documented described species
-L_HM562063.1	B	genbank:HM562063.1	Pluteus nothopellitus	Pluteus nothopellitus	published	AJ58	truth set: documented described species
+L_HM562063.1	B	genbank:HM562063.1	Pluteus hongoi	Pluteus nothopellitus	published	AJ58	truth set: documented described species
 L_HM562064.1	B	genbank:HM562064.1	Pluteus chrysophlebius	Pluteus chrysophlebius	published	AJ45	truth set: documented described species
 L_HM562065.1	B	genbank:HM562065.1	Pluteus petasatus	Pluteus petasatus	published	AJ143	truth set: documented described species
 L_HM562066.1	B	genbank:HM562066.1	Pluteus thomsonii	Pluteus thomsonii	published	MA54629	truth set: documented described species
-L_HM562067.1	B	genbank:HM562067.1	Pluteus thomsonii	Pluteus thomsonii	published	AMD120	truth set: documented described species
 L_HM562068.1	B	genbank:HM562068.1	Pluteus brunneidiscus	Pluteus brunneidiscus	published	Thiers39341	truth set: documented described species
 L_HM562069.1	B	genbank:HM562069.1	Pluteus granularis	Pluteus granularis	published	Strack7	truth set: documented described species
 L_HM562071.1	B	genbank:HM562071.1	Pluteus flavofuligineus	Pluteus flavofuligineus	published	Halling6546	truth set: documented described species
@@ -56,7 +55,7 @@ L_HM562073.1	B	genbank:HM562073.1	Pluteus petasatus	Pluteus petasatus	published	
 L_HM562074.1	B	genbank:HM562074.1	Pluteus aurantiorugosus	Pluteus aurantiorugosus	published	Hoseny1740	truth set: documented described species
 L_HM562076.1	B	genbank:HM562076.1	Pluteus eliae	Pluteus eliae	published	Isaacs2460	truth set: documented described species
 L_HM562077.1	B	genbank:HM562077.1	Pluteus leoninus	Pluteus leoninus	published	Josserand s.n.	truth set: documented described species
-L_HM562078.1	B	genbank:HM562078.1	Pluteus fulvobadius	Pluteus fulvobadius	published	Shaffer3715	truth set: documented described species
+L_HM562078.1	B	genbank:HM562078.1	Pluteus fulvibadius	Pluteus fulvobadius	published	Shaffer3715	truth set: documented described species
 L_HM562079.1	B	genbank:HM562079.1	Pluteus rugosidiscus	Pluteus rugosidiscus	published	Homola109	truth set: documented described species
 L_HM562081.1	B	genbank:HM562081.1	Pluteus aurantiorugosus	Pluteus aurantiorugosus	published	ILLS42433	truth set: documented described species
 L_HM562082.1	B	genbank:HM562082.1	Pluteus longistriatus	Pluteus longistriatus	published	Minnis309203	truth set: documented described species
@@ -79,10 +78,10 @@ L_HM562102.1	B	genbank:HM562102.1	Pluteus hongoi	Pluteus hongoi	published	TNSF12
 L_HM562104.1	B	genbank:HM562104.1	Pluteus rangifer	Pluteus rangifer	published	TNSF12347	truth set: documented described species
 L_HM562105.1	B	genbank:HM562105.1	Pluteus austrofulvus	Pluteus austrofulvus	published	Sundberg24198112	truth set: documented described species
 L_HM562106.1	B	genbank:HM562106.1	Pluteus septocystidiatus	Pluteus septocystidiatus	published	AJ187	truth set: documented described species
-L_HM562107.1	B	genbank:HM562107.1	Pluteus sandalioticus	Pluteus sandalioticus	published	AJ60	truth set: documented described species
+L_HM562107.1	B	genbank:HM562107.1	Pluteus pellitus	Pluteus sandalioticus	published	AJ60	truth set: documented described species
 L_HM562108.1	B	genbank:HM562108.1	Pluteus olivaceus	Pluteus olivaceus	published	AJ229	truth set: documented described species
 L_HM562109.1	B	genbank:HM562109.1	Pluteus petasatus	Pluteus petasatus	published	AJ145	truth set: documented described species
-L_HM562110.1	B	genbank:HM562110.1	Pluteus viscidulus	Pluteus viscidulus	published	SingerT797	truth set: documented described species
+L_HM562110.1	B	genbank:HM562110.1	Pluteus petasatus	Pluteus viscidulus	published	SingerT797	truth set: documented described species
 L_HM562111.1	B	genbank:HM562111.1	Pluteus fenzlii	Pluteus fenzlii	published	F1020647	truth set: documented described species
 L_HM562112.1	B	genbank:HM562112.1	Pluteus pallidus	Pluteus pallidus	published	Homola1849	truth set: documented described species
 L_HM562113.1	B	genbank:HM562113.1	Pluteus saupei	Pluteus saupei	type	ILLS42441	truth set: documented described species
@@ -109,7 +108,7 @@ L_HM562136.1	B	genbank:HM562136.1	Pluteus cervinus	Pluteus cervinus	published	AJ
 L_HM562137.1	B	genbank:HM562137.1	Pluteus phlebophorus	Pluteus phlebophorus	published	AJ194	truth set: documented described species
 L_HM562138.1	B	genbank:HM562138.1	Pluteus phlebophorus	Pluteus phlebophorus	published	AJ228	truth set: documented described species
 L_HM562140.1	B	genbank:HM562140.1	Pluteus umbrosus	Pluteus umbrosus	published	AJ213	truth set: documented described species
-L_HM562141.1	B	genbank:HM562141.1	Pluteus phaeoleucus	Pluteus phaeoleucus	published	Goosens-Fontana 5102 (holotype)	truth set: documented described species
+L_HM562141.1	B	genbank:HM562141.1	Pluteus albostipitatus	Pluteus phaeoleucus	published	Goosens-Fontana 5102 (holotype)	truth set: documented described species
 L_HM562143.1	B	genbank:HM562143.1	Pluteus poliocnemis	Pluteus poliocnemis	published	JLS1624	truth set: documented described species
 L_HM562144.1	B	genbank:HM562144.1	Pluteus phlebophorus	Pluteus phlebophorus	published	AJ193	truth set: documented described species
 L_HM562147.1	B	genbank:HM562147.1	Pluteus meridionalis	Pluteus meridionalis	published	SP394380	truth set: documented described species
@@ -150,40 +149,39 @@ L_HM562192.1	B	genbank:HM562192.1	Pluteus seticeps	Pluteus seticeps	published	SF
 L_HM562193.1	B	genbank:HM562193.1	Pluteus pallidus	Pluteus pallidus	published	Smith62487 (holotype)	truth set: documented described species
 L_HM562194.1	B	genbank:HM562194.1	Pluteus spegazzinianus	Pluteus spegazzinianus	published	SingerM3377	truth set: documented described species
 L_HM562196.1	B	genbank:HM562196.1	Pluteus inflatus	Pluteus inflatus	published	Lundell2541	truth set: documented described species
-L_HM562197.1	B	genbank:HM562197.1	Pluteus thomsonii	Pluteus thomsonii	published	Homola930	truth set: documented described species
 L_HM562199.1	B	genbank:HM562199.1	Pluteus seticeps	Pluteus seticeps	published	Shaffer798	truth set: documented described species
 L_HM562215.1	B	genbank:HM562215.1	Pluteus pumae	Pluteus pumae	published	DrewH	truth set: documented described species
 L_HM562217.1	B	genbank:HM562217.1	Pluteus brunneidiscus	Pluteus brunneidiscus	published	DrewP	truth set: documented described species
-L_JF908600.1	B	genbank:JF908600.1	Pluteus pseudorobertii	Pluteus pseudorobertii	published	36	truth set: documented described species
+L_JF908600.1	B	genbank:JF908600.1	Pluteus pellitus	Pluteus pseudorobertii	published	36	truth set: documented described species
 L_JF908601.1	B	genbank:JF908601.1	Pluteus atromarginatus	Pluteus atromarginatus	published	129	truth set: documented described species
 L_JF908603.1	B	genbank:JF908603.1	Pluteus pseudorobertii	Pluteus pseudorobertii	published	353	truth set: documented described species
 L_JF908607.1	B	genbank:JF908607.1	Pluteus thomsonii	Pluteus thomsonii	published	603	truth set: documented described species
 L_JF908608.1	B	genbank:JF908608.1	Pluteus aurantiorugosus	Pluteus aurantiorugosus	published	880	truth set: documented described species
 L_JF908609.1	B	genbank:JF908609.1	Pluteus galeroides	Pluteus galeroides	published	886	truth set: documented described species
-L_JF908610.1	B	genbank:JF908610.1	Pluteus galeroides	Pluteus galeroides	published	887	truth set: documented described species
+L_JF908610.1	B	genbank:JF908610.1	Pluteus chrysophaeus	Pluteus galeroides	published	887	truth set: documented described species
 L_JF908613.1	B	genbank:JF908613.1	Pluteus aurantiorugosus	Pluteus aurantiorugosus	published	2847	truth set: documented described species
 L_JF908614.1	B	genbank:JF908614.1	Pluteus cervinus	Pluteus cervinus	published	4142	truth set: documented described species
 L_JF908615.1	B	genbank:JF908615.1	Pluteus atromarginatus	Pluteus atromarginatus	published	5982	truth set: documented described species
 L_JF908616.1	B	genbank:JF908616.1	Pluteus cinereofuscus	Pluteus cinereofuscus	published	6748	truth set: documented described species
-L_JF908618.1	B	genbank:JF908618.1	Pluteus pellitus	Pluteus pellitus	published	7623	truth set: documented described species
+L_JF908618.1	B	genbank:JF908618.1	Pluteus petasatus	Pluteus pellitus	published	7623	truth set: documented described species
 L_JF908620.1	B	genbank:JF908620.1	Pluteus ephebeus	Pluteus ephebeus	published	9823	truth set: documented described species
 L_JF908621.1	B	genbank:JF908621.1	Pluteus ephebeus	Pluteus ephebeus	published	10151	truth set: documented described species
 L_JF908622.1	B	genbank:JF908622.1	Pluteus umbrosus	Pluteus umbrosus	published	12187	truth set: documented described species
 L_JF908623.1	B	genbank:JF908623.1	Pluteus cervinus	Pluteus cervinus	published	13961	truth set: documented described species
 L_JF908625.1	B	genbank:JF908625.1	Pluteus salicinus	Pluteus salicinus	published	14655	truth set: documented described species
 L_JF908626.1	B	genbank:JF908626.1	Pluteus insidiosus	Pluteus insidiosus	published	15120	truth set: documented described species
-L_JF908628.1	B	genbank:JF908628.1	Pluteus granulatus	Pluteus granulatus	published	16148	truth set: documented described species
-L_JF908630.1	B	genbank:JF908630.1	Pluteus lutescens	Pluteus lutescens	published	16687	truth set: documented described species
+L_JF908628.1	B	genbank:JF908628.1	Pluteus roseipes	Pluteus granulatus	published	16148	truth set: documented described species
+L_JF908630.1	B	genbank:JF908630.1	Pluteus romellii	Pluteus lutescens	published	16687	truth set: documented described species
 L_JF908631.1	B	genbank:JF908631.1	Pluteus petasatus	Pluteus petasatus	published	16689	truth set: documented described species
 L_JF908632.1	B	genbank:JF908632.1	Pluteus pouzarianus	Pluteus pouzarianus	published	16830	truth set: documented described species
 L_JF908633.1	B	genbank:JF908633.1	Pluteus nanus	Pluteus nanus	published	16895	truth set: documented described species
 L_JF908634.1	B	genbank:JF908634.1	Pluteus tricuspidatus	Pluteus tricuspidatus	published	17144	truth set: documented described species
 L_JN021072.1	B	genbank:JN021072.1	Pluteus cervinus	Pluteus cervinus	published	TRTC156866	truth set: documented described species
-L_JN021073.1	B	genbank:JN021073.1	Pluteus cervinus	Pluteus cervinus	published	TRTC156922	truth set: documented described species
+L_JN021073.1	B	genbank:JN021073.1	Pluteus elaphinus	Pluteus cervinus	published	TRTC156922	truth set: documented described species
 L_JN021074.1	B	genbank:JN021074.1	Pluteus cervinus	Pluteus cervinus	published	TRTC156990	truth set: documented described species
 L_JN021075.2	B	genbank:JN021075.2	Pluteus cervinus	Pluteus cervinus	published	TRTC154079	truth set: documented described species
 L_JN021076.2	B	genbank:JN021076.2	Pluteus cervinus	Pluteus cervinus	published	TRTC52142	truth set: documented described species
-L_JN021077.2	B	genbank:JN021077.2	Pluteus cervinus	Pluteus cervinus	published	MD_JS06_10	truth set: documented described species
+L_JN021077.2	B	genbank:JN021077.2	Pluteus hibbettii	Pluteus cervinus	published	MD_JS06_10	truth set: documented described species
 L_JN021078.2	B	genbank:JN021078.2	Pluteus cervinus	Pluteus cervinus	published	TRTC150621	truth set: documented described species
 L_JN603201.1	B	genbank:JN603201.1	Pluteus stenotrichus	Pluteus stenotrichus	published	AJ352	truth set: documented described species
 L_JN603202.1	B	genbank:JN603202.1	Pluteus crenulatus	Pluteus crenulatus	published	AJ353	truth set: documented described species
@@ -397,9 +395,7 @@ L_KX216340.1	B	genbank:KX216340.1	Pluteus velutinus	Pluteus velutinus	published	
 L_KX216342.1	B	genbank:KX216342.1	Pluteus leucoborealis	Pluteus leucoborealis	published	LE 303667	truth set: documented described species
 L_KX216343.1	B	genbank:KX216343.1	Pluteus umbrosus	Pluteus umbrosus	published	LE 312838	truth set: documented described species
 L_KX216344.1	B	genbank:KX216344.1	Pluteus umbrosus	Pluteus umbrosus	published	LE 312837	truth set: documented described species
-L_KX216345.1	B	genbank:KX216345.1	Pluteus umbrosus	Pluteus umbrosus	published	LE 312840	truth set: documented described species
 L_KX216346.1	B	genbank:KX216346.1	Pluteus umbrosus	Pluteus umbrosus	published	LE 312842	truth set: documented described species
-L_KX216347.1	B	genbank:KX216347.1	Pluteus umbrosus	Pluteus umbrosus	published	LE 312843	truth set: documented described species
 L_KX216348.1	B	genbank:KX216348.1	Pluteus umbrosoides	Pluteus umbrosoides	published	LE 312839	truth set: documented described species
 L_KX216349.1	B	genbank:KX216349.1	Pluteus umbrosoides	Pluteus umbrosoides	published	LE 312920	truth set: documented described species
 L_KX216351.1	B	genbank:KX216351.1	Pluteus velutinus	Pluteus velutinus	published	LE 312913	truth set: documented described species
@@ -410,10 +406,10 @@ L_KY777400.1	B	genbank:KY777400.1	Pluteus leoninus	Pluteus leoninus	expert_vouch
 L_LN794642.1	B	genbank:LN794642.1	Pluteus floccipes	Pluteus floccipes	published	BRNM, holotype	truth set: documented described species
 L_LN866289.1	B	genbank:LN866289.1	Pluteus nanus	Pluteus nanus	published	BRNM:761723	truth set: documented described species
 L_LN866293.1	B	genbank:LN866293.1	Pluteus phlebophorus	Pluteus phlebophorus	published	BRNM:751729	truth set: documented described species
-L_LN866294.1	B	genbank:LN866294.1	Pluteus luctuosus	Pluteus luctuosus	published	BRNM:751645	truth set: documented described species
+L_LN866294.1	B	genbank:LN866294.1	Pluteus phlebophorus	Pluteus luctuosus	published	BRNM:751645	truth set: documented described species
 L_LN866295.1	B	genbank:LN866295.1	Pluteus phlebophorus	Pluteus phlebophorus	published	BRNM:747554	truth set: documented described species
 L_LN866296.1	B	genbank:LN866296.1	Pluteus phlebophorus	Pluteus phlebophorus	published	BRNM:767062	truth set: documented described species
-L_LN866297.1	B	genbank:LN866297.1	Pluteus luctuosus	Pluteus luctuosus	published	PRM:926163	truth set: documented described species
+L_LN866297.1	B	genbank:LN866297.1	Pluteus phlebophorus	Pluteus luctuosus	published	PRM:926163	truth set: documented described species
 L_LT838182.1	B	genbank:LT838182.1	Pluteus variabilicolor	Pluteus variabilicolor	published	BRNM 788274	truth set: documented described species
 L_LT838183.1	B	genbank:LT838183.1	Pluteus fenzlii	Pluteus fenzlii	published	BP 88763	truth set: documented described species
 L_LT838184.1	B	genbank:LT838184.1	Pluteus leoninus	Pluteus leoninus	published	BRNM 766775	truth set: documented described species
@@ -430,7 +426,7 @@ L_MF356559.1	B	genbank:MF356559.1	Pluteus fenzlii	Pluteus fenzlii	expert_voucher
 L_MF356568.1	B	genbank:MF356568.1	Pluteus fenzlii	Pluteus fenzlii	expert_vouchered	LIP:GC 0309260	truth set: documented described species
 L_MF356569.1	B	genbank:MF356569.1	Pluteus fenzlii	Pluteus fenzlii	expert_vouchered	PVKU 1837	truth set: documented described species
 L_MF356570.1	B	genbank:MF356570.1	Pluteus fenzlii	Pluteus fenzlii	expert_vouchered	PVKU 1733	truth set: documented described species
-L_MF437007.1	B	genbank:MF437007.1	Pluteus semibulbosus	Pluteus semibulbosus	published		truth set: documented described species
+L_MF437007.1	B	genbank:MF437007.1	Pluteus tenuipileus	Pluteus semibulbosus	published		truth set: documented described species
 L_MF686505.1	B	genbank:MF686505.1	Pluteus hongoi	Pluteus hongoi	expert_vouchered	TENN:070778	truth set: documented described species
 L_MG748580.1	B	genbank:MG748580.1	Pluteus americanus	Pluteus americanus	expert_unvouchered	SDR-MM5703	truth set: documented described species
 L_MG946813.1	B	genbank:MG946813.1	Pluteus bizioi	Pluteus bizioi	type	MCVE:29363	truth set: documented described species
@@ -511,7 +507,7 @@ L_MN738638.1	B	genbank:MN738638.1	Pluteus readiarum	Pluteus readiarum	expert_vou
 L_MN738644.1	B	genbank:MN738644.1	Pluteus readiarum	Pluteus readiarum	expert_vouchered	PDD:103772	truth set: documented described species
 L_MN738647.1	B	genbank:MN738647.1	Pluteus pouzarianus	Pluteus pouzarianus	expert_vouchered	PDD:105843	truth set: documented described species
 L_MN738648.1	B	genbank:MN738648.1	Pluteus terricola	Pluteus terricola	expert_vouchered	PDD:105916	truth set: documented described species
-L_MN738655.1	B	genbank:MN738655.1	Pluteus minor	Pluteus minor	expert_vouchered	PDD:106623	truth set: documented described species
+L_MN738655.1	B	genbank:MN738655.1	Pluteus hubregtseorum	Pluteus minor	expert_vouchered	PDD:106623	truth set: documented described species
 L_MN738657.1	B	genbank:MN738657.1	Pluteus microspermus	Pluteus microspermus	expert_vouchered	PDD:106822	truth set: documented described species
 L_MN738659.1	B	genbank:MN738659.1	Pluteus paradoxus	Pluteus paradoxus	expert_vouchered	PDD:106867	truth set: documented described species
 L_MN738660.1	B	genbank:MN738660.1	Pluteus minor	Pluteus minor	expert_vouchered	PDD:106923	truth set: documented described species
@@ -540,7 +536,7 @@ L_MN906051.1	B	genbank:MN906051.1	Pluteus hongoi	Pluteus hongoi	expert_unvoucher
 L_MN906052.1	B	genbank:MN906052.1	Pluteus hongoi	Pluteus hongoi	expert_unvouchered	S.D. Russell MycoMap # 7892	truth set: documented described species
 L_MN906066.1	B	genbank:MN906066.1	Pluteus petasatus	Pluteus petasatus	expert_unvouchered	S.D. Russell iNaturalist # 8608444	truth set: documented described species
 L_MN906257.1	B	genbank:MN906257.1	Pluteus septocystidiatus	Pluteus septocystidiatus	expert_unvouchered	S.D. Russell MycoMap # 1093	truth set: documented described species
-L_MN906258.1	B	genbank:MN906258.1	Pluteus albostipitatus	Pluteus albostipitatus	expert_unvouchered	S.D. Russell MycoMap # 7196	truth set: documented described species
+L_MN906258.1	B	genbank:MN906258.1	Pluteus septocystidiatus	Pluteus albostipitatus	expert_unvouchered	S.D. Russell MycoMap # 7196	truth set: documented described species
 L_MN906260.1	B	genbank:MN906260.1	Pluteus septocystidiatus	Pluteus septocystidiatus	expert_unvouchered	S.D. Russell MycoMap # 10047	truth set: documented described species
 L_MN918529.1	B	genbank:MN918529.1	Pluteus hubregtseorum	Pluteus hubregtseorum	published	HO 585042	truth set: documented described species
 L_MN918530.1	B	genbank:MN918530.1	Pluteus hubregtseorum	Pluteus hubregtseorum	published	HO 585041	truth set: documented described species
@@ -566,7 +562,7 @@ L_MT611240.1	B	genbank:MT611240.1	Pluteus pallidosquamulosus	Pluteus pallidosqua
 L_MT611242.1	B	genbank:MT611242.1	Pluteus flavidus	Pluteus flavidus	type	LE 313526	truth set: documented described species
 L_MT611243.1	B	genbank:MT611243.1	Pluteus flavidus	Pluteus flavidus	published	LE 313527	truth set: documented described species
 L_MW830119.1	B	genbank:MW830119.1	Pluteus rugosidiscus	Pluteus rugosidiscus	published		truth set: documented described species
-L_MZ828062.1	B	genbank:MZ828062.1	Pluteus semibulbosus	Pluteus semibulbosus	expert_unvouchered		truth set: documented described species
+L_MZ828062.1	B	genbank:MZ828062.1	Pluteus spaniophyllus	Pluteus semibulbosus	expert_unvouchered		truth set: documented described species
 L_MZ919169.1	B	genbank:MZ919169.1	Pluteus aurantiorugosus	Pluteus aurantiorugosus	expert_vouchered	MICH:352174; personal:Alden Dirks:ACD0168	truth set: documented described species
 L_OK090867.1	B	genbank:OK090867.1	Pluteus brunneovenosus	Pluteus brunneovenosus	type	GDOR5090	truth set: documented described species
 L_OM060371.1	B	genbank:OM060371.1	Pluteus lalepiorum	Pluteus lalepiorum	type	JAD 12 (Holotype, SFSU)	truth set: documented described species
@@ -666,6 +662,7 @@ L_ON118404.1	B	genbank:ON118404.1	Pluteus reisneri	Pluteus reisneri	published	FG
 L_ON256826.1	B	genbank:ON256826.1	Pluteus glaucotinctus	Pluteus glaucotinctus	expert_unvouchered	iNat40012834	truth set: documented described species
 L_ON561480.1	B	genbank:ON561480.1	Pluteus granularis	Pluteus granularis	expert_unvouchered	(56)	truth set: documented described species
 L_ON561658.1	B	genbank:ON561658.1	Pluteus americanus	Pluteus americanus	expert_vouchered	PUL:PUL00034497	truth set: documented described species
+L_ON787716.1	B	genbank:ON787716.1	Pluteus rangifer	Pluteus rangifer	expert_unvouchered	WTU-F-073394	truth set: documented described species
 L_ON864062.1	B	genbank:ON864062.1	Pluteus romellii	Pluteus romellii	published	GM 2555	truth set: documented described species
 L_ON864063.1	B	genbank:ON864063.1	Pluteus romellii	Pluteus romellii	published	BRNM 816205	truth set: documented described species
 L_ON864065.1	B	genbank:ON864065.1	Pluteus romellii	Pluteus romellii	published	BRNM 761731 Neotype	truth set: documented described species
@@ -679,9 +676,9 @@ L_ON864074.1	B	genbank:ON864074.1	Pluteus romellii	Pluteus romellii	published	OK
 L_ON864075.1	B	genbank:ON864075.1	Pluteus romellii	Pluteus romellii	published	OKA-TRAB8	truth set: documented described species
 L_ON864076.1	B	genbank:ON864076.1	Pluteus romellii	Pluteus romellii	published	OKA-TR161	truth set: documented described species
 L_ON864079.1	B	genbank:ON864079.1	Pluteus romellii	Pluteus romellii	published	OKA-TR1446	truth set: documented described species
-L_ON864092.1	B	genbank:ON864092.1	Pluteus fulvobadius	Pluteus fulvobadius	published	UCSC-F-00818	truth set: documented described species
-L_ON864093.1	B	genbank:ON864093.1	Pluteus fulvobadius	Pluteus fulvobadius	published	Mushroom Observer 270623	truth set: documented described species
-L_ON864094.1	B	genbank:ON864094.1	Pluteus fulvobadius	Pluteus fulvobadius	published	HRL 3391	truth set: documented described species
+L_ON864092.1	B	genbank:ON864092.1	Pluteus fulvibadius	Pluteus fulvobadius	published	UCSC-F-00818	truth set: documented described species
+L_ON864093.1	B	genbank:ON864093.1	Pluteus fulvibadius	Pluteus fulvobadius	published	Mushroom Observer 270623	truth set: documented described species
+L_ON864094.1	B	genbank:ON864094.1	Pluteus fulvibadius	Pluteus fulvobadius	published	HRL 3391	truth set: documented described species
 L_ON864095.1	B	genbank:ON864095.1	Pluteus austrofulvus	Pluteus austrofulvus	published	iNaturalist 112016967	truth set: documented described species
 L_ON864098.1	B	genbank:ON864098.1	Pluteus parvisporus	Pluteus parvisporus	type	iNaturalist 112236342 HOLOTYPE	truth set: documented described species
 L_ON864101.1	B	genbank:ON864101.1	Pluteus aurantiorugosus	Pluteus aurantiorugosus	published	GM 2580	truth set: documented described species
@@ -712,7 +709,6 @@ L_OP470635.1	B	genbank:OP470635.1	Pluteus petasatus	Pluteus petasatus	expert_unv
 L_OP541611.1	B	genbank:OP541611.1	Pluteus mammillatus	Pluteus mammillatus	expert_unvouchered	61301	truth set: documented described species
 L_OP541672.1	B	genbank:OP541672.1	Pluteus petasatus	Pluteus petasatus	expert_unvouchered	61333	truth set: documented described species
 L_OP541808.1	B	genbank:OP541808.1	Pluteus seticeps	Pluteus seticeps	expert_unvouchered	7637	truth set: documented described species
-L_OP546329.1	B	genbank:OP546329.1	Pluteus nanus	Pluteus nanus	expert_unvouchered	inat:102871367	truth set: documented described species
 L_OP546330.1	B	genbank:OP546330.1	Pluteus brunneidiscus	Pluteus brunneidiscus	expert_unvouchered	inat:102876819	truth set: documented described species
 L_OP549089.1	B	genbank:OP549089.1	Pluteus petasatus	Pluteus petasatus	expert_unvouchered	BA177; 01746	truth set: documented described species
 L_OP642905.1	B	genbank:OP642905.1	Pluteus petasatus	Pluteus petasatus	expert_unvouchered	HMS22-01912	truth set: documented described species
@@ -791,7 +787,7 @@ L_OR229067.1	B	genbank:OR229067.1	Pluteus gausapatus	Pluteus gausapatus	type	BRN
 L_OR229068.1	B	genbank:OR229068.1	Pluteus millsii	Pluteus millsii	published	iNaturalist 112187791	truth set: documented described species
 L_OR229069.1	B	genbank:OR229069.1	Pluteus millsii	Pluteus millsii	published	MO458003	truth set: documented described species
 L_OR229071.1	B	genbank:OR229071.1	Pluteus notabilis	Pluteus notabilis	type	PC0142588	truth set: documented described species
-L_OR583671.1	B	genbank:OR583671.1	Pluteus fulvobadius	Pluteus fulvobadius	expert_unvouchered	inat:131695026	truth set: documented described species
+L_OR583671.1	B	genbank:OR583671.1	Pluteus fulvibadius	Pluteus fulvobadius	expert_unvouchered	inat:131695026	truth set: documented described species
 L_OR785944.1	B	genbank:OR785944.1	Pluteus longistriatus	Pluteus longistriatus	expert_unvouchered	OMDL00639	truth set: documented described species
 L_OR825618.1	B	genbank:OR825618.1	Pluteus cervinus	Pluteus cervinus	expert_unvouchered	OMDL00742	truth set: documented described species
 L_OR863473.1	B	genbank:OR863473.1	Pluteus cervinus	Pluteus cervinus	published	AMB:18870	truth set: documented described species
@@ -834,10 +830,10 @@ L_PP836222.1	B	genbank:PP836222.1	Pluteus exilis	Pluteus exilis	expert_vouchered
 L_PP836224.1	B	genbank:PP836224.1	Pluteus exilis	Pluteus exilis	expert_vouchered	UBC:F24637	truth set: documented described species
 L_PP836235.1	B	genbank:PP836235.1	Pluteus exilis	Pluteus exilis	expert_vouchered	UBC:F28044	truth set: documented described species
 L_PP836236.1	B	genbank:PP836236.1	Pluteus exilis	Pluteus exilis	expert_vouchered	UBC:F28091	truth set: documented described species
-L_PP836239.1	B	genbank:PP836239.1	Pluteus fulvobadius	Pluteus fulvobadius	expert_vouchered	UBC:F15514	truth set: documented described species
-L_PP836240.1	B	genbank:PP836240.1	Pluteus fulvobadius	Pluteus fulvobadius	expert_vouchered	UBC:F25191	truth set: documented described species
-L_PP836241.1	B	genbank:PP836241.1	Pluteus fulvobadius	Pluteus fulvobadius	expert_vouchered	UBC:F29266	truth set: documented described species
-L_PP836242.1	B	genbank:PP836242.1	Pluteus fulvobadius	Pluteus fulvobadius	expert_vouchered	UBC:F31445	truth set: documented described species
+L_PP836239.1	B	genbank:PP836239.1	Pluteus fulvibadius	Pluteus fulvobadius	expert_vouchered	UBC:F15514	truth set: documented described species
+L_PP836240.1	B	genbank:PP836240.1	Pluteus fulvibadius	Pluteus fulvobadius	expert_vouchered	UBC:F25191	truth set: documented described species
+L_PP836241.1	B	genbank:PP836241.1	Pluteus fulvibadius	Pluteus fulvobadius	expert_vouchered	UBC:F29266	truth set: documented described species
+L_PP836242.1	B	genbank:PP836242.1	Pluteus fulvibadius	Pluteus fulvobadius	expert_vouchered	UBC:F31445	truth set: documented described species
 L_PP836244.1	B	genbank:PP836244.1	Pluteus granularis	Pluteus granularis	expert_vouchered	UBC:F15019	truth set: documented described species
 L_PP836246.1	B	genbank:PP836246.1	Pluteus leucoborealis	Pluteus leucoborealis	expert_vouchered	UBC:F29016	truth set: documented described species
 L_PP836253.1	B	genbank:PP836253.1	Pluteus petasatus	Pluteus petasatus	expert_vouchered	UBC:F16210	truth set: documented described species
@@ -916,7 +912,6 @@ L_PQ070064.1	B	genbank:PQ070064.1	Pluteus nigroviridis	Pluteus nigroviridis	publ
 L_PQ070065.1	B	genbank:PQ070065.1	Pluteus izurun	Pluteus izurun	published	BRNM 809293	truth set: documented described species
 L_PQ572109.1	B	genbank:PQ572109.1	Pluteus liaoheensis	Pluteus liaoheensis	type	FJAU72215	truth set: documented described species
 L_PQ699264.1	B	genbank:PQ699264.1	Pluteus ursulus	Pluteus ursulus	type	LE F-354560	truth set: documented described species
-L_PQ810735.1	B	genbank:PQ810735.1	Pluteus granularis	Pluteus granularis	published	FJAU66612	truth set: documented described species
 L_PQ810736.1	B	genbank:PQ810736.1	Pluteus albivillus	Pluteus albivillus	type	FJAU66613	truth set: documented described species
 L_PQ810737.1	B	genbank:PQ810737.1	Pluteus ultraputripiceae	Pluteus ultraputripiceae	published	FJAU66611	truth set: documented described species
 L_PQ810740.1	B	genbank:PQ810740.1	Pluteus variabilicolor	Pluteus variabilicolor	published	FJAU66623	truth set: documented described species
@@ -958,7 +953,6 @@ L_PX646997.1	B	genbank:PX646997.1	Pluteus olivaceus	Pluteus olivaceus	published	
 L_PX646998.1	B	genbank:PX646998.1	Pluteus olivaceus	Pluteus olivaceus	published	GM2764	truth set: documented described species
 L_PX764988.1	B	genbank:PX764988.1	Volvopluteus fibrillobrunneus	Volvopluteus fibrillobrunneus	type	CAL 2385	truth set: neighbour (not Pluteus)
 L_PX908795.1	B	genbank:PX908795.1	Pluteus parvifuscus	Pluteus parvifuscus	published	HMAS 353495 (T)	truth set: documented described species
-L_PZ330866.1	B	genbank:PZ330866.1	Pluteus pouzarianus	Pluteus pouzarianus	published	20190818-18b	truth set: documented described species
 L_PZ331332.1	B	genbank:PZ331332.1	Pluteus squarrosus	Pluteus squarrosus	published	20200815-11b	truth set: documented described species
 L_PZ331341.1	B	genbank:PZ331341.1	Pluteus albostipitatus	Pluteus albostipitatus	published	20200815-17a	truth set: documented described species
 L_QB131113.1	B	genbank:QB131113.1	Pluteus vellingae	Pluteus vellingae	published	LD6529	truth set: documented described species
