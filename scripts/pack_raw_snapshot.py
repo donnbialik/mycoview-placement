@@ -41,6 +41,9 @@ def main() -> None:
     ap.add_argument("--fetched", required=True, help="ISO time the fetch ran")
     ap.add_argument("--unite-taxon-id", required=True)
     ap.add_argument("--unite-version", default="10.2")
+    ap.add_argument("--genbank-source", default="",
+                    help="how the GenBank records were fetched, when not the ITS-only fetch "
+                         "(e.g. the all-loci fetch split by scripts/fetch/split_multilocus_fetch.py)")
     a = ap.parse_args()
 
     genus = a.genus.capitalize()
@@ -86,9 +89,11 @@ def main() -> None:
     out = {
         "fetched": a.fetched,
         "sources": {
-            "genbank": f"NCBI E-utilities esearch/efetch nucleotide; term: {genus}[Organism] AND (ITS OR "
-                       f"\"internal transcribed spacer\" OR 5.8S); type flag: sequence_from_type[Filter] and /type_material",
-            "inat": f"iNaturalist API v1 observations taxon_id={gi['inat_taxon']} with observation field DNA Barcode ITS",
+            "genbank": a.genbank_source or (
+                f"NCBI E-utilities esearch/efetch nucleotide; term: {genus}[Organism] AND (ITS OR "
+                f"\"internal transcribed spacer\" OR 5.8S); type flag: sequence_from_type[Filter] and /type_material"),
+            "inat": f"iNaturalist API v1 observations taxon_id={gi.get('inat_taxa') or gi['inat_taxon']} "
+                    "with observation field DNA Barcode ITS",
             "unite": f"UNITE {a.unite_version} SH search, threshold 1.5%, taxon {genus} "
                      f"(UNITE taxon id {a.unite_taxon_id}), SH pages",
             "note": "iNat observer logins and coordinates removed from this snapshot; see each observation page",

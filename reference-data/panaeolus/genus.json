@@ -1,0 +1,17 @@
+{
+  "_comment": "Settings for this genus; keys explained in src/mycoview_placement/genus.py",
+  "genus": "Panaeolus",
+  "outgroup": [
+    "genbank:KU725993.1",
+    "genbank:KU725994.1",
+    "genbank:LC458688.1",
+    "genbank:PP447495.1"
+  ],
+  "outgroup_decided_by": "Claude (2026-12-14), pending Donn Bialik's review: Staktophyllus guttulatus (= Panaeolus guttulatus), the only other genus of Galeropsidaceae and sister to Panaeolus in He et al. 2026 (IMA Fungus 17:e167329); Voto & Angelini 2024 (MycolObs 9:1-32) rooted their Panaeolus ITS tree on it (KU725993, LC458688). Four records, three vouchers plus the holotype of var. merrisianoi (KU725994); PP447495 from Vallino 2023 (Riv Micol 66:209-286).",
+  "neighbour_files": [],
+  "outside_file": "outside_panaeolus.tsv",
+  "inseparable_pairs": [],
+  "share_identical_tips": true,
+  "share_identical_tips_decided_by": "Claude (2026-12-14), following Donn Bialik's Pluteus decision (2026-12-08) for genera with over a thousand records: identical ITS of the same name share one tip",
+  "provenance_rules_date": "2026-12-14"
+}

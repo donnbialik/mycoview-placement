@@ -1,0 +1,27 @@
+{
+  "fetched": "2026-12-14T03:55:00Z",
+  "sources": {
+    "genbank": "NCBI E-utilities esearch/efetch nucleotide, all loci: (Panaeolus[Organism] OR Galeropsis[Organism] OR Crucispora[Organism]) AND 100:12000[SLEN], plus (Panaeolopsis[Organism] OR Staktophyllus[Organism] OR Anellaria[Organism]); records holding ITS kept by scripts/fetch/split_multilocus_fetch.py (exclusions: raw/its_exclusions_2026-12-14.tsv); outgroup genus Staktophyllus left out; type flag: sequence_from_type[Filter] and /type_material",
+    "inat": "iNaturalist API v1 observations taxon_id={'Panaeolus': 118262, 'Crucispora': 374641} with observation field DNA Barcode ITS",
+    "unite": "UNITE 10.2 SH search, threshold 1.5%, taxon Panaeolus (UNITE taxon id 126796), SH pages",
+    "note": "iNat observer logins and coordinates removed from this snapshot; see each observation page"
+  },
+  "input": {
+    "genbank": 885,
+    "genbank_refseq_NR": 5,
+    "inat": 571,
+    "unite_sh": 29,
+    "unique_sequences": 1197
+  },
+  "output_rows": 1368,
+  "rows_by_source": {
+    "genbank": 881,
+    "inat": 327,
+    "unite": 160
+  },
+  "refseq_folded": 4,
+  "inat_folded_into_genbank": 269,
+  "type_material_rows": 27,
+  "rows_with_unite_sh": 802,
+  "rows_with_specimen": 1130
+}
