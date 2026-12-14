@@ -92,11 +92,27 @@ measured for these genera. Records with the same name and the same ITS sequence 
 tree or split the placement weight. Treat the verdict as a lead to check. The reference list, alignment and tree are
 kept with the job on the analysis computer.
 
+**When NCBI's curated set can't name the genus** (rules 0.9.0). NCBI's curated set holds mostly records from
+type specimens, so a whole genus can be missing from it. *Camarophyllopsis* is: iNat 375587948
+(*Camarophyllopsis* sp. 'VA01') was about 80% to everything in that set, yet 100% to two GenBank records.
+So when the best match there is below the genus threshold (94.3%), the tool looks in two more places before
+choosing which genera to fetch:
+
+- **NCBI BLAST** of GenBank's fungal records (megablast, the core_nt database). This is the same kind of
+  search as MycoBLAST or the BLAST page on NCBI's website.
+- **The name filed with the record.** When you give an iNaturalist number or a GenBank accession, the record's
+  genus is always fetched as well. A pasted sequence has no filed name.
+
+The leads are pooled by identity, and the genera within 3 points of the best go on the tree. The result says
+which lead chose each genus. These names only decide which records to fetch. They never count as support for
+a verdict: the tree and the identity to each record do that.
+
 ## Broad tree
 
 The last resort, so that every sequence gets a tree (rules 0.7.0). It is used when no curated tree fits and
-no on-the-fly set can be built. That happens when the best match in NCBI's set is below the family
-threshold (too far from any named record to choose genera to fetch), when fetching is switched off or
+no on-the-fly set can be built. That happens when the best match in NCBI's set and in GenBank (NCBI BLAST)
+is below the family threshold and the record has no filed genus (too far from any named record to choose
+genera to fetch), when fetching is switched off or
 fails, or when too few records turn up. The tool then builds a tree from NCBI's curated set alone. That set
 is on the analysis computer, so nothing is fetched. The tree holds the 60 records nearest the sequence, at
 most 3 per genus so it spans the neighbourhood rather than one crowded genus. It is rooted on the nearest

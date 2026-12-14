@@ -36,7 +36,7 @@ from . import orient as orient_mod
 from . import excerpt as excerpt_mod
 from . import ondemand
 from . import trim as trim_mod
-from .result import (JOB_CONTRACT, _link, build_result, check_result, dumps, merge_results,
+from .result import (CITATIONS, JOB_CONTRACT, _link, build_result, check_result, dumps, merge_results,
                      walkthrough)
 
 PROGRAMS = ("mafft", "trimal", "raxml-ng", "epa-ng", "gappa", "mptp")
@@ -501,8 +501,11 @@ def _place_on_tree(job: dict, slug: str, keys: list, labels: list, seqs: dict, o
         with open(gout / f"place_{i}.log", "w") as log:
             p = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
         if p.returncode:
-            tail = (gout / f"place_{i}.log").read_text().strip().splitlines()[-5:]
-            raise JobError("the placement step stopped: " + " | ".join(tail)[-1500:])
+            tail = [l.strip() for l in (gout / f"place_{i}.log").read_text().strip().splitlines() if l.strip()]
+            # the last line is the error itself (e.g. "StepFailed: raxml-ng stopped (exit 1): ..."); the lines
+            # above it are the traceback, kept in the log
+            last = re.sub(r"^[\w.]*(Error|Failed|Exception)\w*: ", "", tail[-1]) if tail else "no message"
+            raise JobError("the placement step stopped: " + last[-600:])
         pdirs.append(pdir)
         rows += read_tsv(pdir / "results.tsv")
         details += json.load(open(pdir / "query_details.json"))
@@ -604,14 +607,28 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
 
     # no curated tree fits: build a reference set and tree for the job from GenBank and iNaturalist (rules 0.6.0)
     fly, fly_skip = {}, {}
+    blasted: dict[str, dict] = {}           # one NCBI BLAST search per distinct sequence (rules 0.9.0)
     if auto and by_tree.get("") and tools_missing:
         for k in by_tree[""]:
             fly_skip[k] = tools_missing
     elif auto and by_tree.get(""):
         groups: dict[tuple, list] = {}
+        cands: dict[tuple, dict] = {}
+        net = ondemand.Net()
+        def blast(q):
+            if q not in blasted:
+                progress("NCBI's curated set can't name the genus: asking NCBI BLAST which GenBank records are nearest")
+                blasted[q] = ondemand.blast_hits(q, net)
+                b = blasted[q]
+                progress(f"NCBI BLAST search {b['rid']} answered (search {b.get('tries', 1)}): {len(b['hits'])} hits"
+                         + (f", best {b['hits'][0]['name']} {b['hits'][0]['identity']:.1%}" if b["hits"] else ""))
+            return blasted[q]
         for k in by_tree[""]:
             try:
-                groups.setdefault(tuple(ondemand.candidate_genera(orientation.get(k) or {})), []).append(k)
+                c = ondemand.choose_candidates(orientation.get(k) or {}, (orientation.get(k) or {}).get("_query") or seqs[k],
+                                               labels[int(k) - 1], net, blast=blast)
+                groups.setdefault(tuple(c["genera"]), []).append(k)
+                cands.setdefault(tuple(c["genera"]), c)
             except ondemand.Skip as e:
                 fly_skip[k] = str(e)
         for i, (genera, keys) in enumerate(groups.items()):
@@ -620,7 +637,8 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                 progress(f"no curated tree fits: building a reference set for {', '.join(genera)}")
                 o = orientation[keys[0]]
                 info = ondemand.build([(orientation[k] or {}).get("_query") or seqs[k] for k in keys], o, fdir,
-                                      threads=threads, bin_path=bin_dir, progress=progress)
+                                      threads=threads, bin_path=bin_dir, progress=progress, net=net,
+                                      cand=cands[genera])
                 part = _place_on_tree(job, ondemand.SLUG, keys, labels, seqs, fdir, threads=threads, bin_dir=bin_dir,
                                       asap=asap, screen_rows=screen_rows, notes=notes, paper_files=paper_files,
                                       progress=progress, root=Path(info["root"]),
@@ -633,7 +651,10 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                     fly_skip[k] = str(e)
             except Exception as e:       # a failed fetch or build leaves the orientation-only result
                 for k in keys:
-                    fly_skip[k] = f"building it failed ({str(e)[:300]})"
+                    fly_skip[k] = f"building it failed ({str(e)[:600]})"
+            if cands[genera].get("leads") and any(k in fly_skip for k in keys):
+                for k in keys:           # keep what the leads found, so a failed build doesn't hide it
+                    fly_skip[k] += f" [the genera to fetch had been chosen: {cands[genera]['text']}]"
 
     # still no tree: a broad tree from NCBI's curated set, which is on this computer (ondemand.build_broad).
     # It shows the lineage, never a species, so the verdict on it is always unresolved.
@@ -684,7 +705,9 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
             q["evidence"].insert(0, dict(
                 method="On-the-fly reference set (no curated tree for this group)",
                 result=(f"Built for this job from {info['genbank']} GenBank and {info['inat']} iNaturalist ITS records of "
-                        f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}; {_fetch_coverage_text(info)}); {_kept_text(st)}, rooted on {info['outgroup']}. Species groups are judged inside "
+                        f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}; {_fetch_coverage_text(info)})"
+                        + (f"; genera chosen because {info['candidates']}" if info.get("candidates") else "")
+                        + f"; {_kept_text(st)}, rooted on {info['outgroup']}. Species groups are judged inside "
                         f"{st.get('ingroup', '?')}, the genus of the nearest record ({st.get('ingroup_records', '?')} records); "
                         f"the other genera stay on the tree as neighbours. {_mptp_mode_text(info)}Names are as filed, not curated, and "
                         f"the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one "
@@ -730,6 +753,13 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
 
     result = merge_results(job, list(parts.values()), queries, orient_version, _edlib_version(), _commit(),
                            paper_files, notes, auto)
+    used_blast = list(blasted.values())
+    if used_blast:
+        result["methods"].append(dict(
+            name="NCBI BLAST", version=f"blastn megablast, {used_blast[0]['database']}, Fungi[Organism] "
+                                       f"(searched {used_blast[0]['searched'][:10]}; search "
+                                       f"{', '.join(b['rid'] for b in used_blast)})"[:200],
+            citation=CITATIONS["NCBI BLAST"], used_for="choosing which genera to fetch when NCBI's curated set can't name the genus"))
     if wanted:
         result["wanted_genera"] = sorted(set(wanted))
         notes_line = ("No curated tree yet for: " + ", ".join(sorted(set(wanted)))

@@ -198,6 +198,31 @@ def test_wide_mixed_group_gets_a_note_but_keeps_its_verdict():
 
 
 
+def test_raxml_evaluate_runs_again_on_one_thread(tmp_path):
+    """14 Dec 2026 (Mac, load 54 on 12 cores): raxml-ng stopped with "CPU core oversubscription detected"."""
+    import sys
+    script = tmp_path / "fake_raxml.py"
+    script.write_text("import sys\n"
+                      "t = sys.argv[sys.argv.index('--threads') + 1]\n"
+                      "if t != '1':\n"
+                      "    print('ERROR: CPU core oversubscription detected!', file=sys.stderr); sys.exit(1)\n"
+                      "print('ok on', t)\n")
+    with open(tmp_path / "log.txt", "w") as log:
+        place.run_raxml_evaluate([sys.executable, script, "--evaluate"], log, 8)
+    text = (tmp_path / "log.txt").read_text()
+    assert "oversubscription" in text and "running it again on 1 thread" in text and "ok on 1" in text
+
+
+def test_a_failed_step_names_the_program_and_its_error(tmp_path):
+    import sys
+    import pytest
+    script = tmp_path / "boom.py"
+    script.write_text("import sys; print('something went wrong', file=sys.stderr); sys.exit(3)\n")
+    with open(tmp_path / "log.txt", "w") as log:
+        with pytest.raises(place.StepFailed, match=r"stopped \(exit 3\): something went wrong"):
+            place.run([sys.executable, script], log)
+
+
 def test_weight_on_identical_references_is_summed(monkeypatch):
     """EPA-ng splits the weight among references with identical ITS; the summed share is reported."""
     from types import SimpleNamespace

@@ -117,11 +117,37 @@ def label(seq_id):
     return re.sub(r"[^A-Za-z0-9._-]", "_", s)
 
 
+class StepFailed(RuntimeError):
+    """A program stopped; the message names it and quotes the last lines of its output."""
+
+
 def run(cmd, log, cwd=None, stdout=None):
     log.write("$ " + " ".join(map(str, cmd)) + "\n")
     log.flush()
-    subprocess.run(list(map(str, cmd)), check=True, cwd=cwd,
-                   stdout=stdout if stdout is not None else log, stderr=log)
+    p = subprocess.run(list(map(str, cmd)), cwd=cwd, stdout=stdout if stdout is not None else log, stderr=log)
+    if p.returncode:
+        log.flush()
+        tail = []
+        try:
+            with open(log.name, errors="replace") as fh:
+                tail = [l.strip() for l in fh.read().splitlines() if l.strip() and not l.startswith("$ ")][-3:]
+        except (OSError, AttributeError):
+            pass
+        raise StepFailed(f"{Path(str(cmd[0])).name} stopped (exit {p.returncode})"
+                         + (": " + " / ".join(tail)[-400:] if tail else ""))
+
+
+def run_raxml_evaluate(cmd, log, threads):
+    """raxml-ng --evaluate. RAxML-NG stops with "CPU core oversubscription detected" when other work keeps the
+    computer's cores busy (Mac, 14 Dec 2026: load 54 on 12 cores). The model it fits does not depend on the
+    number of threads, so it is run once more on one thread, which that check does not apply to."""
+    try:
+        run(cmd + ["--threads", threads], log)
+    except StepFailed as e:
+        if int(threads) <= 1:
+            raise
+        log.write(f"raxml-ng stopped on {threads} threads ({e}); running it again on 1 thread\n")
+        run(cmd + ["--threads", 1], log)
 
 
 def first_line(cmd):
@@ -896,9 +922,9 @@ def main():
         wdir.mkdir(parents=True, exist_ok=True)
         (wdir / "ref.tree").write_text(to_newick(ref_tree_obj.root) + ";\n")
         write_fasta(wdir / "ref.fasta", msa)
-        run([B("raxml-ng"), "--evaluate", "--msa", wdir / "ref.fasta", "--tree", wdir / "ref.tree",
-             "--model", placement_model, "--prefix", wdir / "ev", "--threads", a.threads,
-             "--seed", SEED, "--redo"], log)
+        run_raxml_evaluate([B("raxml-ng"), "--evaluate", "--msa", wdir / "ref.fasta", "--tree", wdir / "ref.tree",
+                            "--model", placement_model, "--prefix", wdir / "ev", "--seed", SEED, "--redo"],
+                           log, a.threads)
         run([B("epa-ng"), "--tree", wdir / "ev.raxml.bestTree", "--ref-msa", wdir / "ref.fasta",
              "--query", qfa, "--model", wdir / "ev.raxml.bestModel", "--outdir", wdir,
              "--threads", a.threads, "--redo",
