@@ -259,14 +259,16 @@ def choose_candidates(o: dict, query: str = "", label: str = "", net: "Net | Non
     for g in genera:
         d = leads.get(g)
         if d and d["identity"] >= best - CANDIDATE_WINDOW and best >= orient_mod.THRESHOLDS["family"]:
-            parts.append(f"{g} ({d['identity']:.1%} to {d['record']} in {d['source']})")
+            src = d["source"] + (f", search {bl['rid']}" if bl and d["source"].startswith("GenBank") else "")
+            parts.append(f"{g} ({d['identity']:.1%} to {d['record']} in {src})")
         else:
             parts.append(f"{g} (the genus in the name filed with the record)")
     text = ("NCBI's curated set can't name the genus (best match " + f"{best_rs:.1%}" + "), so the leads were pooled: "
             + "; ".join(parts) + (f". {err}" if err else "")
             + ". These names only choose which records to fetch; they are not counted as support")
     return dict(genera=genera, leads=ranked[:10], filed=filed, blast=(None if bl is None else
-                dict(rid=bl["rid"], database=bl["database"], searched=bl["searched"], hits=len(bl["hits"]))),
+                dict(rid=bl["rid"], database=bl["database"], searched=bl["searched"], hits=len(bl["hits"]),
+                     tries=bl.get("tries", 1))),
                 blast_error=err, text=text)
 
 
