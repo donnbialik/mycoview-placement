@@ -4,6 +4,10 @@ Asked for by Donn Bialik on 2026-12-05. Every row gets a provenance and its reas
 goes in the note (prefixed "provenance:") and in provenance_log.tsv, so a curator
 can check or overturn any row. The rules apply in order, and the first that fits wins:
 
+  0. type              reference-data/hidden_types.tsv lists the record as a name-bearing type that GenBank
+                       does not mark (a holotype filed as "Genus sp. XX-2019a"), checked against the
+                       paper that names the species (rules 0.11.0). A listed specimen that is not a
+                       type (a paratype, a specimen examined) only takes the paper's name.
   1. type              GenBank /type_material names this specimen as a type.
   2. sequence_derived  The name is provisional (a quoted or coded epithet such as
                        'lacerata-IN01' or QUE01). Provisional names are defined by
@@ -50,6 +54,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from mycoview_placement import hidden_types  # noqa: E402
 from mycoview_placement.genus import load_genus  # noqa: E402
 from mycoview_placement.identifiers import (SPECIALIST_LABEL, Registry, field_identifier_counts,  # noqa: E402
                                             load_registry)
@@ -92,6 +97,8 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
     path = D / "refset.tsv"
     rows = list(csv.DictReader(open(path), delimiter="\t"))
     log = []
+    hidden = hidden_types.load()
+    possible = []          # records filed under a placeholder whose paper describes new species: maybe types
     # curator decisions about evidence (provenance_corrections.tsv) come before every rule
     fixed = {c["seq_id"]: c for c in csv.DictReader(open(D / "provenance_corrections.tsv"), delimiter="\t")} \
         if (D / "provenance_corrections.tsv").exists() else {}
@@ -106,9 +113,12 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
         override = next((o["fields"]["Species Name Override"] for o in obs
                          if isinstance(o["fields"].get("Species Name Override"), str)), "")
 
+        ht = hidden_types.lookup(r["seq_id"], hidden)
         if r["seq_id"] in fixed:
             c = fixed[r["seq_id"]]
             prov, why = c["provenance"], f"curator decision, {c['decided_by']} {c['date']}: {c['reason']}"
+        elif ht and hidden_types.is_type(ht):
+            prov, why = "type", hidden_types.reason(ht)
         elif g and g["type_material"]:
             prov, why = "type", f"GenBank /type_material: {g['type_material']}"
         elif r["note"].find("TYPE MATERIAL: ") >= 0 and "from RefSeq copy" in r["note"]:
@@ -120,6 +130,14 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
             prov, why = "sequence_derived", f"iNat Species Name Override ({override}): name rewritten after sequencing"
         elif g and journal_refs(g):
             prov, why = "published", "GenBank cites: " + "; ".join(journal_refs(g))[:300]
+            if ht:
+                why += (f"; the paper names it {ht['name']} ({ht['type_kind']}, not a name-bearing type; "
+                        "reference-data/hidden_types.tsv)")
+            elif cite := hidden_types.maybe_type(r["name"], journal_refs(g)):
+                why += (f"; possibly an unmarked type: filed only as {r['name']}, yet the paper it cites describes "
+                        "new taxa. Check the paper and list it in reference-data/hidden_types.tsv if so")
+                possible.append(dict(seq_id=r["seq_id"], name_as_filed=r["name"], voucher=g.get("voucher", ""),
+                                     citation=cite[:300]))
         elif g and g["identified_by"] and g["voucher"] and HERBARIUM.search(g["voucher"]) \
                 and not NOT_HERBARIUM.search(g["voucher"]):
             prov, why = "expert_vouchered", f"identified by {g['identified_by']}; voucher {g['voucher']}"
@@ -206,6 +224,13 @@ def main(genus: str = "clitocybula", date: str = "") -> Counter:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+    # records that may be unmarked types, for a person (or Claude reading the paper) to check
+    if possible or (D / "possible_hidden_types.tsv").exists():
+        with open(D / "possible_hidden_types.tsv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=["seq_id", "name_as_filed", "voucher", "citation"], delimiter="\t",
+                               lineterminator="\n")
+            w.writeheader()
+            w.writerows(possible)
     # the log keeps every change ever made; a re-run adds only the rows that changed
     logpath = D / "provenance_log.tsv"
     new_file = not logpath.exists()

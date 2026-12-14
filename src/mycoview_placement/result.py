@@ -227,6 +227,11 @@ def evidence(row: dict, det: dict, screen_row: dict | None, calibration: dict, g
                 + (f" (support SH-aLRT/UFBoot {row['home_clade_support']})" if row.get("home_clade_support") else "")
                 + "."),
         explanation_url=_link(ref, "placement")))
+    if row.get("genus_check_text"):
+        ev.append(dict(
+            method="Is it this genus? (the tree's other genera)",
+            result=row["genus_check_text"],
+            explanation_url=_link(ref, "genus-membership")))
     ev.append(dict(
         method="Species groups from the tree (mPTP on the tree with the query grafted in)",
         result=_group_text(row.get("mptp_group"), row.get("mptp_group_size")),

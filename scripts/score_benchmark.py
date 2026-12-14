@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from mycoview_placement.hidden_types import corrected_names  # noqa: E402
 from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
 from mycoview_placement.provenance import Provenance, apply_shared_tips, counts_as_support  # noqa: E402
 from mycoview_placement.genus import load_genus  # noqa: E402
@@ -68,8 +69,8 @@ def main(genus="clitocybula"):
     G = load_genus(genus)
     DATA, BENCH = G.dir, G.dir / "benchmark"
     tips = read_tsv(DATA / "tree" / "tips.tsv")
-    corr = ({r["seq_id"]: r["corrected_name"] for r in read_tsv(DATA / "name_corrections.tsv")}
-            if (DATA / "name_corrections.tsv").exists() else {})
+    # curator name corrections, plus the names protologues give to unmarked types (reference-data/hidden_types.tsv)
+    corr = corrected_names(DATA, [t["seq_id"] for t in tips])
     # provenance as it stands now in refset.tsv (tips.tsv keeps the value from when the tree was built),
     # the same source place_queries.py uses
     prov_now = {r["seq_id"]: r["provenance"] for r in read_tsv(DATA / "refset.tsv")}

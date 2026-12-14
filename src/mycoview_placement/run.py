@@ -404,6 +404,25 @@ def _kept_text(st: dict) -> str:
     return out
 
 
+def _neighbour_text(st: dict) -> str:
+    """Type sequences of neighbouring genera, and records taken out of the ingroup (rules 0.11.0)."""
+    out = ""
+    if st.get("neighbour_types"):
+        out += (f"To test the genus, {st['neighbour_types']} type sequences of neighbouring genera "
+                f"({', '.join(st.get('neighbour_type_genera', [])[:8])}"
+                + (f", family {st['family']}" if st.get("family") else "") + ") from NCBI's curated set are on the tree. ")
+    mis = st.get("misfits") or []
+    if mis:
+        by = {}
+        for m in mis:
+            by.setdefault((m["genus"], m["support"]), []).append(m)
+        out += ("Records filed as " + st.get("ingroup", "?") + " but sitting among another genus's type sequences "
+                "are treated as that genus, not counted: " + "; ".join(
+                    f"{len(ms)} with {g} (support {sup}), e.g. {ms[0]['name']} {ms[0]['seq_id'].split(':', 1)[-1]}"
+                    for (g, sup), ms in by.items()) + ". ")
+    return out
+
+
 def _mptp_mode_text(info: dict) -> str:
     """How mPTP's mode was chosen for an on-the-fly tree (from the placement's run_info.json)."""
     try:
@@ -713,7 +732,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                         + (f"; genera chosen because {info['candidates']}" if info.get("candidates") else "")
                         + f"; {_kept_text(st)}, rooted on {info['outgroup']}. Species groups are judged inside "
                         f"{st.get('ingroup', '?')}, the genus of the nearest record ({st.get('ingroup_records', '?')} records); "
-                        f"the other genera stay on the tree as neighbours. {_mptp_mode_text(info)}Names are as filed, not curated, and "
+                        f"the other genera stay on the tree as neighbours. {_neighbour_text(st)}{_mptp_mode_text(info)}Names are as filed, not curated, and "
                         f"the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one "
                         f"calibrated for these genera."),
                 explanation_url=_link(ref, "on-the-fly-reference-set")))
