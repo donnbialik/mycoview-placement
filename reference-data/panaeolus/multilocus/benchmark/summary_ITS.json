@@ -1,0 +1,18 @@
+{
+ "built": "2026-12-14T20:13:44Z",
+ "genus": "Panaeolus",
+ "tests": 154,
+ "outcomes": {
+  "group": 15,
+  "wrong": 33,
+  "right": 106
+ },
+ "its_unresolved_tests": 28,
+ "its_unresolved_outcomes": {
+  "group": 2,
+  "wrong": 10,
+  "right": 16
+ },
+ "supported_threshold_sh_alrt": 80.0,
+ "method": "leave-one-out; MAFFT --add --keeplength per locus; IQ-TREE 3 constrained search (-g) under concat.best_model.nex with SH-aLRT 1000; reading = smallest clade with SH-aLRT >= 80 holding a documented specimen"
+}

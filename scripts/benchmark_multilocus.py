@@ -40,7 +40,7 @@ def one(args):
     if cache.exists():                     # resumable: a test that finished in an earlier run is not redone
         return tip, json.loads(cache.read_text())
     try:
-        r = PM.place(genus, query, Path(work), hide=tip, threads=1)
+        r = PM.place(genus, query, Path(work), hide=tip, threads=1, use_loci=None)  # --only-loci filters
         cache.write_text(json.dumps(r))
         return tip, r
     except Exception as e:  # noqa: BLE001 - a failed test is reported, not hidden

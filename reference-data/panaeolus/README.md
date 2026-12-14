@@ -225,6 +225,69 @@ These are worth Scott's eye: they show where the six-locus tree itself is unsett
 every test with the loci it had, the clade's names and SH-aLRT, and the ITS benchmark's answer for the same
 record.
 
+### Which loci help (2026-12-14, Mac, commit fdd9aab)
+
+The same 154 specimens were placed three times on the same six-locus tree, leave-one-out, changing only
+which of the held-out specimen's own loci were given (`benchmark_multilocus.py --only-loci`). Files:
+`results_ITS.tsv`, `results_ITS-tef1-rpb1-rpb2.tsv`, `results.tsv` (all loci).
+
+| specimens | ITS only | ITS + tef1/rpb1/rpb2 | all six loci |
+|---|---|---|---|
+| all 154 | 106 / 15 / 33 | 110 / 19 / 25 | 105 / 20 / 29 |
+| with a protein-coding locus (75) | 47 / 8 / 20 | 51 / 12 / 12 | 51 / 11 / 13 |
+| without one: ITS + LSU and/or SSU (79) | 59 / 7 / 13 | 59 / 7 / 13 | 54 / 9 / 16 |
+| 4 loci incl. protein (24) | 17 / 2 / 5 | 20 / 1 / 3 | 18 / 2 / 4 |
+| all 6 loci (20) | 10 / 3 / 7 | 10 / 7 / 3 | 11 / 5 / 4 |
+
+(right / group / wrong). What this shows:
+- **tef1, rpb1 and rpb2 help.** On the 75 specimens that have one, wrong readings fall from 20 to 12. Of
+  the 20 wrong with ITS alone, 6 become a group answer that holds the right name and 2 become right; 3
+  right answers become group answers; none becomes wrong.
+- **LSU and SSU do not help a query.** On the 79 specimens with only ITS + LSU/SSU, adding them turns 5
+  right answers into group or wrong ones and 2 group answers into wrong ones; only 1 wrong answer becomes a
+  group answer. These loci change too little between Panaeolus
+  species to place a specimen, so a short or partial LSU mostly adds alignment noise. They still help build
+  the tree: they hold the deep branches (subgenera, Galeropsis, Staktophyllus) together.
+- **Few references have protein loci.** 83 of the 154 specimens have only ITS + LSU and 20 have all six,
+  so most species in the tree are tied to their neighbours by ITS alone.
+- **The wrong answers that stay are mostly not fixable by more loci.** Of the 25 wrong with ITS + protein
+  loci, 8 carry placeholder names ("Panaeolus sp.", "sp. MH-2024a", "sp. MQH-2024a"), most of them in the
+  *papilionaceus* complex, which the six-locus tree does not split either, and 11 are the only tested
+  specimen of their name, so leaving it out leaves nothing of its species on the tree (19 of the 25 are one
+  or the other).
+
+Since this run, `place_multilocus.py` places a query with ITS, tef1, rpb1 and rpb2 only (`--loci all`
+restores the old behaviour); the tree itself is unchanged and still built from all six loci.
+
+### Species the six-locus tree separates (`multilocus/species_on_tree.tsv`)
+
+`scripts/species_on_tree.py` asks, for each name with at least 2 documented specimens, whether those
+specimens form a clade of their own on each tree. Eight form a clade of their own on the six-locus tree with
+SH-aLRT >= 80: *acuminatus, cinctulus, fraxinophilus, ovinus, plantaginiformis, praecox, semiovatus,
+subfoenisecii*. *P. acuminatus* (97.4/98, gCF 100, sCF 100), *olivaceus* and *plantaginiformis* are separate
+on the six-locus tree but share a clade on the ITS tree. *P. bisporus* goes the other way: it shares a clade
+with *cyanescens* on the six-locus tree, which agrees with the look-alike group already set.
+
+All 50 tests of these eight species were read right in all three loci runs, including the 10 whose ITS
+verdict is "Unresolved". In the other direction, 51 tests were read as one of these eight species and 50
+were right; the wrong one is *P. oligotrophus*, the only specimen of its name, which with itself left out
+lands next to *subfoenisecii*.
+
+### Proposal: how the six-locus tree can inform verdicts (not adopted; needs the owner's yes)
+
+1. **Keep building from all six loci, place with ITS + protein loci** (done above).
+2. **Use the tree's backbone for ITS-only queries in the eight separated species.** When the ITS verdict is
+   "Unresolved" and the six-locus reading puts the query inside one of the eight species' supported clades,
+   the verdict would say "Same as X (six-locus tree)", with the clade's SH-aLRT, gCF and sCF as evidence.
+   Measured leave-one-out: 50 of 51 right; it would resolve 10 of the ITS benchmark's 54 unresolved tests.
+   A possible guard for the *oligotrophus* case, not yet tested: only when the query's ITS is also within
+   the calibrated range of a documented specimen of X.
+3. **Check look-alike groups against the six-locus tree.** A curator group is kept only where the six-locus
+   tree also fails to separate its members; *P. acuminatus* vs its ITS neighbours is the first case to show
+   Scott.
+4. **Fetch more protein loci.** Most species have no tef1/rpb1/rpb2 reference; more of them is what would
+   extend point 2 beyond eight species.
+
 ## Questions for the curator (Scott Ostuni)
 
 `curator_questions.tsv` holds 15 questions (55 rows), each with its evidence and a recommendation:

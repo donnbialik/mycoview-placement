@@ -1,0 +1,155 @@
+tip	name	loci	outcome	reading_names	documented_in_clade	clade_size	sh_alrt	nearest_names	its_outcome	its_said
+Panaeolus_desertorum_PR_154181_AY194534.1	Panaeolus desertorum	ITS	group	Panaeolopsis sp.; Panaeolus acuminatus; Panaeolus alcis; Panaeolus antillarum; Panaeolus bambusicola; Panaeolus bisporus; Panaeolus cinctulus; Panaeolus cyanescens; Panaeolus desertorum; Panaeolus detriticola; Panaeolus fimicola; Panaeolus foenisecii; Panaeolus fraxinophilus; Panaeolus latifolius; Panaeolus mexicanus; Panaeolus oligotrophus; Panaeolus olivaceus; Panaeolus ovinus; Panaeolus pantropicalis; Panaeolus papilionaceus; Panaeolus plantaginiformis; Panaeolus praecox; Panaeolus punjabensis; Panaeolus ranwuensis; Panaeolus retirugis; Panaeolus rhombispermus; Panaeolus semiovatus; Panaeolus sp.; Panaeolus sp. MA-2024b; Panaeolus sp. MH-2024a; Panaeolus sp. MQH-2024a; Panaeolus subfoenisecii; Panaeolus xiaolanii	153	240	95.1	Panaeolopsis sp.; Panaeolus acuminatus; Panaeolus alcis; Panaeolus antillarum; Panaeolus bambusicola; Panaeolus bisporus; Panaeolus cinctulus; Panaeolus cyanescens; Panaeolus desertorum; Panaeolus detriticola; Panaeolus fimicola; Panaeolus foenisecii; Panaeolus fraxinophilus; Panaeolus latifolius; Panaeolus mexicanus; Panaeolus oligotrophus; Panaeolus olivaceus; Panaeolus ovinus; Panaeolus pantropicalis; Panaeolus papilionaceus; Panaeolus plantaginiformis; Panaeolus praecox; Panaeolus punjabensis; Panaeolus ranwuensis; Panaeolus retirugis; Panaeolus rhombispermus; Panaeolus semiovatus; Panaeolus sp.; Panaeolus sp. MA-2024b; Panaeolus sp. MH-2024a; Panaeolus sp. MQH-2024a; Panaeolus subfoenisecii; Panaeolus xiaolanii	unresolved	Unresolved
+Panaeolus_cyanescens_n._6576_AQUI_EU834287.1	Panaeolus cyanescens	ITS	wrong	Panaeolus sp.	1	1	84.3	Panaeolus sp.	unresolved	Unresolved
+Panaeolus_desertorum_NL_1863_JX968154.1	Panaeolus desertorum	ITS,tef1	right	Panaeolus desertorum	1	1	86.0	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_foenisecii_Z_39_dried_culture_UWO_KC176293.1	Panaeolus foenisecii	ITS	right	Panaeolus foenisecii	2	3	100.0	Panaeolus foenisecii	right	Same as Panaeolus foenisecii
+Panaeolus_plantaginiformis_LE_2865_MH055383.1	Panaeolus plantaginiformis	ITS	right	Panaeolus plantaginiformis	3	3	100.0	Panaeolus plantaginiformis	right	Same as Panaeolus plantaginiformis
+Panaeolus_plantaginiformis_LE_2864_MH055384.1	Panaeolus plantaginiformis	ITS	right	Panaeolus plantaginiformis	3	3	100.0	Panaeolus plantaginiformis	right	Same as Panaeolus plantaginiformis
+Panaeolus_cinctulus_CBS_326.34_MH855550.1	Panaeolus cinctulus	ITS	right	Panaeolus cinctulus	6	8	100.0	Panaeolus cinctulus	right	Same as Panaeolus cinctulus
+Panaeolus_cinctulus_CBS_327.34_MH855551.1	Panaeolus cinctulus	ITS	right	Panaeolus cinctulus	5	7	100.0	Panaeolus cinctulus	right	Same as Panaeolus cinctulus
+Panaeolus_cinctulus_CBS_328.34_MH855552.1	Panaeolus cinctulus	ITS	right	Panaeolus cinctulus	5	7	100.0	Panaeolus cinctulus	right	Same as Panaeolus cinctulus
+Panaeolus_cinctulus_CBS_329.34_MH855553.1	Panaeolus cinctulus	ITS	right	Panaeolus cinctulus	5	7	100.0	Panaeolus cinctulus	not tested	
+Panaeolus_cinctulus_CBS_331.34_MH855554.1	Panaeolus cinctulus	ITS	right	Panaeolus cinctulus	6	8	100.0	Panaeolus cinctulus	not tested	
+Panaeolus_foenisecii_CBS_251.37_MH855904.1	Panaeolus foenisecii	ITS	wrong	Panaeolus fimicola	1	3	89.8	Panaeolus fimicola	unresolved	Unresolved
+Panaeolus_foenisecii_CBS_142.40_MH856067.1	Panaeolus foenisecii	ITS	right	Panaeolus foenisecii	8	11	100.0	Panaeolus foenisecii	right	Same as Panaeolus foenisecii
+Panaeolus_acuminatus_CBS_269.47_MH856250.1	Panaeolus acuminatus	ITS	right	Panaeolus acuminatus	1	1	90.4	Panaeolus acuminatus	right	Same as Panaeolus acuminatus
+Panaeolus_acuminatus_CBS_270.47_MH856251.1	Panaeolus acuminatus	ITS	right	Panaeolus acuminatus	1	1	88.5	Panaeolus acuminatus	right	Same as Panaeolus acuminatus
+Panaeolus_retirugis_CBS_271.47_MH856252.1	Panaeolus retirugis	ITS	group	Panaeolus papilionaceus; Panaeolus retirugis	7	7	100.0	Panaeolus papilionaceus	not tested	
+Panaeolus_semiovatus_CBS_388.50_MH856675.1	Panaeolus semiovatus	ITS	right	Panaeolus semiovatus	1	3	100.0	Panaeolus semiovatus	right	Same as Panaeolus semiovatus
+Panaeolus_desertorum_AH_9990_holotype_MK397542.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	4	4	100.0	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_desertorum_AH_9993_paratype_MK397543.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	3	3	100.0	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_desertorum_AH_10396_MK397544.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	2	2	90.3	Panaeolus desertorum	not tested	
+Panaeolus_desertorum_AH_42860_MK397545.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	2	2	100.0	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_desertorum_AH_10493_MK397546.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	1	1	96.3	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_desertorum_LE_313090_MK397566.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	2	2	97.3	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_desertorum_LE_313091_MK397567.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	2	2	94.2	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_desertorum_LE_313250_MK397568.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	2	2	94.2	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_plantaginiformis_LE_2869_MK397572.1	Panaeolus plantaginiformis	ITS	right	Panaeolus plantaginiformis	8	8	100.0	Panaeolus plantaginiformis	right	Same as Panaeolus plantaginiformis
+Panaeolus_plantaginiformis_LE_313092_MK397573.1	Panaeolus plantaginiformis	ITS	right	Panaeolus plantaginiformis	8	8	100.0	Panaeolus plantaginiformis	right	Same as Panaeolus plantaginiformis
+Panaeolus_plantaginiformis_LE_2867_MK397575.1	Panaeolus plantaginiformis	ITS	right	Panaeolus plantaginiformis	3	3	100.0	Panaeolus plantaginiformis	right	Same as Panaeolus plantaginiformis
+Panaeolus_plantaginiformis_LE_2870_MK397576.1	Panaeolus plantaginiformis	ITS	right	Panaeolus plantaginiformis	3	3	100.0	Panaeolus plantaginiformis	right	Same as Panaeolus plantaginiformis
+Panaeolus_plantaginiformis_LE_2862_lectotype_MK397577.1	Panaeolus plantaginiformis	ITS	right	Panaeolus plantaginiformis	2	2	100.0	Panaeolus plantaginiformis	right	Same as Panaeolus plantaginiformis
+Panaeolus_plantaginiformis_LE_2863_holotype_MK397580.1	Panaeolus plantaginiformis	ITS	right	Panaeolus plantaginiformis	2	2	100.0	Panaeolus plantaginiformis	right	Same as Panaeolus plantaginiformis
+Panaeolus_detriticola_PERTH_08944954_MT571659.1	Panaeolus detriticola	ITS	wrong	Panaeolus pantropicalis; Panaeolus papilionaceus; Panaeolus retirugis	11	14	97.1	Panaeolus pantropicalis; Panaeolus papilionaceus; Panaeolus retirugis	unresolved	Unresolved
+Panaeolopsis_sp._personal_C.R.J._Hay_s_Personal_MW183929.1	Panaeolopsis sp.	ITS	wrong	Panaeolus desertorum	1	7	100.0	Panaeolus desertorum	not tested	
+Panaeolus_olivaceus_PRM_935914_MW352021.1	Panaeolus olivaceus	ITS	wrong	Panaeolus sp.	2	6	100.0	Panaeolus sp.	unresolved	Unresolved
+Panaeolus_punjabensis_BWN_45_MZ823627.1	Panaeolus punjabensis	ITS	wrong	Panaeolus sp.	1	2	100.0	Panaeolus sp.	unresolved	Unresolved
+Panaeolus_mexicanus_ANGE1557_MZ856314.1	Panaeolus mexicanus	ITS,tef1	wrong	Panaeolus bisporus; Panaeolus cyanescens; Panaeolus sp.	12	25	100.0	Panaeolus bisporus; Panaeolus cyanescens; Panaeolus sp.	unresolved	Unresolved
+Panaeolus_foenisecii_CIRM_BRFM_715_OL739389.1	Panaeolus foenisecii	ITS	right	Panaeolus foenisecii	8	11	100.0	Panaeolus foenisecii	right	Same as Panaeolus foenisecii
+Panaeolus_cyanescens_GC_13228_OQ846022.1	Panaeolus cyanescens	ITS	right	Panaeolus cyanescens	2	4	100.0	Panaeolus cyanescens	not tested	
+Panaeolus_foenisecii_GC_13218_OQ846023.1	Panaeolus foenisecii	ITS	right	Panaeolus foenisecii	2	2	100.0	Panaeolus foenisecii	not tested	
+Panaeolus_acuminatus_GC_06076_OQ846025.1	Panaeolus acuminatus	ITS	right	Panaeolus acuminatus	8	15	97.5	Panaeolus acuminatus	not tested	
+Panaeolus_papilionaceus_GC_01026_OQ846029.1	Panaeolus papilionaceus	ITS	right	Panaeolus papilionaceus	1	1	87.9	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_olivaceus_GC_10009_OQ846031.1	Panaeolus olivaceus	ITS	right	Panaeolus olivaceus	1	1	88.3	Panaeolus olivaceus	not tested	
+Panaeolus_sp._RLC_1414_iNat_7004788_OQ872001.1	Panaeolus sp.	ITS	wrong	Panaeolus fimicola; Panaeolus foenisecii	2	5	100.0	Panaeolus fimicola; Panaeolus foenisecii	not tested	
+Panaeolus_acuminatus_Gerhardt_83049_B_PP447476.1	Panaeolus acuminatus	ITS	right	Panaeolus acuminatus	8	15	98.9	Panaeolus acuminatus	unresolved	Unresolved
+Panaeolus_acuminatus_AMB_20069_PP447477.1	Panaeolus acuminatus	ITS	right	Panaeolus acuminatus	8	15	97.5	Panaeolus acuminatus	unresolved	Unresolved
+Panaeolus_acuminatus_AMB_20067_PP447478.1	Panaeolus acuminatus	ITS	right	Panaeolus acuminatus	8	15	97.5	Panaeolus acuminatus	not tested	
+Panaeolus_acuminatus_AMB_20068_PP447480.1	Panaeolus acuminatus	ITS	right	Panaeolus acuminatus	8	15	97.5	Panaeolus acuminatus	not tested	
+Panaeolus_acuminatus_AMB_20066_PP447481.1	Panaeolus acuminatus	ITS	right	Panaeolus acuminatus	8	15	97.5	Panaeolus acuminatus	unresolved	Unresolved
+Panaeolus_cinctulus_MCVE_1084_PP447482.1	Panaeolus cinctulus	ITS	right	Panaeolus cinctulus	5	7	100.0	Panaeolus cinctulus	not tested	
+Panaeolus_cinctulus_Gerhardt_83052_B_PP447483.1	Panaeolus cinctulus	ITS	right	Panaeolus cinctulus	6	8	100.0	Panaeolus cinctulus	not tested	
+Panaeolus_cyanescens_AMB_20070_PP447484.1	Panaeolus cyanescens	ITS	right	Panaeolus cyanescens	2	4	100.0	Panaeolus cyanescens	unresolved	Unresolved
+Panaeolus_cyanescens_0709305_JG_PP447485.1	Panaeolus cyanescens	ITS	right	Panaeolus cyanescens	1	3	100.0	Panaeolus cyanescens	not tested	
+Panaeolus_desertorum_GB_0073426_PP447486.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	2	2	93.9	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_desertorum_B._Dima_BG_2022_10_19_1_PP447487.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	2	2	94.2	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_desertorum_B._Dima_DB_2022_11_19_8_PP447488.1	Panaeolus desertorum	ITS	right	Panaeolus desertorum	2	2	97.5	Panaeolus desertorum	right	Same as Panaeolus desertorum
+Panaeolus_fimicola_Gerhardt_75349_B_PP447491.1	Panaeolus fimicola	ITS	wrong	Panaeolus foenisecii	1	3	100.0	Panaeolus foenisecii	unresolved	Unresolved
+Panaeolus_foenisecii_AMB_20071_PP447493.1	Panaeolus foenisecii	ITS	right	Panaeolus foenisecii	7	9	100.0	Panaeolus foenisecii	right	Same as Panaeolus foenisecii
+Panaeolus_foenisecii_AMB_20072_PP447494.1	Panaeolus foenisecii	ITS	right	Panaeolus foenisecii	2	2	100.0	Panaeolus foenisecii	right	Same as Panaeolus foenisecii
+Panaeolus_olivaceus_AMB_20076_PP447498.1	Panaeolus olivaceus	ITS	right	Panaeolus olivaceus	1	1	88.3	Panaeolus olivaceus	unresolved	Unresolved
+Panaeolus_papilionaceus_Gerhardt_87085_B_PP447500.1	Panaeolus papilionaceus	ITS	right	Panaeolus papilionaceus	1	1	100.0	Panaeolus papilionaceus	unresolved	Unresolved
+Panaeolus_plantaginiformis_TAAM120547_PP447502.1	Panaeolus plantaginiformis	ITS	right	Panaeolus plantaginiformis	3	3	100.0	Panaeolus plantaginiformis	right	Same as Panaeolus plantaginiformis
+Panaeolus_retirugis_AMB_20078_PP447506.1	Panaeolus retirugis	ITS	group	Panaeolus papilionaceus; Panaeolus retirugis	6	6	100.0	Panaeolus papilionaceus; Panaeolus retirugis	not tested	
+Panaeolus_retirugis_AMB_20080_PP447507.1	Panaeolus retirugis	ITS	group	Panaeolus papilionaceus; Panaeolus retirugis	6	6	100.0	Panaeolus papilionaceus; Panaeolus retirugis	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_retirugis_AMB_20077_PP447508.1	Panaeolus retirugis	ITS	wrong	Panaeolus papilionaceus	1	1	87.9	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_semiovatus_AMB_20084_PP447509.1	Panaeolus semiovatus	ITS	right	Panaeolus semiovatus	1	3	100.0	Panaeolus semiovatus	right	Same as Panaeolus semiovatus
+Panaeolus_semiovatus_AMB_20082_PP447511.1	Panaeolus semiovatus	ITS	right	Panaeolus semiovatus	1	3	100.0	Panaeolus semiovatus	right	Same as Panaeolus semiovatus
+Panaeolus_antillarum_HMAS69911_PP472753.1	Panaeolus antillarum	ITS,tef1	right	Panaeolus antillarum	3	4	100.0	Panaeolus antillarum	not tested	
+Panaeolus_xiaolanii_ZRL20220044_PP472759.1	Panaeolus xiaolanii	ITS,rpb1,rpb2,tef1	group	Panaeolus sp. MH-2024a; Panaeolus xiaolanii	2	2	100.0	Panaeolus sp. MH-2024a	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_xiaolanii_ZRL20220560_PP472760.1	Panaeolus xiaolanii	ITS,rpb1,rpb2,tef1	group	Panaeolus papilionaceus; Panaeolus xiaolanii	2	2	100.0	Panaeolus papilionaceus	unresolved	Unresolved
+Panaeolus_sp._MQH_2024a_ZRL20220697_PP472761.1	Panaeolus sp. MQH-2024a	ITS,rpb1,rpb2	wrong	Panaeolus sp. MH-2024a; Panaeolus xiaolanii	6	8	100.0	Panaeolus sp. MH-2024a	not tested	
+Panaeolus_sp._MH_2024a_ZRL20220381_PP472762.1	Panaeolus sp. MH-2024a	ITS,rpb1,rpb2,tef1	wrong	Panaeolus sp. MQH-2024a	1	1	87.8	Panaeolus sp. MQH-2024a	not tested	
+Panaeolus_xiaolanii_ZRL20220039_PP472763.1	Panaeolus xiaolanii	ITS,rpb1,tef1	group	Panaeolus papilionaceus; Panaeolus sp. MQH-2024a; Panaeolus xiaolanii	4	4	100.0	Panaeolus papilionaceus; Panaeolus xiaolanii	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_sp._MH_2024a_ZRL20160575_PP472764.1	Panaeolus sp. MH-2024a	ITS,rpb2,tef1	group	Panaeolus sp. MH-2024a; Panaeolus sp. MQH-2024a; Panaeolus xiaolanii	6	8	100.0	Panaeolus sp. MH-2024a; Panaeolus sp. MQH-2024a	not tested	
+Panaeolus_sp._MH_2024a_ZRL20220155_PP472765.1	Panaeolus sp. MH-2024a	ITS,rpb1,rpb2,tef1	group	Panaeolus sp. MH-2024a; Panaeolus xiaolanii	3	4	100.0	Panaeolus sp. MH-2024a; Panaeolus xiaolanii	not tested	
+Panaeolus_sp._MH_2024a_ZRL20220452_PP472766.1	Panaeolus sp. MH-2024a	ITS,rpb2,tef1	wrong	Panaeolus papilionaceus; Panaeolus xiaolanii	3	3	100.0	Panaeolus papilionaceus; Panaeolus xiaolanii	not tested	
+Panaeolus_sp._MH_2024a_ZRL20220154_PP472767.1	Panaeolus sp. MH-2024a	ITS,rpb1,rpb2,tef1	group	Panaeolus sp. MH-2024a; Panaeolus xiaolanii	2	3	100.0	Panaeolus sp. MH-2024a; Panaeolus xiaolanii	not tested	
+Panaeolus_sp._MQH_2024a_ZRL20220451_PP472768.1	Panaeolus sp. MQH-2024a	ITS	wrong	Panaeolus papilionaceus	1	1	100.0	Panaeolus papilionaceus	not tested	
+Panaeolus_xiaolanii_ZRL20220031_PP472769.1	Panaeolus xiaolanii	ITS,rpb1,rpb2,tef1	wrong	Panaeolus sp. MH-2024a	1	1	95.3	Panaeolus sp. MH-2024a	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20170604_PP472771.1	Panaeolus papilionaceus	ITS,rpb2	right	Panaeolus papilionaceus	3	3	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20170603_PP472772.1	Panaeolus papilionaceus	ITS,rpb1,rpb2,tef1	right	Panaeolus papilionaceus	3	3	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20210652_PP472773.1	Panaeolus papilionaceus	ITS,rpb1,rpb2,tef1	group	Panaeolus desertorum; Panaeolus papilionaceus	16	17	87.5	Panaeolus desertorum; Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20220202_PP472774.1	Panaeolus papilionaceus	ITS,rpb2	right	Panaeolus papilionaceus	1	1	85.2	Panaeolus papilionaceus	unresolved	Unresolved
+Panaeolus_papilionaceus_ZRL20220203_PP472775.1	Panaeolus papilionaceus	ITS	right	Panaeolus papilionaceus	1	1	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20190135_PP472776.1	Panaeolus papilionaceus	ITS,rpb2,tef1	right	Panaeolus papilionaceus	5	5	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20181046_PP472777.1	Panaeolus papilionaceus	ITS,rpb1,rpb2,tef1	right	Panaeolus papilionaceus	6	6	100.0	Panaeolus papilionaceus	unresolved	Unresolved
+Panaeolus_papilionaceus_ZRL20210750_PP472778.1	Panaeolus papilionaceus	ITS,rpb1,rpb2,tef1	group	Panaeolus desertorum; Panaeolus papilionaceus	6	7	100.0	Panaeolus desertorum; Panaeolus papilionaceus	not tested	
+Panaeolus_papilionaceus_ZRL20220092_PP472779.1	Panaeolus papilionaceus	ITS,rpb1,rpb2,tef1	right	Panaeolus papilionaceus	4	4	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20220358_PP472780.1	Panaeolus papilionaceus	ITS,rpb2,tef1	right	Panaeolus papilionaceus	2	2	100.0	Panaeolus papilionaceus	unresolved	Unresolved
+Panaeolus_ranwuensis_HMAS69910_PP472781.1	Panaeolus ranwuensis	ITS,rpb2,tef1	group	Panaeolus alcis; Panaeolus ranwuensis	2	2	100.0	Panaeolus alcis	right	Same as Panaeolus alcis or Panaeolus ranwuensis or Panaeolus texensis (a group ITS can't split)
+Panaeolus_papilionaceus_HMAS72699_PP472782.1	Panaeolus papilionaceus	ITS,rpb2,tef1	right	Panaeolus papilionaceus	2	2	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_HMAS69762_PP472783.1	Panaeolus papilionaceus	ITS,rpb1,tef1	right	Panaeolus papilionaceus	3	3	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20170654_PP472784.1	Panaeolus papilionaceus	ITS	group	Panaeolus papilionaceus; Panaeolus retirugis	2	3	100.0	Panaeolus papilionaceus; Panaeolus retirugis	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_ranwuensis_ZRL20210707_PP472785.1	Panaeolus ranwuensis	ITS,rpb2,tef1	group	Panaeolus alcis; Panaeolus ranwuensis	2	2	89.4	Panaeolus alcis; Panaeolus ranwuensis	right	Same as Panaeolus alcis or Panaeolus ranwuensis or Panaeolus texensis (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20170602_PP472786.1	Panaeolus papilionaceus	ITS,rpb1,rpb2,tef1	right	Panaeolus papilionaceus	4	4	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20220153_PP472787.1	Panaeolus papilionaceus	ITS,rpb1,tef1	wrong	Panaeolus antillarum; Panaeolus semiovatus	21	28	99.6	Panaeolus antillarum; Panaeolus semiovatus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL20220201_PP472788.1	Panaeolus papilionaceus	ITS	right	Panaeolus papilionaceus	1	1	100.0	Panaeolus papilionaceus	unresolved	Unresolved
+Panaeolus_papilionaceus_ZRL20210692_PP472789.1	Panaeolus papilionaceus	ITS,rpb1,rpb2,tef1	group	Panaeolus desertorum; Panaeolus papilionaceus	16	17	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_papilionaceus_ZRL2012412_PP472790.1	Panaeolus papilionaceus	ITS,rpb1,rpb2,tef1	right	Panaeolus papilionaceus	7	7	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_sp._HMAS69980_PP472791.1	Panaeolus sp.	ITS,rpb1,rpb2,tef1	right	Panaeolus sp.	2	2	100.0	Panaeolus sp.	not tested	
+Panaeolus_sp._HMAS69946_PP472792.1	Panaeolus sp.	ITS,tef1	wrong	Panaeolus cyanescens	1	2	100.0	Panaeolus cyanescens	not tested	
+Panaeolus_sp._HMAS69959_PP472793.1	Panaeolus sp.	ITS,rpb2,tef1	right	Panaeolus sp.	1	1	90.9	Panaeolus sp.	not tested	
+Panaeolus_sp._HMAS69846_PP472794.1	Panaeolus sp.	ITS	wrong	Panaeolus cyanescens	1	1	87.3	Panaeolus cyanescens	not tested	
+Panaeolus_foenisecii_ZRL20210662_PP472795.1	Panaeolus foenisecii	ITS,rpb1,tef1	right	Panaeolus foenisecii	2	2	100.0	Panaeolus foenisecii	right	Same as Panaeolus foenisecii
+Panaeolus_foenisecii_ZRL20220802_PP472796.1	Panaeolus foenisecii	ITS,rpb1,rpb2,tef1	right	Panaeolus foenisecii	9	13	100.0	Panaeolus foenisecii	right	Same as Panaeolus foenisecii
+Panaeolus_subfoenisecii_ZRL20220801_PP472797.1	Panaeolus subfoenisecii	ITS,rpb1,rpb2,tef1	right	Panaeolus subfoenisecii	1	1	97.4	Panaeolus subfoenisecii	right	Same as Panaeolus subfoenisecii
+Panaeolus_subfoenisecii_ZRL20220850_PP472798.1	Panaeolus subfoenisecii	ITS,rpb1,tef1	right	Panaeolus subfoenisecii	1	1	96.4	Panaeolus subfoenisecii	right	Same as Panaeolus subfoenisecii
+Panaeolus_semiovatus_HMAS86009_PP472819.1	Panaeolus semiovatus	ITS,tef1	right	Panaeolus semiovatus	5	5	100.0	Panaeolus semiovatus	not tested	
+Panaeolus_semiovatus_ZRL20210939_PP472820.1	Panaeolus semiovatus	ITS,rpb1	right	Panaeolus semiovatus	10	13	100.0	Panaeolus semiovatus	right	Same as Panaeolus semiovatus
+Panaeolus_semiovatus_ZRL20201261_PP472821.1	Panaeolus semiovatus	ITS,rpb1,tef1	right	Panaeolus semiovatus	1	2	100.0	Panaeolus semiovatus	unresolved	Unresolved
+Panaeolus_semiovatus_ZRL20181933_PP472822.1	Panaeolus semiovatus	ITS,rpb1,rpb2,tef1	right	Panaeolus semiovatus	1	3	100.0	Panaeolus semiovatus	right	Same as Panaeolus semiovatus
+Panaeolus_semiovatus_ZRL20210938_PP472823.1	Panaeolus semiovatus	ITS,rpb1,rpb2,tef1	right	Panaeolus semiovatus	1	2	81.7	Panaeolus semiovatus	right	Same as Panaeolus semiovatus
+Panaeolus_semiovatus_HMAS59847_PP472825.1	Panaeolus semiovatus	ITS,tef1	right	Panaeolus semiovatus	5	5	100.0	Panaeolus semiovatus	not tested	
+Panaeolus_semiovatus_ZRL20201375_PP472827.1	Panaeolus semiovatus	ITS,rpb1,tef1	right	Panaeolus semiovatus	3	4	100.0	Panaeolus semiovatus	not tested	
+Panaeolus_semiovatus_ZRL20190162_PP472828.1	Panaeolus semiovatus	ITS,tef1	right	Panaeolus semiovatus	6	6	100.0	Panaeolus semiovatus	unresolved	Unresolved
+Panaeolus_semiovatus_ZRL20201190_PP472829.1	Panaeolus semiovatus	ITS,rpb1,tef1	right	Panaeolus semiovatus	2	2	100.0	Panaeolus semiovatus	right	Same as Panaeolus semiovatus
+Panaeolus_semiovatus_ZRL2015429_PP472830.1	Panaeolus semiovatus	ITS,rpb1,rpb2,tef1	right	Panaeolus semiovatus	3	3	100.0	Panaeolus semiovatus	unresolved	Unresolved
+Panaeolus_antillarum_HMAS37291_PP472831.1	Panaeolus antillarum	ITS	right	Panaeolus antillarum	1	1	99.8	Panaeolus antillarum	right	Same as Panaeolus antillarum
+Panaeolus_antillarum_HMAS52751_PP472832.1	Panaeolus antillarum	ITS	right	Panaeolus antillarum	3	3	100.0	Panaeolus antillarum	not tested	
+Panaeolus_antillarum_HMAS52750_PP472833.1	Panaeolus antillarum	ITS,rpb2,tef1	right	Panaeolus antillarum	1	1	86.9	Panaeolus antillarum	not tested	
+Panaeolus_antillarum_ZRL20191951_PP472834.1	Panaeolus antillarum	ITS,rpb1,rpb2,tef1	right	Panaeolus antillarum	2	2	100.0	Panaeolus antillarum	right	Same as Panaeolus antillarum
+Panaeolus_papilionaceus_ZRL20191490_PP472903.1	Panaeolus papilionaceus	ITS,rpb2,tef1	right	Panaeolus papilionaceus	7	7	100.0	Panaeolus papilionaceus	right	Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis or Panaeolus xiaolanii (a group ITS can't split)
+Panaeolus_cyanescens_HMAS57723_PP475202.1	Panaeolus cyanescens	ITS,tef1	group	Panaeolus bisporus; Panaeolus cyanescens; Panaeolus sp.	11	22	100.0	Panaeolus bisporus; Panaeolus cyanescens; Panaeolus sp.	right	Same as Panaeolus cyanescens
+Panaeolus_sp._HMAS63187_PP475203.1	Panaeolus sp.	ITS,tef1	right	Panaeolus sp.	1	1	95.9	Panaeolus sp.	not tested	
+Panaeolus_sp._HMAS72941_PP475209.1	Panaeolus sp.	ITS,tef1	right	Panaeolus sp.	1	2	100.0	Panaeolus sp.	not tested	
+Panaeolus_sp._HMAS57752_PP475210.1	Panaeolus sp.	ITS,tef1	right	Panaeolus sp.	1	2	100.0	Panaeolus sp.	not tested	
+Panaeolus_semiovatus_HMAS61642_PP475269.1	Panaeolus semiovatus	ITS,tef1	right	Panaeolus semiovatus	5	5	100.0	Panaeolus semiovatus	not tested	
+Panaeolus_pantropicalis_PERTH_09605894_PP590039.1	Panaeolus pantropicalis	ITS	wrong	Panaeolus papilionaceus; Panaeolus retirugis	10	13	100.0	Panaeolus papilionaceus; Panaeolus retirugis	right	Same as Panaeolus pantropicalis
+Panaeolus_sp._MA_2024b_LAH38169_PP889988.1	Panaeolus sp. MA-2024b	ITS	right	Panaeolus sp. MA-2024b	1	1	100.0	Panaeolus sp. MA-2024b	not tested	
+Panaeolus_sp._MA_2024b_LAH38170_PP889989.1	Panaeolus sp. MA-2024b	ITS	right	Panaeolus sp. MA-2024b	1	1	100.0	Panaeolus sp. MA-2024b	not tested	
+Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1	Panaeolus oligotrophus	ITS,rpb1,rpb2,tef1	wrong	Panaeolus subfoenisecii	2	4	100.0	Panaeolus subfoenisecii	right	Same as Panaeolus oligotrophus
+Panaeolus_sp._FJAU78348_PX852296.1	Panaeolus sp.	ITS,rpb2,tef1	right	Panaeolus sp.	1	3	100.0	Panaeolus sp.	not tested	
+Panaeolus_ovinus_FJAU78337_PX852297.1	Panaeolus ovinus	ITS,rpb2,tef1	right	Panaeolus ovinus	1	1	100.0	Panaeolus ovinus	right	Same as Panaeolus ovinus
+Panaeolus_foenisecii_FJAU78361_PX852298.1	Panaeolus foenisecii	ITS,rpb2	right	Panaeolus foenisecii	6	8	100.0	Panaeolus foenisecii	right	Same as Panaeolus foenisecii
+Panaeolus_ovinus_FJAU78336_PX852299.1	Panaeolus ovinus	ITS,rpb2,tef1	right	Panaeolus ovinus	1	1	100.0	Panaeolus ovinus	right	Same as Panaeolus ovinus
+Panaeolus_papilionaceus_FJAU78333_PX852300.1	Panaeolus papilionaceus	ITS,rpb2,tef1	right	Panaeolus papilionaceus	1	1	86.6	Panaeolus papilionaceus	unresolved	Unresolved
+Panaeolus_cinctulus_FJAU78342_PX852301.1	Panaeolus cinctulus	ITS,rpb2,tef1	right	Panaeolus cinctulus	9	16	100.0	Panaeolus cinctulus	right	Same as Panaeolus cinctulus
+Panaeolus_foenisecii_FJAU78360_PX852302.1	Panaeolus foenisecii	ITS,rpb2,tef1	right	Panaeolus foenisecii	6	8	100.0	Panaeolus foenisecii	right	Same as Panaeolus foenisecii
+Panaeolus_cinctulus_FJAU78344_PX852303.1	Panaeolus cinctulus	ITS,rpb2,tef1	right	Panaeolus cinctulus	8	12	100.0	Panaeolus cinctulus	right	Same as Panaeolus cinctulus
+Panaeolus_cinctulus_FJAU78345_PX852304.1	Panaeolus cinctulus	ITS,rpb2,tef1	right	Panaeolus cinctulus	7	9	100.0	Panaeolus cinctulus	unresolved	Unresolved
+Panaeolus_alcis_FJAU78331_PX852305.1	Panaeolus alcis	ITS,rpb2,tef1	wrong	Panaeolus ranwuensis	2	2	100.0	Panaeolus ranwuensis	not tested	
+Panaeolus_antillarum_FJAU78353_PX852306.1	Panaeolus antillarum	ITS,rpb2,tef1	right	Panaeolus antillarum	2	2	100.0	Panaeolus antillarum	right	Same as Panaeolus antillarum
+Panaeolus_bambusicola_FJAU78368_PX852307.1	Panaeolus bambusicola	ITS,rpb2,tef1	wrong	Panaeolus bisporus; Panaeolus cyanescens; Panaeolus mexicanus; Panaeolus rhombispermus; Panaeolus sp.	14	28	100.0	Panaeolus rhombispermus	right	Same as Panaeolus bambusicola
+Panaeolus_fraxinophilus_FJAU78346_PX852308.1	Panaeolus fraxinophilus	ITS,rpb2,tef1	right	Panaeolus fraxinophilus	1	2	98.0	Panaeolus fraxinophilus	unresolved	Unresolved
+Panaeolus_praecox_FJAU78356_PX852309.1	Panaeolus praecox	ITS,rpb2,tef1	right	Panaeolus praecox	1	1	100.0	Panaeolus praecox	right	Same as Panaeolus praecox
+Panaeolus_fraxinophilus_FJAU78347_PX852310.1	Panaeolus fraxinophilus	ITS,rpb2,tef1	right	Panaeolus fraxinophilus	1	2	98.8	Panaeolus fraxinophilus	unresolved	Unresolved
+Panaeolus_praecox_FJAU78357_PX857976.1	Panaeolus praecox	ITS,tef1	right	Panaeolus praecox	1	1	100.0	Panaeolus praecox	right	Same as Panaeolus praecox
+Panaeolus_antillarum_FJAU78352_PX857978.1	Panaeolus antillarum	ITS,tef1	right	Panaeolus antillarum	1	1	96.1	Panaeolus antillarum	right	Same as Panaeolus antillarum
+Panaeolus_rhombispermus_FJAU78367_PX868531.1	Panaeolus rhombispermus	ITS,rpb2,tef1	wrong	Panaeolus bambusicola	1	2	100.0	Panaeolus bambusicola	unresolved	Unresolved
+Panaeolus_bisporus_FJAU78365_PX868532.1	Panaeolus bisporus	ITS	group	Panaeolus bisporus; Panaeolus cyanescens; Panaeolus sp.	9	13	100.0	Panaeolus bisporus; Panaeolus cyanescens; Panaeolus sp.	right	Same as Panaeolus axfordii or Panaeolus bisporus or Panaeolus chlorocystis or Panaeolus cyanescens (a group ITS can't split)
+Panaeolus_latifolius_FJAU78341_PX868533.1	Panaeolus latifolius	ITS	wrong	Panaeolus acuminatus; Panaeolus cinctulus; Panaeolus foenisecii; Panaeolus fraxinophilus; Panaeolus oligotrophus; Panaeolus olivaceus; Panaeolus plantaginiformis; Panaeolus praecox; Panaeolus sp.; Panaeolus subfoenisecii	50	80	100.0	Panaeolus cinctulus; Panaeolus foenisecii; Panaeolus fraxinophilus; Panaeolus oligotrophus; Panaeolus plantaginiformis; Panaeolus praecox; Panaeolus subfoenisecii	right	Same as Panaeolus latifolius
+Panaeolus_sp._FJAU78349_PX868541.1	Panaeolus sp.	ITS	right	Panaeolus sp.	1	3	89.9	Panaeolus sp.	not tested	
+Panaeolus_acuminatus_FJAU78351_PX868543.1	Panaeolus acuminatus	ITS	right	Panaeolus acuminatus	2	7	100.0	Panaeolus acuminatus	unresolved	Unresolved
+Panaeolus_bisporus_FJAU78362_PX868547.1	Panaeolus bisporus	ITS	group	Panaeolus bisporus; Panaeolus sp.	4	5	100.0	Panaeolus sp.	right	Same as Panaeolus axfordii or Panaeolus bisporus or Panaeolus chlorocystis or Panaeolus cyanescens (a group ITS can't split)
+Panaeolus_sp._FJAU78338_PX868555.1	Panaeolus sp.	ITS,tef1	wrong	Panaeolus punjabensis	1	2	99.9	Panaeolus punjabensis	not tested	

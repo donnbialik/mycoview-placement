@@ -103,8 +103,14 @@ def assign_loci(query: dict[str, str], locus_refs: dict[str, dict[str, str]], sa
     return out
 
 
+# Loci a query is placed with. The tree is built from all six; LSU and SSU are left out of the query by default
+# because the 2026-12-14 Panaeolus comparison (README "Which loci help") found they add wrong readings:
+# ITS alone 106/15/33, ITS + tef1/rpb1/rpb2 110/19/25, all six 105/20/29 (right/group/wrong, 154 specimens).
+DEFAULT_LOCI = ("ITS", "tef1", "rpb1", "rpb2")
+
+
 def place(genus: str, query: dict[str, str], out: Path, hide: str = "", threads: int = 1,
-          seed: int = 20261214) -> dict:
+          seed: int = 20261214, use_loci: tuple[str, ...] | None = DEFAULT_LOCI) -> dict:
     G = load_genus(genus)
     ml = G.path("multilocus")
     out.mkdir(parents=True, exist_ok=True)
@@ -115,8 +121,16 @@ def place(genus: str, query: dict[str, str], out: Path, hide: str = "", threads:
     locus_refs = {locus: {k: v.replace("-", "").upper() for k, v in a.items() if v.replace("-", "")}
                   for locus, a in aln.items()}
     loci = assign_loci(query, locus_refs)
+    if use_loci:
+        skipped = sorted({lc for lc, _v in loci.values() if lc not in use_loci})
+        loci = {h: lv for h, lv in loci.items() if lv[0] in use_loci}
+    else:
+        skipped = []
     if not loci:
-        return dict(status="no_locus", note="no query sequence matched any locus of the multi-locus tree")
+        note = "no query sequence matched any locus of the multi-locus tree"
+        if skipped:
+            note = f"only {', '.join(skipped)} given; queries are placed with {', '.join(use_loci)}"
+        return dict(status="no_locus", note=note, skipped_loci=skipped)
     qname = "QUERY"
     qcols = {}
     for h, (locus, _v) in loci.items():
@@ -163,7 +177,7 @@ def place(genus: str, query: dict[str, str], out: Path, hide: str = "", threads:
            "-g", str(out / "constraint.tree"), "--alrt", "1000", "-T", str(threads), "--seed", str(seed),
            "--prefix", str(out / "placed"), "-redo", "--quiet"]
     subprocess.run(cmd, check=True, capture_output=True)
-    return dict(status="placed", loci=sorted(qcols), cmd=" ".join(cmd),
+    return dict(status="placed", loci=sorted(qcols), skipped_loci=skipped, cmd=" ".join(cmd),
                 **reading(G, out / "placed.treefile", qname))
 
 
@@ -227,6 +241,8 @@ def describe(r: dict) -> str:
         return "Six-locus reading: no documented specimen near it on the multi-locus tree"
     sup = f"SH-aLRT {r['sh_alrt']:g}" if r.get("sh_alrt") is not None else "no support value"
     loci = ", ".join(r["loci"])
+    if r.get("skipped_loci"):
+        loci += f"; {', '.join(r['skipped_loci'])} not used"
     if len(r["names"]) == 1:
         return (f"Six-locus reading (exploratory, {loci}): the smallest supported clade around it holds documented "
                 f"{r['names'][0]} only ({r['documented_in_clade']} documented of {r['clade_size']} specimens; {sup})")
@@ -242,10 +258,13 @@ def main() -> None:
     ap.add_argument("--hide", default="", help="tip of the multi-locus tree to leave out first")
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--bin", default="", help="folder holding mafft and iqtree3 (default: $MYCOVIEW_BIN, then PATH)")
+    ap.add_argument("--loci", default=",".join(DEFAULT_LOCI),
+                    help="query loci to place with, comma-separated, or 'all' (default: ITS,tef1,rpb1,rpb2)")
     a = ap.parse_args()
     global BIN
     BIN = a.bin or BIN
-    r = place(a.genus, read_fasta(Path(a.query)), Path(a.out), a.hide, a.threads)
+    use = None if a.loci == "all" else tuple(x.strip() for x in a.loci.split(",") if x.strip())
+    r = place(a.genus, read_fasta(Path(a.query)), Path(a.out), a.hide, a.threads, use_loci=use)
     r["text"] = describe(r)
     (Path(a.out) / "reading.json").write_text(json.dumps(r, indent=1))
     print(r["text"])
