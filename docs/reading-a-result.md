@@ -107,6 +107,19 @@ The leads are pooled by identity, and the genera within 3 points of the best go 
 which lead chose each genus. These names only decide which records to fetch. They never count as support for
 a verdict: the tree and the identity to each record do that.
 
+**Testing the genus, not only the species** (rules 0.11.0). An on-the-fly tree also carries the type sequences
+of the genera next to the ingroup: up to 3 from each other genus of its family in NCBI's curated set, nearest
+first, 30 at most (from the order when the family has fewer than 2 other genera). So the tree can say whether
+the sequence is in that genus at all, which the line "Is it this genus?" reports (see Genus membership below). The
+*Camarophyllopsis* tree for iNat 375587948 had no *Hodophilus* or *Clavaria* on it, so it could not say.
+
+**Records filed under the wrong genus.** GenBank keeps old names: every "*Camarophyllopsis phaeophylla*" is
+*Hodophilus phaeophyllus*, and a fetch of *Camarophyllopsis* brings them in. A record filed under the ingroup
+that sits in the largest well-supported group around another genus's type sequences (at least 2 of them, no type
+of any other genus or of the ingroup in it, and at most half the ingroup's records) is shown as that genus and
+never counted as support, even when it cites a paper: those GenBank records cite the paper that calls them
+*Hodophilus*. The result lists them.
+
 ## Broad tree
 
 The last resort, so that every sequence gets a tree (rules 0.7.0). It is used when no curated tree fits and
@@ -184,6 +197,30 @@ EPA-ng tries your sequence on every branch of the reference tree and scores how 
 - **Smallest well-supported group**: the smallest group on the tree, with strong support
   (SH-aLRT at least 80 and UFBoot at least 95), that holds every likely spot. Its names are listed
   with how many references of each are documented.
+
+## Genus membership
+
+The line "Is it this genus?" (rules 0.11.0). The tool walks up from the sequence's likely spots through the well-supported groups (SH-aLRT at
+least 80, UFBoot at least 95) until one holds a documented record of the genus (a type, a published record or an
+expert's) or a record of another genus.
+
+- **Confirmed**: that group holds documented records of the genus and nothing of the other genera on the tree.
+  The line names the support, the documented records (type sequences first) and the other genera that were
+  on the tree to test against.
+- **Not confirmed**: the group also holds another genus, or no well-supported group holds documented records of
+  the genus.
+- **Not that genus**: the sequence lands among the other genera.
+- **Not tested**: the tree holds no genus beside it except the root (older on-the-fly trees, or a curated tree
+  without neighbours).
+
+This is about the genus only. The species verdict comes from mPTP, ASAP and identity.
+
+**Type sequences GenBank doesn't mark.** Many holotype sequences were deposited before their species was named,
+under a placeholder, and never updated. MK894564, filed as "Camarophyllopsis sp. MZ-2019a", is the holotype of
+*C. olivaceogrisea* (Zhang et al. 2019, MycoKeys 57: 85-100). The tool keeps a checked list of such records
+(reference-data/hidden_types.tsv): each counts as a type under the name its paper gives. A record filed under a
+placeholder whose paper describes new taxa is flagged as a possible type for a person to check; it is not
+counted as a type until listed.
 
 ## mPTP
 

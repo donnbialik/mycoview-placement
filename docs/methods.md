@@ -363,3 +363,34 @@ over (417378280 on engine 0.8.0: 14% on the best spot, spread over identical *Ra
     "Sister but distinct" though it is 99.6% identical to *Rutstroemia* sp. MK213356, with all the placement
     weight beside it, because the closest *documented* reference was 93.5%. Undocumented and provisional names
     still never count as support; they now stop a "distinct" call, and the result names the record.
+
+## Rules 0.11.0 (engine 0.11.0): test the genus; unmarked types; records under the wrong genus
+
+From the *Camarophyllopsis* check of iNat 375587948 (Donn Bialik asked for all three, 2026-12-14).
+
+- **Unmarked types** (`reference-data/hidden_types.tsv`, `src/mycoview_placement/hidden_types.py`). A record the
+  protologue names as a holotype (or another name-bearing type) counts as type material even when GenBank does
+  not mark it, and is shown and counted under the protologue's name (a curator's `name_corrections.tsv` wins).
+  Each row cites the paper and who read it. First entry: MK894564, holotype of *Camarophyllopsis olivaceogrisea*
+  (Zhang, Wang & Li 2019, MycoKeys 57: 85-100, doi:10.3897/mycokeys.57.36416). A specimen the paper only
+  examined (MK894563) takes the name, not type status. `assign_provenance.py` flags published records filed
+  under a placeholder whose paper's title says it describes new taxa (`possible_hidden_types.tsv`); they are not
+  counted as types until a person (or Claude reading the paper) lists them.
+- **Neighbouring genera's types on on-the-fly trees** (`ondemand.neighbour_types`): up to 3 NCBI RefSeq type
+  records of each other genus in the ingroup's family, nearest to the query first (adjusted identity, cover at
+  least 60%), 30 at most; from the same order when the family has fewer than 2 other genera. They are labelled
+  neighbours, so mPTP and ASAP leave them out as for a curated tree.
+- **Is it this genus?** (`place_queries.genus_check`): the smallest well-supported group (SH-aLRT >= 80, UFBoot >= 95;
+  Guindon et al. 2010, Hoang et al. 2018 as in the IQ-TREE documentation) above the likely spots that holds a
+  documented record of the genus or a record of another genus decides: confirmed, not confirmed, not that genus,
+  or not tested. Shown as its own evidence line and in results.tsv (`genus_check`, `genus_check_text`).
+- **Records under the wrong genus** (`ondemand.misfits`): after the tree is built, a record filed under the
+  ingroup is retagged as a neighbour when it sits in the largest well-supported group, climbing from the group that
+  one other genus's type sequences (at least 2) form, that holds no type of any other genus or of the ingroup and at
+  most half of the ingroup's records. (The types' own group can be weakly supported: on the Mac rerun of iNat
+  375587948 the 3 *Hodophilus* types formed an 84.7/55 group, inside a 100/100 group of 19 with 16 records filed as
+  *Camarophyllopsis*.) Documented ingroup records inside do not block it. Listed in `misfits.tsv` and in the result.
+  On the *Camarophyllopsis* genus-check tree this takes out exactly the 17 records in the *Hodophilus* clade; on the Mac rerun of the on-the-fly tree, the 16 in its 100/100 *Hodophilus* group.
+
+Curated trees are unchanged: no curated genus holds a listed record, and the genus check only adds an evidence
+line; no verdict depends on it.
