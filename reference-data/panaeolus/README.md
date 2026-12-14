@@ -191,6 +191,40 @@ and OQ846030 (filed *P. papilionaceus*; provenance set to unknown, `provenance_c
 JF908514 (*P. fimicola*, kept by Voto) has the same problem. Its provenance was set to unknown in run 4,
 pending Scott's answer to the curator question.
 
+## Six-locus reading (`multilocus/benchmark/`, exploratory)
+
+`scripts/place_multilocus.py` places a specimen that has loci besides ITS on the six-locus tree:
+- Each locus is added to its alignment with MAFFT `--add --keeplength`.
+- IQ-TREE 3 searches for the specimen's position with the reference tree as a constraint, under the tree's
+  partition models.
+- The reading is the smallest clade with SH-aLRT >= 80 that holds a documented specimen.
+
+`scripts/benchmark_multilocus.py` tests the reading leave-one-out on the 154 documented specimens that have
+at least one locus besides ITS. The run was on the Mac Studio on 2026-12-14, at commit df6b7ba.
+
+| specimens | right | group | wrong |
+|---|---|---|---|
+| all 154 | 105 | 20 | 29 |
+| named species with tef1, rpb1 or rpb2 (61) | 42 | 10 | 9 |
+| named species with ITS, LSU or SSU only (72) | 51 | 9 | 12 |
+| placeholder names ("sp. MH-2024a" etc., 21) | 12 | 1 | 8 |
+| ITS verdict right (82) | 61 | 10 | 11 |
+| ITS verdict unresolved (28) | 14 | 5 | 9 |
+
+**The reading is not used for verdicts.** With about 1 wrong in 5, even when protein-coding loci are
+present, it would make the tool worse, not better.
+
+Most wrong readings fall in a few places:
+- The *P. papilionaceus* / *retirugis* / *xiaolanii* / *pantropicalis* complex and the placeholder
+  species next to it (sp. MH-2024a, sp. MQH-2024a). The six-locus tree does not keep these apart either.
+- *P. fimicola* vs *P. foenisecii*.
+- *P. bambusicola* vs *P. rhombispermus*.
+- Single specimens whose nearest supported clade belongs to another species.
+
+These are worth Scott's eye: they show where the six-locus tree itself is unsettled. `results.tsv` lists
+every test with the loci it had, the clade's names and SH-aLRT, and the ITS benchmark's answer for the same
+record.
+
 ## Questions for the curator (Scott Ostuni)
 
 `curator_questions.tsv` holds 15 questions (55 rows), each with its evidence and a recommendation:
@@ -211,6 +245,10 @@ pending Scott's answer to the curator question.
 All are open.
 
 ## Credits
+
+Six-locus reading and viewer export: MAFFT --add --keeplength (Katoh & Standley 2013); IQ-TREE 3 constrained
+search (-g) with partition models (Chernomor et al. 2016) and SH-aLRT (Guindon et al. 2010); gCF (Minh et al.
+2020) and sCF (Mo et al. 2022); Biopython Bio.Phylo (Cock et al. 2009; Talevich et al. 2012).
 
 Programs:
 - ITSx 1.1.3 (Bengtsson-Palme et al. 2013) with HMMER 3.4
