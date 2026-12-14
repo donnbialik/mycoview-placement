@@ -1,0 +1,13 @@
+# Name rules for Panaeolus: names to change on every record filed under them. Donn Bialik DECIDED 2026-12-14 (card): follow Pietro Voto's names (Voto & Angelini 2024; Ostuni, Voto et al. 2025); subgenera from He et al. 2026.
+# Record-by-record corrections from Voto & Angelini 2024 Table 1 come first (reference-data/published_tables/voto2024_panaeolus.tsv); these rules only cover records that table did not list.
+# Names a source sinks in more than one direction or only record by record (P. retirugis, P. rickenii, P. bisporus, P. cambodginiensis, P. castaneifolius) are NOT here: their records keep the filed name and go to curator_questions.tsv for the tree to inform.
+filed_name	use_name	source	note
+Panaeolus campanulatus	Panaeolus papilionaceus	Voto & Angelini 2024, MycolObs 9:1-32 (abstract and Table 1)	treated as a synonym of P. papilionaceus
+Panaeolus sphinctrinus	Panaeolus papilionaceus	Voto & Angelini 2024, MycolObs 9:1-32 (abstract and Table 1)	treated as a synonym of P. papilionaceus; one Italian record (JF908513) is P. parvisporus in Table 1, which wins for that record
+Panaeolus subbalteatus	Panaeolus cinctulus	Voto & Angelini 2024, MycolObs 9:1-32 (Table 1: every P. subbalteatus record = P. cinctulus)	synonym
+Panaeolus pumilus	Panaeolus cinctulus	Ostuni et al. 2025, Mycologia 117:1057-1066	holotype re-examined; synonym of P. cinctulus
+Panaeolina foenisecii	Panaeolus foenisecii	He et al. 2026 IMA Fungus 17:e167329; Voto & Angelini 2024 Table 1	Panaeolina is a subgenus of Panaeolus
+Crucispora rhombisperma	Panaeolus rhombispermus	Ostuni et al. 2025, Mycologia 117:1057-1066	new combination; He et al. 2026 and Cheng & Bau 2026 also place it in Panaeolus
+Galeropsis desertorum	Panaeolus desertorum	Malysheva et al. 2019, Mycol Prog 18:805-831; Voto & Angelini 2024 Table 1	combination
+Gastrocybe iberica	Panaeolus desertorum	Malysheva et al. 2019, Mycol Prog 18:805-831; Voto & Angelini 2024 Table 1	synonym
+Galeropsis bispora	Panaeolus plantaginiformis	Malysheva et al. 2019, Mycol Prog 18:805-831; Voto & Angelini 2024 Table 1	holotype LE 2863 = P. plantaginiformis

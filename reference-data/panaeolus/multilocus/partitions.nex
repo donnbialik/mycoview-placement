@@ -1,0 +1,9 @@
+#nexus
+begin sets;
+  charset ITS = 1-670;
+  charset LSU = 671-2011;
+  charset SSU = 2012-3744;
+  charset tef1 = 3745-4734;
+  charset rpb1 = 4735-5786;
+  charset rpb2 = 5787-6561;
+end;

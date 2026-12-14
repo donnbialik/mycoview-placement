@@ -1,0 +1,16 @@
+#nexus
+begin sets;
+  charset ITS = 1-670;
+  charset LSU = 671-2011;
+  charset SSU = 2012-3744;
+  charset tef1 = 3745-4734;
+  charset rpb1 = 4735-5786;
+  charset rpb2 = 5787-6561;
+  charpartition mymodels =
+    GTR+F+I+G4: ITS,
+    HKY+F+I+R2: LSU,
+    TN+F+R3: SSU,
+    GTR+I+R3: tef1,
+    TNe+G4: rpb1,
+    TIM2+R3: rpb2;
+end;

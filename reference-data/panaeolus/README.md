@@ -1,0 +1,185 @@
+# Panaeolus reference set (genus 4, first multi-locus genus)
+
+Started 2026-12-14 at Donn Bialik's request: "look for all available loci, not just ITS". Scott
+Ostuni will validate the tree. Two trees are kept:
+
+- `tree/`: the **ITS reference tree** that the placement tool uses for verdicts (same pipeline as
+  the other genera).
+- `multilocus/`: a **six-locus tree** (ITS, LSU, SSU, tef1, rpb1, rpb2), with specimens joined across
+  loci by voucher. It is for curators and reviewers: it shows where ITS alone may mislead, and
+  tests the root and the genus limits. Verdicts do not use it.
+
+    python scripts/add_genus.py --genus panaeolus --from refset --provenance-date 2026-12-14
+    python scripts/build_tree.py --genus panaeolus --threads 1
+    python scripts/build_multilocus.py --genus panaeolus --step all --threads 4
+
+## Standing rule: follow Pietro Voto's names
+
+Donn Bialik chose this on 2026-12-14 (by card): "Voto's names (with Scott's 2025 paper)".
+Names follow Voto & Angelini 2024 (Table 1 maps every GenBank name the authors checked to its
+current name) and Ostuni, Voto et al. 2025. Subgenera follow He et al. 2026. This works like the
+Justo rule for *Pluteus*.
+
+| Choice | What was done | Follows |
+| --- | --- | --- |
+| Names, record by record | `name_corrections.tsv` (280 rows): every record in Voto & Angelini 2024 Table 1 gets the paper's name (`reference-data/published_tables/voto2024_panaeolus.tsv`, all 197 rows) | Voto & Angelini 2024 |
+| Names, by rule | `name_rules.tsv`: *P. campanulatus* and *P. sphinctrinus* become *P. papilionaceus*; *P. subbalteatus* and *P. pumilus* become *P. cinctulus*; *Panaeolina foenisecii* becomes *P. foenisecii*; *Crucispora rhombisperma* becomes *P. rhombispermus*; *Galeropsis desertorum* and *Gastrocybe iberica* become *P. desertorum*; *Galeropsis bispora* becomes *P. plantaginiformis* | Voto & Angelini 2024; Ostuni et al. 2025; Malysheva et al. 2019 |
+| Names for records GenBank still files as "sp." | Taken from the sequence tables of He et al. 2026 and Cheng & Bau 2026 (`published_tables/he2026_panaeolus.tsv`, `chengbau2026_panaeolus.tsv`), **only** for records filed under a placeholder name, and **not** when the name is one Voto never keeps. Example: Cheng & Bau's Chinese "*P. rickenii*" has the same ITS as *P. subfirmus*, and Voto renames every GenBank "rickenii". Those records stay "Panaeolus sp." and are listed in `curator_questions.tsv` | Voto first; newer papers fill gaps |
+| Names not decided | *P. retirugis*, *P. rickenii*, *P. bisporus*, *P. cambodginiensis* and *P. castaneifolius* are sunk record by record or in more than one direction, so there is no blanket rule. Records Voto did not list keep their filed name | Voto & Angelini 2024 |
+| Root (ITS tree) | *Staktophyllus guttulatus* (= *P. guttulatus*): KU725993, KU725994 (holotype of var. *merrisianoi*), LC458688, PP447495, plus the 18 records in `outside_panaeolus.tsv` marked `root=yes` | *Staktophyllus* is the sister genus in Galeropsidaceae (He et al. 2026); Voto & Angelini 2024 rooted on *P. guttulatus* |
+| Root (multi-locus tree) | *Bolbitius* and *Conocybe* (Bolbitiaceae), the outgroups of Cheng & Bau 2026; *Staktophyllus* stays in as a test of the genus limits | Cheng & Bau 2026 |
+| Identical copies | Records with the same name and identical ITS share one tip | Donn's Pluteus rule (2026-12-08), for genera with more than 1,000 records |
+| Experts | Scott Ostuni, Pietro Voto and Ewald Gerhardt (the 1996 monograph) were added to the identifier registry as experts and genus specialists for *Panaeolus*, status "pending review" | Their Panaeolus papers |
+
+## What went in
+
+| Source | Records |
+| --- | --- |
+| GenBank, all loci up to 12 kb: `(Panaeolus OR Galeropsis OR Crucispora)[Organism]` plus *Panaeolopsis*, *Staktophyllus* and *Anellaria*, fetched 2026-12-14 03:55 UTC | About 3,300 records; 885 hold ITS. 1,802 are genome scaffolds of one *P. cyanescens* strain and are not used. NCBI "*Galeropsis monodonta*" is a sea slug with the same genus name, so it is excluded |
+| Bolbitiaceae outgroups (multi-locus only) | 22 records (*Bolbitius*, *Conocybe*) |
+| iNaturalist, taxa 118262 (*Panaeolus*) and 374641 (*Crucispora*), DNA Barcode fields | ITS 571, LSU 17, TEF1 6, RPB2 2, RPB1 1, SSU 1. 269 ITS records were the same specimen as a GenBank record and were merged into it |
+| UNITE 10.2 species hypotheses (taxon 126796) | 29 groups; 160 members not already in GenBank |
+
+The result is `refset.tsv`, 1,368 rows. Provenance by rule: 27 type material, 244 published,
+30 named by an expert with a voucher, 17 named by an expert without one, 24 named by a genus
+specialist without a voucher, 345 name taken from the sequence, and 681 unknown. iNaturalist
+logins and coordinates are left out of the committed data.
+
+## ITS reference tree (`tree/`)
+
+Built on Donn's Mac Studio, finished 2026-12-14 08:54 UTC. That took 4.5 h on one core, because
+the Mac was busy with the *Pluteus* benchmark.
+
+- 1,368 records went in:
+  - 129 were dropped by the filters (shorter than 80% of the median ITS length of 567 bases, or more than 1% ambiguous bases).
+  - 2 were excluded (`tree_exclusions.tsv`: UNITE copies of *Staktophyllus* records already in).
+  - 332 identical copies of the same name share a tip (`tree/identical_copies.tsv`).
+  - The result is **866 tips**.
+- Alignment: MAFFT L-INS-i, 1,612 columns. trimAl gappyout kept 689.
+- Tree: IQ-TREE 3.1.4, with TIM2+F+R4 chosen by ModelFinder (BIC), plus 1,000 UFBoot and 1,000 SH-aLRT.
+  - UFBoot **did not converge** within 1,000 iterations (the same happened with Clitocybula's root test). Treat the support values as estimates.
+  - Of 818 internal branches, 134 have UFBoot >= 95, and 94 have both UFBoot >= 95 and SH-aLRT >= 80.
+  - ITS varies little inside *Panaeolus*, so most branches are short.
+- Root: the *Staktophyllus* records separate cleanly from *Panaeolus*. The ingroup has 844 tips and UFBoot 99.
+- Inside *Panaeolus*, the first split puts 27 tips apart from the other 817:
+  - the *Galeropsis polytrichoides* group (California and Idaho FUNDIS records, 'polytrichoides-CA01/CA02');
+  - *Panaeolopsis* sp. MW183929;
+  - two "*P. fimbriatus*" records;
+  - two long-branch "*P. antillarum*" records.
+  The multi-locus tree (below) suggests this group is not *Panaeolus* at all.
+- Long terminal branches (substitutions per site), probably poor reads, contamination or a different genus. They are left in and flagged for curators:
+  - MZ781515 "*Panaeolus* sp." 0.91
+  - iNat 4402713 "*Crucispora naucorioides*" 0.65
+  - PV491905 "*P. antillarum*" 0.35
+  - PV299260 0.29
+  - AY194534 "*P. desertorum*" 0.29
+  - PV299258 0.20
+  - PV595915 "*P. antillarum*" 0.18
+
+## Multi-locus tree (`multilocus/`)
+
+`scripts/build_multilocus.py` (new for this genus) works in these steps:
+
+1. **Split loci.** ITSx splits the ribosomal records into ITS, SSU and LSU. tef1, rpb1 and rpb2 are used whole.
+2. **Join specimens.** Records are joined into specimens by voucher or culture number, or when they share a row in a published sequence table (Voto 2024, He 2026, Cheng & Bau 2026).
+3. **Keep** the specimens that have at least two loci.
+4. **Align** each locus: MAFFT L-INS-i, then trimAl gappyout.
+5. **Drop bad pieces.** A piece is dropped if its median p-distance to the rest of its locus is above 0.4, which means it is not aligned to homologous sites. Example: two LSU D7-D8 pieces (DQ071763, DQ071765) from a part of LSU that no other record covers.
+6. **Build trees.**
+   - IQ-TREE per locus.
+   - One partitioned concatenated tree (ModelFinder with MERGE; 1,000 UFBoot and 1,000 SH-aLRT).
+   - Gene and site concordance factors (gCF, sCF) on every branch.
+
+   High bootstrap with low gCF means only some loci support a branch.
+
+Built 2026-12-14 10:46 UTC in the Claude Code cloud sandbox (4 threads, 1 h for the
+concatenated tree). The Mac Studio was saturated, and this build replaces the first Mac build, which
+ran before the p-distance filter (see `build_info.json`).
+
+- 1,222 specimens were found across all loci. **247** have at least two loci, or are outgroups:
+  - 237 have ITS, 227 LSU, 65 SSU, 92 tef1, 46 rpb1 and 66 rpb2;
+  - by number of loci: 143 have two, 21 three, 32 four, 20 five and 25 all six;
+  - 101 ingroup specimens have at least one protein-coding locus;
+  - 58 names; 273 joins come from published tables.
+- Trimmed alignment lengths: ITS 670, LSU 1,341, SSU 1,733, tef1 990, rpb1 1,052 and rpb2 775 (6,561 sites).
+  ModelFinder kept all six partitions separate: GTR+F+I+G4 (ITS), HKY+F+I+R2 (LSU), TN+F+R3 (SSU),
+  GTR+I+R3 (tef1), TNe+G4 (rpb1) and TIM2+R3 (rpb2).
+- UFBoot did **not** converge in 1,000 iterations, so read the support values as estimates. Support below is written as
+  SH-aLRT / UFBoot / gCF, then sCF.
+- **Root and genus limits.** Rooted on *Bolbitius* + *Conocybe*:
+  - *Staktophyllus* + *Panaeolus* together form one clade (100 / 100 / gCF 33). This agrees with He et al. 2026.
+  - *Staktophyllus* (14 specimens) includes the "*Panaeolus* sp. 'IN01'" and TENN 071849 records
+    (98.5 / 100 / 100). That supports `outside_panaeolus.tsv`.
+  - *Panaeolus* without *Staktophyllus* has 219 specimens (96.4 / 93 / gCF 0). Its two main branches are:
+    - the *P. papilionaceus* group with *P. desertorum* (74 specimens, 99.7 / 100, sCF 63);
+    - the rest (145 specimens), which is weakly supported as one group (34.9 / 62).
+- **The *Galeropsis polytrichoides* group is outside both genera.** The group is *G. polytrichoides*,
+  'polytrichoides-CA02', iNat 27207063, *Panaeolopsis* sp. MW183929, and AY194534 "*P. desertorum*".
+  It is sister to *Staktophyllus* + *Panaeolus*:
+  - with AY194534: 84.6 / 99, gCF 50, sCF 38;
+  - without AY194534: 98 / 100, sCF 68;
+  - the *G. polytrichoides* core: 98.8 / 100 / gCF 100, sCF 97.
+  These specimens have only ITS and LSU, plus tef1 or rpb2 for two of them. Their gene trees are few and the gCF on the branch that places them is low,
+  so this is a strong lead, not a settled result. If it holds, these records are a separate genus next to
+  Galeropsidaceae, not *Panaeolus*. It is the first question for Scott Ostuni (`curator_questions.tsv`). In the ITS
+  reference tree they are still tips inside the genus, as the first group to split off.
+- **Concordance.** Median gCF over all branches is 17 and median sCF is 30. Most branches inside *Panaeolus* are
+  supported by the concatenation but by few single-locus trees. That is expected when most specimens have two or three
+  loci; tef1 and rpb2 carry most of the signal. The per-locus trees are in `loci/`.
+
+## Benchmark (`benchmark/`)
+
+Leave-one-out over the ITS reference tree, run on the Mac Studio on 2026-12-14 (19 min, 8 jobs, rules
+0.9.0, tree sha 3d681e3b). There were 239 tests: 221 documented *Panaeolus* records and 18
+neighbours. Calibrated pass: **106 right, 0 wrong, 133 unresolved**.
+
+- "Same as" a described species: 89 of 89 right (95% CI 95.9-100%).
+- "Not *Panaeolus*": 17 of 17 right (95% CI 81.6-100%).
+- Learned cut-offs: pendant length 0.33 (the longest pendant of a documented record was 0.26) and
+  identity range >= 99.66%.
+- The weak point is that **ITS identity alone does not separate *Panaeolus* species.** The pairs of
+  different species reach 100% identity, and the best single identity cut-off is only 76% accurate.
+  So the tool leaves 133 cases unresolved instead of guessing (132 of them are documented *Panaeolus*).
+  117 of the 133 are within the identity range of more than one documented species. The most common
+  names are *P. papilionaceus* (37), *P. semiovatus* (14), *P. cinctulus* (13), *P. parvisporus* (10) and
+  *P. acuminatus* (10). That is why the six-locus tree matters for curators.
+
+## Questions for the curator (Scott Ostuni)
+
+`curator_questions.tsv` holds 8 questions (46 rows, one per record), each with its evidence and a recommendation:
+
+- OR364524: refiled after the paper as *P. foenisecii*, but Voto named it *P. antillarum*.
+- 'cinctulus-CA01': is it a separate species?
+- Cheng & Bau's "*P. rickenii*".
+- *P. bisporus* vs *P. cyanescens*.
+- The *Galeropsis polytrichoides* group.
+- The *Staktophyllus* records filed as *Panaeolus* sp.
+- The long-branch records.
+- *Galeropsis andina*, which sits next to *P. plantaginiformis*.
+
+All are open.
+
+## Credits
+
+Programs:
+- ITSx 1.1.3 (Bengtsson-Palme et al. 2013) with HMMER 3.4
+- MAFFT 7.526 (Katoh & Standley 2013)
+- trimAl 1.5 (Capella-Gutiérrez et al. 2009)
+- IQ-TREE 3.1.4 (Wong et al. 2026), with:
+  - ModelFinder (Kalyaanamoorthy et al. 2017)
+  - partition merging (Chernomor et al. 2016)
+  - UFBoot2 (Hoang et al. 2018)
+  - SH-aLRT (Guindon et al. 2010)
+  - gene and site concordance factors (Minh et al. 2020; likelihood sCF, Mo et al. 2022)
+- DendroPy (Sukumaran & Holder 2010) for checking trees
+
+Data: NCBI GenBank, iNaturalist, UNITE (Abarenkov et al. 2024).
+
+Papers followed:
+- Voto P, Angelini C (2024) Studies in the *Panaeolus papilionaceus* complex (Agaricales, Galeropsidaceae): two new species discovered in the Dominican Republic and Australia. *Mycological Observations* 9:1–32.
+- Ostuni S, Voto P, et al. (2025) *Mycologia* 117:1057–1066. doi:10.1080/00275514.2025.2552612.
+- He M-Q, et al. (2026) *IMA Fungus* 17:e167329 (six loci and 1,764 BUSCO genes; subgenera; Galeropsidaceae).
+- Cheng H, Bau T (2026) *Journal of Fungi* 12:182.
+- Malysheva E, et al. (2019) *Mycological Progress* 18:805–831 (*Galeropsis*).
+- Gerhardt E (1996) *Bibliotheca Botanica* 147 (monograph).
+- Morera G, et al. (2026) *Fungal Systematics and Evolution* 17:124 (*P. charrua*).

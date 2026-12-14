@@ -27,6 +27,14 @@ genus.json keys (all but "genus" optional):
                         and named as copies in results. For big genera (Pluteus, Donn 2026-12-08).
   tree_model            IQ-TREE model to use instead of ModelFinder, e.g. "GTR+G" (Pluteus, following
                         Justo et al. 2011, whose RAxML analyses used GTR); default: ModelFinder (MFP)
+  root_with_outside     true: rows of the outside file marked root=yes (records of the outgroup's genus filed under
+                        this genus) root the tree together with the outgroup (Panaeolus: Staktophyllus records)
+  multilocus            settings for scripts/build_multilocus.py (the multi-locus check tree; Panaeolus first):
+                        loci (e.g. ["ITS","LSU","SSU","tef1","rpb1","rpb2"]), min_length {locus: bp},
+                        outgroup (accessions of outgroup specimens), root (the subset to root on),
+                        exclude_organisms, exclude_records [{"accession", "reason"}], link_tables
+                        (files in reference-data/published_tables/ whose rows join records of one specimen),
+                        decided_by. Not used by placement.
   mafft_strategy        "localpair" (MAFFT L-INS-i, default) or "auto" (MAFFT chooses by data
                         size; for thousands of sequences, where L-INS-i is too slow)
 """
@@ -69,6 +77,8 @@ class Genus:
     share_identical_tips: bool = False
     mafft_strategy: str = "localpair"
     tree_model: str = ""
+    multilocus: dict = field(default_factory=dict)
+    root_with_outside: bool = False
     notes: dict = field(default_factory=dict)
     mptp_mode: str = "multi"     # "multi" (curated genera, benchmarked), "single", or "auto": the mode whose
                                  # reference-only groups agree best with the tree's documented names (on-the-fly sets)

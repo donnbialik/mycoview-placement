@@ -27,9 +27,11 @@
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ------------------------------------------------------------------ GenBank (NCBI E-utilities)
-async function fetchGenBank(genus) {
+async function fetchGenBank(genus, organismTerm = "") {
+  // organismTerm: optional Entrez organism clause for genera whose members are filed under
+  // more than one NCBI genus, e.g. "(Panaeolus[Organism] OR Galeropsis[Organism])".
   const E = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";
-  const term = `${genus}[Organism] AND (ITS OR "internal transcribed spacer" OR 5.8S)`;
+  const term = `${organismTerm || genus + "[Organism]"} AND (ITS OR "internal transcribed spacer" OR 5.8S)`;
   const search = async (t) => {
     const r = await fetch(`${E}esearch.fcgi?db=nucleotide&retmode=json&retmax=10000&term=${encodeURIComponent(t)}`);
     return (await r.json()).esearchresult.idlist;
@@ -73,6 +75,64 @@ async function fetchGenBank(genus) {
   // flag records NCBI lists as sequence_from_type (matched by GI)
   for (const g of out) if (typeIds.has(g.gi)) g.ncbi_type_filter = "yes";
   console.log(`GenBank: ${ids.length} ids, ${out.length} records, ${typeIds.size} from type`);
+  return out;
+}
+
+// ------------------------------------------------------------------ GenBank, every locus
+// For multi-locus trees: every nucleotide record of the genus up to maxLen bp (whole-genome
+// contigs are longer and left out), with each record's features (key, gene, product, note,
+// location) so scripts/multilocus/classify_loci.py can say which loci a record holds.
+//   all = await fetchGenBankAllLoci("(Panaeolus[Organism] OR Galeropsis[Organism])")
+async function fetchGenBankAllLoci(organismTerm, maxLen = 12000) {
+  const E = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";
+  const term = `${organismTerm} AND 100:${maxLen}[SLEN]`;
+  const search = async (t) => {
+    const r = await fetch(`${E}esearch.fcgi?db=nucleotide&retmode=json&retmax=10000&term=${encodeURIComponent(t)}`);
+    return (await r.json()).esearchresult.idlist;
+  };
+  const ids = await search(term);
+  await sleep(400);
+  const typeIds = new Set(await search(`(${term}) AND sequence_from_type[Filter]`));
+  const out = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    await sleep(400);
+    const r = await fetch(`${E}efetch.fcgi?db=nucleotide&rettype=gb&retmode=xml&id=${ids.slice(i, i + 100).join(",")}`);
+    const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
+    for (const s of xml.querySelectorAll("GBSeq")) {
+      const txt = (sel) => (s.querySelector(sel)?.textContent || "").trim();
+      const quals = {};
+      const features = [];
+      for (const f of s.querySelectorAll("GBFeature")) {
+        const key = f.querySelector("GBFeature_key")?.textContent || "";
+        const q = {};
+        for (const x of f.querySelectorAll("GBQualifier")) {
+          const k = x.querySelector("GBQualifier_name")?.textContent;
+          const v = x.querySelector("GBQualifier_value")?.textContent || "";
+          if (k) q[k] = q[k] ? q[k] + "; " + v : v;
+        }
+        if (key === "source") { Object.assign(quals, q); continue; }
+        features.push({ key, loc: f.querySelector("GBFeature_location")?.textContent || "",
+                        gene: q.gene || "", product: q.product || "", note: q.note || "" });
+      }
+      const refs = [...s.querySelectorAll("GBReference")].map((ref) => {
+        const g = (sel) => (ref.querySelector(sel)?.textContent || "").trim();
+        return `${g("GBReference_title")} | ${g("GBReference_journal")} | ${g("GBReference_pubmed")} | `;
+      });
+      const gi = [...s.querySelectorAll("GBSeqid")].map((x) => x.textContent).find((x) => x.startsWith("gi|"));
+      out.push({
+        acc: txt("GBSeq_accession-version"), gi: gi ? gi.slice(3) : "",
+        def: txt("GBSeq_definition"), org: txt("GBSeq_organism"), moltype: txt("GBSeq_moltype"),
+        keywords: [...s.querySelectorAll("GBKeyword")].map((k) => k.textContent).join("; "),
+        voucher: quals.specimen_voucher || "", isolate: quals.isolate || "", strain: quals.strain || "",
+        culture: quals.culture_collection || "", type_material: quals.type_material || "",
+        country: quals.geo_loc_name || quals.country || "", collected_by: quals.collected_by || "",
+        identified_by: quals.identified_by || "", collection_date: quals.collection_date || "",
+        note: quals.note || "", refs: refs.join(" || "), features,
+        seq: txt("GBSeq_sequence").toUpperCase(), ncbi_type_filter: typeIds.has(gi ? gi.slice(3) : "") ? "yes" : "",
+      });
+    }
+  }
+  console.log(`GenBank all loci: ${ids.length} ids, ${out.length} records, ${typeIds.size} from type`);
   return out;
 }
 

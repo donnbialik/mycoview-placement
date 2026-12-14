@@ -39,6 +39,7 @@ COLUMNS = [
 KIND = {
     "tree": "reference (used for verdicts)",
     "tree-roottest": "root test only (not used for verdicts)",
+    "multilocus": "multi-locus, concatenated and partitioned (reference for curators, not used for verdicts)",
 }
 
 
@@ -72,6 +73,20 @@ def pipeline_rows(genus_dir: Path):
                    **benchmark(genus_dir, ""))
     for tree_dir in sorted(p for p in genus_dir.iterdir() if p.is_dir() and (p / "build_info.json").exists()):
         info = json.loads((tree_dir / "build_info.json").read_text())
+        if (tree_dir / "concat.treefile").exists():  # scripts/build_multilocus.py
+            gcf = tree_dir / "concord_gcf.cf.tree"
+            yield dict(
+                genus=genus_dir.name, tree=tree_dir.name, kind=KIND.get(tree_dir.name, KIND["multilocus"]),
+                folder=rel(tree_dir), tree_file=rel(gcf if gcf.exists() else tree_dir / "concat.treefile"),
+                tree_sha256_16=sha16(tree_dir / "concat.treefile"), built=info.get("built", ""),
+                tips=info.get("specimens_kept", ""), refset_rows="",
+                model=f"partitioned: {info.get('best_partition_model', '')} ({', '.join(info.get('loci', []))})",
+                outgroups=" ".join(info.get("outgroup_tips", [])),
+                ufboot_converged=info.get("ufboot_converged", ""),
+                built_with=info.get("versions", {}).get("iqtree", ""),
+                raw_snapshot=info.get("raw", ""),
+            )
+            continue
         tree_file = tree_dir / "tree.named.treefile"
         progs = info.get("programs", {})
         row = dict(

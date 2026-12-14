@@ -1,0 +1,3 @@
+seq_id	decided_by	date	reason
+unite:LC458688	Claude, pending Donn's review	2026-12-14	Staktophyllus guttulatus (the outgroup genus), copied from UNITE; its GenBank record LC458688.1 is already an outgroup row
+unite:MH592651	Claude, pending Donn's review	2026-12-14	Staktophyllus guttulatus (the outgroup genus), copied from UNITE; not Panaeolus (He et al. 2026)

@@ -1,0 +1,643 @@
+IQ-TREE 3.1.4 built Sep 29 2026
+
+Input file name: /tmp/ml2/alignments/tef1.fasta
+Type of analysis: ModelFinder + tree reconstruction + ultrafast bootstrap (1000 replicates)
+Random seed number: 20261214
+
+REFERENCES
+----------
+
+To cite IQ-TREE 3 please use:
+
+Thomas K.F. Wong, Nhan Ly-Trong, Huaiyan Ren, Piyumal Demotte, Hector Banos,
+Andrew J. Roger, Edward Susko, Chris Bielow, Nicola De Maio, Nick Goldman,
+Matthew W. Hahn, Mario dos Reis, Le Sy Vinh, Gavin Huttley, Robert Lanfear, Bui Quang Minh (2026)
+IQ-TREE 3: Phylogenomic Inference Software using Complex Evolutionary Models.
+Molecular Biology and Evolution, msag117.
+https://doi.org/10.1093/molbev/msag117
+
+Since you used ModelFinder please also cite: 
+
+Subha Kalyaanamoorthy, Bui Quang Minh, Thomas KF Wong, Arndt von Haeseler,
+and Lars S Jermiin (2017) ModelFinder: Fast model selection for
+accurate phylogenetic estimates. Nature Methods, 14:587–589.
+https://doi.org/10.1038/nmeth.4285
+
+Since you used ultrafast bootstrap (UFBoot) please also cite: 
+
+Diep Thi Hoang, Olga Chernomor, Arndt von Haeseler, Bui Quang Minh,
+and Le Sy Vinh (2018) UFBoot2: Improving the ultrafast bootstrap
+approximation. Mol. Biol. Evol., 35:518–522.
+https://doi.org/10.1093/molbev/msx281
+
+SEQUENCE ALIGNMENT
+------------------
+
+NOTE: Alignment sequence type is auto-detected. If in doubt, specify it via -st option.
+Input data: 92 sequences with 990 nucleotide sites
+Number of constant sites: 647 (= 65.3535% of all sites)
+Number of invariant (constant or ambiguous constant) sites: 647 (= 65.3535% of all sites)
+Number of parsimony informative sites: 263
+Number of distinct site patterns: 429
+
+ModelFinder
+-----------
+
+Best-fit model according to BIC: SYM+R3
+
+List of models sorted by BIC scores: 
+
+Model                  LogL         AIC      w-AIC        AICc     w-AICc         BIC      w-BIC
+SYM+R3            -6453.409   13258.819 -  0.00141   13335.454 -  0.00589   14120.815 +    0.228
+SYM+R3            -6453.409   13258.819 -  0.00141   13335.454 -  0.00589   14120.815 +    0.228
+GTR+R3            -6453.415   13258.830 -   0.0014   13335.465 -  0.00586   14120.826 +    0.226
+GTR+F+I+G4        -6450.364   13254.727 -   0.0109   13332.328 -   0.0281   14121.621 +    0.152
+GTR+F+R3          -6443.863   13245.726 +    0.984   13325.282 +    0.953   14122.415 +    0.102
+SYM+I+G4          -6462.811   13273.623 - 8.62e-07   13348.347 - 9.35e-06   14125.823 -   0.0186
+SYM+I+G4          -6462.811   13273.623 - 8.62e-07   13348.347 - 9.35e-06   14125.823 -   0.0186
+GTR+I+G4          -6462.814   13273.627 -  8.6e-07   13348.351 - 9.33e-06   14125.828 -   0.0186
+GTR+I+R2          -6461.659   13273.319 -    1e-06   13348.994 - 6.76e-06   14130.417 -  0.00187
+SYM+I+R2          -6461.660   13273.320 -    1e-06   13348.995 - 6.76e-06   14130.418 -  0.00187
+SYM+I+R2          -6461.660   13273.320 -    1e-06   13348.995 - 6.76e-06   14130.418 -  0.00187
+GTR+F+I+R2        -6452.137   13260.274 - 0.000682   13338.849 -  0.00108   14132.066 - 0.000821
+TIM3e+R3          -6466.423   13280.846 - 2.33e-08   13355.570 - 2.52e-07   14133.046 - 0.000503
+TIM3e+R3          -6466.423   13280.846 - 2.33e-08   13355.570 - 2.52e-07   14133.046 - 0.000503
+TIM3+R3           -6466.427   13280.855 - 2.32e-08   13355.579 - 2.51e-07   14133.055 -   0.0005
+TIM2e+R3          -6468.195   13284.391 - 3.95e-09   13359.115 - 4.29e-08   14136.591 - 8.54e-05
+TIM2e+R3          -6468.195   13284.391 - 3.95e-09   13359.115 - 4.29e-08   14136.591 - 8.54e-05
+TIM2+R3           -6468.201   13284.402 - 3.93e-09   13359.126 - 4.26e-08   14136.603 - 8.49e-05
+TIM3+I+G4         -6476.395   13296.791 - 8.03e-12   13369.633 - 2.23e-10   14139.196 - 2.32e-05
+TIM3e+I+G4        -6476.412   13296.823 -  7.9e-12   13369.665 - 2.19e-10   14139.228 - 2.28e-05
+TIM3e+I+G4        -6476.412   13296.823 -  7.9e-12   13369.665 - 2.19e-10   14139.228 - 2.28e-05
+TIM3+F+R3         -6459.753   13273.507 - 9.13e-07   13351.108 - 2.35e-06   14140.401 - 1.27e-05
+TIM3+F+I+G4       -6466.757   13283.515 - 6.13e-09   13359.191 - 4.13e-08   14140.613 - 1.14e-05
+TIM3+I+R2         -6474.727   13295.453 - 1.57e-11   13369.233 - 2.72e-10   14142.756 - 3.91e-06
+TIM3e+I+R2        -6474.736   13295.473 - 1.55e-11   13369.252 -  2.7e-10   14142.776 - 3.88e-06
+TIM3e+I+R2        -6474.736   13295.473 - 1.55e-11   13369.252 -  2.7e-10   14142.776 - 3.88e-06
+TIMe+R3           -6471.452   13290.904 - 1.52e-10   13365.628 - 1.65e-09   14143.105 - 3.29e-06
+TIMe+R3           -6471.452   13290.904 - 1.52e-10   13365.628 - 1.65e-09   14143.105 - 3.29e-06
+TIM+R3            -6471.459   13290.917 - 1.51e-10   13365.641 - 1.64e-09   14143.118 - 3.27e-06
+TVM+F+I+G4        -6464.639   13281.279 - 1.87e-08   13357.914 - 7.82e-08   14143.275 - 3.02e-06
+TIM2+I+G4         -6478.522   13301.044 - 9.57e-13   13373.887 - 2.66e-11   14143.450 - 2.77e-06
+TIM2e+I+G4        -6478.562   13301.123 -  9.2e-13   13373.965 - 2.56e-11   14143.528 - 2.66e-06
+TIM2e+I+G4        -6478.562   13301.123 -  9.2e-13   13373.965 - 2.56e-11   14143.528 - 2.66e-06
+TIM2+I+R2         -6476.553   13299.105 - 2.52e-12   13372.885 - 4.39e-11   14146.408 - 6.31e-07
+TIM2e+I+R2        -6476.563   13299.126 -  2.5e-12   13372.905 - 4.34e-11   14146.429 - 6.24e-07
+TIM2e+I+R2        -6476.563   13299.126 -  2.5e-12   13372.905 - 4.34e-11   14146.429 - 6.24e-07
+TNe+R3            -6476.853   13299.706 - 1.87e-12   13373.485 - 3.25e-11   14147.009 - 4.67e-07
+TNe+R3            -6476.853   13299.706 - 1.87e-12   13373.485 - 3.25e-11   14147.009 - 4.67e-07
+TN+R3             -6476.867   13299.733 - 1.84e-12   13373.513 - 3.21e-11   14147.036 - 4.61e-07
+TVM+F+R3          -6461.212   13278.424 - 7.81e-08   13356.999 - 1.24e-07   14150.216 -  9.4e-08
+TIM3+F+I+R2       -6468.160   13288.321 - 5.54e-10   13364.956 - 2.31e-09   14150.317 - 8.93e-08
+TIM+I+G4          -6482.719   13309.439 - 1.44e-14   13382.281 -    4e-13   14151.844 - 4.16e-08
+TIMe+I+G4         -6482.823   13309.645 -  1.3e-14   13382.487 - 3.61e-13   14152.050 - 3.75e-08
+TIMe+I+G4         -6482.823   13309.645 -  1.3e-14   13382.487 - 3.61e-13   14152.050 - 3.75e-08
+TIM+I+R2          -6479.433   13304.866 - 1.42e-13   13378.646 - 2.46e-12   14152.169 - 3.54e-08
+TIMe+I+R2         -6479.448   13304.895 -  1.4e-13   13378.675 - 2.43e-12   14152.198 - 3.49e-08
+TIMe+I+R2         -6479.448   13304.895 -  1.4e-13   13378.675 - 2.43e-12   14152.198 - 3.49e-08
+TVM+F+I+R2        -6466.722   13287.444 - 8.59e-10   13365.045 - 2.21e-09   14154.338 -  1.2e-08
+TN+I+G4           -6487.964   13317.927 - 2.06e-16   13389.839 - 9.13e-15   14155.435 - 6.91e-09
+TNe+I+G4          -6488.072   13318.143 - 1.85e-16   13390.055 -  8.2e-15   14155.651 -  6.2e-09
+TNe+I+G4          -6488.072   13318.143 - 1.85e-16   13390.055 -  8.2e-15   14155.651 -  6.2e-09
+TN+I+R2           -6484.952   13313.905 - 1.54e-15   13386.747 - 4.29e-14   14156.310 - 4.46e-09
+TNe+I+R2          -6484.963   13313.927 - 1.53e-15   13386.769 - 4.24e-14   14156.332 - 4.41e-09
+TNe+I+R2          -6484.963   13313.927 - 1.53e-15   13386.769 - 4.24e-14   14156.332 - 4.41e-09
+TIM2+F+R3         -6469.337   13292.673 - 6.29e-11   13370.274 - 1.62e-10   14159.567 - 8.76e-10
+TVM+I+G4          -6483.547   13313.094 - 2.31e-15   13386.874 - 4.02e-14   14160.397 - 5.78e-10
+TVMe+I+G4         -6483.560   13313.120 - 2.28e-15   13386.900 - 3.97e-14   14160.423 - 5.71e-10
+TVMe+I+G4         -6483.560   13313.120 - 2.28e-15   13386.900 - 3.97e-14   14160.423 - 5.71e-10
+TPM3u+F+I+G4      -6480.905   13309.811 - 1.19e-14   13384.535 -  1.3e-13   14162.012 - 2.58e-10
+TIM2+F+I+G4       -6477.480   13304.959 - 1.35e-13   13380.635 - 9.11e-13   14162.057 - 2.52e-10
+TVM+R3            -6478.343   13306.686 -  5.7e-14   13382.362 - 3.84e-13   14163.785 - 1.06e-10
+TVMe+R3           -6478.408   13306.815 - 5.34e-14   13382.491 -  3.6e-13   14163.914 - 9.96e-11
+TVMe+R3           -6478.408   13306.815 - 5.34e-14   13382.491 -  3.6e-13   14163.914 - 9.96e-11
+TVM+I+R2          -6483.926   13315.852 - 5.83e-16   13390.575 - 6.32e-15   14168.052 - 1.26e-11
+TVMe+I+R2         -6483.937   13315.874 - 5.76e-16   13390.598 - 6.25e-15   14168.074 - 1.24e-11
+TVMe+I+R2         -6483.937   13315.874 - 5.76e-16   13390.598 - 6.25e-15   14168.074 - 1.24e-11
+TPM3u+F+R3        -6477.225   13306.450 - 6.41e-14   13383.084 - 2.68e-13   14168.446 - 1.03e-11
+TIM2+F+I+R2       -6477.427   13306.855 - 5.24e-14   13383.489 - 2.19e-13   14168.851 - 8.44e-12
+TIM+F+R3          -6475.646   13305.291 - 1.14e-13   13382.892 - 2.95e-13   14172.185 - 1.59e-12
+TPM3u+I+G4        -6496.787   13335.574 - 3.04e-20   13407.486 - 1.34e-18   14173.081 - 1.02e-12
+TPM3+I+G4         -6496.799   13335.598 -    3e-20   13407.510 - 1.33e-18   14173.105 - 1.01e-12
+TPM3+I+G4         -6496.799   13335.598 -    3e-20   13407.510 - 1.33e-18   14173.105 - 1.01e-12
+TPM3u+F+I+R2      -6483.233   13316.466 - 4.29e-16   13392.142 - 2.89e-15   14173.565 - 7.99e-13
+TN+F+R3           -6480.785   13313.569 - 1.82e-15   13390.204 - 7.61e-15   14175.565 - 2.94e-13
+TIM+F+I+G4        -6484.356   13318.712 - 1.39e-16   13394.388 -  9.4e-16   14175.810 -  2.6e-13
+TPM3u+R3          -6491.582   13329.164 -  7.5e-19   13402.943 -  1.3e-17   14176.467 - 1.87e-13
+TPM3+R3           -6491.641   13329.283 - 7.06e-19   13403.062 - 1.23e-17   14176.586 - 1.76e-13
+TPM3+R3           -6491.641   13329.283 - 7.06e-19   13403.062 - 1.23e-17   14176.586 - 1.76e-13
+TN+F+I+G4         -6489.588   13327.177 - 2.02e-18   13401.901 -  2.2e-17   14179.378 - 4.37e-14
+TIM+F+I+R2        -6483.119   13318.237 - 1.77e-16   13394.872 - 7.38e-16   14180.233 - 2.85e-14
+TPM3u+I+R2        -6497.608   13339.215 - 4.92e-21   13412.057 - 1.37e-19   14181.621 - 1.42e-14
+TPM3+I+R2         -6497.608   13339.217 - 4.92e-21   13412.059 - 1.37e-19   14181.622 - 1.42e-14
+TPM3+I+R2         -6497.608   13339.217 - 4.92e-21   13412.059 - 1.37e-19   14181.622 - 1.42e-14
+TPM2u+I+G4        -6501.418   13344.836 - 2.96e-22   13416.748 - 1.31e-20   14182.343 - 9.92e-15
+TPM2+I+G4         -6501.423   13344.845 - 2.95e-22   13416.757 -  1.3e-20   14182.353 - 9.87e-15
+TPM2+I+G4         -6501.423   13344.845 - 2.95e-22   13416.757 -  1.3e-20   14182.353 - 9.87e-15
+TPM2u+R3          -6494.949   13335.897 - 2.59e-20   13409.677 -  4.5e-19   14183.200 - 6.46e-15
+TPM2+R3           -6495.008   13336.016 - 2.44e-20   13409.795 - 4.24e-19   14183.319 - 6.09e-15
+TPM2+R3           -6495.008   13336.016 - 2.44e-20   13409.795 - 4.24e-19   14183.319 - 6.09e-15
+TN+F+I+R2         -6488.595   13327.190 - 2.01e-18   13402.866 - 1.36e-17   14184.288 - 3.75e-15
+TPM2u+F+I+G4      -6492.614   13333.228 - 9.82e-20   13407.952 - 1.07e-18   14185.429 - 2.12e-15
+K3P+I+G4          -6504.432   13350.863 - 1.45e-23   13422.775 - 6.44e-22   14188.371 - 4.87e-16
+K3P+I+G4          -6504.432   13350.863 - 1.45e-23   13422.775 - 6.44e-22   14188.371 - 4.87e-16
+K3Pu+I+G4         -6504.435   13350.869 - 1.45e-23   13422.781 - 6.42e-22   14188.377 - 4.86e-16
+TPM2u+F+R3        -6487.274   13326.547 - 2.77e-18   13403.182 - 1.16e-17   14188.543 - 4.47e-16
+TPM2+I+R2         -6501.151   13346.303 - 1.42e-22   13419.145 - 3.95e-21   14188.708 - 4.11e-16
+TPM2+I+R2         -6501.151   13346.303 - 1.42e-22   13419.145 - 3.95e-21   14188.708 - 4.11e-16
+TPM2u+I+R2        -6501.152   13346.304 - 1.42e-22   13419.146 - 3.95e-21   14188.709 - 4.11e-16
+K3Pu+R3           -6498.251   13342.501 - 9.52e-22   13416.281 - 1.66e-20   14189.804 - 2.38e-16
+K3P+R3            -6498.297   13342.595 - 9.08e-22   13416.374 - 1.58e-20   14189.898 - 2.27e-16
+K3P+R3            -6498.297   13342.595 - 9.08e-22   13416.374 - 1.58e-20   14189.898 - 2.27e-16
+K2P+I+G4          -6510.075   13360.150 -  1.4e-25   13431.139 - 9.83e-24   14192.760 - 5.43e-17
+K2P+I+G4          -6510.075   13360.150 -  1.4e-25   13431.139 - 9.83e-24   14192.760 - 5.43e-17
+HKY+I+G4          -6510.078   13360.156 -  1.4e-25   13431.145 -  9.8e-24   14192.766 - 5.41e-17
+TPM2u+F+I+R2      -6493.099   13336.197 - 2.23e-20   13411.873 -  1.5e-19   14193.296 - 4.15e-17
+HKY+R3            -6503.920   13351.839 - 8.93e-24   13424.681 - 2.48e-22   14194.244 - 2.58e-17
+K3P+I+R2          -6503.970   13351.941 - 8.49e-24   13424.783 - 2.36e-22   14194.346 - 2.46e-17
+K3P+I+R2          -6503.970   13351.941 - 8.49e-24   13424.783 - 2.36e-22   14194.346 - 2.46e-17
+K3Pu+I+R2         -6503.970   13351.941 - 8.49e-24   13424.783 - 2.36e-22   14194.346 - 2.46e-17
+K2P+R3            -6503.993   13351.986 -  8.3e-24   13424.828 - 2.31e-22   14194.391 -  2.4e-17
+K2P+R3            -6503.993   13351.986 -  8.3e-24   13424.828 - 2.31e-22   14194.391 -  2.4e-17
+K3Pu+F+I+G4       -6498.621   13345.242 - 2.42e-22   13419.966 - 2.62e-21   14197.443 - 5.22e-18
+HKY+I+R2          -6509.881   13361.761 - 6.26e-26   13433.673 - 2.77e-24   14199.269 -  2.1e-18
+K2P+I+R2          -6509.886   13361.772 - 6.22e-26   13433.684 - 2.75e-24   14199.279 - 2.08e-18
+K2P+I+R2          -6509.886   13361.772 - 6.22e-26   13433.684 - 2.75e-24   14199.279 - 2.08e-18
+K3Pu+F+R3         -6493.459   13338.919 - 5.71e-21   13415.554 - 2.38e-20   14200.915 -  9.2e-19
+HKY+F+I+G4        -6504.164   13354.328 - 2.57e-24   13428.107 - 4.48e-23   14201.630 - 6.43e-19
+K3Pu+F+I+R2       -6498.985   13347.971 - 6.18e-23   13423.646 - 4.16e-22   14205.069 - 1.15e-19
+HKY+F+R3          -6499.076   13348.151 - 5.65e-23   13423.827 -  3.8e-22   14205.250 - 1.05e-19
+HKY+F+I+R2        -6504.767   13357.534 - 5.18e-25   13432.258 - 5.62e-24   14209.734 - 1.12e-20
+F81+F+I+G4        -6831.060   14006.119 - 7.51e-166   14078.961 - 2.09e-164   14848.524 - 2.17e-159
+F81+F+R3          -6827.285   14002.570 - 4.43e-165   14077.293 - 4.81e-164   14854.770 - 9.57e-161
+F81+F+I+R2        -6831.966   14009.931 - 1.12e-166   14083.711 - 1.94e-165   14857.234 - 2.79e-161
+F81+I+G4          -6852.121   14042.243 - 1.08e-173   14112.316 - 1.19e-171   14869.955 - 4.83e-164
+JC+I+G4           -6852.225   14042.451 - 9.69e-174   14112.524 - 1.08e-171   14870.163 - 4.35e-164
+JC+I+G4           -6852.225   14042.451 - 9.69e-174   14112.524 - 1.08e-171   14870.163 - 4.35e-164
+F81+R3            -6847.611   14037.222 - 1.32e-172   14109.134 - 5.86e-171   14874.729 - 4.43e-165
+JC+R3             -6847.777   14037.554 - 1.12e-172   14109.466 - 4.96e-171   14875.062 - 3.76e-165
+JC+R3             -6847.777   14037.554 - 1.12e-172   14109.466 - 4.96e-171   14875.062 - 3.76e-165
+F81+I+R2          -6852.532   14045.064 - 2.62e-174   14116.053 - 1.84e-172   14877.674 - 1.02e-165
+JC+I+R2           -6852.574   14045.149 - 2.52e-174   14116.138 - 1.77e-172   14877.759 - 9.75e-166
+JC+I+R2           -6852.574   14045.149 - 2.52e-174   14116.138 - 1.77e-172   14877.759 - 9.75e-166
+JC+I+R3           -6847.918   14039.836 - 3.58e-173   14112.678 - 9.96e-172   14882.241 - 1.04e-166
+JC+R4             -6847.340   14040.679 - 2.35e-173   14114.458 - 4.09e-172   14887.982 - 5.87e-168
+JC+G4             -6880.169   14096.338 - 1.93e-185   14165.503 - 3.37e-183   14919.153 -   1e-174
+JC+R2             -6890.533   14119.065 - 2.24e-190   14189.138 - 2.48e-188   14946.777 -   1e-180
+JC+I              -6961.628   14259.257 - 8.09e-221   14328.421 - 1.41e-218   15082.071 - 4.2e-210
+JC                -7614.942   15563.884 -        0   15632.146 -        0   16381.800 -        0
+
+AIC, w-AIC   : Akaike information criterion scores and weights.
+AICc, w-AICc : Corrected AIC scores and weights.
+BIC, w-BIC   : Bayesian information criterion scores and weights.
+
+Plus signs denote the 95% confidence sets.
+Minus signs denote significant exclusion.
+
+SUBSTITUTION PROCESS
+--------------------
+
+Model of substitution: SYM+R3
+
+Rate parameter R:
+
+  A-C: 0.7701
+  A-G: 4.1006
+  A-T: 2.7011
+  C-G: 0.8492
+  C-T: 10.4230
+  G-T: 1.0000
+
+State frequencies: (equal frequencies)
+
+Rate matrix Q:
+
+  A   -0.7631   0.07761    0.4133    0.2722
+  C   0.07761    -1.214   0.08558      1.05
+  G    0.4133   0.08558   -0.5997    0.1008
+  T    0.2722      1.05    0.1008    -1.424
+
+Model of rate heterogeneity: FreeRate with 3 categories
+Site proportion and rates:  (0.6933,0.06659) (0.2472,1.851) (0.05944,8.347)
+
+ Category  Relative_rate  Proportion
+  1         0.06659        0.6933
+  2         1.851          0.2472
+  3         8.347          0.05944
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -6436.5128 (s.e. 254.3581)
+Unconstrained log-likelihood (without tree): -4930.9010
+Number of free parameters (#branches + #model parameters): 176
+Akaike information criterion (AIC) score: 13225.0256
+Corrected Akaike information criterion (AICc) score: 13301.6603
+Bayesian information criterion (BIC) score: 14087.0217
+
+Total tree length (sum of branch lengths): 1.8622
+Sum of internal branch lengths: 0.7029 (37.7442% of tree length)
+
+WARNING: 33 near-zero internal branches (<0.0010) should be treated with caution
+         Such branches are denoted by '**' in the figure below
+
+NOTE: Tree is UNROOTED although outgroup taxon 'Bolbitius_vitellinus_MTS5020_AY691807.1' is drawn at root
+Numbers in parentheses are SH-aLRT support (%) / ultrafast bootstrap support (%)
+
+                                      +-------Panaeolus_desertorum_NL_1863_JX968154.1
+                                   +--| (78.4/86)
+                                   |  |                +**Panaeolus_ranwuensis_HMAS69910_PP472781.1
+                                   |  |             +--| (68.1/94)
+                                   |  |             |  +--Panaeolus_alcis_FJAU78331_PX852305.1
+                                   |  |  +----------| (100/100)
+                                   |  |  |          +--Panaeolus_ranwuensis_ZRL20210707_PP472785.1
+                                   |  +--| (71.8/82)
+                                   |     |         +--Panaeolus_sp._FJAU78338_PX868555.1
+                                   |     |  +------| (99.8/100)
+                                   |     |  |      +--Panaeolus_punjabensis_OMDL_iNat_151001118_PP156181.1
+                                   |     +--| (56.9/81)
+                                   |        |       +--Panaeolus_ovinus_FJAU78337_PX852297.1
+                                   |        +-------| (100/100)
+                                   |                +--Panaeolus_ovinus_FJAU78336_PX852299.1
+                                +--| (88/86)
+                                |  |      +--Panaeolus_fimicola_T2914_OR035476.1
+                                |  +------| (100/100)
+                                |         |  +--Panaeolus_sp._HMAS72941_PP475209.1
+                                |         +**| (0/46)
+                                |            +--Panaeolus_sp._HMAS57752_PP475210.1
+                             +--| (76.8/78)
+                             |  |        +--Panaeolus_papilionaceus_ZRL2015022_1_KY418857.1
+                             |  |     +**| (72.2/94)
+                             |  |     |  |           +**Panaeolus_sp._MH_2024a_ZRL20220154_PP472767.1
+                             |  |     |  |        +**| (0/55)
+                             |  |     |  |        |  +**Panaeolus_papilionaceus_HYW235_OR035454.1
+                             |  |     |  |     +**| (0/49)
+                             |  |     |  |     |  +**Panaeolus_sp._MH_2024a_ZRL20220155_PP472765.1
+                             |  |     |  |  +**| (0/32)
+                             |  |     |  |  |  +**Panaeolus_xiaolanii_ZRL20220560_PP472760.1
+                             |  |     |  +**| (0/63)
+                             |  |     |     +**Panaeolus_xiaolanii_ZRL20220044_PP472759.1
+                             |  |  +--| (98.8/100)
+                             |  |  |  +--Panaeolus_sp._MH_2024a_ZRL20160575_PP472764.1
+                             |  +--| (44.8/68)
+                             |     |                 +**Panaeolus_papilionaceus_ZRL20220703_PP472770.1
+                             |     |              +**| (0/80)
+                             |     |              |  +**Panaeolus_papilionaceus_ZRL20191490_PP472903.1
+                             |     |           +**| (0/8)
+                             |     |           |  |  +**Panaeolus_papilionaceus_ZRL20210692_PP472789.1
+                             |     |           |  +**| (0/11)
+                             |     |           |     +**Panaeolus_papilionaceus_ZRL20220153_PP472787.1
+                             |     |        +**| (0/8)
+                             |     |        |  +**Panaeolus_papilionaceus_ZRL20220092_PP472779.1
+                             |     |     +**| (0/27)
+                             |     |     |  |  +**Panaeolus_papilionaceus_ZRL20210652_PP472773.1
+                             |     |     |  +**| (0/12)
+                             |     |     |     |  +**Panaeolus_papilionaceus_ZRL2012412_PP472790.1
+                             |     |     |     +**| (0/19)
+                             |     |     |        |     +--Panaeolus_papilionaceus_ZRL20190135_PP472776.1
+                             |     |     |        |  +**| (0/40)
+                             |     |     |        |  |  +**Panaeolus_papilionaceus_ZRL20210750_PP472778.1
+                             |     |     |        +**| (0/16)
+                             |     |     |           +--Panaeolus_papilionaceus_HMAS72699_PP472782.1
+                             |     |  +--| (39/68)
+                             |     |  |  +**Panaeolus_papilionaceus_ZRL20181046_PP472777.1
+                             |     +--| (95.3/99)
+                             |        +**Panaeolus_papilionaceus_FJAU78333_PX852300.1
+                          +--| (91.8/97)
+                          |  |           +**Panaeolus_papilionaceus_ZRL20170603_PP472772.1
+                          |  |        +**| (0/49)
+                          |  |        |  +**Panaeolus_papilionaceus_ZRL20170602_PP472786.1
+                          |  +--------| (99.4/100)
+                          |           +**Panaeolus_papilionaceus_HMAS69762_PP472783.1
+                       +--| (86.6/57)
+                       |  |                   +**Panaeolus_antillarum_BR5020167127933_OR035431.1
+                       |  |             +-----| (90.7/97)
+                       |  |             |     |           +**Panaeolus_antillarum_FJAU78353_PX852306.1
+                       |  |             |     |        +**| (0/95)
+                       |  |             |     |        |  +**Panaeolus_antillarum_FJAU78352_PX857978.1
+                       |  |             |     |     +**| (0/24)
+                       |  |             |     |     |  +**Panaeolus_antillarum_HMAS52750_PP472833.1
+                       |  |             |     |  +**| (0/27)
+                       |  |             |     |  |  +**Panaeolus_antillarum_ZRL20191951_PP472834.1
+                       |  |             |     +--| (0/65)
+                       |  |             |        +**Panaeolus_antillarum_HMAS69911_PP472753.1
+                       |  +-------------| (98.9/100)
+                       |                |                  +**Panaeolus_semiovatus_HMAS86009_PP472819.1
+                       |                |               +**| (0/38)
+                       |                |               |  |  +**Panaeolus_semiovatus_HMAS61642_PP475269.1
+                       |                |               |  +**| (0/30)
+                       |                |               |     |  +**Panaeolus_semiovatus_HMAS59847_PP472825.1
+                       |                |               |     +**| (0/40)
+                       |                |               |        |     +**Panaeolus_semiovatus_ZRL20201190_PP472829.1
+                       |                |               |        |  +--| (0/99)
+                       |                |               |        |  |  +**Panaeolus_semiovatus_ZRL2015429_PP472830.1
+                       |                |               |        +**| (0/36)
+                       |                |               |           +--Panaeolus_semiovatus_ZRL20201278_PP472826.1
+                       |                |            +**| (0/23)
+                       |                |            |  +**Panaeolus_semiovatus_ZRL20190162_PP472828.1
+                       |                |         +**| (0/34)
+                       |                |         |  +**Panaeolus_semiovatus_ZRL20220286_PP472824.1
+                       |                +---------| (99.1/100)
+                       |                          |     +**Panaeolus_semiovatus_ZRL20201261_PP472821.1
+                       |                          |  +**| (0/26)
+                       |                          |  |  +--Panaeolus_semiovatus_ZRL20181933_PP472822.1
+                       |                          +**| (0/7)
+                       |                             |  +**Panaeolus_semiovatus_ZRL20210938_PP472823.1
+                       |                             +**| (0/50)
+                       |                                +**Panaeolus_semiovatus_ZRL20201375_PP472827.1
+                    +--| (66.4/51)
+                    |  |                           +--Panaeolus_cinctulus_HYW186_OR035449.1
+                    |  |                        +--| (79.7/88)
+                    |  |                        |  |  +**Panaeolus_cinctulus_FJAU78345_PX852304.1
+                    |  |                        |  +--| (55.1/86)
+                    |  |                        |     +--Panaeolus_cinctulus_ZRL20191912_PP472799.1
+                    |  |                     +**| (0/78)
+                    |  |                     |  +**Panaeolus_cinctulus_FJAU78344_PX852303.1
+                    |  |                  +--| (83.6/95)
+                    |  |                  |  +--Panaeolus_cinctulus_HMAS63178_PP472800.1
+                    |  |               +--| (85.3/98)
+                    |  |               |  +**Panaeolus_cinctulus_ZRL20200005_PP472801.1
+                    |  |        +------| (100/100)
+                    |  |        |      +--Panaeolus_cinctulus_FJAU78342_PX852301.1
+                    |  |     +--| (77/52)
+                    |  |     |  |              +--Panaeolus_foenisecii_ZRL20210662_PP472795.1
+                    |  |     |  |           +**| (0/70)
+                    |  |     |  |           |  +--Panaeolus_foenisecii_FJAU78360_PX852302.1
+                    |  |     |  |     +-----| (99.2/100)
+                    |  |     |  |     |     +**Panaeolus_foenisecii_ZRL20220802_PP472796.1
+                    |  |     |  |  +--| (5.4/45)
+                    |  |     |  |  |  +------------Panaeolus_sp._FMS_iNat_260932110_PV210948.1
+                    |  |     |  +--| (79.8/54)
+                    |  |     |     |        +**Panaeolus_subfoenisecii_ZRL20220801_PP472797.1
+                    |  |     |     |     +--| (96.7/100)
+                    |  |     |     |     |  +**Panaeolus_subfoenisecii_ZRL20220850_PP472798.1
+                    |  |     |     |  +--| (90.6/97)
+                    |  |     |     |  |  |  +**Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1
+                    |  |     |     |  |  +--| (92.7/100)
+                    |  |     |     |  |     +**Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS
+                    |  |     |     +**| (72.7/94)
+                    |  |     |        |     +**Panaeolus_praecox_FJAU78356_PX852309.1
+                    |  |     |        +-----| (100/100)
+                    |  |     |              +--Panaeolus_praecox_FJAU78357_PX857976.1
+                    |  |  +--| (57.6/34)
+                    |  |  |  |                   +**Panaeolus_bisporus_HYW197_OR035450.1
+                    |  |  |  |                +--| (90.9/98)
+                    |  |  |  |                |  |        +**Panaeolus_bisporus_T2507_OR035475.1
+                    |  |  |  |                |  |     +--| (76/85)
+                    |  |  |  |                |  |     |  +--Panaeolus_chlorocystis_FLAS_F_74568_PQ998761.2
+                    |  |  |  |                |  |  +**| (0/37)
+                    |  |  |  |                |  |  |  +**Panaeolus_sp._HMAS69980_PP472791.1
+                    |  |  |  |                |  +**| (0/72)
+                    |  |  |  |                |     +**Panaeolus_sp._HMAS69946_PP472792.1
+                    |  |  |  |           +----| (96.2/99)
+                    |  |  |  |           |    +---Panaeolus_cyanescens_HMAS57723_PP475202.1
+                    |  |  |  |        +--| (30.3/85)
+                    |  |  |  |        |  +-------------------Panaeolus_bambusicola_FJAU78368_PX852307.1
+                    |  |  |  |     +--| (90.3/92)
+                    |  |  |  |     |  +------------------------Panaeolus_mexicanus_ANGE1557_MZ856314.1
+                    |  |  |  |  +--| (0/64)
+                    |  |  |  |  |  +--------------------------Panaeolus_rhombispermus_FJAU78367_PX868531.1
+                    |  |  |  +--| (72.6/66)
+                    |  |  |     +----------------------------Panaeolus_sp._IN01_FLAS_F_74577_PQ678530.1
+                    |  +--| (44.7/26)
+                    |     |      +**Panaeolus_fraxinophilus_FJAU78346_PX852308.1
+                    |     +------| (99.7/100)
+                    |            +--Panaeolus_fraxinophilus_FJAU78347_PX852310.1
+             +------| (90.5/88)
+             |      +----------Panaeolus_sp._FJAU78348_PX852296.1
++------------| (97.2/100)
+|            +----------------------------Panaeolus_iNat_27207063_inat_27207063_ITS
+| (86.4/98)
++-------------------------Conocybe_tenera_NL_1615_JX968180.1
+|
+|          +-----------------------Bolbitius_vitellinus_MTS5020_AY691807.1
++----------|
+           +-------------------------------------------Bolbitius_subvolvatus_WU28379_JX968248.1
+
+Tree in newick format:
+
+((Bolbitius_vitellinus_MTS5020_AY691807.1:0.0939145688,Bolbitius_subvolvatus_WU28379_JX968248.1:0.1749695757):0.0439071786,((((((((Panaeolus_desertorum_NL_1863_JX968154.1:0.0314425864,(((Panaeolus_ranwuensis_HMAS69910_PP472781.1:0.0000009972,Panaeolus_alcis_FJAU78331_PX852305.1:0.0032198964)68.1/94:0.0012936772,Panaeolus_ranwuensis_ZRL20210707_PP472785.1:0.0019158030)100/100:0.0437812862,((Panaeolus_sp._FJAU78338_PX868555.1:0.0043652042,Panaeolus_punjabensis_OMDL_iNat_151001118_PP156181.1:0.0020796723)99.8/100:0.0286415444,(Panaeolus_ovinus_FJAU78337_PX852297.1:0.0010178497,Panaeolus_ovinus_FJAU78336_PX852299.1:0.0010323696)100/100:0.0328926678)56.9/81:0.0063092039)71.8/82:0.0018938530)78.4/86:0.0035909478,(Panaeolus_fimicola_T2914_OR035476.1:0.0016020233,(Panaeolus_sp._HMAS72941_PP475209.1:0.0018624850,Panaeolus_sp._HMAS57752_PP475210.1:0.0019722100)0/46:0.0000021557)100/100:0.0289825059)88/86:0.0076946017,(((Panaeolus_papilionaceus_ZRL2015022_1_KY418857.1:0.0140248770,((((Panaeolus_sp._MH_2024a_ZRL20220154_PP472767.1:0.0000009972,Panaeolus_papilionaceus_HYW235_OR035454.1:0.0000009972)0/55:0.0000009972,Panaeolus_sp._MH_2024a_ZRL20220155_PP472765.1:0.0000009972)0/49:0.0000009972,Panaeolus_xiaolanii_ZRL20220560_PP472760.1:0.0000009972)0/32:0.0000029169,Panaeolus_xiaolanii_ZRL20220044_PP472759.1:0.0000009972)0/63:0.0000009972)72.2/94:0.0009756737,Panaeolus_sp._MH_2024a_ZRL20160575_PP472764.1:0.0065235446)98.8/100:0.0154664263,((((((Panaeolus_papilionaceus_ZRL20220703_PP472770.1:0.0000009972,Panaeolus_papilionaceus_ZRL20191490_PP472903.1:0.0000009972)0/80:0.0000009972,(Panaeolus_papilionaceus_ZRL20210692_PP472789.1:0.0000009972,Panaeolus_papilionaceus_ZRL20220153_PP472787.1:0.0000009972)0/11:0.0000009972)0/8:0.0000009972,Panaeolus_papilionaceus_ZRL20220092_PP472779.1:0.0000009972)0/8:0.0000009972,(Panaeolus_papilionaceus_ZRL20210652_PP472773.1:0.0000009972,(Panaeolus_papilionaceus_ZRL2012412_PP472790.1:0.0000009972,((Panaeolus_papilionaceus_ZRL20190135_PP472776.1:0.0014686459,Panaeolus_papilionaceus_ZRL20210750_PP472778.1:0.0000009972)0/40:0.0000022628,Panaeolus_papilionaceus_HMAS72699_PP472782.1:0.0014711982)0/16:0.0000009972)0/19:0.0000009972)0/12:0.0000009972)0/27:0.0000009972,Panaeolus_papilionaceus_ZRL20181046_PP472777.1:0.0000009972)39/68:0.0014733708,Panaeolus_papilionaceus_FJAU78333_PX852300.1:0.0000027651)95.3/99:0.0129637239)44.8/68:0.0077579691)76.8/78:0.0095543426,((Panaeolus_papilionaceus_ZRL20170603_PP472772.1:0.0000009972,Panaeolus_papilionaceus_ZRL20170602_PP472786.1:0.0000009972)0/49:0.0000009972,Panaeolus_papilionaceus_HMAS69762_PP472783.1:0.0000009972)99.4/100:0.0354881198)91.8/97:0.0139833864,((Panaeolus_antillarum_BR5020167127933_OR035431.1:0.0000009972,((((Panaeolus_antillarum_FJAU78353_PX852306.1:0.0000009972,Panaeolus_antillarum_FJAU78352_PX857978.1:0.0000009972)0/95:0.0000019642,Panaeolus_antillarum_HMAS52750_PP472833.1:0.0000009972)0/24:0.0000009972,Panaeolus_antillarum_ZRL20191951_PP472834.1:0.0000009972)0/27:0.0000009972,Panaeolus_antillarum_HMAS69911_PP472753.1:0.0000009972)0/65:0.0010557338)90.7/97:0.0253232093,((((Panaeolus_semiovatus_HMAS86009_PP472819.1:0.0000009972,(Panaeolus_semiovatus_HMAS61642_PP475269.1:0.0000009972,(Panaeolus_semiovatus_HMAS59847_PP472825.1:0.0000009972,((Panaeolus_semiovatus_ZRL20201190_PP472829.1:0.0000009972,Panaeolus_semiovatus_ZRL2015429_PP472830.1:0.0000009972)0/99:0.0017463372,Panaeolus_semiovatus_ZRL20201278_PP472826.1:0.0017577007)0/36:0.0000023466)0/40:0.0000026190)0/30:0.0000009972)0/38:0.0000009972,Panaeolus_semiovatus_ZRL20190162_PP472828.1:0.0000009972)0/23:0.0000009972,Panaeolus_semiovatus_ZRL20220286_PP472824.1:0.0000009972)0/34:0.0000009972,((Panaeolus_semiovatus_ZRL20201261_PP472821.1:0.0000009972,Panaeolus_semiovatus_ZRL20181933_PP472822.1:0.0016866292)0/26:0.0000022526,(Panaeolus_semiovatus_ZRL20210938_PP472823.1:0.0000009972,Panaeolus_semiovatus_ZRL20201375_PP472827.1:0.0000009972)0/50:0.0000009972)0/7:0.0000009972)99.1/100:0.0426122023)98.9/100:0.0572647430)86.6/57:0.0133843821,((((((((Panaeolus_cinctulus_HYW186_OR035449.1:0.0010836345,(Panaeolus_cinctulus_FJAU78345_PX852304.1:0.0000025409,Panaeolus_cinctulus_ZRL20191912_PP472799.1:0.0026210526)55.1/86:0.0025035638)79.7/88:0.0016030314,Panaeolus_cinctulus_FJAU78344_PX852303.1:0.0000009972)0/78:0.0000009972,Panaeolus_cinctulus_HMAS63178_PP472800.1:0.0017271303)83.6/95:0.0016556653,Panaeolus_cinctulus_ZRL20200005_PP472801.1:0.0000009972)85.3/98:0.0044739355,Panaeolus_cinctulus_FJAU78342_PX852301.1:0.0054894937)100/100:0.0297381466,((((Panaeolus_foenisecii_ZRL20210662_PP472795.1:0.0017601143,Panaeolus_foenisecii_FJAU78360_PX852302.1:0.0016689830)0/70:0.0000011631,Panaeolus_foenisecii_ZRL20220802_PP472796.1:0.0000009972)99.2/100:0.0248076800,Panaeolus_sp._FMS_iNat_260932110_PV210948.1:0.0540283345)5.4/45:0.0011859237,(((Panaeolus_subfoenisecii_ZRL20220801_PP472797.1:0.0000009972,Panaeolus_subfoenisecii_ZRL20220850_PP472798.1:0.0000009972)96.7/100:0.0109543661,(Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1:0.0000009972,Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS:0.0000009972)92.7/100:0.0080480974)90.6/97:0.0076829975,(Panaeolus_praecox_FJAU78356_PX852309.1:0.0000009972,Panaeolus_praecox_FJAU78357_PX857976.1:0.0010203328)100/100:0.0258363011)72.7/94:0.0010057656)79.8/54:0.0035289307)77/52:0.0046675427,((((((Panaeolus_bisporus_HYW197_OR035450.1:0.0000020248,(((Panaeolus_bisporus_T2507_OR035475.1:0.0000023883,Panaeolus_chlorocystis_FLAS_F_74568_PQ998761.2:0.0028632639)76/85:0.0013233957,Panaeolus_sp._HMAS69980_PP472791.1:0.0000009972)0/37:0.0000024511,Panaeolus_sp._HMAS69946_PP472792.1:0.0000009972)0/72:0.0000009972)90.9/98:0.0096941397,Panaeolus_cyanescens_HMAS57723_PP475202.1:0.0179206268)96.2/99:0.0229634686,Panaeolus_bambusicola_FJAU78368_PX852307.1:0.0800018897)30.3/85:0.0022079696,Panaeolus_mexicanus_ANGE1557_MZ856314.1:0.0973953755)90.3/92:0.0105121979,Panaeolus_rhombispermus_FJAU78367_PX868531.1:0.1085520777)0/64:0.0016680917,Panaeolus_sp._IN01_FLAS_F_74577_PQ678530.1:0.1147649947)72.6/66:0.0092722194)57.6/34:0.0080123130,(Panaeolus_fraxinophilus_FJAU78346_PX852308.1:0.0000009972,Panaeolus_fraxinophilus_FJAU78347_PX852310.1:0.0013491710)99.7/100:0.0272642190)44.7/26:0.0057292290)66.4/51:0.0135730652,Panaeolus_sp._FJAU78348_PX852296.1:0.0429578481)90.5/88:0.0279195930,Panaeolus_iNat_27207063_inat_27207063_ITS:0.1159087594)97.2/100:0.0542767613,Conocybe_tenera_NL_1615_JX968180.1:0.1045356071)86.4/98;
+
+CONSENSUS TREE
+--------------
+
+Consensus tree is constructed from 1000 bootstrap trees
+Log-likelihood of consensus tree: -6436.592729
+Robinson-Foulds distance between ML tree and consensus tree: 22
+
+Branches with support >0.000000% are kept (extended consensus)
+Branch lengths are optimized by maximum likelihood on original alignment
+Numbers in parentheses are bootstrap supports (%)
+
++-------------------Bolbitius_vitellinus_MTS5020_AY691807.1
+| (98)
++------------------------------------Bolbitius_subvolvatus_WU28379_JX968248.1
+|
+|                                           +-----Panaeolus_desertorum_NL_1863_JX968154.1
+|                                        +--| (86)
+|                                        |  |              +--Panaeolus_ranwuensis_HMAS69910_PP472781.1
+|                                        |  |           +--| (94)
+|                                        |  |           |  +--Panaeolus_alcis_FJAU78331_PX852305.1
+|                                        |  |  +--------| (100)
+|                                        |  |  |        +--Panaeolus_ranwuensis_ZRL20210707_PP472785.1
+|                                        |  +--| (82)
+|                                        |     |        +--Panaeolus_sp._FJAU78338_PX868555.1
+|                                        |     |  +-----| (100)
+|                                        |     |  |     +--Panaeolus_punjabensis_OMDL_iNat_151001118_PP156181.1
+|                                        |     +--| (81)
+|                                        |        |      +--Panaeolus_ovinus_FJAU78337_PX852297.1
+|                                        |        +------| (100)
+|                                        |               +--Panaeolus_ovinus_FJAU78336_PX852299.1
+|                                     +--| (86)
+|                                     |  |        +--Panaeolus_fimicola_T2914_OR035476.1
+|                                     |  |     +--| (48)
+|                                     |  |     |  +--Panaeolus_sp._HMAS72941_PP475209.1
+|                                     |  +-----| (100)
+|                                     |        +--Panaeolus_sp._HMAS57752_PP475210.1
+|                                  +--| (78)
+|                                  |  |        +--Panaeolus_papilionaceus_ZRL2015022_1_KY418857.1
+|                                  |  |     +--| (94)
+|                                  |  |     |  |           +--Panaeolus_sp._MH_2024a_ZRL20220154_PP472767.1
+|                                  |  |     |  |        +--| (55)
+|                                  |  |     |  |        |  +--Panaeolus_papilionaceus_HYW235_OR035454.1
+|                                  |  |     |  |     +--| (49)
+|                                  |  |     |  |     |  +--Panaeolus_sp._MH_2024a_ZRL20220155_PP472765.1
+|                                  |  |     |  |  +--| (32)
+|                                  |  |     |  |  |  +--Panaeolus_xiaolanii_ZRL20220560_PP472760.1
+|                                  |  |     |  +--| (63)
+|                                  |  |     |     |           +**Panaeolus_xiaolanii_ZRL20220044_PP472759.1
+|                                  |  |     |     |        +**|
+|                                  |  |     |     |        |  +**Panaeolus_sp._MH_2024a_ZRL20220381_PP472762.1
+|                                  |  |     |     |     +**|
+|                                  |  |     |     |     |  +**Panaeolus_xiaolanii_ZRL20220039_PP472763.1
+|                                  |  |     |     |  +**|
+|                                  |  |     |     |  |  +**Panaeolus_xiaolanii_ZRL20220031_PP472769.1
+|                                  |  |     |     +--|
+|                                  |  |     |        +**Panaeolus_sp._MH_2024a_ZRL20220452_PP472766.1
+|                                  |  |  +--| (100)
+|                                  |  |  |  +--Panaeolus_sp._MH_2024a_ZRL20160575_PP472764.1
+|                                  |  +--| (68)
+|                                  |     |                 +--Panaeolus_papilionaceus_ZRL20220703_PP472770.1
+|                                  |     |              +--| (80)
+|                                  |     |              |  +--Panaeolus_papilionaceus_ZRL20191490_PP472903.1
+|                                  |     |           +--| (13)
+|                                  |     |           |  +--Panaeolus_papilionaceus_ZRL20220092_PP472779.1
+|                                  |     |        +--| (7)
+|                                  |     |        |  |     +**Panaeolus_papilionaceus_ZRL20210652_PP472773.1
+|                                  |     |        |  |  +--|
+|                                  |     |        |  |  |  +**Panaeolus_papilionaceus_ZRL20220358_PP472780.1
+|                                  |     |        |  +--| (9)
+|                                  |     |        |     |        +--Panaeolus_papilionaceus_ZRL20190135_PP472776.1
+|                                  |     |        |     |     +--| (40)
+|                                  |     |        |     |     |  +--Panaeolus_papilionaceus_ZRL20210750_PP472778.1
+|                                  |     |        |     |  +--| (31)
+|                                  |     |        |     |  |  +--Panaeolus_papilionaceus_ZRL20220153_PP472787.1
+|                                  |     |        |     +--| (16)
+|                                  |     |        |        +--Panaeolus_papilionaceus_HMAS72699_PP472782.1
+|                                  |     |     +--| (27)
+|                                  |     |     |  |  +--Panaeolus_papilionaceus_ZRL20210692_PP472789.1
+|                                  |     |     |  +--| (42)
+|                                  |     |     |     +--Panaeolus_papilionaceus_ZRL2012412_PP472790.1
+|                                  |     |  +--| (68)
+|                                  |     |  |  +--Panaeolus_papilionaceus_ZRL20181046_PP472777.1
+|                                  |     +--| (99)
+|                                  |        +--Panaeolus_papilionaceus_FJAU78333_PX852300.1
+|                               +--| (97)
+|                               |  |         +--Panaeolus_papilionaceus_ZRL20170603_PP472772.1
+|                               |  |      +--| (49)
+|                               |  |      |  +--Panaeolus_papilionaceus_ZRL20170602_PP472786.1
+|                               |  +------| (100)
+|                               |         +--Panaeolus_papilionaceus_HMAS69762_PP472783.1
+|                            +--|
+|                            |  |                +--Panaeolus_antillarum_BR5020167127933_OR035431.1
+|                            |  |           +----| (97)
+|                            |  |           |    |           +--Panaeolus_antillarum_FJAU78353_PX852306.1
+|                            |  |           |    |        +--| (95)
+|                            |  |           |    |        |  +--Panaeolus_antillarum_FJAU78352_PX857978.1
+|                            |  |           |    |     +--| (29)
+|                            |  |           |    |     |  +--Panaeolus_antillarum_HMAS69911_PP472753.1
+|                            |  |           |    |  +--| (31)
+|                            |  |           |    |  |  +--Panaeolus_antillarum_ZRL20191951_PP472834.1
+|                            |  |           |    +--| (65)
+|                            |  |           |       +--Panaeolus_antillarum_HMAS52750_PP472833.1
+|                            |  +-----------| (100)
+|                            |              |                       +--Panaeolus_semiovatus_HMAS86009_PP472819.1
+|                            |              |                    +--| (38)
+|                            |              |                    |  |  +--Panaeolus_semiovatus_HMAS61642_PP475269.1
+|                            |              |                    |  +--| (30)
+|                            |              |                    |     |  +--Panaeolus_semiovatus_HMAS59847_PP472825.1
+|                            |              |                    |     +--| (40)
+|                            |              |                    |        |     +--Panaeolus_semiovatus_ZRL20201190_PP472829.1
+|                            |              |                    |        |  +--| (99)
+|                            |              |                    |        |  |  +--Panaeolus_semiovatus_ZRL2015429_PP472830.1
+|                            |              |                    |        +--| (36)
+|                            |              |                    |           +--Panaeolus_semiovatus_ZRL20201278_PP472826.1
+|                            |              |                 +--| (23)
+|                            |              |                 |  +--Panaeolus_semiovatus_ZRL20190162_PP472828.1
+|                            |              |              +--| (34)
+|                            |              |              |  +--Panaeolus_semiovatus_ZRL20220286_PP472824.1
+|                            |              |           +--| (50)
+|                            |              |           |  +--Panaeolus_semiovatus_ZRL20201261_PP472821.1
+|                            |              |        +--| (34)
+|                            |              |        |  |  +--Panaeolus_semiovatus_ZRL20210938_PP472823.1
+|                            |              |        |  +--| (50)
+|                            |              |        |     +--Panaeolus_semiovatus_ZRL20201375_PP472827.1
+|                            |              +--------| (100)
+|                            |                       +--Panaeolus_semiovatus_ZRL20181933_PP472822.1
+|                         +--| (57)
+|                         |  |                          +--Panaeolus_cinctulus_HYW186_OR035449.1
+|                         |  |                       +--| (88)
+|                         |  |                       |  |  +--Panaeolus_cinctulus_FJAU78345_PX852304.1
+|                         |  |                       |  +--| (86)
+|                         |  |                       |     +--Panaeolus_cinctulus_ZRL20191912_PP472799.1
+|                         |  |                    +--| (78)
+|                         |  |                    |  +--Panaeolus_cinctulus_FJAU78344_PX852303.1
+|                         |  |                 +--| (95)
+|                         |  |                 |  +--Panaeolus_cinctulus_HMAS63178_PP472800.1
+|                         |  |              +--| (98)
+|                         |  |              |  +--Panaeolus_cinctulus_ZRL20200005_PP472801.1
+|                         |  |        +-----| (100)
+|                         |  |        |     +--Panaeolus_cinctulus_FJAU78342_PX852301.1
+|                         |  |     +--| (52)
+|                         |  |     |  |             +--Panaeolus_foenisecii_ZRL20210662_PP472795.1
+|                         |  |     |  |          +--| (70)
+|                         |  |     |  |          |  +--Panaeolus_foenisecii_FJAU78360_PX852302.1
+|                         |  |     |  |     +----| (100)
+|                         |  |     |  |     |    +--Panaeolus_foenisecii_ZRL20220802_PP472796.1
+|                         |  |     |  |  +--| (45)
+|                         |  |     |  |  |  +----------Panaeolus_sp._FMS_iNat_260932110_PV210948.1
+|                         |  |     |  +--| (54)
+|                         |  |     |     |        +--Panaeolus_subfoenisecii_ZRL20220801_PP472797.1
+|                         |  |     |     |     +--| (100)
+|                         |  |     |     |     |  +--Panaeolus_subfoenisecii_ZRL20220850_PP472798.1
+|                         |  |     |     |  +--| (97)
+|                         |  |     |     |  |  |  +--Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1
+|                         |  |     |     |  |  +--| (100)
+|                         |  |     |     |  |     +--Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS
+|                         |  |     |     +--| (94)
+|                         |  |     |        |    +--Panaeolus_praecox_FJAU78356_PX852309.1
+|                         |  |     |        +----| (100)
+|                         |  |     |             +--Panaeolus_praecox_FJAU78357_PX857976.1
+|                         |  |  +--| (34)
+|                         |  |  |  |                  +--Panaeolus_bisporus_HYW197_OR035450.1
+|                         |  |  |  |               +--| (98)
+|                         |  |  |  |               |  |        +--Panaeolus_bisporus_T2507_OR035475.1
+|                         |  |  |  |               |  |     +--| (85)
+|                         |  |  |  |               |  |     |  +--Panaeolus_chlorocystis_FLAS_F_74568_PQ998761.2
+|                         |  |  |  |               |  |  +--| (37)
+|                         |  |  |  |               |  |  |  |     +**Panaeolus_sp._HMAS69980_PP472791.1
+|                         |  |  |  |               |  |  |  |  +**|
+|                         |  |  |  |               |  |  |  |  |  +**Panaeolus_sp._HMAS63187_PP475203.1
+|                         |  |  |  |               |  |  |  +--|
+|                         |  |  |  |               |  |  |     +**Panaeolus_sp._HMAS69959_PP472793.1
+|                         |  |  |  |               |  +--| (72)
+|                         |  |  |  |               |     +--Panaeolus_sp._HMAS69946_PP472792.1
+|                         |  |  |  |           +---| (99)
+|                         |  |  |  |           |   +--Panaeolus_cyanescens_HMAS57723_PP475202.1
+|                         |  |  |  |        +--| (85)
+|                         |  |  |  |        |  +----------------Panaeolus_bambusicola_FJAU78368_PX852307.1
+|                         |  |  |  |     +--| (92)
+|                         |  |  |  |     |  +--------------------Panaeolus_mexicanus_ANGE1557_MZ856314.1
+|                         |  |  |  |  +--| (64)
+|                         |  |  |  |  |  +----------------------Panaeolus_rhombispermus_FJAU78367_PX868531.1
+|                         |  |  |  +--| (66)
+|                         |  |  |     +-----------------------Panaeolus_sp._IN01_FLAS_F_74577_PQ678530.1
+|                         |  +--| (26)
+|                         |     |    +--Panaeolus_fraxinophilus_FJAU78346_PX852308.1
+|                         |     +----| (100)
+|                         |          +--Panaeolus_fraxinophilus_FJAU78347_PX852310.1
+|                   +-----| (51)
+|                   |     +--------Panaeolus_sp._FJAU78348_PX852296.1
+|        +----------| (88)
+|        |          +------------------------Panaeolus_iNat_27207063_inat_27207063_ITS
++--------| (100)
+         +---------------------Conocybe_tenera_NL_1615_JX968180.1
+
+
+Consensus tree in newick format: 
+
+(Bolbitius_vitellinus_MTS5020_AY691807.1:0.0940023476,Bolbitius_subvolvatus_WU28379_JX968248.1:0.1752094572,(((((((((Panaeolus_desertorum_NL_1863_JX968154.1:0.0314853761,(((Panaeolus_ranwuensis_HMAS69910_PP472781.1:0.0000029736,Panaeolus_alcis_FJAU78331_PX852305.1:0.0032242345)94:0.0012975818,Panaeolus_ranwuensis_ZRL20210707_PP472785.1:0.0019134511)100:0.0438338434,((Panaeolus_sp._FJAU78338_PX868555.1:0.0043716939,Panaeolus_punjabensis_OMDL_iNat_151001118_PP156181.1:0.0020822424)100:0.0286819260,(Panaeolus_ovinus_FJAU78337_PX852297.1:0.0010198038,Panaeolus_ovinus_FJAU78336_PX852299.1:0.0010340840)100:0.0329412104)81:0.0063126206)82:0.0018962716)86:0.0035972407,((Panaeolus_fimicola_T2914_OR035476.1:0.0016055427,Panaeolus_sp._HMAS72941_PP475209.1:0.0018660667)48:0.0000027806,Panaeolus_sp._HMAS57752_PP475210.1:0.0019742969)100:0.0290224602)86:0.0077050420,(((Panaeolus_papilionaceus_ZRL2015022_1_KY418857.1:0.0140320592,((((Panaeolus_sp._MH_2024a_ZRL20220154_PP472767.1:0.0000029736,Panaeolus_papilionaceus_HYW235_OR035454.1:0.0000025617)55:0.0000029831,Panaeolus_sp._MH_2024a_ZRL20220155_PP472765.1:0.0000029736)49:0.0000029831,Panaeolus_xiaolanii_ZRL20220560_PP472760.1:0.0000029736)32:0.0000029831,((((Panaeolus_xiaolanii_ZRL20220044_PP472759.1:0.0000000000,Panaeolus_sp._MH_2024a_ZRL20220381_PP472762.1:0.0000000000):0.0000000000,Panaeolus_xiaolanii_ZRL20220039_PP472763.1:0.0000000000):0.0000000000,Panaeolus_xiaolanii_ZRL20220031_PP472769.1:0.0000000000):0.0000000000,Panaeolus_sp._MH_2024a_ZRL20220452_PP472766.1:0.0000000000):0.0000029736)63:0.0000029831)94:0.0009764811,Panaeolus_sp._MH_2024a_ZRL20160575_PP472764.1:0.0065324482)100:0.0154811788,((((((Panaeolus_papilionaceus_ZRL20220703_PP472770.1:0.0000029736,Panaeolus_papilionaceus_ZRL20191490_PP472903.1:0.0000029736)80:0.0000029736,Panaeolus_papilionaceus_ZRL20220092_PP472779.1:0.0000029736)13:0.0000029736,((Panaeolus_papilionaceus_ZRL20210652_PP472773.1:0.0000000000,Panaeolus_papilionaceus_ZRL20220358_PP472780.1:0.0000000000):0.0000029736,(((Panaeolus_papilionaceus_ZRL20190135_PP472776.1:0.0010467764,Panaeolus_papilionaceus_ZRL20210750_PP472778.1:0.0000029736)40:0.0004203815,Panaeolus_papilionaceus_ZRL20220153_PP472787.1:0.0000029736)31:0.0000029736,Panaeolus_papilionaceus_HMAS72699_PP472782.1:0.0014731530)16:0.0000029736)9:0.0000029736)7:0.0000029736,(Panaeolus_papilionaceus_ZRL20210692_PP472789.1:0.0000029736,Panaeolus_papilionaceus_ZRL2012412_PP472790.1:0.0000029736)42:0.0000029736)27:0.0000029736,Panaeolus_papilionaceus_ZRL20181046_PP472777.1:0.0000029736)68:0.0014758062,Panaeolus_papilionaceus_FJAU78333_PX852300.1:0.0000022157)99:0.0129802598)68:0.0077660141)78:0.0095655247,((Panaeolus_papilionaceus_ZRL20170603_PP472772.1:0.0000029736,Panaeolus_papilionaceus_ZRL20170602_PP472786.1:0.0000029736)49:0.0000029736,Panaeolus_papilionaceus_HMAS69762_PP472783.1:0.0000029736)100:0.0355222568)97:0.0139958017,((Panaeolus_antillarum_BR5020167127933_OR035431.1:0.0000029736,((((Panaeolus_antillarum_FJAU78353_PX852306.1:0.0000029736,Panaeolus_antillarum_FJAU78352_PX857978.1:0.0000029736)95:0.0010343179,Panaeolus_antillarum_HMAS69911_PP472753.1:0.0000029736)29:0.0000027398,Panaeolus_antillarum_ZRL20191951_PP472834.1:0.0000029736)31:0.0000029736,Panaeolus_antillarum_HMAS52750_PP472833.1:0.0000029736)65:0.0000154377)97:0.0254060016,((((((Panaeolus_semiovatus_HMAS86009_PP472819.1:0.0000029736,(Panaeolus_semiovatus_HMAS61642_PP475269.1:0.0000029736,(Panaeolus_semiovatus_HMAS59847_PP472825.1:0.0000029736,((Panaeolus_semiovatus_ZRL20201190_PP472829.1:0.0000029736,Panaeolus_semiovatus_ZRL2015429_PP472830.1:0.0000029736)99:0.0017367039,Panaeolus_semiovatus_ZRL20201278_PP472826.1:0.0017600536)36:0.0000020729)40:0.0000029736)30:0.0000029736)38:0.0000029736,Panaeolus_semiovatus_ZRL20190162_PP472828.1:0.0000029736)23:0.0000029736,Panaeolus_semiovatus_ZRL20220286_PP472824.1:0.0000029736)34:0.0000029736,Panaeolus_semiovatus_ZRL20201261_PP472821.1:0.0000029736)50:0.0000029736,(Panaeolus_semiovatus_ZRL20210938_PP472823.1:0.0000029736,Panaeolus_semiovatus_ZRL20201375_PP472827.1:0.0000029736)50:0.0000029736)34:0.0000029736,Panaeolus_semiovatus_ZRL20181933_PP472822.1:0.0016912304)100:0.0426759629)100:0.0573377906):0.0133919002,((((((((Panaeolus_cinctulus_HYW186_OR035449.1:0.0010857761,(Panaeolus_cinctulus_FJAU78345_PX852304.1:0.0000023932,Panaeolus_cinctulus_ZRL20191912_PP472799.1:0.0026238927)86:0.0025061632)88:0.0016050755,Panaeolus_cinctulus_FJAU78344_PX852303.1:0.0000029736)78:0.0000024852,Panaeolus_cinctulus_HMAS63178_PP472800.1:0.0017291691)95:0.0016570184,Panaeolus_cinctulus_ZRL20200005_PP472801.1:0.0000029736)98:0.0044782364,Panaeolus_cinctulus_FJAU78342_PX852301.1:0.0054974569)100:0.0297751178,((((Panaeolus_foenisecii_ZRL20210662_PP472795.1:0.0017618858,Panaeolus_foenisecii_FJAU78360_PX852302.1:0.0016691217)70:0.0000023766,Panaeolus_foenisecii_ZRL20220802_PP472796.1:0.0000029736)100:0.0248522081,Panaeolus_sp._FMS_iNat_260932110_PV210948.1:0.0541058288)45:0.0011679126,(((Panaeolus_subfoenisecii_ZRL20220801_PP472797.1:0.0000029736,Panaeolus_subfoenisecii_ZRL20220850_PP472798.1:0.0000029736)100:0.0109660642,(Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1:0.0000029736,Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS:0.0000029736)100:0.0080561745)97:0.0076916450,(Panaeolus_praecox_FJAU78356_PX852309.1:0.0000029736,Panaeolus_praecox_FJAU78357_PX857976.1:0.0010226441)100:0.0258663698)94:0.0010072841)54:0.0035288646)52:0.0046597942,((((((Panaeolus_bisporus_HYW197_OR035450.1:0.0000020760,(((Panaeolus_bisporus_T2507_OR035475.1:0.0000025513,Panaeolus_chlorocystis_FLAS_F_74568_PQ998761.2:0.0028667730)85:0.0013219899,((Panaeolus_sp._HMAS69980_PP472791.1:0.0000000000,Panaeolus_sp._HMAS63187_PP475203.1:0.0000000000):0.0000000000,Panaeolus_sp._HMAS69959_PP472793.1:0.0000000000):0.0000029736)37:0.0000029736,Panaeolus_sp._HMAS69946_PP472792.1:0.0000029736)72:0.0000029736)98:0.0096992014,Panaeolus_cyanescens_HMAS57723_PP475202.1:0.0179438872)99:0.0229957598,Panaeolus_bambusicola_FJAU78368_PX852307.1:0.0800971453)85:0.0022102743,Panaeolus_mexicanus_ANGE1557_MZ856314.1:0.0975576422)92:0.0105353190,Panaeolus_rhombispermus_FJAU78367_PX868531.1:0.1087165969)64:0.0015890617,Panaeolus_sp._IN01_FLAS_F_74577_PQ678530.1:0.1149028211)66:0.0093393690)34:0.0080560390,(Panaeolus_fraxinophilus_FJAU78346_PX852308.1:0.0000029736,Panaeolus_fraxinophilus_FJAU78347_PX852310.1:0.0013518265)100:0.0272704251)26:0.0057312617)57:0.0135739813,Panaeolus_sp._FJAU78348_PX852296.1:0.0430327306)51:0.0279094286,Panaeolus_iNat_27207063_inat_27207063_ITS:0.1160911756)88:0.0543601930,Conocybe_tenera_NL_1615_JX968180.1:0.1046720962)100:0.0439267223)98;
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t /tmp/ml2/loci/tef1.treefile -m "SYM{0.770075,4.10064,2.70111,0.849165,10.423}+FQ+R3{0.693322,0.0665937,0.24724,1.85126,0.0594379,8.34691}" --length 990
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s /tmp/ml2/alignments/tef1.fasta --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s /tmp/ml2/alignments/tef1.fasta --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Mon Dec 14 09:43:50 2026
+Total CPU time used: 190.282482 seconds (0h:3m:10s)
+Total wall-clock time used: 48.65671802 seconds (0h:0m:48s)
+

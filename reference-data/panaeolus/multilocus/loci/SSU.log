@@ -1,0 +1,437 @@
+IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    vm (AVX512, FMA3, 15 GB RAM)
+Command: iqtree3 -s /tmp/ml2/alignments/SSU.fasta -m MFP -B 1000 -alrt 1000 -T 4 --seed 20261214 --prefix /tmp/ml2/loci/SSU -redo -o Bolbitius_vitellinus_MTS5020_AY691807.1,Conocybe_apala_PBM2706_DQ437683.1
+Seed:    20261214 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Mon Dec 14 09:40:35 2026
+Kernel:  AVX+FMA - 4 threads (4 CPU cores detected)
+
+Reading alignment file /tmp/ml2/alignments/SSU.fasta ... Fasta format detected
+Reading fasta file: done in 0.000945807 secs using 99.7% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.00180197 secs using 250.2% CPU
+Alignment has 65 sequences with 1733 columns, 153 distinct patterns
+41 parsimony-informative, 35 singleton sites, 1657 constant sites
+                                                            Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 1.00136e-05 secs using 89.88% CPU
+   1  Bolbitius_vitellinus_MTS5020_AY691807.1                       0.29%    passed     78.88%
+   2  Panaeolus_papilionaceus_PBM_2009_WTU_Washington_DQ182503.1    0.00%    passed     60.64%
+   3  Panaeolus_foenisecii_BR5020160357160_OR035428.1              42.24%    passed     99.27%
+   4  Panaeolus_antillarum_BR5020167127933_OR035431.1              42.24%    passed     99.27%
+   5  Panaeolus_bisporus_HYW197_OR035450.1                         42.64%    passed     99.20%
+   6  Panaeolus_antillarum_HYW21_OR035451.1                        42.24%    passed     99.27%
+   7  Panaeolus_papilionaceus_HYW235_OR035454.1                    42.24%    passed     99.27%
+   8  Panaeolus_acuminatus_SGL09_OR035473.1                        42.24%    passed     99.27%
+   9  Panaeolus_bisporus_T2507_OR035475.1                          42.24%    passed     99.27%
+  10  Panaeolus_xiaolanii_ZRL20220039_PP472763.1                   40.28%    passed     99.80%
+  11  Panaeolus_sp._MH_2024a_ZRL20160575_PP472764.1                40.22%    passed     99.68%
+  12  Panaeolus_xiaolanii_ZRL20220031_PP472769.1                   40.68%    passed     99.40%
+  13  Panaeolus_papilionaceus_ZRL20220202_PP472774.1               39.82%    passed     98.09%
+  14  Panaeolus_subfoenisecii_ZRL20220801_PP472797.1               39.07%    passed     98.59%
+  15  Panaeolus_semiovatus_ZRL20201261_PP472821.1                  40.51%    passed     99.27%
+  16  Panaeolus_semiovatus_ZRL20181933_PP472822.1                  40.45%    passed     99.55%
+  17  Panaeolus_semiovatus_ZRL20190162_PP472828.1                  40.51%    passed     99.27%
+  18  Panaeolus_antillarum_ZRL20191951_PP472834.1                  40.51%    passed     99.27%
+  19  Panaeolus_papilionaceus_ZRL20191490_PP472903.1               40.57%    passed     99.37%
+  20  Panaeolus_xiaolanii_ZRL20220044_PP472759.1                   39.53%    passed     99.38%
+  21  Panaeolus_subfoenisecii_ZRL20220850_PP472798.1               38.95%    passed     99.10%
+  22  Panaeolus_semiovatus_ZRL20201190_PP472829.1                  40.16%    passed     99.77%
+  23  Panaeolus_papilionaceus_ZRL2012412_PP472790.1                39.82%    passed     99.85%
+  24  Panaeolus_pantropicalis_DNA1940_KF830065.1                    0.00%    passed     60.64%
+  25  Panaeolus_papilionaceus_ZRL20181046_PP472777.1               41.08%    passed     99.80%
+  26  Panaeolus_foenisecii_ZRL20220802_PP472796.1                  39.64%    passed     97.88%
+  27  Panaeolus_papilionaceus_ZRL20170654_PP472784.1               39.87%    passed     99.99%
+  28  Panaeolus_papilionaceus_ZRL20210750_PP472778.1               40.45%    passed     99.84%
+  29  Panaeolus_papilionaceus_ZRL2015022_1_KY418857.1              37.16%    passed     96.89%
+  30  Panaeolus_papilionaceus_ZRL20220358_PP472780.1               40.22%    passed     95.97%
+  31  Panaeolus_semiovatus_ZRL20220286_PP472824.1                  44.72%    passed     97.17%
+  32  Panaeolus_sp._MH_2024a_ZRL20220381_PP472762.1                39.58%    passed     96.11%
+  33  Panaeolus_papilionaceus_ZRL20220703_PP472770.1               38.66%    passed     99.44%
+  34  Panaeolus_papilionaceus_ZRL20220092_PP472779.1               39.64%    passed     96.24%
+  35  Panaeolus_xiaolanii_ZRL20220560_PP472760.1                   38.72%    passed     98.83%
+  36  Panaeolus_papilionaceus_ZRL20220203_PP472775.1               39.64%    passed     96.96%
+  37  Panaeolus_papilionaceus_ZRL20170603_PP472772.1               39.35%    passed     99.10%
+  38  Panaeolus_semiovatus_ZRL20210939_PP472820.1                  38.72%    passed     98.32%
+  39  Panaeolus_papilionaceus_ZRL20170604_PP472771.1               39.76%    passed     98.30%
+  40  Panaeolus_semiovatus_ZRL20210938_PP472823.1                  40.28%    passed     98.49%
+  41  Panaeolus_cinctulus_BR5020180462561_OR035433.1               42.24%    passed     98.88%
+  42  Panaeolus_cinctulus_HYW186_OR035449.1                        42.24%    passed     98.88%
+  43  Panaeolus_cinctulus_ZRL20191912_PP472799.1                   40.57%    passed     99.37%
+  44  Panaeolus_cinctulus_ZRL20200005_PP472801.1                   40.68%    passed     99.24%
+  45  Panaeolus_sp._MH_2024a_ZRL20220155_PP472765.1                39.07%    passed     99.55%
+  46  Panaeolus_papilionaceus_ZRL20170602_PP472786.1               38.95%    passed     99.80%
+  47  Panaeolus_papilionaceus_ZRL20220153_PP472787.1               39.87%    passed     96.33%
+  48  Panaeolus_sp._BR5020211847626V_OR035436.1                    42.24%    passed     99.43%
+  49  Panaeolus_sp._MH_2024a_ZRL20220452_PP472766.1                39.30%    passed     97.73%
+  50  Panaeolus_sp._MH_2024a_ZRL20220154_PP472767.1                38.72%    passed     99.62%
+  51  Panaeolus_sp._MQH_2024a_ZRL20220451_PP472768.1               38.60%    passed     98.63%
+  52  Panaeolus_papilionaceus_ZRL20190135_PP472776.1               40.22%    passed     99.89%
+  53  Panaeolus_fimicola_T2914_OR035476.1                          42.24%    passed     99.66%
+  54  Panaeolus_foenisecii_ZRL20210662_PP472795.1                  38.83%    passed     98.84%
+  55  Panaeolus_sp._MQH_2024a_ZRL20220697_PP472761.1               38.60%    passed     97.03%
+  56  Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1                0.00%    passed     65.96%
+  57  Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS      0.00%    passed     65.96%
+  58  Panaeolus_papilionaceus_ZRL20210652_PP472773.1               46.97%    passed     99.50%
+  59  Panaeolus_ranwuensis_ZRL20210707_PP472785.1                  47.89%    passed     99.86%
+  60  Panaeolus_papilionaceus_ZRL20210692_PP472789.1               46.28%    passed     99.74%
+  61  Panaeolus_semiovatus_ZRL20201278_PP472826.1                  49.97%    passed     99.25%
+  62  Panaeolus_semiovatus_ZRL20201375_PP472827.1                  49.22%    passed     99.30%
+  63  Conocybe_apala_PBM2706_DQ437683.1                             0.06%    passed     54.82%
+  64  Panaeolus_foenisecii_F_008_PQ641276.1                        29.89%    passed     13.55%
+  65  Panaeolus_foenisecii_Z_39_dried_culture_UWO_KC176293.1       73.34%    passed      7.62%
+WARNING: 1 sequences contain more than 50% gaps/ambiguity
+****  TOTAL                                                        37.55%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+NOTE: Panaeolus_pantropicalis_DNA1940_KF830065.1 is identical to Panaeolus_papilionaceus_PBM_2009_WTU_Washington_DQ182503.1 but kept for subsequent analysis
+NOTE: Panaeolus_antillarum_BR5020167127933_OR035431.1 is identical to Panaeolus_foenisecii_BR5020160357160_OR035428.1 but kept for subsequent analysis
+NOTE: Panaeolus_semiovatus_ZRL20190162_PP472828.1 is identical to Panaeolus_semiovatus_ZRL20201261_PP472821.1 but kept for subsequent analysis
+NOTE: Panaeolus_cinctulus_HYW186_OR035449.1 is identical to Panaeolus_cinctulus_BR5020180462561_OR035433.1 but kept for subsequent analysis
+NOTE: Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS is identical to Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1 but kept for subsequent analysis
+Checking for duplicate sequences: done in 9.29832e-05 secs using 348.4% CPU
+Identifying sites to remove: done in 0.000503063 secs using 338.9% CPU
+NOTE: 5 identical sequences (see below) will be ignored for subsequent analysis
+NOTE: Panaeolus_antillarum_HYW21_OR035451.1 (identical to Panaeolus_foenisecii_BR5020160357160_OR035428.1) is ignored but added at the end
+NOTE: Panaeolus_papilionaceus_HYW235_OR035454.1 (identical to Panaeolus_foenisecii_BR5020160357160_OR035428.1) is ignored but added at the end
+NOTE: Panaeolus_acuminatus_SGL09_OR035473.1 (identical to Panaeolus_foenisecii_BR5020160357160_OR035428.1) is ignored but added at the end
+NOTE: Panaeolus_bisporus_T2507_OR035475.1 (identical to Panaeolus_foenisecii_BR5020160357160_OR035428.1) is ignored but added at the end
+NOTE: Panaeolus_antillarum_ZRL20191951_PP472834.1 (identical to Panaeolus_semiovatus_ZRL20201261_PP472821.1) is ignored but added at the end
+Alignment was printed to /tmp/ml2/loci/SSU.uniqueseq.phy
+
+For your convenience alignment with unique sequences printed to /tmp/ml2/loci/SSU.uniqueseq.phy
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.001 seconds
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -3073.352
+Optimal log-likelihood: -3073.319
+Rate parameters:  A-C: 0.55669  A-G: 1.18101  A-T: 0.62075  C-G: 0.26532  C-T: 2.99765  G-T: 1.00000
+Base frequencies:  A: 0.272  C: 0.200  G: 0.259  T: 0.269
+Proportion of invariable sites: 0.483
+Gamma shape alpha: 0.020
+Parameters optimization took 1 rounds (0.012 sec)
+Time for fast ML tree search: 0.167 seconds
+
+NOTE: ModelFinder requires 3 MB RAM!
+ModelFinder will test up to 968 DNA models (sample size: 1733 epsilon: 0.100) ...
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+Akaike Information Criterion:           TIM3+F+I
+Corrected Akaike Information Criterion: TIM3+F+I
+Bayesian Information Criterion:         HKY+I
+Best-fit model: HKY+I chosen according to BIC
+
+All model information printed to /tmp/ml2/loci/SSU.model.gz
+CPU time for ModelFinder: 5.738 seconds (0h:0m:5s)
+Wall-clock time for ModelFinder: 1.460 seconds (0h:0m:1s)
+Generating 1000 samples for ultrafast bootstrap (seed: 20261214)...
+
+NOTE: 0 MB RAM (0 GB) is required!
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -3079.328
+2. Current log-likelihood: -3079.173
+Optimal log-likelihood: -3079.169
+Rate parameters:  A-C: 1.00000  A-G: 3.24284  A-T: 1.00000  C-G: 1.00000  C-T: 3.24284  G-T: 1.00000
+Base frequencies:  A: 0.272  C: 0.200  G: 0.259  T: 0.269
+Proportion of invariable sites: 0.910
+Parameters optimization took 2 rounds (0.008 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.00116587 secs using 399.3% CPU
+Computing ML distances took 0.001247 sec (of wall-clock time) 0.004919 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 8.89301e-05 secs using 326.1% CPU
+Constructing RapidNJ tree: done in 0.00219798 secs using 270% CPU
+Computing RapidNJ tree took 0.002351 sec (of wall-clock time) 0.006387 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -3112.577
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.132 second
+Computing log-likelihood of 98 initial trees ... 0.254 seconds
+Current best score: -3065.650
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -3064.311
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 2: -3061.570
+Iteration 10 / LogL: -3065.705 / Time: 0h:0m:3s
+Iteration 20 / LogL: -3069.265 / Time: 0h:0m:4s
+Finish initializing candidate tree set (20)
+Current best tree score: -3061.570 / CPU time: 3.413
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+BETTER TREE FOUND at iteration 29: -3061.566
+Iteration 30 / LogL: -3063.403 / Time: 0h:0m:5s (0h:0m:15s left)
+Iteration 40 / LogL: -3061.620 / Time: 0h:0m:6s (0h:0m:12s left)
+BETTER TREE FOUND at iteration 46: -3061.565
+Iteration 50 / LogL: -3064.145 / Time: 0h:0m:7s (0h:0m:12s left)
+Log-likelihood cutoff on original alignment: -3089.720
+BETTER TREE FOUND at iteration 51: -3061.565
+Iteration 60 / LogL: -3064.074 / Time: 0h:0m:9s (0h:0m:11s left)
+Iteration 70 / LogL: -3063.394 / Time: 0h:0m:10s (0h:0m:10s left)
+Iteration 80 / LogL: -3063.385 / Time: 0h:0m:11s (0h:0m:9s left)
+Iteration 90 / LogL: -3061.565 / Time: 0h:0m:12s (0h:0m:7s left)
+BETTER TREE FOUND at iteration 91: -3061.563
+Iteration 100 / LogL: -3068.703 / Time: 0h:0m:13s (0h:0m:10s left)
+Log-likelihood cutoff on original alignment: -3089.720
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.970
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 110 / LogL: -3061.589 / Time: 0h:0m:14s (0h:0m:10s left)
+Iteration 120 / LogL: -3064.439 / Time: 0h:0m:15s (0h:0m:9s left)
+Iteration 130 / LogL: -3061.572 / Time: 0h:0m:16s (0h:0m:8s left)
+Iteration 140 / LogL: -3061.570 / Time: 0h:0m:17s (0h:0m:6s left)
+Iteration 150 / LogL: -3061.580 / Time: 0h:0m:18s (0h:0m:5s left)
+Log-likelihood cutoff on original alignment: -3089.720
+Iteration 160 / LogL: -3061.571 / Time: 0h:0m:19s (0h:0m:4s left)
+Iteration 170 / LogL: -3061.580 / Time: 0h:0m:20s (0h:0m:3s left)
+Iteration 180 / LogL: -3061.581 / Time: 0h:0m:21s (0h:0m:2s left)
+Iteration 190 / LogL: -3061.570 / Time: 0h:0m:22s (0h:0m:1s left)
+BETTER TREE FOUND at iteration 196: -3061.562
+Iteration 200 / LogL: -3063.263 / Time: 0h:0m:23s (0h:0m:10s left)
+Log-likelihood cutoff on original alignment: -3089.720
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.972
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 210 / LogL: -3067.933 / Time: 0h:0m:25s (0h:0m:10s left)
+BETTER TREE FOUND at iteration 216: -3061.560
+Iteration 220 / LogL: -3061.563 / Time: 0h:0m:26s (0h:0m:10s left)
+Iteration 230 / LogL: -3061.571 / Time: 0h:0m:27s (0h:0m:9s left)
+Iteration 240 / LogL: -3067.636 / Time: 0h:0m:28s (0h:0m:8s left)
+Iteration 250 / LogL: -3061.575 / Time: 0h:0m:29s (0h:0m:7s left)
+Log-likelihood cutoff on original alignment: -3089.720
+Iteration 260 / LogL: -3063.499 / Time: 0h:0m:31s (0h:0m:6s left)
+BETTER TREE FOUND at iteration 262: -3061.559
+Iteration 270 / LogL: -3063.292 / Time: 0h:0m:32s (0h:0m:10s left)
+Iteration 280 / LogL: -3063.958 / Time: 0h:0m:33s (0h:0m:9s left)
+Iteration 290 / LogL: -3061.570 / Time: 0h:0m:34s (0h:0m:8s left)
+Iteration 300 / LogL: -3061.564 / Time: 0h:0m:35s (0h:0m:7s left)
+Log-likelihood cutoff on original alignment: -3089.720
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.980
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 310 / LogL: -3063.786 / Time: 0h:0m:37s (0h:0m:10s left)
+Iteration 320 / LogL: -3064.063 / Time: 0h:0m:38s (0h:0m:9s left)
+Iteration 330 / LogL: -3061.581 / Time: 0h:0m:40s (0h:0m:8s left)
+Iteration 340 / LogL: -3061.585 / Time: 0h:0m:41s (0h:0m:7s left)
+Iteration 350 / LogL: -3063.288 / Time: 0h:0m:42s (0h:0m:5s left)
+Log-likelihood cutoff on original alignment: -3089.720
+Iteration 360 / LogL: -3061.568 / Time: 0h:0m:44s (0h:0m:4s left)
+Iteration 370 / LogL: -3061.566 / Time: 0h:0m:45s (0h:0m:3s left)
+Iteration 380 / LogL: -3067.529 / Time: 0h:0m:46s (0h:0m:2s left)
+Iteration 390 / LogL: -3061.578 / Time: 0h:0m:48s (0h:0m:1s left)
+BETTER TREE FOUND at iteration 395: -3061.557
+Iteration 400 / LogL: -3061.564 / Time: 0h:0m:49s (0h:0m:11s left)
+Log-likelihood cutoff on original alignment: -3089.720
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.983
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 410 / LogL: -3068.201 / Time: 0h:0m:51s (0h:0m:10s left)
+Iteration 420 / LogL: -3061.570 / Time: 0h:0m:52s (0h:0m:9s left)
+Iteration 430 / LogL: -3063.384 / Time: 0h:0m:53s (0h:0m:8s left)
+Iteration 440 / LogL: -3063.409 / Time: 0h:0m:54s (0h:0m:7s left)
+Iteration 450 / LogL: -3061.575 / Time: 0h:0m:56s (0h:0m:6s left)
+Log-likelihood cutoff on original alignment: -3089.720
+Iteration 460 / LogL: -3061.558 / Time: 0h:0m:57s (0h:0m:4s left)
+Iteration 470 / LogL: -3061.586 / Time: 0h:0m:58s (0h:0m:3s left)
+Iteration 480 / LogL: -3061.580 / Time: 0h:1m:0s (0h:0m:2s left)
+Iteration 490 / LogL: -3061.569 / Time: 0h:1m:1s (0h:0m:1s left)
+Iteration 500 / LogL: -3061.588 / Time: 0h:1m:2s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -3089.720
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.958
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 510 / LogL: -3063.386 / Time: 0h:1m:4s (0h:0m:11s left)
+Iteration 520 / LogL: -3061.571 / Time: 0h:1m:5s (0h:0m:9s left)
+Iteration 530 / LogL: -3063.380 / Time: 0h:1m:6s (0h:0m:8s left)
+Iteration 540 / LogL: -3064.885 / Time: 0h:1m:8s (0h:0m:7s left)
+BETTER TREE FOUND at iteration 544: -3061.556
+Iteration 550 / LogL: -3061.577 / Time: 0h:1m:9s (0h:0m:11s left)
+Log-likelihood cutoff on original alignment: -3089.720
+Iteration 560 / LogL: -3061.578 / Time: 0h:1m:11s (0h:0m:10s left)
+Iteration 570 / LogL: -3061.568 / Time: 0h:1m:12s (0h:0m:9s left)
+Iteration 580 / LogL: -3070.171 / Time: 0h:1m:13s (0h:0m:7s left)
+Iteration 590 / LogL: -3061.577 / Time: 0h:1m:15s (0h:0m:6s left)
+BETTER TREE FOUND at iteration 591: -3061.556
+Iteration 600 / LogL: -3088.092 / Time: 0h:1m:16s (0h:0m:11s left)
+Log-likelihood cutoff on original alignment: -3089.720
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.963
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 610 / LogL: -3061.559 / Time: 0h:1m:18s (0h:0m:11s left)
+Iteration 620 / LogL: -3061.562 / Time: 0h:1m:19s (0h:0m:10s left)
+Iteration 630 / LogL: -3061.584 / Time: 0h:1m:21s (0h:0m:8s left)
+Iteration 640 / LogL: -3074.387 / Time: 0h:1m:23s (0h:0m:7s left)
+Iteration 650 / LogL: -3061.570 / Time: 0h:1m:24s (0h:0m:6s left)
+Log-likelihood cutoff on original alignment: -3089.720
+Iteration 660 / LogL: -3061.577 / Time: 0h:1m:26s (0h:0m:5s left)
+BETTER TREE FOUND at iteration 669: -3061.554
+Iteration 670 / LogL: -3061.594 / Time: 0h:1m:27s (0h:0m:12s left)
+Iteration 680 / LogL: -3061.580 / Time: 0h:1m:29s (0h:0m:11s left)
+Iteration 690 / LogL: -3061.584 / Time: 0h:1m:30s (0h:0m:10s left)
+Iteration 700 / LogL: -3061.605 / Time: 0h:1m:32s (0h:0m:8s left)
+Log-likelihood cutoff on original alignment: -3089.720
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.967
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 710 / LogL: -3061.568 / Time: 0h:1m:33s (0h:0m:11s left)
+Iteration 720 / LogL: -3063.432 / Time: 0h:1m:35s (0h:0m:10s left)
+Iteration 730 / LogL: -3063.381 / Time: 0h:1m:37s (0h:0m:9s left)
+Iteration 740 / LogL: -3061.577 / Time: 0h:1m:38s (0h:0m:7s left)
+Iteration 750 / LogL: -3061.606 / Time: 0h:1m:40s (0h:0m:6s left)
+Log-likelihood cutoff on original alignment: -3089.720
+Iteration 760 / LogL: -3061.562 / Time: 0h:1m:42s (0h:0m:5s left)
+Iteration 770 / LogL: -3063.398 / Time: 0h:1m:43s (0h:0m:3s left)
+Iteration 780 / LogL: -3064.652 / Time: 0h:1m:45s (0h:0m:2s left)
+Iteration 790 / LogL: -3061.589 / Time: 0h:1m:47s (0h:0m:1s left)
+Iteration 800 / LogL: -3063.238 / Time: 0h:1m:48s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -3089.720
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.958
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 810 / LogL: -3064.886 / Time: 0h:1m:50s (0h:0m:12s left)
+Iteration 820 / LogL: -3061.610 / Time: 0h:1m:52s (0h:0m:10s left)
+Iteration 830 / LogL: -3065.041 / Time: 0h:1m:54s (0h:0m:9s left)
+Iteration 840 / LogL: -3063.513 / Time: 0h:1m:55s (0h:0m:8s left)
+Iteration 850 / LogL: -3063.414 / Time: 0h:1m:57s (0h:0m:6s left)
+Log-likelihood cutoff on original alignment: -3089.720
+Iteration 860 / LogL: -3061.568 / Time: 0h:1m:59s (0h:0m:5s left)
+Iteration 870 / LogL: -3061.573 / Time: 0h:2m:1s (0h:0m:4s left)
+Iteration 880 / LogL: -3061.568 / Time: 0h:2m:3s (0h:0m:2s left)
+Iteration 890 / LogL: -3061.571 / Time: 0h:2m:5s (0h:0m:1s left)
+Iteration 900 / LogL: -3064.922 / Time: 0h:2m:6s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -3090.651
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.973
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 910 / LogL: -3063.391 / Time: 0h:2m:8s (0h:0m:12s left)
+Iteration 920 / LogL: -3063.393 / Time: 0h:2m:10s (0h:0m:11s left)
+Iteration 930 / LogL: -3063.508 / Time: 0h:2m:12s (0h:0m:9s left)
+Iteration 940 / LogL: -3061.558 / Time: 0h:2m:14s (0h:0m:8s left)
+BETTER TREE FOUND at iteration 943: -3061.553
+Iteration 950 / LogL: -3061.577 / Time: 0h:2m:16s (0h:0m:13s left)
+Log-likelihood cutoff on original alignment: -3090.651
+Iteration 960 / LogL: -3061.584 / Time: 0h:2m:18s (0h:0m:11s left)
+Iteration 970 / LogL: -3065.087 / Time: 0h:2m:19s (0h:0m:10s left)
+Iteration 980 / LogL: -3061.590 / Time: 0h:2m:21s (0h:0m:9s left)
+Iteration 990 / LogL: -3063.394 / Time: 0h:2m:23s (0h:0m:7s left)
+Iteration 1000 / LogL: -3061.566 / Time: 0h:2m:25s (0h:0m:6s left)
+Log-likelihood cutoff on original alignment: -3090.651
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.979
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+WARNING: bootstrap analysis did not converge. You should rerun with higher number of iterations (-nm option)
+TREE SEARCH COMPLETED AFTER 1001 ITERATIONS / Time: 0h:2m:25s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -3061.553
+Optimal log-likelihood: -3061.553
+Rate parameters:  A-C: 1.00000  A-G: 3.45868  A-T: 1.00000  C-G: 1.00000  C-T: 3.45868  G-T: 1.00000
+Base frequencies:  A: 0.272  C: 0.200  G: 0.259  T: 0.269
+Proportion of invariable sites: 0.902
+Parameters optimization took 1 rounds (0.004 sec)
+BEST SCORE FOUND : -3061.553
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+0.167 sec.
+Creating bootstrap support values...
+Split supports printed to NEXUS file /tmp/ml2/loci/SSU.splits.nex
+Total tree length: 0.081
+
+Total number of iterations: 1001
+CPU time used for tree search: 565.905 sec (0h:9m:25s)
+Wall-clock time used for tree search: 144.088 sec (0h:2m:24s)
+Total CPU time used: 573.452 sec (0h:9m:33s)
+Total wall-clock time used: 146.005 sec (0h:2m:26s)
+
+Computing bootstrap consensus tree...
+Reading input file /tmp/ml2/loci/SSU.splits.nex...
+60 taxa and 3463 splits.
+Consensus tree written to /tmp/ml2/loci/SSU.contree
+Reading input trees file /tmp/ml2/loci/SSU.contree
+Log-likelihood of consensus tree: -3061.620
+
+Analysis results written to: 
+  IQ-TREE report:                /tmp/ml2/loci/SSU.iqtree
+  Maximum-likelihood tree:       /tmp/ml2/loci/SSU.treefile
+  Likelihood distances:          /tmp/ml2/loci/SSU.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          /tmp/ml2/loci/SSU.splits.nex
+  Consensus tree:                /tmp/ml2/loci/SSU.contree
+  Screen log file:               /tmp/ml2/loci/SSU.log
+
+Date and Time: Mon Dec 14 09:43:01 2026

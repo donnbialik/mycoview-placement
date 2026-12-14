@@ -228,7 +228,7 @@ def assess(name: str, kind: str, ctx: dict, genus: str):
         return ("no_neighbours", f"No documented sequence sits near it in the tree (within {ctx['clade_tips']} tips), so the tree cannot check its name.",
                 "Use it only if you know this species from other evidence.")
     if name == top and near and near["name"] == name:
-        return ("agrees", f"Its name matches the documented sequences around it ({docs[name]} documented {name}, nearest one {'with no difference on the tree' if near['distance'] < 0.00005 else f"{near['distance']:.4f} substitutions/site away"}).",
+        return ("agrees", f"Its name matches the documented sequences around it ({docs[name]} documented {name}, nearest one {'with no difference on the tree' if near['distance'] < 0.00005 else '%.4f substitutions/site away' % near['distance']}).",
                 "Probably usable: check the record and say \"use it\".")
     if name in docs:
         return ("mixed", f"Its part of the tree holds documented {', '.join(f'{k} ({v})' for k, v in list(docs.items())[:4])}; {name} is among them but not the main name.",
@@ -243,6 +243,10 @@ def main() -> int:
     ap.add_argument("--genus", required=True, help="genus folder name, e.g. pluteus")
     ap.add_argument("--data", type=Path, default=ROOT / "reference-data", help="reference-data folder (default: this repo's)")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--current-names", action="store_true",
+                    help="show each tip under its curated name (<genus>/name_corrections.tsv) instead of the name GenBank "
+                         "files it under; the filed name and the reason go in the tip's note (used for Panaeolus, where "
+                         "the reviewer checks the tree against Voto's names)")
     ap.add_argument("--revision", type=int, default=1,
                     help="bump when re-exporting the same tree build with new review notes (id gets -r<N>); "
                          "the website refuses a second upload under the same id")
@@ -268,6 +272,22 @@ def main() -> int:
         if r and r["provenance"] and r["provenance"] != t["provenance"]:
             t["provenance"] = r["provenance"]
             refreshed += 1
+
+    renamed = {}
+    corr_file = gdir / "name_corrections.tsv"
+    if a.current_names and corr_file.exists():
+        corr = {r["seq_id"]: r for r in read_tsv(corr_file)}
+        for t in tips:
+            c = corr.get(t["seq_id"])
+            if c and c["corrected_name"] != t["name"]:
+                renamed[t["tip_label"]] = (f"Shown under its current name {c['corrected_name']}; GenBank files it as "
+                                           f"{t['name']}. Source: {c['reason']} ({c['decided_by']}).")
+                t["name"] = c["corrected_name"]
+        for cs in copies.values():
+            for cp in cs:
+                c = corr.get(cp[0])
+                if c:
+                    cp[1] = c["corrected_name"]
 
     # GenBank often keeps "Unpublished" on records whose paper came out later. reference-data/published_titles.tsv
     # lists GenBank reference titles checked against the published paper; those records count as published.
@@ -375,6 +395,8 @@ def main() -> int:
         for r in read_tsv(questions_file):
             if r["status"].startswith("open") and r["seq_id"] in tip_of:
                 questions.setdefault(tip_of[r["seq_id"]], []).append(r)
+    for k, v in renamed.items():
+        tip_notes[k] = v + (" " + tip_notes[k] if k in tip_notes else "")
     review = {}
     for t in tips:
         if not (t["seq_id"].startswith("genbank:") and t["role"] == "ingroup"):
@@ -404,8 +426,10 @@ def main() -> int:
         if question:
             q = question[0]
             acc = q["seq_id"].split(":", 1)[1]
-            why = (f"Curator question ({q['kind']}): {acc} is filed as {q['name_as_filed']}; the benchmark said "
-                   f"\"{q['benchmark_said']}\". Evidence: {q['evidence']}. Likely: {q['likely_explanation']}."
+            said = (f"the benchmark said \"{q['benchmark_said']}\"" if q.get("benchmark_said")
+                    else f"the tree: {q['tree_said']}" if q.get("tree_said") else "")
+            why = (f"Curator question ({q['kind']}): {acc} is filed as {q['name_as_filed']}" + (f"; {said}" if said else "")
+                   + f". Evidence: {q['evidence']}. Likely: {q['likely_explanation']}."
                    + (f" Source: {q['source']}." if q["source"] else ""))
             suggestion = q["recommendation"]
         review[t["tip_label"]] = dict(
