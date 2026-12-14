@@ -129,11 +129,13 @@ ran before the p-distance filter (see `build_info.json`).
 
 ## Benchmark (`benchmark/`)
 
-Leave-one-out over the ITS reference tree, run 4 on the Mac Studio on 2026-12-14 (7 jobs, rules 0.11.0,
-tree sha 3d681e3b). There were 237 tests: 219 documented *Panaeolus* records and 18 neighbours.
-Calibrated pass: **181 right, 2 wrong, 54 unresolved**.
+Leave-one-out over the ITS reference tree, run 5 on the Mac Studio on 2026-12-14 (7 jobs, rules 0.12.0,
+commit 2dad37f, tree sha 3d681e3b). There were 237 tests: 219 documented *Panaeolus* records and 18
+neighbours. Calibrated pass: **198 right, 2 wrong, 37 unresolved**.
 
 - "Same as" a described species: 114 of 114 right (95% CI 96.7-100%).
+- "Same as" from the six-locus tree (rules 0.12.0, below): 17 of 17 right (95% CI 81.6-100%). All 17 were
+  "Unresolved" in run 4: *P. acuminatus* 6, *cinctulus* 6, *semiovatus* 3, *fraxinophilus* 2.
 - "Same as a group ITS can't split": 50 of 52 right.
 - "Not *Panaeolus*": 17 of 17 right.
 - Learned cut-offs: pendant length 0.33 and identity range >= 99.65% (99.66% in runs 1-3).
@@ -148,11 +150,14 @@ Calibrated pass: **181 right, 2 wrong, 54 unresolved**.
 |---|---|---|---|---|---|---|
 | 1 | 0.9.0 | 239 | 106 | 0 | 133 | first run |
 | 3 | 0.10.0 | 238 | 141 | 0 | 97 | 3 look-alike groups ("A or B"); OQ846030 provenance unknown; JF908515 renamed |
-| 4 | 0.11.0 | 237 | 181 | 2 | 54 | 18 records in `doubtful_names.tsv`; *P. cyanescens* joins the bisporus group; JF908514 provenance unknown; group wording |
+| 4 | 0.11.0* | 237 | 181 | 2 | 54 | 18 records in `doubtful_names.tsv`; *P. cyanescens* joins the bisporus group; JF908514 provenance unknown; group wording |
+| 5 | 0.12.0 | 237 | 198 | 2 | 37 | six-locus tree names Unresolved queries in the 8 species it separates; no test got worse |
+
+\* Run 4 was labelled 0.11.0 on this branch before main's PR 43 took that number; its changes are part of 0.12.0.
 
 Run 2 (an intermediate check) is not kept.
 
-### Why the 54 are still unresolved
+### Why 54 were still unresolved after run 4 (37 after run 5)
 
 The 97 left after run 3 were sorted by cause:
 - **Misnamed reference records** (fixable): 18 records whose ITS sits inside the range of documented
@@ -211,8 +216,9 @@ at least one locus besides ITS. The run was on the Mac Studio on 2026-12-14, at 
 | ITS verdict right (82) | 61 | 10 | 11 |
 | ITS verdict unresolved (28) | 14 | 5 | 9 |
 
-**The reading is not used for verdicts.** With about 1 wrong in 5, even when protein-coding loci are
-present, it would make the tool worse, not better.
+**The reading on its own is not used for verdicts.** With about 1 wrong in 5, even when protein-coding
+loci are present, it would make the tool worse, not better. Rules 0.12.0 use it only in the narrow case
+below ("Proposal", point 2), which tested 17 of 17 right.
 
 Most wrong readings fall in a few places:
 - The *P. papilionaceus* / *retirugis* / *xiaolanii* / *pantropicalis* complex and the placeholder
@@ -273,15 +279,18 @@ verdict is "Unresolved". In the other direction, 51 tests were read as one of th
 were right; the wrong one is *P. oligotrophus*, the only specimen of its name, which with itself left out
 lands next to *subfoenisecii*.
 
-### Proposal: how the six-locus tree can inform verdicts (not adopted; needs the owner's yes)
+### How the six-locus tree informs verdicts (point 2 adopted 2026-12-14, rules 0.12.0)
 
 1. **Keep building from all six loci, place with ITS + protein loci** (done above).
 2. **Use the tree's backbone for ITS-only queries in the eight separated species.** When the ITS verdict is
    "Unresolved" and the six-locus reading puts the query inside one of the eight species' supported clades,
    the verdict would say "Same as X (six-locus tree)", with the clade's SH-aLRT, gCF and sCF as evidence.
    Measured leave-one-out: 50 of 51 right; it would resolve 10 of the ITS benchmark's 54 unresolved tests.
-   A possible guard for the *oligotrophus* case, not yet tested: only when the query's ITS is also within
-   the calibrated range of a documented specimen of X.
+   Guard for the *oligotrophus* case: only when the query's ITS is also within the calibrated range of a
+   documented specimen of X. **Adopted** (owner's yes on 2026-12-14) as rules 0.12.0
+   (`place_queries.py` `six_locus_verdict`); leave-one-out also hides the specimen's six-locus tip. ITS
+   benchmark run 5: 17 tests named this way, 17 right, no test worse. Known limit: `species_on_tree.tsv`
+   was made with every specimen in, so which species count as separated is not itself left out per test.
 3. **Check look-alike groups against the six-locus tree.** A curator group is kept only where the six-locus
    tree also fails to separate its members; *P. acuminatus* vs its ITS neighbours is the first case to show
    Scott.

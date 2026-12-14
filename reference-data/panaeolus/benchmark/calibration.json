@@ -5,13 +5,13 @@
     "neighbours": 18
   },
   "outcomes": {
-    "unresolved": 54,
-    "right": 181,
+    "unresolved": 37,
+    "right": 198,
     "wrong": 2
   },
   "outcomes_documented": {
-    "unresolved": 53,
-    "right": 164,
+    "unresolved": 36,
+    "right": 181,
     "wrong": 2
   },
   "outcomes_neighbours": {
@@ -20,14 +20,14 @@
   },
   "accuracy_by_verdict": {
     "Unresolved": {
-      "n": 54,
+      "n": 37,
       "right": 0,
       "wrong": 0,
-      "unresolved": 54,
+      "unresolved": 37,
       "right_pct": 0.0,
       "right_pct_95ci": [
         0.0,
-        6.6
+        9.4
       ]
     },
     "Same as a group ITS can't split": {
@@ -49,6 +49,17 @@
       "right_pct": 100.0,
       "right_pct_95ci": [
         96.7,
+        100.0
+      ]
+    },
+    "Same as (six-locus tree)": {
+      "n": 17,
+      "right": 17,
+      "wrong": 0,
+      "unresolved": 0,
+      "right_pct": 100.0,
+      "right_pct_95ci": [
+        81.6,
         100.0
       ]
     },
