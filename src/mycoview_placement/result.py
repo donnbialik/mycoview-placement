@@ -499,6 +499,8 @@ def check_result(result: dict, job: dict) -> list[str]:
                 u = x.get("explanation_url")
                 if u is not None and not re.match(r"^(https://|/)", str(u)):
                     e.append(f"{at}.evidence[{j}].explanation_url must be a link")
+        if q.get("tree_position") is not None:
+            e += check_tree_position(q["tree_position"], f"{at}.tree_position")
         ns = q.get("nearest")
         if not isinstance(ns, list):
             e.append(f"{at}: nearest must be a list (it may be empty)")
@@ -512,6 +514,39 @@ def check_result(result: dict, job: dict) -> list[str]:
                 e.append(f"{at}.nearest[{j}]: say whether the name counts as support (counts_as_support)")
             if n.get("counts_as_support") and n.get("provenance") in ("sequence_derived", "unknown"):
                 e.append(f"{at}.nearest[{j}]: a name with no independent evidence ({n['provenance']}) cannot count as support")
+    return e
+
+
+_TIP = re.compile(r"^[A-Za-z0-9_.'-]{1,80}$")
+_HEX = re.compile(r"^[0-9a-f]{64}$")
+
+
+def check_tree_position(p, at: str) -> list[str]:
+    """Python copy of validateTreePosition (mycoview-website explorer/contract/treeposition.js)."""
+    if not isinstance(p, dict):
+        return [f"{at} must be an object"]
+    e = []
+    st = p.get("side_tips")
+    if not isinstance(st, list) or not st or len(st) > 20000 or any(not _TIP.match(str(t)) for t in st):
+        e.append(f"{at}.side_tips must list the tips on one side of the branch")
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and x == x and x >= 0 and x != float("inf")
+    for k in ("edge_length", "side_distance", "pendant_length"):
+        if not num(p.get(k)):
+            e.append(f"{at}.{k} must be a number, 0 or more")
+    if num(p.get("edge_length")) and num(p.get("side_distance")) and p["side_distance"] > p["edge_length"] * 1.0001 + 1e-9:
+        e.append(f"{at}.side_distance cannot be longer than the branch")
+    if not (num(p.get("lwr")) and p["lwr"] <= 1):
+        e.append(f"{at}.lwr must be between 0 and 1")
+    if "absent_tips" in p and (not isinstance(p["absent_tips"], list) or any(not _TIP.match(str(t)) for t in p["absent_tips"])):
+        e.append(f"{at}.absent_tips must be a list of tips")
+    if not _HEX.match(str(p.get("tree_sha256") or "")):
+        e.append(f"{at}.tree_sha256 must be the SHA-256 of the tree file")
+    if "aligned_sequence" in p:
+        a = p["aligned_sequence"]
+        if not isinstance(a, str) or len(a) > 200000 or not re.match(r"^[A-Za-z.-]*$", a):
+            e.append(f"{at}.aligned_sequence must be an aligned DNA sequence")
+        if not _HEX.match(str(p.get("alignment_sha256") or "")):
+            e.append(f"{at}.alignment_sha256 must be the SHA-256 of the alignment it is aligned to")
     return e
 
 

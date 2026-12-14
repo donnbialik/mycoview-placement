@@ -21,7 +21,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
+import io
 import json
 import re
 import sys
@@ -253,6 +255,48 @@ def assess(name: str, kind: str, ctx: dict, genus: str):
     return ("conflicts", f"Named {name}, but no documented {name} sits near it: the documented sequences around it are "
             f"{', '.join(f'{k} ({v})' for k, v in list(docs.items())[:4])}.",
             f"Possibly misnamed: is it {top}?")
+
+
+def write_alignment(tdir: Path, out: Path, bundle: dict, tip_labels: list, gdir: Path) -> str:
+    """Write the tree's alignment beside the tree file (<id>.alignment.fasta.gz) and name it in the bundle, so the
+    website's alignment view can show the bases behind the tree. It is alignment.fasta as built (MAFFT, before trimAl),
+    so every base of every reference is there; the tree itself was inferred from alignment.trimmed.fasta. Compressed
+    with a fixed timestamp, so the same alignment always gives the same file and fingerprint. Trees with no
+    alignment.fasta (the multi-locus viewer tree) get none."""
+    src = tdir / "alignment.fasta"
+    if not src.exists():
+        return "no alignment.fasta beside this tree: no alignment file written"
+    raw = src.read_bytes()
+    names, cols = [], set()
+    seq = []
+    for line in raw.decode().splitlines() + [">"]:
+        if line.startswith(">"):
+            if names:
+                cols.add(len("".join(seq)))
+            if line != ">":
+                names.append(line[1:].split()[0])
+            seq = []
+        else:
+            seq.append(line.strip())
+    missing = sorted(set(tip_labels) - set(names))
+    if missing:
+        return f"alignment.fasta lacks {len(missing)} tips (e.g. {', '.join(missing[:3])}): no alignment file written"
+    if len(cols) != 1:
+        return "alignment.fasta rows differ in length: no alignment file written"
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0, compresslevel=9) as gz:
+        gz.write(raw)
+    gzb = buf.getvalue()
+    name = f"{bundle['id']}.alignment.fasta.gz"
+    (out.parent / name).write_bytes(gzb)
+    bundle["alignment"] = dict(
+        file=name, sha256=hashlib.sha256(gzb).hexdigest(), fasta_sha256=hashlib.sha256(raw).hexdigest(),
+        sequences=len(names), columns=cols.pop(),
+        source="https://github.com/donnbialik/mycoview-placement/tree/main/" + source_path(gdir) + "/" + tdir.name + "/alignment.fasta",
+        about="The alignment the tree was built from: MAFFT output before trimAl, so every base of every reference is "
+              "shown. The tree was inferred from the trimAl-trimmed columns (alignment.trimmed.fasta).")
+    bundle["credits"].append("Alignment view: Dikarya Alignment Viewer by Alan Rockefeller (MIT)")
+    return f"wrote {out.parent / name} ({len(gzb):,} bytes): {len(names)} sequences, {bundle['alignment']['columns']} columns"
 
 
 def main() -> int:
@@ -518,7 +562,10 @@ def main() -> int:
     )
     if multi:
         bundle.pop("clock")       # the ITS clock does not apply to a concatenated six-locus tree
+    aln_note = write_alignment(tdir, a.out, bundle, [t["tip_label"] for t in tips], gdir)
     a.out.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")))
+    if aln_note:
+        print(aln_note)
     print(f"wrote {a.out} ({a.out.stat().st_size:,} bytes): {len(tips)} tips, {len(review)} need review "
           f"({sum(r['tree_agrees'] for r in review.values())} tree agrees) "
           f"{dict(Counter(r['assessment'] for r in review.values()))}")

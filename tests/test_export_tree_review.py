@@ -86,3 +86,22 @@ def test_genus_check_exports_with_its_own_title_and_path_and_is_never_a_genus(tm
     sys.path.insert(0, str(ROOT / "src"))
     from mycoview_placement.genus import list_genera
     assert "camarophyllopsis-va01" not in list_genera() and "genus-checks" not in list_genera()
+
+
+def test_alignment_travels_beside_the_tree_and_is_named_in_it(tmp_path):
+    import gzip
+    b = _export(tmp_path, "megacollybia")
+    a = b["alignment"]
+    f = tmp_path / a["file"]
+    assert f.exists() and a["file"] == f"{b['id']}.alignment.fasta.gz"
+    gz = f.read_bytes()
+    assert hashlib.sha256(gz).hexdigest() == a["sha256"]
+    raw = (ROOT / "reference-data" / "megacollybia" / "tree" / "alignment.fasta").read_bytes()
+    assert gzip.decompress(gz) == raw and hashlib.sha256(raw).hexdigest() == a["fasta_sha256"]
+    names = [l[1:].split()[0] for l in raw.decode().splitlines() if l.startswith(">")]
+    assert a["sequences"] == len(names) and {t[0] for t in b["tips"]} <= set(names)
+    # same alignment -> same file, byte for byte (fixed gzip timestamp)
+    (tmp_path / "again").mkdir()
+    b2 = _export(tmp_path / "again", "megacollybia")
+    assert b2["alignment"]["sha256"] == a["sha256"]
+    assert any("Alignment Viewer" in c for c in b["credits"])

@@ -198,6 +198,16 @@ EPA-ng tries your sequence on every branch of the reference tree and scores how 
   (SH-aLRT at least 80 and UFBoot at least 95), that holds every likely spot. Its names are listed
   with how many references of each are documented.
 
+### Seeing it on the reviewer tree
+
+Sequences added from the website's tree viewer (*+ Add sequences*) run through the same placement. The result then
+also says where EPA-ng's best spot is (`tree_position`): the branch, named by the reference tips on its smaller side,
+how far along it the sequence joins, the pendant length and the share of the placement weight on that spot. The viewer
+draws the sequence there as a magenta ★ tip. That spot is only the single best branch: when the weight is spread over
+several branches (common among identical references) the drawing shows one of them, and the evidence above gives the
+summed share. The sequence is also returned aligned onto every column of the tree's alignment (MAFFT `--addfragments
+--keeplength`), so the alignment view shows its bases next to the references'. Neither changes the verdict.
+
 ## Genus membership
 
 The line "Is it this genus?" (rules 0.11.0). The tool walks up from the sequence's likely spots through the well-supported groups (SH-aLRT at

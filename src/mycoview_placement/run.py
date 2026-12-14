@@ -545,10 +545,31 @@ def _place_on_tree(job: dict, slug: str, keys: list, labels: list, seqs: dict, o
         hidden={lab: v for lab, v in same.items()})
     og = next((tips["name"] for tips in read_tsv(G.path("tree", "tips.tsv")) if tips.get("role") == "outgroup"), "the outgroup")
     ex = tree_excerpts(G, pdirs, labels, tree_kind, og)
+    pos = tree_positions(pdirs, labels)
     for q in part["queries"]:
         if ex.get(q["label"], {}).get("text"):
             q["tree_excerpt"] = ex[q["label"]]
+        if q["label"] in pos:
+            q["tree_position"] = pos[q["label"]]
     return part
+
+
+def tree_positions(pdirs: list, labels: list) -> dict:
+    """label -> where EPA-ng put the sequence on the reference tree (place_queries.py tree_positions.json), so the
+    website's reviewer tree viewer can draw it and show its row in the alignment view."""
+    out = {}
+    for pdir in pdirs:
+        f = pdir / "tree_positions.json"
+        if not f.exists():
+            continue
+        pos = json.loads(f.read_text())
+        for r in read_tsv(pdir / "results.tsv"):
+            if r.get("set") not in ("A", "query") or r["query"] not in pos:
+                continue
+            k = r["seq_id"].split(":", 1)[-1]
+            if k.isdigit():
+                out[labels[int(k) - 1]] = pos[r["query"]]
+    return out
 
 
 def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: str = "",

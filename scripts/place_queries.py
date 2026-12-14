@@ -283,6 +283,34 @@ def edge_clades(jplace_tree_text, outgroup):
     return out
 
 
+def tree_positions(jp, by_name, queries, tree_tips, tree_sha, aln_sha, aligned_full):
+    """query -> where its best placement is on the reference tree, in a form any drawing of the tree can find:
+    the branch is named by the tips on its smaller side (side_tips), and side_distance is measured from that end.
+    The website's tree viewer grafts the sequence there (explorer/contract/treeposition.js in mycoview-website).
+    tree_tips: every tip of tree.treefile; those missing from the placement tree (a reference left out with --hide)
+    are listed as absent_tips so the viewer can ignore them when it matches the branch."""
+    root = parse_newick(re.sub(r"\[[^\]]*\]", "", jp["tree"]))
+    all_tips = frozenset(root.tips())
+    edges = {n.edge: n for n in root.walk() if n.edge is not None}
+    f = {name: i for i, name in enumerate(jp["fields"])}
+    out = {}
+    for q in queries:
+        pq = by_name.get(q)
+        if not pq:
+            continue
+        best = sorted(pq["p"], key=lambda x: (-x[f["like_weight_ratio"]], x[f["edge_num"]]))[0]
+        n = edges[best[f["edge_num"]]]
+        below = frozenset(n.tips())
+        other = all_tips - below
+        ln, distal = n.length, best[f["distal_length"]]
+        side, dist = (below, distal) if len(below) <= len(other) else (other, ln - distal)
+        out[q] = dict(side_tips=sorted(side), edge_length=round(ln, 8), side_distance=round(min(max(dist, 0.0), ln), 8),
+                      pendant_length=round(best[f["pendant_length"]], 8), lwr=round(min(best[f["like_weight_ratio"]], 1.0), 6),
+                      absent_tips=sorted(set(tree_tips) - all_tips), tree_sha256=tree_sha,
+                      alignment_sha256=aln_sha, aligned_sequence=aligned_full.get(q, ""))
+    return out
+
+
 SPOT_TOL = 0.001   # substitutions per site: a placement this close to a node is at that node
 ZERO_BRANCH = 1e-5  # a branch this short is length zero (IQ-TREE writes its minimum, 1e-6, not 0)
 
@@ -1123,11 +1151,12 @@ def main():
         run([B("mafft"), "--addfragments", work / "queries.raw.fasta", "--keeplength",
              "--adjustdirection", "--thread", a.threads * a.jobs, work / "ref.full.fasta"], log, stdout=fh)
     merged = read_fasta(work / "mafft.out")
-    q_aln = {}
+    q_aln, q_full = {}, {}
     for k, v in merged.items():
         name = k[3:] if k.startswith("_R_") else k
         if name.startswith(("Q_", "L_")):
             q_aln[name] = "".join(v[c] for c in cols).upper()
+            q_full[name] = v.upper()          # on every column of alignment.fasta, for the website's alignment view
             next(q for q in queries if q["query"] == name)["reversed"] = "yes" if k.startswith("_R_") else "no"
     for q in queries:
         q["aligned_bases"] = sum(c not in "-." for c in q_aln[q["query"]])
@@ -1297,6 +1326,11 @@ def main():
             row.update(placement_summary(by_name[q["query"]], ec, ref_full, tipinfo, spots_a))
             row["edpl"] = round(edpl.get(q["query"], float("nan")), 5)
             rows_a.append(row)
+        tree_tips = parse_newick(tree_text).tips()
+        positions = tree_positions(jp, by_name, [q["query"] for q in set_a], tree_tips,
+                                   hashlib.sha256((TREE / "tree.treefile").read_bytes()).hexdigest(),
+                                   hashlib.sha256((TREE / "alignment.fasta").read_bytes()).hexdigest(), q_full)
+        (out / "tree_positions.json").write_text(json.dumps(positions, indent=1) + "\n")
         grafted_a = (a_dir / "epa_result.newick").read_text()
         for f, g in (("epa_result.jplace", "setA.jplace"), ("epa_result.newick", "setA_grafted.newick")):
             shutil.copy(str(a_dir / f), out / g)

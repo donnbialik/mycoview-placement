@@ -336,3 +336,24 @@ def test_six_locus_tree_names_a_separated_species(monkeypatch, tmp_path):
         assert place.six_locus_verdict("Same as Y: z", "ACGT", ident, 0.9966, tmp_path) == "Same as Y: z"
     finally:
         place.set_genus("clitocybula")
+
+
+def test_tree_position_names_the_branch_by_its_smaller_side():
+    # EPA-ng's jplace: fields and tree with edge numbers; the query's best spot (weight 0.7) is edge 2, above (A,B).
+    jp = {"fields": ["edge_num", "likelihood", "like_weight_ratio", "distal_length", "pendant_length"],
+          "tree": "((A:1{0},B:1{1}):0.4{2},(C:1{3},(D:1{4},E:1{5}):1{6}):1{7}){8};"}
+    by_name = {"Q_1": {"p": [[7, -10, 0.3, 0.5, 0.2], [2, -9, 0.7, 0.1, 0.05]]}}
+    pos = place.tree_positions(jp, by_name, ["Q_1", "Q_missing"], ["A", "B", "C", "D", "E", "F"], "a" * 64, "b" * 64,
+                               {"Q_1": "ACG-T"})
+    p = pos["Q_1"]
+    assert p["side_tips"] == ["A", "B"] and p["edge_length"] == 0.4
+    assert p["side_distance"] == 0.1          # distal_length is measured from the lower (A,B) end
+    assert p["pendant_length"] == 0.05 and p["lwr"] == 0.7
+    assert p["absent_tips"] == ["F"]          # in tree.treefile but not in the placement tree (left out with --hide)
+    assert p["aligned_sequence"] == "ACG-T"
+    assert "Q_missing" not in pos
+    # When the lower side is the bigger one, the branch is named from the other side and the distance flips.
+    by_name = {"Q_1": {"p": [[6, -9, 1.0, 0.25, 0.0]]}}
+    jp2 = {**jp, "tree": "(A:1{0},(B:1{1},(C:1{2},(D:1{3},E:1{4}):1{5}):1{6}):1{7}){8};"}
+    p2 = place.tree_positions(jp2, by_name, ["Q_1"], ["A", "B", "C", "D", "E"], "a" * 64, "b" * 64, {})["Q_1"]
+    assert p2["side_tips"] == ["A", "B"] and p2["side_distance"] == 0.75
