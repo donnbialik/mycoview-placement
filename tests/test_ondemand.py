@@ -124,3 +124,111 @@ def test_coverage_text_says_when_records_were_left_out():
     short = dict(coverage={"Ramaria": dict(genbank=dict(total=10, fetched=10, complete=True),
                                            inat=dict(total=30000, fetched=25000, complete=False))})
     assert "only 25000 of 30000 iNaturalist records of Ramaria" in run._fetch_coverage_text(short)
+
+
+# ----------------------------------------------------------------------------- more leads (rules 0.9.0)
+
+def test_filed_genus_from_website_labels():
+    assert ondemand.filed_genus("iNat_375587948_Camarophyllopsis_sp._'VA01'") == "Camarophyllopsis"
+    assert ondemand.filed_genus("OR238881.1_Clitocybula_fuscostriata") == "Clitocybula"
+    assert ondemand.filed_genus("query_1") == ""
+    assert ondemand.filed_genus("iNat_1234567_Agaricales") == ""        # an order, not a genus
+    assert ondemand.filed_genus("iNat_1234567_uncultured_fungus") == ""
+
+
+class _FakeBlastNet:
+    """Answers the three NCBI BLAST URL API calls (Put, SearchInfo, Get JSON2_S)."""
+    def __init__(self, hits, waits=1, status="READY"):
+        self.hits, self.waits, self.status, self.urls = hits, waits, status, []
+
+    def get(self, url):
+        import json
+        import urllib.parse
+        self.urls.append(url)
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+        if q["CMD"] == "Put":
+            assert q["DATABASE"] == "core_nt" and q["ENTREZ_QUERY"] == "Fungi[Organism]"
+            return b"<!--QBlastInfoBegin\n    RID = TESTRID\n    RTOE = 20\nQBlastInfoEnd-->"
+        if q.get("FORMAT_OBJECT") == "SearchInfo":
+            self.waits -= 1
+            return f"Status={'WAITING' if self.waits > 0 else self.status}".encode()
+        return json.dumps({"BlastOutput2": [{"report": {"results": {"search": {"query_len": 600, "hits": [
+            dict(description=[dict(accession=a, sciname=n)],
+                 hsps=[dict(identity=round(i * 600), align_len=600, query_from=1, query_to=round(c * 600))])
+            for a, n, i, c in self.hits]}}}}]}).encode()
+
+
+_CAMAROPHYLLOPSIS = [("PP831658", "Camarophyllopsis sp.", 1.0, 1.0), ("DQ421293", "uncultured fungus", 0.886, 0.99),
+                     ("PZ847024", "Camarophyllopsis sp.", 0.88, 0.99), ("PZ847744", "Hygrocybe atro-olivacea", 0.87, 0.98),
+                     ("KY462680", "Clavariaceae sp.", 0.854, 0.95), ("X1", "Hygrocybe sp.", 0.99, 0.30)]
+# the RefSeq orientation of iNat 375587948 (job 11): 80% to Clavariaceae, no Camarophyllopsis record
+_O80 = dict(best_identity=0.801, near=[dict(genus="Hodophilus", family="Clavariaceae", identity=0.801, query_covered=1.0)],
+            top_all=[dict(genus="Clavulinopsis", family="Clavariaceae", identity=0.806, query_covered=1.0, accession="NR_176720.1"),
+                     dict(genus="Hodophilus", family="Clavariaceae", identity=0.801, query_covered=1.0, accession="NR_166351.1")])
+
+
+def test_blast_hits_polls_and_parses():
+    slept = []
+    net = _FakeBlastNet(_CAMAROPHYLLOPSIS, waits=3)
+    out = ondemand.blast_hits("ACGT" * 150, net, sleep=slept.append)
+    assert out["rid"] == "TESTRID" and out["database"] == "core_nt"
+    assert slept == [20, 60, 60]                       # the estimate first, then once a minute
+    assert out["hits"][0]["genus"] == "Camarophyllopsis" and out["hits"][0]["identity"] == 1.0
+    assert out["hits"][-1]["cover"] < 0.6 or any(h["cover"] < 0.6 for h in out["hits"])
+
+
+def test_blast_failure_is_an_error():
+    with pytest.raises(ondemand.BlastError, match="FAILED"):
+        ondemand.blast_hits("ACGT", _FakeBlastNet([], waits=1, status="FAILED"), sleep=lambda s: None)
+
+
+def test_camarophyllopsis_gets_a_genus_set_from_blast(monkeypatch):
+    """iNat 375587948: RefSeq 80% (no Camarophyllopsis there) used to skip the on-the-fly set; BLAST finds it."""
+    monkeypatch.delenv("MYCOVIEW_NO_FETCH", raising=False)
+    hits = ondemand.blast_hits("A" * 600, _FakeBlastNet(_CAMAROPHYLLOPSIS), sleep=lambda s: None)
+    c = ondemand.choose_candidates(_O80, "A" * 600, "query_1", blast=lambda q: hits)
+    assert c["genera"] == ["Camarophyllopsis"]          # uncultured, -aceae and the 30%-cover hit don't count
+    assert "PP831658" in c["text"] and "not counted as support" in c["text"]
+    assert c["blast"]["rid"] == "TESTRID"
+
+
+def test_filed_name_is_fetched_even_without_blast(monkeypatch):
+    monkeypatch.delenv("MYCOVIEW_NO_FETCH", raising=False)
+    def broken(q):
+        raise ondemand.BlastError("timed out")
+    c = ondemand.choose_candidates(_O80, "A", "iNat_375587948_Camarophyllopsis_sp._'VA01'", blast=broken)
+    assert c["genera"] == ["Camarophyllopsis"] and "timed out" in c["text"]
+    with pytest.raises(ondemand.Skip, match="family threshold.*timed out"):
+        ondemand.choose_candidates(_O80, "A", "query_1", blast=broken)
+
+
+def test_named_genus_keeps_the_old_rule(monkeypatch):
+    """At or above the genus threshold, RefSeq alone chooses, and BLAST is not asked."""
+    monkeypatch.delenv("MYCOVIEW_NO_FETCH", raising=False)
+    o = dict(best_identity=0.955, near=[dict(genus="Agrocybe"), dict(genus="Hebeloma")])
+    def never(q):
+        raise AssertionError("BLAST should not run")
+    assert ondemand.choose_candidates(o, "A", "iNat_1_Pholiota_x", blast=never)["genera"] == ["Agrocybe", "Hebeloma"]
+
+
+def test_no_fetch_never_blasts():
+    def never(q):
+        raise AssertionError("BLAST should not run")
+    with pytest.raises(ondemand.Skip):
+        ondemand.choose_candidates(_O80, "A", "query_1", blast=never)
+
+
+def test_outgroup_leaves_the_family_of_a_genus_missing_from_refseq():
+    class DB:
+        meta = [dict(accession="NR_1", name="Clavulinopsis trigonospora", genus="Clavulinopsis", family="Clavariaceae",
+                     order="Agaricales", type_material="yes", title="t"),
+                dict(accession="NR_2", name="Hygrocybe x", genus="Hygrocybe", family="Hygrophoraceae",
+                     order="Agaricales", type_material="yes", title="t")]
+        seqs = ["ACGT", "ACGA"]
+    o = dict(near=[], top_all=[dict(accession="NR_1", identity=0.806, type_material=True, genus="Clavulinopsis",
+                                    family="Clavariaceae"),
+                               dict(accession="NR_2", identity=0.78, type_material=True, genus="Hygrocybe",
+                                    family="Hygrophoraceae")])
+    assert ondemand.choose_outgroup(o, ["Camarophyllopsis"], DB())["name"] == "Clavulinopsis trigonospora"
+    og = ondemand.choose_outgroup(o, ["Camarophyllopsis"], DB(), {"Clavariaceae"})
+    assert og["name"] == "Hygrocybe x" and "family" in og["curator"]

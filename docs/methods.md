@@ -117,6 +117,29 @@ licence note), and a benchmark of the orientation step itself.
   shown; the EPA-ng fork carries no support; groups away from the query with > 3 records folded; "=" when
   adjusted identity is 100% over the overlap. Drawn independently of Synnemata's code; the format credits theirs.
 
+## More leads for choosing genera (rules 0.9.0)
+
+- **Why.** NCBI's curated fungal ITS set (RefSeq) holds mostly type-derived records, so a genus can be absent
+  from it. iNat 375587948 (*Camarophyllopsis* sp. 'VA01', 13 Dec 2026, job 11) was 80.1% to its best RefSeq
+  record, below the family threshold, so no on-the-fly set was attempted and only the broad tree was built.
+  RefSeq holds no *Camarophyllopsis*; GenBank holds 75 ITS records of the genus, two of them 99.7-100% to the
+  sequence (PP831658, PZ847180; NCBI BLAST 14 Dec 2026), and iNaturalist 24 observations with DNA.
+- **Rule** (`ondemand.choose_candidates`). Only when the best RefSeq match is below the genus threshold (94.3%):
+  pool, per genus, the best identity from (a) RefSeq hits covering ≥ 60% of the query, (b) an NCBI BLAST
+  search (URL API, blastn megablast, `core_nt`, `Fungi[Organism]`, 100 hits; hits covering ≥ 60% of the
+  query; BLAST identity = identities / alignment length of the first HSP) and (c) the genus of the filed name
+  in the label (`iNat_<n>_<Genus>...` or `<accession>_<Genus>...`, as the website writes them). Genera within 3
+  points of the best lead (at most 3) are fetched, if that best lead reaches the family threshold (88.5%); the
+  filed genus is always fetched. Words that are not genera (Uncultured, Fungal, names ending -aceae, -ales,
+  -mycetes ...) are ignored. If BLAST fails or times out (15 minutes), the result says so and the other leads
+  are used. When RefSeq reaches the genus threshold nothing changes.
+- **Outgroup.** For a candidate genus with no RefSeq record, its family is read from NCBI Taxonomy, so the
+  outgroup is a RefSeq type record of another family (*Camarophyllopsis*: Clavariaceae, not *Clavulinopsis*).
+- **Polling.** One BLAST request at most every 10 s, the result polled no sooner than NCBI's estimate and then
+  once a minute, as NCBI's usage guidelines ask. One search per distinct sequence in a job.
+- These leads choose what to fetch only. Support still comes only from the tree, the identity to each record
+  and the documented names (type, published, expert), as before.
+
 ## Reference trees
 
 Built by `scripts/build_tree.py --genus clitocybula`. Each step is explained for learners in

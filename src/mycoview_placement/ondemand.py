@@ -5,6 +5,13 @@ group, this module builds a reference set for the job, with the same scripts tha
 
   1. Candidate genera: every genus among the NCBI RefSeq records within 3 points of the best match
      (at most 3), so a sequence that sits between two genera is judged on a tree holding both.
+     When NCBI's curated set can't name the genus (best match below the genus threshold, 94.3%), the genus
+     may simply have no record there (Camarophyllopsis has none: iNat 375587948 was 80% to everything in
+     it, yet 100% to GenBank records). Then two more leads are used (rules 0.9.0): an NCBI BLAST search of
+     GenBank (megablast, core_nt, fungi), and the genus in the name filed with the record (the label the
+     website gives an iNaturalist or GenBank record). Leads are pooled by identity; the genera within 3
+     points of the best go on the tree, and the filed genus is always fetched. These names only choose what
+     to fetch; they are never counted as support.
   2. Fetch: every ITS record of those genera from GenBank (E-utilities; 100 to 10,000 bases, so genome and
      chromosome records are left out) and every iNaturalist observation
      with a DNA Barcode ITS field (API v1), in the same raw format as scripts/fetch/fetch_sources.js.
@@ -35,6 +42,7 @@ from __future__ import annotations
 import gzip
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -60,6 +68,12 @@ MIN_SLEN, MAX_SLEN = 100, 10000   # GenBank records outside this length are not 
 SPECIES_THRESHOLD = 0.9841          # Vu et al. 2019, general fungal species threshold (ITS)
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 INAT = "https://api.inaturalist.org/v1/"
+BLAST = "https://blast.ncbi.nlm.nih.gov/Blast.cgi"
+BLAST_DB = "core_nt"               # NCBI's default nucleotide database for web BLAST since 2024
+BLAST_HITS = 100
+BLAST_MAX_WAIT = 900               # seconds; NCBI asks that one search be polled at most once a minute
+BLAST_MIN_COVER = 0.6              # a BLAST hit must cover this share of the query to count as a lead
+CANDIDATE_WINDOW = 0.03            # genera within 3 points of the best lead go on the tree
 
 
 class Skip(Exception):
@@ -86,9 +100,158 @@ def candidate_genera(o: dict) -> list[str]:
     return out
 
 
-def choose_outgroup(o: dict, genera: list[str], db) -> dict | None:
-    """The nearest RefSeq type record of another family (else another genus), as a refset row."""
-    fams = {h.get("family") for h in o.get("near", []) if h.get("genus") in genera}
+# ----------------------------------------------------------------------------- more leads (rules 0.9.0)
+
+_NOT_GENUS = re.compile(r"(?i)^(uncultured|unidentified|unclassified|unknown|fungal|fungi|fungus|environmental|"
+                        r"mycorrhizal|endophytic|soil|basidiomycete|ascomycete|agaricomycete|agaric|mushroom)$"
+                        r"|(ales|aceae|mycetes|mycota|mycotina|mycetidae|ineae|phyceae)$")
+
+
+def plausible_genus(word: str) -> bool:
+    """A capitalised single word that is not a higher rank or a placeholder ('Uncultured', 'Clavariaceae')."""
+    return bool(re.fullmatch(r"[A-Z][a-z]{2,}", word or "")) and not _NOT_GENUS.search(word)
+
+
+def filed_genus(label: str) -> str:
+    """The genus in the name filed with a record, as the website labels it: iNat_<number>_<name> or
+    <accession>_<name> (e.g. iNat_375587948_Camarophyllopsis_sp._'VA01', OR238881.1_Clitocybula_fuscostriata).
+    '' for any other label (a pasted sequence is 'query_1')."""
+    m = re.match(r"(?i)^(?:inat[_:#-]?\d+|[A-Z]{1,6}_?\d{5,}(?:\.\d+)?)_+([A-Za-z]+)", label or "")
+    g = m.group(1) if m else ""
+    g = g[:1].upper() + g[1:]
+    return g if plausible_genus(g) else ""
+
+
+class BlastError(Exception):
+    pass
+
+
+def blast_hits(query: str, net: "Net", *, sleep=time.sleep, max_wait: int = BLAST_MAX_WAIT) -> dict:
+    """NCBI BLAST (URL API) of the sequence against GenBank's nucleotide records of fungi: megablast, core_nt,
+    Fungi[Organism]. Returns {rid, database, searched, hits: [{accession, name, genus, identity, cover}]},
+    best first. Polls as NCBI's guidelines ask (no sooner than the estimate, then once a minute)."""
+    put = net.get(BLAST + "?" + urllib.parse.urlencode(dict(
+        CMD="Put", PROGRAM="blastn", MEGABLAST="on", DATABASE=BLAST_DB, ENTREZ_QUERY="Fungi[Organism]",
+        HITLIST_SIZE=BLAST_HITS, QUERY=query, TOOL="mycoview-placement"))).decode("utf-8", "replace")
+    m = re.search(r"RID = (\S+)", put)
+    if not m:
+        raise BlastError("NCBI BLAST did not accept the search")
+    rid = m.group(1)
+    rtoe = re.search(r"RTOE = (\d+)", put)
+    waited = min(max(int(rtoe.group(1)) if rtoe else 30, 10), 120)
+    sleep(waited)
+    while True:
+        info = net.get(BLAST + "?" + urllib.parse.urlencode(dict(CMD="Get", FORMAT_OBJECT="SearchInfo", RID=rid))
+                       ).decode("utf-8", "replace")
+        st = re.search(r"Status=(\w+)", info)
+        st = st.group(1) if st else "UNKNOWN"
+        if st == "READY":
+            break
+        if st != "WAITING":
+            raise BlastError(f"NCBI BLAST search {rid} ended with status {st}")
+        if waited >= max_wait:
+            raise BlastError(f"NCBI BLAST search {rid} gave no answer in {max_wait // 60} minutes")
+        sleep(60)
+        waited += 60
+    j = json.loads(net.get(BLAST + "?" + urllib.parse.urlencode(dict(CMD="Get", FORMAT_TYPE="JSON2_S", RID=rid))))
+    search = j["BlastOutput2"][0]["report"]["results"]["search"]
+    qlen = max(1, int(search.get("query_len") or len(query)))
+    hits = []
+    for h in search.get("hits", []):
+        d = (h.get("description") or [{}])[0]
+        hs = (h.get("hsps") or [{}])[0]
+        if not hs.get("align_len"):
+            continue
+        name = d.get("sciname") or ""
+        hits.append(dict(accession=d.get("accession", ""), name=name, genus=(name.split() or [""])[0],
+                         identity=hs["identity"] / hs["align_len"],
+                         cover=(abs(hs["query_to"] - hs["query_from"]) + 1) / qlen))
+    hits.sort(key=lambda h: -h["identity"])
+    return dict(rid=rid, database=BLAST_DB, searched=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                hits=hits)
+
+
+def genus_family(genus: str, net: "Net") -> str:
+    """The family NCBI Taxonomy files the genus under ('' if none or not found)."""
+    try:
+        ids = json.loads(net.get(EUTILS + "esearch.fcgi?" + urllib.parse.urlencode(dict(
+            db="taxonomy", retmode="json", term=f"{genus}[Scientific Name] AND genus[Rank]"))))["esearchresult"]["idlist"]
+        if not ids:
+            return ""
+        x = ET.fromstring(net.get(EUTILS + "efetch.fcgi?" + urllib.parse.urlencode(dict(db="taxonomy", retmode="xml",
+                                                                                         id=ids[0]))))
+        for t in x.findall("Taxon/LineageEx/Taxon"):
+            if t.findtext("Rank") == "family":
+                return t.findtext("ScientificName") or ""
+    except Exception:
+        pass
+    return ""
+
+
+def choose_candidates(o: dict, query: str = "", label: str = "", net: "Net | None" = None, *,
+                      blast=None) -> dict:
+    """The genera to fetch for one sequence, and where each lead came from:
+    {genera, leads: [{genus, identity, source, record}], filed, blast: {rid, ...} | None, blast_error, text}.
+
+    NCBI's curated set names the genus (best match at or above the genus threshold): as candidate_genera().
+    Otherwise its leads are pooled with an NCBI BLAST search of GenBank and the genus of the filed name, so a
+    genus with no record in the curated set can still get a tree. Raises Skip when no lead is near enough."""
+    best_rs = (o or {}).get("best_identity", 0)
+    no_fetch = bool(os.environ.get("MYCOVIEW_NO_FETCH"))
+    if best_rs >= orient_mod.THRESHOLDS["genus"] or no_fetch or (net is None and blast is None):
+        genera = candidate_genera(o)
+        return dict(genera=genera, leads=[], filed="", blast=None, blast_error="",
+                    text=f"the genera of the closest records in NCBI's curated set ({', '.join(genera)})")
+    leads: dict[str, dict] = {}
+
+    def lead(g, ident, source, rec):
+        if plausible_genus(g) and (g not in leads or ident > leads[g]["identity"]):
+            leads[g] = dict(genus=g, identity=ident, source=source, record=rec)
+    for h in (o or {}).get("top_all") or (o or {}).get("near") or []:
+        if h.get("genus") and h.get("query_covered", 1) >= orient_mod.MIN_COVER:
+            lead(h["genus"], h["identity"], "NCBI's curated set", h.get("accession", ""))
+    bl, err = None, ""
+    try:
+        bl = blast(query) if blast else blast_hits(query, net)
+        for h in bl["hits"]:
+            if h["cover"] >= BLAST_MIN_COVER:
+                lead(h["genus"], h["identity"], "GenBank (NCBI BLAST)", h["accession"])
+    except Exception as e:           # BLAST is a help, not a requirement: say so and go on without it
+        err = f"NCBI BLAST could not be used ({str(e)[:200]})"
+    filed = filed_genus(label)
+    ranked = sorted(leads.values(), key=lambda d: -d["identity"])
+    best = ranked[0]["identity"] if ranked else 0.0
+    genera = [d["genus"] for d in ranked if d["identity"] >= best - CANDIDATE_WINDOW][:MAX_GENERA]
+    if best < orient_mod.THRESHOLDS["family"]:
+        genera = []                  # too far from every named record to choose by sequence
+    if filed and filed not in genera:
+        genera.append(filed)
+    if not genera:
+        why = (f"the best match in NCBI's curated set is {best_rs:.1%}"
+               + (f" and in GenBank (NCBI BLAST) {max((h['identity'] for h in bl['hits'] if h['cover'] >= BLAST_MIN_COVER), default=0):.1%}"
+                  if bl else "")
+               + f", below the family threshold ({orient_mod.THRESHOLDS['family']:.1%}), too far from any named "
+               "record to choose which genera to fetch" + (f"; {err}" if err else ""))
+        raise Skip(why)
+    parts = []
+    for g in genera:
+        d = leads.get(g)
+        if d and d["identity"] >= best - CANDIDATE_WINDOW and best >= orient_mod.THRESHOLDS["family"]:
+            parts.append(f"{g} ({d['identity']:.1%} to {d['record']} in {d['source']})")
+        else:
+            parts.append(f"{g} (the genus in the name filed with the record)")
+    text = ("NCBI's curated set can't name the genus (best match " + f"{best_rs:.1%}" + "), so the leads were pooled: "
+            + "; ".join(parts) + (f". {err}" if err else "")
+            + ". These names only choose which records to fetch; they are not counted as support")
+    return dict(genera=genera, leads=ranked[:10], filed=filed, blast=(None if bl is None else
+                dict(rid=bl["rid"], database=bl["database"], searched=bl["searched"], hits=len(bl["hits"]))),
+                blast_error=err, text=text)
+
+
+def choose_outgroup(o: dict, genera: list[str], db, extra_families: set | None = None) -> dict | None:
+    """The nearest RefSeq type record of another family (else another genus), as a refset row.
+    extra_families: the families of candidate genera that have no record in NCBI's curated set."""
+    fams = {h.get("family") for h in o.get("near", []) if h.get("genus") in genera} | set(extra_families or ())
     by_acc = {m["accession"]: (m, s) for m, s in zip(db.meta, db.seqs)}
     hits = list(o.get("top_all", o.get("top", [])))
     query = o.get("_query")
@@ -123,7 +286,8 @@ def choose_outgroup(o: dict, genera: list[str], db) -> dict | None:
 class Net:
     def __init__(self, gap: dict | None = None):
         self.next = {}
-        self.gap = gap or {"eutils.ncbi.nlm.nih.gov": 0.4, "api.inaturalist.org": 1.1}
+        self.gap = gap or {"eutils.ncbi.nlm.nih.gov": 0.4, "api.inaturalist.org": 1.1,
+                           "blast.ncbi.nlm.nih.gov": 10.0}   # NCBI BLAST: at most one request every 10 s
 
     def get(self, url: str, tries: int = 4) -> bytes:
         host = urllib.parse.urlparse(url).netloc
@@ -340,17 +504,23 @@ def select(rows: list[dict], queries: list[str], genera: list[str]) -> tuple[lis
 
 
 def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_path: str = "", db=None,
-          net: Net | None = None, progress=lambda s: None) -> dict:
+          net: Net | None = None, progress=lambda s: None, cand: dict | None = None) -> dict:
     """Build the on-the-fly reference set and tree for one sequence. Returns
-    {root, slug, genera, stats, outgroup, name}; raises Skip (no set: the reason) or RuntimeError (a step failed)."""
+    {root, slug, genera, stats, outgroup, name}; raises Skip (no set: the reason) or RuntimeError (a step failed).
+    cand: choose_candidates()'s answer, if already made (else the genera come from NCBI's curated set alone)."""
     if os.environ.get("MYCOVIEW_NO_FETCH"):
         raise Skip("fetching is switched off on the analysis computer (MYCOVIEW_NO_FETCH)")
     db = db or orient_mod.load_db()
-    genera = candidate_genera(o)
-    outgroup = choose_outgroup(o, genera, db)
+    net = net or Net()
+    cand = cand or dict(genera=candidate_genera(o), text="")
+    genera = list(cand["genera"])
+    # a genus with no record in NCBI's curated set: ask NCBI Taxonomy for its family, so the outgroup comes
+    # from another family (Camarophyllopsis: Clavariaceae, like its nearest curated records)
+    in_db = {m.get("genus") for m in db.meta}
+    extra = {f for f in (genus_family(g, net) for g in genera if g not in in_db) if f}
+    outgroup = choose_outgroup(o, genera, db, extra)
     if not outgroup:
         raise Skip("no type record of another genus near enough in NCBI's curated set to root the tree")
-    net = net or Net()
     root = Path(workdir) / "onthefly_root"
     gdir = root / SLUG
     (gdir / "raw").mkdir(parents=True, exist_ok=True)
@@ -409,7 +579,8 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
         pendant=dict(cutoff=0.15, source="tool default")), indent=1))
     info = dict(root=str(root), slug=SLUG, name=name, genera=genera, stats=stats, outgroup=outgroup["name"],
                 outgroup_accession=outgroup["seq_id"], fetched=fetched, genbank=len(genbank), inat=len(inat),
-                inat_taxa=taxa, coverage=coverage)
+                inat_taxa=taxa, coverage=coverage, candidates=cand.get("text", ""), blast=cand.get("blast"),
+                leads=cand.get("leads", []))
     (gdir / "onthefly.json").write_text(json.dumps(info, indent=1))
     return info
 

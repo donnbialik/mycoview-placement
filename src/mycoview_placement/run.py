@@ -36,7 +36,7 @@ from . import orient as orient_mod
 from . import excerpt as excerpt_mod
 from . import ondemand
 from . import trim as trim_mod
-from .result import (JOB_CONTRACT, _link, build_result, check_result, dumps, merge_results,
+from .result import (CITATIONS, JOB_CONTRACT, _link, build_result, check_result, dumps, merge_results,
                      walkthrough)
 
 PROGRAMS = ("mafft", "trimal", "raxml-ng", "epa-ng", "gappa", "mptp")
@@ -567,9 +567,20 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
             fly_skip[k] = tools_missing
     elif auto and by_tree.get(""):
         groups: dict[tuple, list] = {}
+        cands: dict[tuple, dict] = {}
+        net = ondemand.Net()
+        blasted: dict[str, dict] = {}       # one BLAST search per distinct sequence
+        def blast(q):
+            if q not in blasted:
+                progress("NCBI's curated set can't name the genus: asking NCBI BLAST which GenBank records are nearest")
+                blasted[q] = ondemand.blast_hits(q, net)
+            return blasted[q]
         for k in by_tree[""]:
             try:
-                groups.setdefault(tuple(ondemand.candidate_genera(orientation.get(k) or {})), []).append(k)
+                c = ondemand.choose_candidates(orientation.get(k) or {}, (orientation.get(k) or {}).get("_query") or seqs[k],
+                                               labels[int(k) - 1], net, blast=blast)
+                groups.setdefault(tuple(c["genera"]), []).append(k)
+                cands.setdefault(tuple(c["genera"]), c)
             except ondemand.Skip as e:
                 fly_skip[k] = str(e)
         for i, (genera, keys) in enumerate(groups.items()):
@@ -578,7 +589,8 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                 progress(f"no curated tree fits: building a reference set for {', '.join(genera)}")
                 o = orientation[keys[0]]
                 info = ondemand.build([(orientation[k] or {}).get("_query") or seqs[k] for k in keys], o, fdir,
-                                      threads=threads, bin_path=bin_dir, progress=progress)
+                                      threads=threads, bin_path=bin_dir, progress=progress, net=net,
+                                      cand=cands[genera])
                 part = _place_on_tree(job, ondemand.SLUG, keys, labels, seqs, fdir, threads=threads, bin_dir=bin_dir,
                                       asap=asap, screen_rows=screen_rows, notes=notes, paper_files=paper_files,
                                       progress=progress, root=Path(info["root"]),
@@ -642,7 +654,9 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
             q["evidence"].insert(0, dict(
                 method="On-the-fly reference set (no curated tree for this group)",
                 result=(f"Built for this job from {info['genbank']} GenBank and {info['inat']} iNaturalist ITS records of "
-                        f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}; {_fetch_coverage_text(info)}); kept the {st['kept']} nearest "
+                        f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}; {_fetch_coverage_text(info)})"
+                        + (f"; genera chosen because {info['candidates']}" if info.get("candidates") else "")
+                        + f"; kept the {st['kept']} nearest "
                         f"usable records ({st['types']} from type material; identity {st['farthest']:.1%} to "
                         f"{st['nearest']:.1%}), rooted on {info['outgroup']}. Species groups are judged inside "
                         f"{st.get('ingroup', '?')}, the genus of the nearest record ({st.get('ingroup_records', '?')} records); "
@@ -690,6 +704,12 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
 
     result = merge_results(job, list(parts.values()), queries, orient_version, _edlib_version(), _commit(),
                            paper_files, notes, auto)
+    used_blast = [i["blast"] for i in fly.values() if i.get("blast")]
+    if used_blast:
+        result["methods"].append(dict(
+            name="NCBI BLAST", version=f"blastn megablast, {used_blast[0]['database']}, Fungi[Organism] "
+                                       f"(searched {used_blast[0]['searched'][:10]})",
+            citation=CITATIONS["NCBI BLAST"], used_for="choosing which genera to fetch when NCBI's curated set can't name the genus"))
     if wanted:
         result["wanted_genera"] = sorted(set(wanted))
         notes_line = ("No curated tree yet for: " + ", ".join(sorted(set(wanted)))
