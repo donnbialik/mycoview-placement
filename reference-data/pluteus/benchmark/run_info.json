@@ -1,10 +1,12 @@
 {
-  "built": "2026-12-09T15:36:18Z",
+  "built": "2026-12-14T09:33:13Z",
   "genus": "Pluteus",
-  "rules_version": "0.4.0",
-  "package_version": "0.5.2",
+  "rules_version": "0.8.0",
+  "package_version": "0.8.0",
   "reference_set": {
-    "refset.tsv": "46aea4b07c01ace0",
+    "refset.tsv": "225f075f98aacac5",
+    "name_corrections.tsv": "985a8b48bc7e97b0",
+    "provenance_corrections.tsv": "981b69bc378f69a7",
     "tree/tips.tsv": "08b2bb4852eda94e",
     "tree/tree.treefile": "ced470a7ca1ad15b"
   },
@@ -13,11 +15,13 @@
     "count_boundary_substitutions": false
   },
   "set_a": 0,
-  "set_b": 969,
+  "set_b": 963,
   "seed": "20261206",
   "alignment_columns": 723,
   "mptp_minbr": "0.0011966734",
   "mptp_reference_species": 221,
+  "mptp_mode": "multi",
+  "mptp_mode_scores": null,
   "far_pendant_threshold": 0.24,
   "cumulative_lwr": 0.95,
   "calibration": {
@@ -31,7 +35,7 @@
     "distance": "Jukes-Cantor (ASAP default)",
     "seed": "clock (this ASAP build ignores -x; see docs/methods.md)",
     "partition_used": "rank 1 (best ASAP score)",
-    "reference_only_groups": 908
+    "reference_only_groups": 55
   },
   "programs": {
     "MAFFT": "v7.526 (2024/Apr/26)",
