@@ -3,7 +3,7 @@ L_AY194534.1	B	genbank:AY194534.1	Panaeolus desertorum	Panaeolus desertorum	publ
 L_EU834287.1	B	genbank:EU834287.1	Panaeolus cyanescens	Panaeolus cyanescens var. bisporus	published	n. 6576 AQUI	truth set: documented described species
 L_JF908513.1	B	genbank:JF908513.1	Panaeolus parvisporus	Panaeolus sphinctrinus	published	232	truth set: documented described species
 L_JF908514.1	B	genbank:JF908514.1	Panaeolus fimicola	Panaeolus fimicola	published	474	truth set: documented described species
-L_JF908515.1	B	genbank:JF908515.1	Panaeolus antillarum	Panaeolus antillarum	published	748	truth set: documented described species
+L_JF908515.1	B	genbank:JF908515.1	Panaeolus semiovatus	Panaeolus antillarum	published	748	truth set: documented described species
 L_JF908516.1	B	genbank:JF908516.1	Panaeolus acuminatus	Panaeolus rickenii	published	749	truth set: documented described species
 L_JF908517.1	B	genbank:JF908517.1	Panaeolus semiovatus	Panaeolus semiovatus	published	4083	truth set: documented described species
 L_JF908518.1	B	genbank:JF908518.1	Panaeolus acuminatus	Panaeolus acuminatus	published	4084	truth set: documented described species
@@ -76,7 +76,6 @@ L_OQ147191.1	B	genbank:OQ147191.1	Panaeolus cinctulus	Panaeolus cinctulus	expert
 L_OQ297023.1	B	genbank:OQ297023.1	Panaeolus foenisecii	Panaeolus foenisecii	expert_unvouchered	HMS22-04309	truth set: documented described species
 L_OQ311002.1	B	genbank:OQ311002.1	Panaeolus sylvaticus	Panaeolus sylvaticus	expert_vouchered	ANGE1393	truth set: documented described species
 L_OQ846029.1	B	genbank:OQ846029.1	Panaeolus papilionaceus	Panaeolus papilionaceus	expert_vouchered	GC 01026	truth set: documented described species
-L_OQ846030.1	B	genbank:OQ846030.1	Panaeolus papilionaceus	Panaeolus papilionaceus	expert_vouchered	GC 10063bis	truth set: documented described species
 L_OR785902.1	B	genbank:OR785902.1	Panaeolus cinctulus	Panaeolus cinctulus	expert_unvouchered	OMDL00747	truth set: documented described species
 L_OR805465.1	B	genbank:OR805465.1	Panaeolus antillarum	Panaeolus antillarum	published		truth set: documented described species
 L_PP447475.1	B	genbank:PP447475.1	Panaeolus acuminatus	Panaeolus acuminatus	published	AMB 20065	truth set: documented described species

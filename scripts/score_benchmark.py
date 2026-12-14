@@ -139,7 +139,8 @@ def main(genus="clitocybula"):
                 expected = f"Same as {t['name']}"
                 said = lean.split(":")[0]
                 # a pair verdict ("Same as A or B (a pair ITS can't split)") is right if it names the true species
-                in_pair = (said.startswith("Same as ") and "(a pair ITS can't split)" in said
+                in_pair = (said.startswith("Same as ") and ("(a pair ITS can't split)" in said
+                                                            or "(a group ITS can't split)" in said)
                            and t["name"] in [n.strip() for n in said[8:].split("(")[0].split(" or ")])
                 outcome = ("right" if lean.startswith(expected + ":") or in_pair else
                            "wrong" if lean.startswith(("Same as", "Sister", "Not")) else "unresolved")
@@ -160,6 +161,7 @@ def main(genus="clitocybula"):
     per_verdict = defaultdict(Counter)
     for s in scores:
         key = ("Same as a pair ITS can't split" if "(a pair ITS can't split)" in s["said"] else
+               "Same as a group ITS can't split" if "(a group ITS can't split)" in s["said"] else
                "Same as (a described species)" if s["said"].startswith("Same as") and "provisional" not in s["said"]
                else s["said"].split(" (")[0])
         per_verdict[key][s["outcome"]] += 1

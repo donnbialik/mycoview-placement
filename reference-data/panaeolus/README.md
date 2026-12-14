@@ -129,24 +129,48 @@ ran before the p-distance filter (see `build_info.json`).
 
 ## Benchmark (`benchmark/`)
 
-Leave-one-out over the ITS reference tree, run on the Mac Studio on 2026-12-14 (19 min, 8 jobs, rules
-0.9.0, tree sha 3d681e3b). There were 239 tests: 221 documented *Panaeolus* records and 18
-neighbours. Calibrated pass: **106 right, 0 wrong, 133 unresolved**.
+Leave-one-out over the ITS reference tree, rerun on the Mac Studio on 2026-12-14 (7 jobs, rules
+0.10.0, tree sha 3d681e3b) after the look-alike groups below were added. There were 238 tests: 220
+documented *Panaeolus* records and 18 neighbours. Calibrated pass: **141 right, 0 wrong, 97 unresolved**.
 
-- "Same as" a described species: 89 of 89 right (95% CI 95.9-100%).
-- "Not *Panaeolus*": 17 of 17 right (95% CI 81.6-100%).
-- Learned cut-offs: pendant length 0.33 (the longest pendant of a documented record was 0.26) and
-  identity range >= 99.66%.
-- The weak point is that **ITS identity alone does not separate *Panaeolus* species.** The pairs of
-  different species reach 100% identity, and the best single identity cut-off is only 76% accurate.
-  So the tool leaves 133 cases unresolved instead of guessing (132 of them are documented *Panaeolus*).
-  117 of the 133 are within the identity range of more than one documented species. The most common
-  names are *P. papilionaceus* (37), *P. semiovatus* (14), *P. cinctulus* (13), *P. parvisporus* (10) and
-  *P. acuminatus* (10). That is why the six-locus tree matters for curators.
+- "Same as" a described species: 89 of 89 right.
+- "Same as a group ITS can't split": 35 of 35 right (all *P. papilionaceus* / *parvisporus* /
+  *retirugis* / *xiaolanii*).
+- "Not *Panaeolus*": 17 of 17 right.
+- Learned cut-offs (unchanged): pendant length 0.33 and identity range >= 99.66%.
+- **ITS identity alone does not separate many *Panaeolus* species.** Different species reach 100%
+  identity, so the tool leaves 97 cases unresolved instead of guessing. 81 of them are within the
+  identity range of more than one documented species. The most common names are *P. semiovatus* (15),
+  *P. cinctulus* (13), *P. acuminatus* (10), *P. parvisporus* (8), *P. papilionaceus* (8) and
+  *P. pantropicalis* (7). That is why the six-locus tree matters for curators.
+
+First run, before the groups (239 tests, rules 0.9.0): 106 right, 0 wrong, 133 unresolved. So 36 of the
+133 now get an answer, and none of them is wrong.
+
+### Look-alike groups (`genus.json` `inseparable_pairs`)
+
+When mPTP and ASAP group a query with documented records and every species within the identity range
+belongs to one curator group, the tool answers "Same as A or B or C (a group ITS can't split)". No
+species is merged: each record keeps its own name. The groups come from pairwise adjusted identity among
+the documented records (both species of a pair reach >= 99.66% of each other in both directions):
+
+- *P. papilionaceus*, *P. parvisporus*, *P. retirugis*, *P. xiaolanii*
+- *P. axfordii*, *P. bisporus*, *P. chlorocystis*
+- *P. alcis*, *P. ranwuensis*, *P. texensis*
+
+The last two groups did not yet change any answer: the held-out records are also 100% identical to
+one *P. cyanescens* record (bisporus group) or within range of *P. semiovatus* (texensis). *P. cyanescens*
+was left out of the group on purpose, because only 2 of its 8 documented records reach it. All three
+groups are pending Scott Ostuni's review.
+
+Two mislabelled records were fixed while measuring this, both with ITS identical to *P. semiovatus*:
+JF908515 (filed *P. antillarum*; Cheng & Bau 2026 treat it as *P. semiovatus*, `name_corrections.tsv`)
+and OQ846030 (filed *P. papilionaceus*; provenance set to unknown, `provenance_corrections.tsv`).
+JF908514 (*P. fimicola*, kept by Voto) has the same problem and is a curator question.
 
 ## Questions for the curator (Scott Ostuni)
 
-`curator_questions.tsv` holds 8 questions (46 rows, one per record), each with its evidence and a recommendation:
+`curator_questions.tsv` holds 10 questions (50 rows, one per record), each with its evidence and a recommendation:
 
 - OR364524: refiled after the paper as *P. foenisecii*, but Voto named it *P. antillarum*.
 - 'cinctulus-CA01': is it a separate species?
@@ -156,6 +180,8 @@ neighbours. Calibrated pass: **106 right, 0 wrong, 133 unresolved**.
 - The *Staktophyllus* records filed as *Panaeolus* sp.
 - The long-branch records.
 - *Galeropsis andina*, which sits next to *P. plantaginiformis*.
+- Records whose ITS matches *P. semiovatus* (JF908514, JF908515, OQ846030).
+- The three look-alike groups above.
 
 All are open.
 
