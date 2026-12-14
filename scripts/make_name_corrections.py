@@ -78,6 +78,18 @@ def main() -> None:
         w = n.replace("[", "").replace("]", "").split()
         return len(w) < 2 or w[1] in ("sp.", "cf.", "aff.")
 
+    # Names the record-level tables only ever rename away (every record GenBank files under the name is
+    # given another name, none is kept under it): the primary author does not accept the name, so a
+    # placeholder table that gives it out (another author's concept) is held for a curator.
+    renamed_away, kept_names = set(), set()
+    for t in a.table:
+        for p in read_tsv(ROOT / "reference-data" / "published_tables" / t):
+            was, new = p.get("name_in_genbank", "").strip(), p["name_in_paper"].strip()
+            kept_names.add(new)
+            if was and was != new:
+                renamed_away.add(was)
+    rejected = renamed_away - kept_names
+
     for t in a.table + a.placeholder_table:
         only_placeholders = t in a.placeholder_table
         tp = ROOT / "reference-data" / "published_tables" / t
@@ -91,6 +103,10 @@ def main() -> None:
                 if r["seq_id"] in done or r["name"] == new:
                     continue
                 if only_placeholders and not placeholder(r["name"]):
+                    continue
+                if only_placeholders and new in rejected:
+                    held.append(f"{r['seq_id']}\tfiled now: {r['name']}\tpaper's name: {new}, a name the "
+                                f"record-level table never keeps\t{head}")
                     continue
                 was = p.get("name_in_genbank", "").strip()
                 if was and r["name"] != was and not (len(was) >= 12 and r["name"].startswith(was)):  # typo-cut names
@@ -127,7 +143,8 @@ def main() -> None:
         by[k] = by.get(k, 0) + 1
     print(f"{out.relative_to(ROOT)}: {len(rows)} rows ({len(kept)} by hand)")
     if held:
-        print(f"not changed, for a curator ({len(held)}): the record's name changed since the paper read it")
+        print(f"not changed, for a curator ({len(held)}): the record's name changed since the paper read it, "
+              f"or the paper's name is one the record-level table does not accept")
         for h in held:
             print("  " + h)
     for k, n in sorted(by.items(), key=lambda x: -x[1]):
