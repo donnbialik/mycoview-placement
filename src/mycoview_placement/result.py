@@ -133,6 +133,9 @@ CITATIONS = {
     "NCBI RefSeq fungal ITS": ("Schoch C.L. et al. 2014. Finding needles in haystacks: linking scientific names, "
                                "reference specimens and molecular data for Fungi. Database 2014: bau061. "
                                "doi:10.1093/database/bau061 (NCBI RefSeq Targeted Loci, BioProject PRJNA177353)"),
+    "NCBI BLAST": ("Johnson M. et al. 2008. NCBI BLAST: a better web interface. Nucleic Acids Res. 36: W5-W9. "
+                   "doi:10.1093/nar/gkn201; megablast: Zhang Z., Schwartz S., Wagner L., Miller W. 2000. A greedy "
+                   "algorithm for aligning DNA sequences. J. Comput. Biol. 7: 203-214. doi:10.1089/10665270050081478"),
     "rank thresholds": ("Vu D. et al. 2019. Large-scale generation and analysis of filamentous fungal DNA barcodes "
                         "boosts coverage for kingdom fungi and reveals thresholds for fungal species and higher taxon "
                         "delimitation. Stud. Mycol. 92: 135-154. doi:10.1016/j.simyco.2018.05.001"),
