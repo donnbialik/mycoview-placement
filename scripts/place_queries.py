@@ -615,13 +615,16 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
     pair = G.pair_for(close_all) if within else None
     if pair:
         x = max(within, key=lambda n: ident["doc"][n])
-        both = " or ".join(sorted(close_all))
-        listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in sorted(close_all))
-        kind = "a pair ITS can't split" if len(close_all) == 2 else "a group ITS can't split"
+        # name every species of the curator's pair or group, not only the ones within range here: with ITS
+        # that can't split them, a member with no close reference left (e.g. its type held out) is as likely
+        group = sorted(pair["names"])
+        both = " or ".join(group)
+        listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in group)
+        kind = "a pair ITS can't split" if len(group) == 2 else "a group ITS can't split"
         return (f"Same as {both} ({kind}): mPTP and ASAP group it with documented {x}, "
                 f"and it is {_pct(ident['doc'][x])} identical to a documented {x} ({RANGE} >= "
-                f"{_pct(cut)}), but it is also within range of the other ({listed}); "
-                f"{pair['decided_by']} decided ITS can't tell these " + ("two" if len(close_all) == 2 else "names") + " apart")
+                f"{_pct(cut)}), but it is also within range of others in the {kind.split()[1]} ({listed}); "
+                f"{pair['decided_by']} decided ITS can't tell these " + ("two" if len(group) == 2 else "names") + " apart")
     if len(within) == 1 and not rivals and partial:
         x = within[0]
         wide = sorted((n for n, v in ident["any"].items()
