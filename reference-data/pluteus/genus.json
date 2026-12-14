@@ -12,7 +12,15 @@
     "neighbour_lineages.tsv"
   ],
   "outside_file": "outside_pluteus.tsv",
-  "inseparable_pairs": [],
+  "inseparable_pairs": [
+    {
+      "names": [
+        "Pluteus atromarginatus",
+        "Pluteus laricinus"
+      ],
+      "decided_by": "Claude (2026-12-14), following Justo et al. 2014: Justo's own P. laricinus record KJ009772 has ITS identical to P. atromarginatus, and he keeps both names; pending Donn's review"
+    }
+  ],
   "share_identical_tips": true,
   "share_identical_tips_decided_by": "Donn Bialik (2026-12-08, card: one tree, identical copies share a tip)",
   "mafft_strategy": "auto",
