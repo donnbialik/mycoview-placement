@@ -726,6 +726,68 @@ MIX_DOCUMENTED = 3   # a species group holding this many documented species ...
 MIX_NAMES = 8        # ... or this many names is wider than one species (rules 0.8.0)
 
 
+
+# ----------------------------------------------------------------------------- six-locus tree (rules 0.12.0)
+SIX_LOCUS_SUPPORT = 80.0       # SH-aLRT of the clade the six-locus reading lands in
+
+
+def separated_species():
+    """Names whose documented specimens form their own clade on the six-locus tree with SH-aLRT >= 80
+    (multilocus/species_on_tree.tsv, scripts/species_on_tree.py, status "separate, supported")."""
+    f = DATA / "multilocus" / "species_on_tree.tsv"
+    if not f.exists():
+        return {}
+    return {r["name"]: r for r in read_tsv(f) if r.get("ml_status") == "separate, supported"}
+
+
+def multilocus_tip_of(seq_id, specimen=""):
+    """The six-locus tree's tip that holds this record (specimens.tsv all_records), for leave-one-out tests."""
+    f = DATA / "multilocus" / "specimens.tsv"
+    if not f.exists():
+        return ""
+    for r in read_tsv(f):
+        if seq_id in [x.strip() for x in r.get("all_records", "").split(";")]:
+            return r["tip_label"]
+    return ""
+
+
+def six_locus_verdict(verdict, seq, ident, cut, work_dir, hide="", in_ingroup=True, bin_dir=""):
+    """Rules 0.12.0 (owner's yes, 2026-12-14): when the ITS verdict is Unresolved, place the query's ITS on the
+    six-locus tree (scripts/place_multilocus.py). If it falls inside the supported clade of exactly one documented
+    species that the six-locus tree separates (separated_species), and its ITS is also within the calibrated
+    range of a documented record of that species, say "Same as" that species, with the clade's support and
+    concordance as evidence. Leave-one-out on 154 Panaeolus specimens: 50 of 51 such readings right."""
+    if not verdict.startswith("Unresolved") or not in_ingroup or cut is None or not ident:
+        return verdict
+    sep = separated_species()
+    if not sep:
+        return verdict
+    if str(ROOT / "scripts") not in sys.path:
+        sys.path.insert(0, str(ROOT / "scripts"))
+    import place_multilocus as PM
+    if bin_dir:
+        PM.BIN = bin_dir
+    try:
+        r = PM.place(G.slug, {"query locus=ITS": seq}, Path(work_dir), hide=hide, threads=1)
+    except Exception as e:      # a failed six-locus run leaves the ITS verdict as it is, and says so
+        return verdict + f". Six-locus check not run ({type(e).__name__})"
+    if r.get("status") != "placed" or len(r.get("names", [])) != 1:
+        return verdict
+    x = r["names"][0]
+    if x not in sep or (r.get("sh_alrt") or 0) < SIX_LOCUS_SUPPORT:
+        return verdict
+    if ident["doc"].get(x, 0.0) < cut:
+        return verdict
+    s = sep[x]
+    conc = (f", gCF {s['ml_gcf']}, sCF {s['ml_scf']}" if s.get("ml_gcf") else "")
+    why = verdict[len("Unresolved: "):] if verdict.startswith("Unresolved: ") else verdict
+    return (f"Same as {x}: by ITS alone it is unresolved ({why}); on the six-locus tree (ITS, LSU, SSU, tef1, "
+            f"rpb1, rpb2) it falls inside the supported clade of documented {x} ({r['documented_in_clade']} "
+            f"documented of {r['clade_size']} specimens; SH-aLRT {r['sh_alrt']:g}), one of {len(sep)} species that "
+            f"tree separates with support ({x}: {s['ml_support']}{conc}; species_on_tree.tsv), and it is "
+            f"{_pct(ident['doc'][x])} identical to a documented {x} record")
+
+
 def mixture_note(m_mates, a_mates, tipinfo):
     """Rules 0.8.0: say when an mPTP or ASAP group is a mixture of many names. In iNat 417378280's job mPTP put
     the query in a group of 65 records under ~26 names (incl. documented R. botrytis, R. parabotrytis,
@@ -1205,6 +1267,8 @@ def main():
             row["leaning"] = leaning(row, m_mates, a_mates, tipinfo,
                                      nid, CAL.get("cut"),
                                      partial_of(row["sequence"]))
+            row["leaning"] = six_locus_verdict(row["leaning"], row["sequence"], nid, CAL.get("cut"),
+                                               a_dir / f"six_{q}", in_ingroup=row["_in_ingroup"], bin_dir=a.bin)
             row["leaning"] += doubtful_note(nid, CAL.get("cut"))
             row["_detail"] = detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial_of(row["sequence"]))
             results.append(row)
@@ -1255,6 +1319,9 @@ def main():
         row["leaning"] = leaning(row, m_mates, a_mates, tipinfo,
                                  nid, CAL.get("cut"),
                                  partial_of(q["sequence"]))
+        row["leaning"] = six_locus_verdict(row["leaning"], q["sequence"], nid, CAL.get("cut"), bdir / "six",
+                                           hide=multilocus_tip_of(q["seq_id"]), in_ingroup=row["_in_ingroup"],
+                                           bin_dir=a.bin)
         row["leaning"] += doubtful_note(nid, CAL.get("cut"))
         # hide-and-put-back check: did it come back to where it was?
         if tip in neighbours:
@@ -1308,7 +1375,8 @@ def main():
         genus=G.name, rules_version=RULES_VERSION, package_version=__version__,
         reference_set={f: hashlib.sha256((DATA / f).read_bytes()).hexdigest()[:16]
                        for f in ("refset.tsv", "name_corrections.tsv", "provenance_corrections.tsv", "doubtful_names.tsv",
-                                 "tree_exclusions.tsv", "tree/tips.tsv", "tree/tree.treefile")
+                                 "tree_exclusions.tsv", "tree/tips.tsv", "tree/tree.treefile",
+                                 "multilocus/species_on_tree.tsv", "multilocus/concat.treefile")
                        if (DATA / f).exists()},
         hidden_tips=hidden,
         identity_options=dict(count_boundary_substitutions=IDENTITY_PARAMS.count_boundary_substitutions),
