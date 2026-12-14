@@ -138,6 +138,14 @@ def depth_map(root: Node):
     return d
 
 
+def source_path(gdir: Path) -> str:
+    """The folder's path in this repository (reference-data/<genus>, or deeper for genus checks)."""
+    try:
+        return gdir.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return f"reference-data/{gdir.name}"
+
+
 def name_kind(name: str, genus: str) -> str:
     w = name.split()
     if len(w) < 2 or w[1] in ("sp.", "sp") and len(w) == 2:
@@ -250,6 +258,8 @@ def main() -> int:
     ap.add_argument("--revision", type=int, default=1,
                     help="bump when re-exporting the same tree build with new review notes (id gets -r<N>); "
                          "the website refuses a second upload under the same id")
+    ap.add_argument("--title", help="title shown in the viewer (default: '<Genus> reference tree (N tips, built DATE)'); "
+                                    "set it for trees that are not a genus's reference tree, such as a genus check")
     a = ap.parse_args()
 
     gdir = a.data / a.genus
@@ -448,12 +458,12 @@ def main() -> int:
     built = build["built"][:10]
     bundle = dict(
         contract=CONTRACT, id=f"{a.genus}-{built}" + (f"-r{a.revision}" if a.revision > 1 else ""), genus=genus,
-        title=f"{genus} reference tree ({build['tips']:,} tips, built {built})",
+        title=a.title or f"{genus} reference tree ({build['tips']:,} tips, built {built})",
         built=build["built"], tree_sha256=tree_sha, model=build.get("best_model_bic", ""),
         outgroups=build.get("outgroups", []), programs=build.get("programs", {}),
         exported=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         exporter=f"mycoview-placement {__version__} scripts/export_tree_review.py",
-        source=f"https://github.com/donnbialik/mycoview-placement/tree/main/reference-data/{a.genus}",
+        source="https://github.com/donnbialik/mycoview-placement/tree/main/" + source_path(gdir),
         status="computationally generated",
         counts=dict(tips=len(tips), needs_review=len(review), documented_but_disagrees=sum(r["documented"] for r in review.values()),
                     curator_questions=sum(1 for r in review.values() if r["curator_question"]),

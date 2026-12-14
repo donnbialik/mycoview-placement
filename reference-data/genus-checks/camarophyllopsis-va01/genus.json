@@ -1,0 +1,8 @@
+{
+  "_comment": "Genus check, not a pipeline genus: kept under genus-checks/ so the placement tool never loads it (genus.list_genera reads only reference-data/*/genus.json). This file exists for scripts/export_tree_review.py.",
+  "genus": "Camarophyllopsis",
+  "outgroup": ["genbank:NR_119685.1", "genbank:NR_119781.1", "genbank:NR_119782.1", "genbank:NR_119893.1",
+               "genbank:NR_119895.1", "genbank:NR_119897.1", "genbank:NR_120275.2", "genbank:NR_202151.1"],
+  "outgroup_decided_by": "Claude, 2026-12-14 (8 Hygrophoraceae RefSeq types; Hygrophoraceae is outside Clavariaceae in Agaricales)",
+  "raw_snapshot": "raw/sources_2026-12-14.json.gz"
+}

@@ -1,0 +1,128 @@
+id	name	source	type	role	country	ref
+NR_119685.1	Hygrophorus tennesseensis	NCBI RefSeq	yes	outgroup		RefSeq
+NR_119781.1	Cuphophyllus impurus	NCBI RefSeq	yes	outgroup		RefSeq
+NR_119782.1	Cuphophyllus griseorufescens	NCBI RefSeq	yes	outgroup		RefSeq
+NR_119884.1	Clavaria californica	NCBI RefSeq	yes	ingroup		RefSeq
+NR_119885.1	Clavaria citrinorubra	NCBI RefSeq	yes	ingroup		RefSeq
+NR_119893.1	Hygrocybe acutoconica var. microspora	NCBI RefSeq	yes	outgroup		RefSeq
+NR_119895.1	Hygrophorus monticola	NCBI RefSeq	yes	outgroup		RefSeq
+NR_119896.1	Hodophilus rugulosus	NCBI RefSeq	yes	ingroup		RefSeq
+NR_119897.1	Hygrocybe singeri	NCBI RefSeq	yes	outgroup		RefSeq
+NR_119913.1	Ramariopsis flavescens	NCBI RefSeq	yes	ingroup		RefSeq
+NR_120275.2	Gliophorus europerplexus	NCBI RefSeq	yes	outgroup		RefSeq
+NR_154086.1	Hodophilus paupertinus	NCBI RefSeq	yes	ingroup		RefSeq
+NR_154087.1	Hodophilus smithii	NCBI RefSeq	yes	ingroup		RefSeq
+NR_154106.1	Hodophilus atropunctus	NCBI RefSeq	yes	ingroup		RefSeq
+NR_154119.1	Lamelloclavaria petersenii	NCBI RefSeq	yes	ingroup		RefSeq
+NR_158336.1	Clavaria griseobrunnea	NCBI RefSeq	yes	ingroup		RefSeq
+NR_158505.1	Hodophilus albofloccipes	NCBI RefSeq	yes	ingroup		RefSeq
+NR_158523.1	Hodophilus variabilipes	NCBI RefSeq	yes	ingroup		RefSeq
+NR_163317.1	Hodophilus fuscofoetens	NCBI RefSeq	yes	ingroup		RefSeq
+NR_163318.1	Hodophilus hymenocystis	NCBI RefSeq	yes	ingroup		RefSeq
+NR_163319.1	Hodophilus praecox	NCBI RefSeq	yes	ingroup		RefSeq
+NR_166239.1	Hodophilus cambriensis	NCBI RefSeq	yes	ingroup		RefSeq
+NR_166351.1	Hodophilus carpathicus	NCBI RefSeq	yes	ingroup		RefSeq
+NR_166352.1	Hodophilus decurrentior	NCBI RefSeq	yes	ingroup		RefSeq
+NR_166353.1	Hodophilus stramineus	NCBI RefSeq	yes	ingroup		RefSeq
+NR_166562.1	Clavaria calabrica	NCBI RefSeq	yes	ingroup		RefSeq
+NR_166563.1	Clavaria tyrrhenica	NCBI RefSeq	yes	ingroup		RefSeq
+NR_169919.1	Hodophilus indicus	NCBI RefSeq	yes	ingroup		RefSeq
+NR_172281.1	Hodophilus anatinus	NCBI RefSeq	yes	ingroup		RefSeq
+NR_172767.1	Hodophilus glaberripes	NCBI RefSeq	yes	ingroup		RefSeq
+NR_173169.1	Ramariopsis gilibertoi	NCBI RefSeq	yes	ingroup		RefSeq
+NR_174884.1	Clavaria ypsilonidia	NCBI RefSeq	yes	ingroup		RefSeq
+NR_174904.1	Clavaria sinensis	NCBI RefSeq	yes	ingroup		RefSeq
+NR_174905.1	Clavaria griseolilacina	NCBI RefSeq	yes	ingroup		RefSeq
+NR_176145.1	Clavaria apulica	NCBI RefSeq	yes	ingroup		RefSeq
+NR_176720.1	Clavulinopsis trigonospora	NCBI RefSeq	yes	ingroup		RefSeq
+NR_176750.1	Clavaria pisana	NCBI RefSeq	yes	ingroup		RefSeq
+NR_185716.1	Clavaria aspersa	NCBI RefSeq	yes	ingroup		RefSeq
+NR_185717.1	Clavaria hupingshanensis	NCBI RefSeq	yes	ingroup		RefSeq
+NR_189942.1	Clavaria lametina	NCBI RefSeq	yes	ingroup		RefSeq
+NR_198425.1	Clavulinopsis aspersa	NCBI RefSeq	yes	ingroup		RefSeq
+NR_198426.1	Clavulinopsis bicolor	NCBI RefSeq	yes	ingroup		RefSeq
+NR_198427.1	Clavulinopsis bispora	NCBI RefSeq	yes	ingroup		RefSeq
+NR_198428.1	Clavulinopsis erubescens	NCBI RefSeq	yes	ingroup		RefSeq
+NR_198429.1	Clavulinopsis incarnata	NCBI RefSeq	yes	ingroup		RefSeq
+NR_198430.1	Clavulinopsis tropicalis	NCBI RefSeq	yes	ingroup		RefSeq
+NR_198797.1	Ramariopsis cremeorosea	NCBI RefSeq	yes	ingroup		RefSeq
+NR_200657.1	Hodophilus kearneyi	NCBI RefSeq	yes	ingroup		RefSeq
+NR_200904.1	Clavulinopsis wumengshanensis	NCBI RefSeq	yes	ingroup		RefSeq
+NR_200909.1	Clavulinopsis manus-buddhae	NCBI RefSeq	yes	ingroup		RefSeq
+NR_202151.1	Gliophorus fumosus	NCBI RefSeq	yes	outgroup		RefSeq
+NR_202544.1	Clavulinopsis aurantiocinnabarina	NCBI RefSeq	yes	ingroup		RefSeq
+NR_202545.1	Clavulinopsis ebrioexuberans	NCBI RefSeq	yes	ingroup		RefSeq
+NR_202546.1	Clavulinopsis cautiocolorata	NCBI RefSeq	yes	ingroup		RefSeq
+NR_202547.1	Clavulinopsis pasimenana	NCBI RefSeq	yes	ingroup		RefSeq
+NR_202598.1	Clavaria divergens	NCBI RefSeq	yes	ingroup		RefSeq
+NR_202599.1	Clavaria orientalis	NCBI RefSeq	yes	ingroup		RefSeq
+NR_202600.1	Clavaria tongdaoensis	NCBI RefSeq	yes	ingroup		RefSeq
+NR_202942.1	Roseoclavaria unikittyae	NCBI RefSeq	yes	ingroup		RefSeq
+NR_202943.1	Clavaria paisleyae	NCBI RefSeq	yes	ingroup		RefSeq
+QB444045.1	Camarophyllopsis sp.	GenBank		ingroup	Spain	
+QB382442.1	Camarophyllopsis deceptiva	GenBank		ingroup	USA	
+PZ879583.1	Camarophyllopsis schulzeri	GenBank		ingroup	Spain	Taxones ibericos nuevos o raros (I) | Bol Inf Soc Micol Extremena 26 (XXXVII), 3-27 (2026)
+PZ997876.1	Camarophyllopsis schulzeri	GenBank		ingroup	France	Funif-Col project | Unpublished
+PZ997875.1	Camarophyllopsis atrovelutina	GenBank		ingroup	France	Funif-Col project | Unpublished
+PZ847755.1	Camarophyllopsis sp.	GenBank		ingroup	Canada	Mycoquebec study on macrofungal diversity | Unpublished
+PZ847736.1	Camarophyllopsis sp.	GenBank		ingroup	Canada	Mycoquebec study on macrofungal diversity | Unpublished
+PZ847180.1	Camarophyllopsis sp.	GenBank		ingroup	Canada	Mycoquebec study on macrofungal diversity | Unpublished
+PZ847024.1	Camarophyllopsis sp.	GenBank		ingroup	Canada	Mycoquebec study on macrofungal diversity | Unpublished
+PZ846699.1	Camarophyllopsis sp.	GenBank		ingroup	Canada	Mycoquebec study on macrofungal diversity | Unpublished
+PZ627663.1	Camarophyllopsis sp.	GenBank		ingroup	New Zealand	New Zealand fungi | Unpublished
+PZ621669.1	Camarophyllopsis schulzeri	GenBank		ingroup	Spain	Camarophyllopsis schulzeri en Galicia | Unpublished
+PZ578098.1	Camarophyllopsis schulzeri	GenBank		ingroup	Spain	Camarophyllopsis schulzeri en Galicia | Unpublished
+PZ454980.1	Camarophyllopsis schulzeri	GenBank		ingroup	Sweden	Citizen Science Fungal Diversity Survey in Sweden | Unpublished
+PQ638426.1	Camarophyllopsis sp.	GenBank		ingroup	China	
+PZ250483.1	Camarophyllopsis sp. 'PR01'	GenBank		ingroup	Puerto Rico	
+PX897402.1	Camarophyllopsis phaeophylla	GenBank		ingroup	Ireland	
+PV911412.1	Camarophyllopsis sp. 'PA01'	GenBank		ingroup	USA	Ohio Mushroom DNA Lab (OMDL) | Unpublished
+PX642494.1	Camarophyllopsis sp.	GenBank		ingroup	Australia	Taxonomic revision of Hodophilus species in Australia | Unpublished
+PQ659197.1	Camarophyllopsis sp.	GenBank		ingroup	Australia	Taxonomic revision of Hodophilus species in Australia | Unpublished
+PX369535.1	Camarophyllopsis schulzeri	GenBank		ingroup	France	Funif-Col project | Unpublished
+PP505409.1	Camarophyllopsis sp.	GenBank		ingroup	Australia	Taxonomic revision of Hodophilus species in Australia | Unpublished
+PP505408.1	Camarophyllopsis sp.	GenBank		ingroup	Australia	Taxonomic revision of Hodophilus species in Australia | Unpublished
+PP505407.1	Camarophyllopsis sp.	GenBank		ingroup	Australia	Taxonomic revision of Hodophilus species in Australia | Unpublished
+PQ652875.1	Camarophyllopsis schulzeri	GenBank		ingroup	Sweden	Citizen Science Fungal Diversity Survey Sweden | Unpublished
+PQ639162.1	Camarophyllopsis schulzeri	GenBank		ingroup	Sweden	Citizen Science Fungal Diversity Survey Sweden | Unpublished
+PQ498239.1	Camarophyllopsis sp. 'HI02'	GenBank		ingroup	USA	2023 Kaua'i Biodiversity Survey, The Biodiversity Collective www.biodiversitycollective.org | Unpublished
+PP831663.1	Camarophyllopsis sp.	GenBank		ingroup	USA	Barcoding of various fungi | Unpublished
+PP831658.1	Camarophyllopsis sp.	GenBank		ingroup	Canada	Barcoding of various fungi | Unpublished
+OR567691.1	Camarophyllopsis furfuracea	GenBank		ingroup	New Zealand	Mycological Notes 43: The Clavariaceae of New Zealand | Unpublished
+OR567665.1	Camarophyllopsis sp.	GenBank		ingroup	New Zealand	Mycological Notes 43: The Clavariaceae of New Zealand | Unpublished
+OR567582.1	Camarophyllopsis furfuracea	GenBank		ingroup	New Zealand	Mycological Notes 43: The Clavariaceae of New Zealand | Unpublished
+KP257107.1	Camarophyllopsis sp. JMB10101304	GenBank		ingroup	USA	Multilocus phylogenetic reconstruction of the Clavariaceae (Agaricales) reveals polyphyly of agaricoid members | Mycolog
+KP257105.1	Camarophyllopsis sp. JMB08071206	GenBank		ingroup	USA	Multilocus phylogenetic reconstruction of the Clavariaceae (Agaricales) reveals polyphyly of agaricoid members | Mycolog
+KP257104.1	Camarophyllopsis schulzeri	GenBank		ingroup	Czech Republic	Multilocus phylogenetic reconstruction of the Clavariaceae (Agaricales) reveals polyphyly of agaricoid members | Mycolog
+KP257103.1	Camarophyllopsis schulzeri	GenBank		ingroup	Slovakia	Multilocus phylogenetic reconstruction of the Clavariaceae (Agaricales) reveals polyphyly of agaricoid members | Mycolog
+KP257102.1	Camarophyllopsis schulzeri	GenBank		ingroup	France	Multilocus phylogenetic reconstruction of the Clavariaceae (Agaricales) reveals polyphyly of agaricoid members | Mycolog
+KP257101.1	Camarophyllopsis deceptiva	GenBank		ingroup	USA	Multilocus phylogenetic reconstruction of the Clavariaceae (Agaricales) reveals polyphyly of agaricoid members | Mycolog
+KP257100.1	Camarophyllopsis deceptiva	GenBank		ingroup	USA	Multilocus phylogenetic reconstruction of the Clavariaceae (Agaricales) reveals polyphyly of agaricoid members | Mycolog
+KP257099.1	Camarophyllopsis deceptiva	GenBank		ingroup	USA	Multilocus phylogenetic reconstruction of the Clavariaceae (Agaricales) reveals polyphyly of agaricoid members | Mycolog
+OQ748116.1	Camarophyllopsis phaeophylla	GenBank		ingroup		Bemerkenswerte Pilzfunde auf der 4. Boletus-Tagung in Salem (Mecklenburg-Vorpommern) | Boletus 44 (1) (2023) In press
+ON943255.1	Camarophyllopsis deceptiva	GenBank		ingroup	Canada	Mushrooms of Parc de la riviere Batiscan (QC) Fungal Diversity Survey (FunDiS) 1122 | Unpublished
+OP538809.1	Camarophyllopsis schulzeri	GenBank		ingroup	Switzerland	Fungal diversity monitoring through the air? A case study on a waxcap grassland | Unpublished
+ON562437.1	Camarophyllopsis deceptiva	GenBank		ingroup	USA	Mycoflora of Indiana - Wax Caps of Indiana | Unpublished
+MW018880.1	Camarophyllopsis sp.	GenBank		ingroup	USA	Mycoflora of Hawaii 2019 | Unpublished
+MZ997222.1	Camarophyllopsis sp.	GenBank		ingroup	French Polynesia	Using point data to assess biogeographical signal, endemicity and factors associated with macrofungal diversity in the d
+MZ997221.1	Camarophyllopsis sp.	GenBank		ingroup	French Polynesia	Using point data to assess biogeographical signal, endemicity and factors associated with macrofungal diversity in the d
+MZ159677.1	Camarophyllopsis schulzeri	GenBank		ingroup	United Kingdom	Barcoding fungi from Royal Botanic Garden Kew Fungarium | Unpublished
+MN619687.1	Camarophyllopsis phaeophylla	GenBank		ingroup	France	Hodophilus phaeophyllus complex (Clavariaceae, Agaricales) is defined as new phylogenetic lineage in Europe | Mycol. Pro
+MN619686.1	Camarophyllopsis phaeophylla	GenBank		ingroup	Germany	Hodophilus phaeophyllus complex (Clavariaceae, Agaricales) is defined as new phylogenetic lineage in Europe | Mycol. Pro
+MN619685.1	Camarophyllopsis phaeophylla	GenBank		ingroup	Germany	Hodophilus phaeophyllus complex (Clavariaceae, Agaricales) is defined as new phylogenetic lineage in Europe | Mycol. Pro
+MN619684.1	Camarophyllopsis phaeophylla	GenBank		ingroup	France	Hodophilus phaeophyllus complex (Clavariaceae, Agaricales) is defined as new phylogenetic lineage in Europe | Mycol. Pro
+MK894565.1	Camarophyllopsis sp.	GenBank		ingroup	China	Two new agaricoid species of the family Clavariaceae (Agaricales, Basidiomycota) from China, representing two newly reco
+MK894564.1	Camarophyllopsis sp. MZ-2019a	GenBank		ingroup	China	Two new agaricoid species of the family Clavariaceae (Agaricales, Basidiomycota) from China, representing two newly reco
+MK894563.1	Camarophyllopsis sp. MZ-2019a	GenBank		ingroup	China	Two new agaricoid species of the family Clavariaceae (Agaricales, Basidiomycota) from China, representing two newly reco
+MK139805.1	Camarophyllopsis phaeophylla	GenBank		ingroup	France	Estudios en el genero Hodophilus (Clavariaceae) | Unpublished
+MK139804.1	Camarophyllopsis phaeophylla	GenBank		ingroup	France	Estudios en el genero Hodophilus (Clavariaceae) | Unpublished
+MK139803.1	Camarophyllopsis phaeophylla	GenBank		ingroup	Spain	Estudios en el genero Hodophilus (Clavariaceae) | Unpublished
+KU882900.1	Camarophyllopsis atrovelutina	GenBank		ingroup	Denmark	Circumscription of species of Hodophilus (Clavariaceae, Agaricales) in North America with naphthalene odours | Botany 94
+KU882899.1	Camarophyllopsis schulzeri	GenBank		ingroup	United Kingdom	Circumscription of species of Hodophilus (Clavariaceae, Agaricales) in North America with naphthalene odours | Botany 94
+KP965767.1	Camarophyllopsis schulzeri	GenBank		ingroup	Germany	A remarkable mycotope in the Zittau Mountains with the first record of Microglossum rufescens in Germany | Boletus 36 (2
+JX030200.1	Camarophyllopsis sp. SGT-2012	GenBank		ingroup	USA	ITS Region of Various Fungi | Unpublished
+GU187556.1	Camarophyllopsis schulzeri	GenBank		ingroup	United Kingdom	Amylocorticiales ord. nov. and Jaapiales ord. nov.: early diverging clades of agaricomycetidae dominated by corticioid f
+KY462680.1	Clavariaceae sp.	GenBank		ingroup	Chile	How to know the fungi: combining field inventories and DNA-barcoding to document fungal diversity | New Phytol. 214 (3),
+PZ847744.1	Hygrocybe atro-olivacea	GenBank		ingroup	Canada	Mycoquebec study on macrofungal diversity | Unpublished
+PZ847752.1	Hygrocybe atro-olivacea	GenBank		ingroup	Canada	Mycoquebec study on macrofungal diversity | Unpublished
+QUERY_iNat375587948	Camarophyllopsis sp. 'VA01' (the query)	iNat 375587948		query	USA	

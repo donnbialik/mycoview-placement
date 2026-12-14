@@ -20,6 +20,7 @@ fails if it falls out of date.
 | *Clitocybula* | `clitocybula/published/antonin2019/` (our rebuild of Antonín et al. 2019, Fig. 1; reference only) | 103 | 2026-12-08 (ML), 2026-12-09 (bootstrap) | not used for verdicts | on `main`; MrBayes still running on the Mac Studio |
 | *Megacollybia* | `megacollybia/tree/` | 376 | 2026-12-08 | 125 / 0 / 20 | on `main` |
 | *Pluteus* | `pluteus/tree/` | 4,037 | 2026-12-08 (Mac Studio) | 417 / 2 / 544 (rerun 2026-12-14 after the curator answers) | on `main` |
+| *Camarophyllopsis* genus check (iNat 375587948, 'VA01') | `genus-checks/camarophyllopsis-va01/tree/` (Clavariaceae ITS tree + AU test; one question, not used for verdicts) | 127 | 2026-12-14 | none (not a reference tree) | on `main` |
 
 Copies elsewhere are only copies. For example, `workbench-pages/clitocybula-reference-tree-TEST.nwk`
 in the project's shared files is byte-for-byte `clitocybula/tree/tree.named.treefile`.
@@ -37,6 +38,12 @@ Using *Megacollybia* as the example:
 | `tree/` | `its.fasta` (sequences used) → `alignment.fasta` (MAFFT) → `alignment.trimmed.fasta` (trimAl) → `tree.treefile` (IQ-TREE) and `tree.named.treefile` (same tree with readable names); `tips.tsv` (what each tip is), `tree.iqtree` (full IQ-TREE report), `build.log` (every command), `build_info.json` (date, counts, model, program versions) | The tree itself, plus every step that made it, so anyone can check or repeat it. |
 | `benchmark/` | Leave-one-out test: each well-documented sequence is hidden and placed back on the tree; `scores.tsv` says if it came back right; `calibration.json` holds the cut-offs learned from it; `run_info.json` records which tree it ran on | Tells us how far to trust verdicts on this tree, and sets the cut-offs the verdicts use. |
 | `README.md` | Plain-language story of this genus: choices, problems, open questions | For learners and for the next person (or Claude) who picks it up. |
+
+**Genus checks** (`genus-checks/<check>/`): one-off trees that answer "is this sequence in genus X?" for a single
+sequence. They use the same file names as a genus folder (so the catalogue and the reviewer export read them), but sit
+one level deeper so the placement tool never loads them as a genus. Each has its own README with the question, the
+answer and the caveats. Export one for the viewer with
+`python scripts/export_tree_review.py --data reference-data/genus-checks --genus <check> --title "..."`.
 
 Shared across genera: `identifiers/`, the identifier registry (who counts as an expert identifier and why; see its README).
 

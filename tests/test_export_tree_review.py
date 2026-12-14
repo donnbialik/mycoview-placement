@@ -71,3 +71,18 @@ def test_export_keeps_personal_data_out(tmp_path):
     text = json.dumps(b)
     for word in ["latitude", "longitude", "user_login", "@"]:
         assert word not in text.lower(), word
+
+
+def test_genus_check_exports_with_its_own_title_and_path_and_is_never_a_genus(tmp_path):
+    out = tmp_path / "check.json"
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "export_tree_review.py"),
+                        "--data", str(ROOT / "reference-data" / "genus-checks"), "--genus", "camarophyllopsis-va01",
+                        "--current-names", "--title", "Genus check", "--out", str(out)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    b = json.loads(out.read_text())
+    assert b["title"] == "Genus check"
+    assert b["source"].endswith("/reference-data/genus-checks/camarophyllopsis-va01")
+    assert "QUERY_iNat375587948" not in b["review"]  # the query is not a GenBank record
+    sys.path.insert(0, str(ROOT / "src"))
+    from mycoview_placement.genus import list_genera
+    assert "camarophyllopsis-va01" not in list_genera() and "genus-checks" not in list_genera()
