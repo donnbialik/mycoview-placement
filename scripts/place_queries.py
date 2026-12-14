@@ -388,7 +388,15 @@ def placement_summary(pq, ec, ref, tipinfo):
         among = f"neighbours (not {G.name}): " + describe(union, tipinfo, limit=3)
     else:
         among = f"between {G.name} and its neighbours"
+    # Records with identical ITS sit on zero-length branches, so EPA-ng splits the weight among their spots
+    # (iNat 417378280: 14% on the best spot, spread over four identical PNW10 tips). The weight on all spots
+    # next to references identical to the nearest one is the share that points at that sequence.
+    near_tip = min(best_clade, key=lambda t: (t not in ITS_SEQS, t))
+    same = {t for t, s in ITS_SEQS.items() if near_tip in ITS_SEQS and s == ITS_SEQS[near_tip]}
+    same_w = sum(p[2] for p in pl if ec[p[0]] <= same) if len(same) > 1 else None
     return dict(
+        identical_refs=len(same) if same_w is not None else "",
+        identical_refs_weight=round(min(same_w, 1.0), 4) if same_w is not None else "",
         best_edge=best[0], best_lwr=round(best[2], 4), pendant_length=round(best[4], 5),
         far_from_references="yes" if best[4] > FAR_PENDANT else "no",
         placements_for_95pct=len(keep), weight_in_spots=round(min(cum, 1.0), 4), landing=where, lands_among=among,
@@ -723,6 +731,7 @@ def detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial, k=10):
 
 
 _LOO = None
+ITS_SEQS = {}  # tip -> ITS region (tree/its.fasta), for the weight on identical references
 COPIES = {}   # tip -> records with the same name and identical ITS that share it (identical_copies.tsv)
 
 
@@ -811,9 +820,14 @@ def main():
     for r in tips + log_rows:
         r["provenance"] = prov_now.get(r["seq_id"], r["provenance"])
     tipinfo = {t["tip_label"]: t for t in tips}
-    if (TREE / "identical_copies.tsv").exists():
-        apply_shared_tips(tips, read_tsv(TREE / "identical_copies.tsv"), prov_now)
-        for r in read_tsv(TREE / "identical_copies.tsv"):
+    copy_rows = read_tsv(TREE / "identical_copies.tsv") if (TREE / "identical_copies.tsv").exists() else []
+    # --hide can also name a record that shares a tip as an identical copy (the submitted record itself): it is
+    # taken off that tip's copies, so it neither lends the tip its evidence nor is listed as a copy of itself
+    hidden_copies = {t for t in a.hide.split(",") if t} & {r["tip_label"] for r in copy_rows}
+    copy_rows = [r for r in copy_rows if r["tip_label"] not in hidden_copies]
+    if copy_rows:
+        apply_shared_tips(tips, copy_rows, prov_now)
+        for r in copy_rows:
             COPIES.setdefault(r["copy_of_tip"], []).append(dict(
                 seq_id=r["seq_id"], name=r["name"], provenance=prov_now.get(r["seq_id"], r["provenance"]),
                 specimen=r["specimen"], source_url=r["source_url"]))
@@ -821,18 +835,21 @@ def main():
     aln_full = read_fasta(TREE / "alignment.fasta")
     its = read_fasta(TREE / "its.fasta")
     ref_len = int(statistics.median(len(v) for v in its.values()))
+    ITS_SEQS.update({k: v.upper() for k, v in its.items()})
 
     def partial_of(seq):
         n = len(seq.replace("-", ""))
         return (n, ref_len) if n < PARTIAL_FRACTION * ref_len else None
     tree_text = (TREE / "tree.treefile").read_text()
-    hidden = [t for t in a.hide.split(",") if t]
+    hidden = [t for t in a.hide.split(",") if t and t not in hidden_copies]
     missing = [t for t in hidden if t not in tipinfo]
     if missing:
         sys.exit(f"--hide: not tips of the {G.name} tree: {', '.join(missing)}")
     if hidden:
         aln_full = {k: v for k, v in aln_full.items() if k not in hidden}
         its = {k: v for k, v in its.items() if k not in hidden}
+        for k in hidden:
+            ITS_SEQS.pop(k, None)
         neighbours = [n for n in neighbours if n not in hidden]
 
     # 0. trimAl's column map, re-derived and checked against the committed trimmed alignment
@@ -1129,7 +1146,7 @@ def main():
         reference_only_groups=len(set(base_asap[1].values())) if base_asap else None)
     fields = ["query", "set", "seq_id", "name", "name_as_filed", "provenance", "specimen", "why_chosen", "leaning",
               "came_back_right", "reversed", "aligned_bases", "landing", "lands_among", "best_lwr",
-              "placements_for_95pct", "weight_in_spots", "edpl", "pendant_length", "far_from_references",
+              "placements_for_95pct", "weight_in_spots", "identical_refs", "identical_refs_weight", "edpl", "pendant_length", "far_from_references",
               "home_clade", "home_clade_size", "home_clade_support",
               "mptp_group_size", "mptp_group", "mptp_same_group_as_before",
               "asap_group_size", "asap_group", "asap_same_group_as_before",

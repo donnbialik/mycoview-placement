@@ -204,7 +204,12 @@ def evidence(row: dict, det: dict, screen_row: dict | None, calibration: dict, g
     ev.append(dict(
         method="Placement on the reference tree (EPA-ng)",
         result=(f"Lands {row.get('landing', '?')}; among {row.get('lands_among', '?')}. "
-                f"Best spot holds {_pct(row.get('best_lwr'))} of the placement weight; "
+                f"Best spot holds {_pct(row.get('best_lwr'))} of the placement weight"
+                + (f"; the spots next to the {row['identical_refs']} references with identical ITS hold "
+                   f"{_pct(row['identical_refs_weight'])} together (EPA-ng splits the weight among identical "
+                   f"references, so this is the share that points at that sequence)"
+                   if row.get("identical_refs_weight") not in (None, "") else "")
+                + "; "
                 f"{_spots(row)}. EDPL {_num(row.get('edpl'))}. "
                 f"Pendant length {row.get('pendant_length', '?')}; above {det.get('pendant_cutoff')} it would "
                 f"count as fitting nowhere well. "

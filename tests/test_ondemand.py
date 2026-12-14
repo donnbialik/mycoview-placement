@@ -33,11 +33,55 @@ def test_select_keeps_types_and_nearest_once():
             s[j * 13] = "A" if s[j * 13] != "A" else "C"
         rows.append(dict(seq_id=f"genbank:X{i}", name=("Agrocybe a" if i % 2 else "Hebeloma b"),
                          provenance="type" if i == 29 else "unknown", sequence="".join(s)))
-    rows.append(dict(rows[0], seq_id="genbank:dup"))           # identical sequence: kept once
+    rows.append(dict(rows[0], seq_id="genbank:dup"))           # identical sequence: one place, both records kept
     keep, st = ondemand.select(rows, [q], ["Agrocybe", "Hebeloma"])
     ids = [k["seq_id"] for k in keep]
-    assert "genbank:X29" in ids and ids.count("genbank:dup") + ids.count("genbank:X0") == 1
+    assert "genbank:X29" in ids and "genbank:dup" in ids and "genbank:X0" in ids
+    assert st["distinct_sequences"] == len(keep) - 1 and st["sharing_a_sequence"] == 1
     assert st["types"] == 1 and st["nearest"] >= st["farthest"]
+
+
+def test_select_places_go_to_distinct_sequences(monkeypatch):
+    """Copies of one sequence (also with different flanks, and under another name) take one place between them,
+    and none is dropped: the places left go to other sequences (rules 0.10.0)."""
+    monkeypatch.setattr(ondemand, "MAX_REFS", 5)
+    monkeypatch.setattr(ondemand, "MIN_PER_GENUS", 0)
+    q = _seq(500, 7)
+    rows = [dict(seq_id=f"inat:{i}", name="Ramaria sp. 'PNW10'", provenance="sequence_derived",
+                 sequence=_seq(40, 100 + i) + q + _seq(30, 200 + i)) for i in range(6)]     # 6 copies, other flanks
+    rows.append(dict(seq_id="genbank:OTHER", name="Ramaria rubella", provenance="unknown", sequence=q))
+    for i in range(10):
+        s = list(q)
+        for j in range(i + 1):
+            s[7 + j * 31] = "A" if s[7 + j * 31] != "A" else "G"
+        rows.append(dict(seq_id=f"genbank:D{i}", name="Ramaria x", provenance="unknown", sequence="".join(s)))
+    keep, st = ondemand.select(rows, [q], ["Ramaria"])
+    ids = {k["seq_id"] for k in keep}
+    assert {f"inat:{i}" for i in range(6)} | {"genbank:OTHER"} <= ids       # every copy kept
+    assert st["distinct_sequences"] == 5 and {f"genbank:D{i}" for i in range(4)} <= ids
+    assert "genbank:D4" not in ids
+
+
+def test_select_adds_missing_documented_lineages(monkeypatch):
+    monkeypatch.setattr(ondemand, "MAX_REFS", 3)
+    monkeypatch.setattr(ondemand, "MIN_PER_GENUS", 0)
+    q = _seq(500, 9)
+
+    def mut(n, seed):
+        import random as _r
+        r, s = _r.Random(seed), list(q)
+        for j in r.sample(range(len(q)), n):
+            s[j] = "A" if s[j] != "A" else "C"
+        return "".join(s)
+    rows = [dict(seq_id=f"genbank:N{i}", name="Ramaria sp.", provenance="unknown", sequence=mut(i + 1, i)) for i in range(5)]
+    rows += [dict(seq_id="genbank:FAR1", name="Ramaria botrytis", provenance="published", sequence=mut(60, 50)),
+             dict(seq_id="genbank:FAR2", name="Ramaria botrytis", provenance="published", sequence=mut(61, 51)),
+             dict(seq_id="genbank:FAR3", name="Ramaria flava", provenance="unknown", sequence=mut(62, 52))]
+    keep, st = ondemand.select(rows, [q], ["Ramaria"])
+    ids = {k["seq_id"] for k in keep}
+    assert "genbank:FAR1" in ids and "genbank:FAR2" not in ids      # one per documented species
+    assert "genbank:FAR3" not in ids                                # undocumented names don't earn a place
+    assert st["lineages_added"] == 1
 
 
 def test_margin_blocks_a_close_rival():

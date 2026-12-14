@@ -100,7 +100,7 @@ licence note), and a benchmark of the orientation step itself.
   UNITE not fetched. Until engine 0.8.0 these stopped at 3,000 and ~1,000 records per genus (see rules 0.8.0
   below). Then the curated
   pipeline unchanged: `build_refset.py`, `assign_provenance.py`, selection of the 150 nearest + up to 40 type
-  records (at least 10 per genus where available, identical sequences once), outgroup = nearest RefSeq type of
+  records (at least 10 per genus where available; since rules 0.10.0 counted by distinct sequence, see below), outgroup = nearest RefSeq type of
   another family, `build_tree.py`, `place_queries.py`. Calibration: identity 98.41% (Vu et al. 2019), pendant
   cutoff 0.15, marked "not benchmarked". Nothing is written to `reference-data/`.
 - **One genus is the ingroup.** The genus of the record nearest the sequence is the ingroup; the other candidate
@@ -283,3 +283,34 @@ ITS the sequence differs from the PNW10 record (iNat 329926759) by 1 base and fr
 Rerun of 417378280 with the missed records added and these rules: placement next to PNW10 (weight 1.0), identity
 PNW10 99.8% and AZ02 99.0% at 100% coverage, "Unresolved ... Closest is *Ramaria* sp. 'PNW10'".
 
+
+## Rules 0.10.0 (engine 0.10.0): one tip per distinct sequence on on-the-fly trees
+
+Prompted by Donn's question (14 Dec 2026) whether adding more iNat records would raise support values. More
+records help when they cover lineages the tree lacks; many near-identical copies don't, because on ITS support is
+limited by how few sites differ, and copies sit on zero-length branches that EPA-ng splits the placement weight
+over (417378280 on engine 0.8.0: 14% on the best spot, spread over identical *Ramaria* sp. 'PNW10' records).
+
+- **Places go to distinct sequences, not records** (`ondemand.select`). Records whose stretch matching the
+  submitted sequence is the same, base for base, count as one sequence (so copies of one ITS with different
+  SSU/LSU flanks are one). The 150 nearest, the 40 types and the 10 per genus are counted in distinct sequences.
+  Every record carrying a chosen sequence comes along, whatever its name. Before 0.10.0 a second record with the
+  very same sequence was dropped, so it was missing from the closest references; now none is dropped.
+- **Same name + identical ITS share one tip** (`share_identical_tips`, as Pluteus since 2026-12-08). The tip is
+  the best-documented record; the others are listed in `tree/identical_copies.tsv`, named under that tip in the
+  closest references ("+N identical copies"), and the tip rests on the strongest evidence among them. Records with
+  identical ITS but **different names keep their own tips**, so the disagreement stays visible to mPTP, ASAP and
+  the reader. Neighbour records now share tips too (with each other only), on every genus that uses the setting.
+- **Near-identical sequences are not merged.** Merging sequences that differ by a base or two would change the
+  identity numbers shown and hide real differences from mPTP and ASAP; distinct sequences keep their own tips.
+- **Named lineages the tree would lack are added**: one record (the nearest) of each documented species
+  (type, published or expert) of the candidate genera not yet on the tree, up to 40. More tips spread across the
+  genus give the sequence correct neighbours further out and break up long branches; they are chosen by evidence,
+  so they also anchor names. Provisional and undocumented names don't earn such a place.
+- **Weight on identical references** (`place_queries.placement_summary`): when the nearest reference has
+  identical-ITS partners on the tree (different names, or a curated tree without shared tips), the result also
+  gives the weight summed over all spots next to them (`identical_refs_weight`), the share that points at that
+  sequence. Wording only.
+- **The submitted record as an identical copy**: the check that leaves a submitted record out now also finds it
+  when it shares a tip as a copy (`run.same_records`); it is then taken off that tip's copies
+  (`place_queries --hide`), so it never lends the tip its own evidence.

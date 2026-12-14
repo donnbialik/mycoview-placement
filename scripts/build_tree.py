@@ -217,11 +217,13 @@ def main():
         same = {}
         for lab in keep:
             r = by_label[lab]
-            if r["seq_id"] in outgroups or r["seq_id"] in neighbour_ids:
+            if r["seq_id"] in outgroups:
                 continue
-            same.setdefault((r["name"], passed[lab]), []).append(lab)
+            # neighbours share tips too (an on-the-fly tree's neighbour genera can hold many copies); the
+            # key holds the role, so a neighbour and an ingroup record never share a tip
+            same.setdefault((r["seq_id"] in neighbour_ids, r["name"], passed[lab]), []).append(lab)
         dropped_copies = set()
-        for (name, _s), labs in same.items():
+        for (_nb, name, _s), labs in same.items():
             if len(labs) < 2:
                 continue
             labs.sort(key=lambda l: (PROV_RANK.get(by_label[l]["provenance"], 9), l))

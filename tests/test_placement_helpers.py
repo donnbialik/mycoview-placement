@@ -196,3 +196,21 @@ def test_wide_mixed_group_gets_a_note_but_keeps_its_verdict():
     # a small group: no note
     assert "Note:" not in place.leaning(ROW, ["p1"], ["p1"], info, _ident({}, {"Clitocybula sp. 'NSW01'": 0.995}), 0.9841)
 
+
+
+def test_weight_on_identical_references_is_summed(monkeypatch):
+    """EPA-ng splits the weight among references with identical ITS; the summed share is reported."""
+    from types import SimpleNamespace
+    monkeypatch.setattr(place, "G", SimpleNamespace(name="Ramaria", neighbour_role="neighbour_not_genus"), raising=False)
+    s, o = "ACGT" * 100, "TTGA" * 100
+    monkeypatch.setattr(place, "ITS_SEQS", {"A": s, "B": s, "C": s, "D": o, "OUT": o})
+    jtree = "((((A:0{0},B:0{1}):0{2},C:0{3}):0.1{4},D:0.2{5}):0.1{6},OUT:0.5{7}){8};"
+    ec = place.edge_clades(jtree, "OUT")
+    ref = place.RefTree("((((A:0,B:0):0,C:0)99/100:0.1,D:0.2)99/100:0.1,OUT:0.5);")
+    info = {t: dict(name=f"Sp {t}", provenance="unknown", role="outgroup" if t == "OUT" else "ingroup", specimen="")
+            for t in "A B C D OUT".split()}
+    pq = dict(p=[[0, -1, 0.3, 0, 0.01], [1, -1, 0.25, 0, 0.01], [3, -1, 0.2, 0, 0.01], [2, -1, 0.15, 0, 0.01],
+                 [4, -1, 0.05, 0, 0.01], [5, -1, 0.05, 0, 0.01]])
+    row = place.placement_summary(pq, ec, ref, info)
+    assert row["best_lwr"] == 0.3 and row["identical_refs"] == 3
+    assert abs(row["identical_refs_weight"] - 0.95) < 1e-9    # edges 0-3 and the stem of A-C (4); not D (5)

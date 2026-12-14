@@ -15,8 +15,11 @@ group, this module builds a reference set for the job, with the same scripts tha
   3. build_refset.py and assign_provenance.py, unchanged: one row per physical record, NR_ copies folded
      into their GenBank records, the same rule-based provenance (type, published, expert, sequence-derived,
      unknown) and the same list of confirmed experts as the curated genera.
-  4. Keep the records nearest the query (adjusted identity): up to 150, plus every type record of the
-     candidate genera (up to 40), at least 10 per genus where it has them, identical sequences once.
+  4. Keep the sequences nearest the query (adjusted identity), counted as distinct sequences, not records
+     (rules 0.10.0): up to 150, plus every type record of the candidate genera (up to 40), at least 10 per genus
+     where it has them, and one record of each documented species the tree would otherwise lack (up to 40).
+     Every record carrying a chosen sequence is kept; on the tree, records with the same name and identical ITS
+     share one tip (share_identical_tips) and are listed as its identical copies.
   5. Outgroup: the nearest NCBI RefSeq type record of another family (failing that, another genus).
   6. build_tree.py, unchanged (ITSx, MAFFT, trimAl, IQ-TREE with SH-aLRT and UFBoot, rooted on the outgroup).
   7. Placement, mPTP, ASAP and identity as for a curated genus. There is no benchmark for an on-the-fly set,
@@ -46,6 +49,7 @@ from pathlib import Path
 
 from . import orient as orient_mod
 from .identity import IdentityParams, align_and_score
+from .provenance import Provenance, counts_as_support
 
 ROOT = Path(__file__).resolve().parents[2]
 SLUG = "onthefly"
@@ -53,6 +57,7 @@ MAX_GENERA = 3
 MAX_REFS = 150
 MAX_TYPES = 40
 MIN_PER_GENUS = 10
+MAX_LINEAGES = 40       # documented species added so the tree covers the genus's named lineages
 MAX_GENBANK_PER_GENUS = 25000      # safety ceilings only; a fetch that reaches one says so in the result
 MAX_INAT_PER_GENUS = 25000
 GENBANK_BATCH = 200
@@ -294,45 +299,98 @@ def _write_tsv(p: Path, rows: list[dict], cols: list[str]) -> None:
         w.writerows(rows)
 
 
+def _span(aligned_query: str, aligned_ref: str) -> str:
+    """The reference's bases in the columns from the query's first base to its last (its overhangs left out)."""
+    cols = [i for i, c in enumerate(aligned_query) if c != "-"]
+    return aligned_ref[cols[0]:cols[-1] + 1].replace("-", "") if cols else ""
+
+
+def _firm(name: str) -> bool:
+    """A described species name (genus + epithet; not sp./cf./aff., no quotes), as place_queries.firm_name."""
+    w = name.split()
+    return len(w) == 2 and "'" not in name and w[1] not in ("sp.", "cf.", "aff.")
+
+
+def _documented(p: str) -> bool:
+    try:
+        return counts_as_support(Provenance(p))
+    except ValueError:
+        return False
+
+
 def select(rows: list[dict], queries: list[str], genera: list[str]) -> tuple[list[dict], dict]:
-    """Records nearest any of the queries plus the candidate genera's types, identical sequences once."""
+    """Records for the tree, chosen by distinct sequence (rules 0.10.0).
+
+    The places on the tree go to distinct sequences, not records: records whose stretch matching the query is
+    the same, base for base, count as one sequence. The places are filled with the candidate genera's types,
+    at least MIN_PER_GENUS per genus, then the sequences nearest the query (MAX_REFS), then one record of each
+    documented species of the candidate genera the tree would otherwise lack (MAX_LINEAGES), so the tree
+    covers the genus's named lineages and not only the query's close neighbourhood.
+
+    Every record that shares a chosen sequence comes along, whatever its name: none is dropped. build_tree.py
+    then gives records with the same name and identical ITS one tip (genus.json share_identical_tips) and
+    lists the others as identical copies of it; records with identical ITS but different names keep their own
+    tips, so the disagreement shows. Before 0.10.0 a second record with the same sequence was dropped."""
     scored = []
     for r in rows:
         s = r["sequence"]
         if len(s) < 200 or sum(c not in "ACGT" for c in s) > 0.01 * len(s):
             continue
-        best = None
+        best, key = None, None
         for query in queries:
             a = align_and_score(query, s, IdentityParams())
             if a.coverage_a >= 0.6 and (best is None or a.identity > best):
-                best = a.identity
+                # the record's own bases over the stretch the query covers (flanking SSU/LSU left out, so
+                # copies of one ITS sequence with different flanks are one sequence here)
+                best, key = a.identity, _span(a.aligned_a, a.aligned_b) or s
         if best is None:
             continue
-        r = dict(r, _id=best, _genus=(r["name"].split() or [""])[0])
-        scored.append(r)
+        scored.append(dict(r, _id=best, _key=key, _genus=(r["name"].split() or [""])[0]))
     scored.sort(key=lambda r: (-r["_id"], r["provenance"] != "type"))
-    keep, seen = [], set()
+    by_key: dict[str, list[dict]] = {}
+    for r in scored:
+        by_key.setdefault(r["_key"], []).append(r)
+    chosen: list[str] = []          # sequence keys, in the order they were chosen
+    why: dict[str, str] = {}
 
-    def add(r):
-        if r["seq_id"] in {k["seq_id"] for k in keep} or r["sequence"] in seen:
+    def add(r, reason):
+        if r["_key"] in why:
             return False
-        seen.add(r["sequence"])
-        keep.append(r)
+        why[r["_key"]] = reason
+        chosen.append(r["_key"])
         return True
-    types = [r for r in scored if r["provenance"] == "type" and r["_genus"] in genera][:MAX_TYPES]
+    types = [r for r in scored if r["provenance"] == "type" and r["_genus"] in genera]
+    n_types = 0
     for r in types:
-        add(r)
+        if n_types >= MAX_TYPES:
+            break
+        n_types += add(r, "type")
     for g in genera:
-        n = sum(1 for k in keep if k["_genus"] == g)
+        n = sum(1 for k in chosen if by_key[k][0]["_genus"] == g)
         for r in (x for x in scored if x["_genus"] == g):
             if n >= MIN_PER_GENUS:
                 break
-            n += add(r)
+            n += add(r, "genus minimum")
     for r in scored:
-        if len(keep) >= MAX_REFS + len(types):
+        if len(chosen) >= MAX_REFS + n_types:
             break
-        add(r)
-    stats = dict(fetched_rows=len(rows), usable=len(scored), kept=len(keep),
+        add(r, "nearest")
+    # named lineages the tree would otherwise lack: one record (the nearest) per documented species name
+    have = {x["name"] for k in chosen for x in by_key[k]}
+    n_lin = 0
+    for r in scored:
+        if n_lin >= MAX_LINEAGES:
+            break
+        if (r["_genus"] in genera and _firm(r["name"]) and _documented(r["provenance"])
+                and r["name"] not in have):
+            have.add(r["name"])
+            n_lin += add(r, "lineage")
+    keep = []
+    for k in chosen:
+        for x in by_key[k]:
+            keep.append(dict(x, _why=why[k]))
+    stats = dict(fetched_rows=len(rows), usable=len(scored), distinct_sequences=len(chosen), kept=len(keep),
+                 sharing_a_sequence=len(keep) - len(chosen), lineages_added=n_lin,
                  types=sum(1 for k in keep if k["provenance"] == "type"),
                  by_genus={g: sum(1 for k in keep if k["_genus"] == g) for g in genera},
                  nearest=keep and max(k["_id"] for k in keep), farthest=keep and min(k["_id"] for k in keep))
@@ -369,7 +427,8 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     name = " + ".join(genera) + " (on-the-fly)"
     (gdir / "genus.json").write_text(json.dumps(dict(
         genus=name, outgroup=[outgroup["seq_id"]], outgroup_decided_by=outgroup["curator"],
-        raw_snapshot="raw/sources.json.gz", neighbour_files=[], mptp_mode="auto"), indent=1))
+        raw_snapshot="raw/sources.json.gz", neighbour_files=[], mptp_mode="auto",
+        share_identical_tips=True), indent=1))
     env = dict(os.environ, MYCOVIEW_DATA_ROOT=str(root),
                PATH=(bin_path + os.pathsep if bin_path else "") + os.environ.get("PATH", ""))
     log = gdir / "build.log"
@@ -400,6 +459,11 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     (gdir / "genus.json").write_text(json.dumps(cfg, indent=1))
     progress(f"building the tree ({len(keep)} references, outgroup {outgroup['name']})")
     _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", SLUG, "--threads", str(threads)], env, log)
+    try:
+        bi = json.loads((gdir / "tree" / "build_info.json").read_text())
+        stats.update(tips=bi.get("tips"), identical_copies=bi.get("identical_copies_sharing_a_tip", 0))
+    except (OSError, ValueError):
+        pass
     (gdir / "benchmark").mkdir(exist_ok=True)
     (gdir / "benchmark" / "calibration.json").write_text(json.dumps(dict(
         genus=name, source="general",
