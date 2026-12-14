@@ -929,6 +929,8 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
                                         f"(group support {r['support']}): treated as not {ingroup} (rules 0.11.0)")
             _write_tsv(tips_path, tips, list(tips[0].keys()))
             _write_tsv(gdir / "misfits.tsv", out_rows, list(out_rows[0].keys()))
+        if out_rows:
+            stats.update(ingroup_records=stats["ingroup_records"] - len(out_rows))
         stats.update(misfits=[dict(seq_id=r["seq_id"], name=r["name"], genus=r["genus"], support=r["support"])
                               for r in out_rows])
     if overflow:
