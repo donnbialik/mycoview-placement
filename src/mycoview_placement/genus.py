@@ -20,8 +20,9 @@ genus.json keys (all but "genus" optional):
   known_misfits         {tip: pendant length} of known faulty sequences, recorded in calibration.json
   raw_snapshot          raw/sources_<date>.json.gz to build from (default: the newest one)
   inseparable_pairs     [{"names": [A, B], "decided_by": "..."}]: described species the curator
-                        says ITS can't tell apart. When a sequence fits both, the verdict names
-                        both ("Same as A or B") instead of staying unresolved.
+                        says ITS can't tell apart (two or more names). When a sequence fits several of them, the
+                        verdict names them ("Same as A or B", "a group ITS can't split" for 3+)
+                        instead of staying unresolved. No name is merged: each record keeps its own.
   share_identical_tips  true: sequences with the same name and identical ITS share one tree tip
                         (the best-documented one); the rest are listed in tree/identical_copies.tsv
                         and named as copies in results. For big genera (Pluteus, Donn 2026-12-08).

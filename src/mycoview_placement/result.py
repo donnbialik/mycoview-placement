@@ -54,7 +54,7 @@ def verdict_code(leaning: str) -> str:
 
     The leanings follow the spec's verdict table and always start with one of these phrases:
       "Same as provisional ..."           -> merge_with_provisional
-      "Same as X ..." / "Same as A or B"  -> matches_known (a pair ITS can't split names both)
+      "Same as X ..." / "Same as A or B"  -> matches_known (a pair or group ITS can't split names all)
       "Sister but distinct ..."           -> new_candidate
       "Not <genus> ..."                   -> unresolved (it is not this genus; the reason says so)
       "Unresolved ..." or anything else   -> unresolved

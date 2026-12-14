@@ -617,10 +617,11 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         x = max(within, key=lambda n: ident["doc"][n])
         both = " or ".join(sorted(close_all))
         listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in sorted(close_all))
-        return (f"Same as {both} (a pair ITS can't split): mPTP and ASAP group it with documented {x}, "
+        kind = "a pair ITS can't split" if len(close_all) == 2 else "a group ITS can't split"
+        return (f"Same as {both} ({kind}): mPTP and ASAP group it with documented {x}, "
                 f"and it is {_pct(ident['doc'][x])} identical to a documented {x} ({RANGE} >= "
                 f"{_pct(cut)}), but it is also within range of the other ({listed}); "
-                f"{pair['decided_by']} decided ITS can't tell these two apart")
+                f"{pair['decided_by']} decided ITS can't tell these " + ("two" if len(close_all) == 2 else "names") + " apart")
     if len(within) == 1 and not rivals and partial:
         x = within[0]
         wide = sorted((n for n, v in ident["any"].items()
