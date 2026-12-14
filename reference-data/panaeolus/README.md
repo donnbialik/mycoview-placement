@@ -127,6 +127,22 @@ ran before the p-distance filter (see `build_info.json`).
   supported by the concatenation but by few single-locus trees. That is expected when most specimens have two or three
   loci; tef1 and rpb2 carry most of the signal. The per-locus trees are in `loci/`.
 
+## Benchmark (`benchmark/`)
+
+Leave-one-out over the ITS reference tree, run on the Mac Studio on 2026-12-14 (19 min, 8 jobs, rules
+0.9.0, tree sha 3d681e3b). There were 239 tests: 221 documented *Panaeolus* records and 18
+neighbours. Calibrated pass: **106 right, 0 wrong, 133 unresolved**.
+
+- "Same as" a described species: 89 of 89 right (95% CI 95.9-100%).
+- "Not *Panaeolus*": 17 of 17 right (95% CI 81.6-100%).
+- Learned cut-offs: pendant length 0.33 (the longest pendant of a documented record was 0.26) and
+  identity range >= 99.66%.
+- The weak point is that **ITS identity alone does not separate *Panaeolus* species.** The pairs of
+  different species reach 100% identity, and the best single identity cut-off is only 76% accurate.
+  So the tool leaves 133 cases unresolved instead of guessing (132 of them are documented *Panaeolus*).
+  The *P. papilionaceus* complex and *P. cinctulus* / *P. foenisecii* look-alikes are where ITS is known
+  to be weak (Voto & Angelini 2024). That is why the six-locus tree matters for curators.
+
 ## Questions for the curator (Scott Ostuni)
 
 `curator_questions.tsv` holds 8 questions (46 rows, one per record), each with its evidence and a recommendation:

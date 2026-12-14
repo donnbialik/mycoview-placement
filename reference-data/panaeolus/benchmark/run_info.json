@@ -1,0 +1,48 @@
+{
+  "built": "2026-12-14T11:09:12Z",
+  "genus": "Panaeolus",
+  "rules_version": "0.9.0",
+  "package_version": "0.9.0",
+  "reference_set": {
+    "refset.tsv": "2c97015ea399d3b5",
+    "name_corrections.tsv": "459c3876d2576e8c",
+    "tree_exclusions.tsv": "9afd4bea22c6ea14",
+    "tree/tips.tsv": "5e4537f0a3c7b0c5",
+    "tree/tree.treefile": "3d681e3bde28718f"
+  },
+  "hidden_tips": [],
+  "identity_options": {
+    "count_boundary_substitutions": false
+  },
+  "set_a": 0,
+  "set_b": 239,
+  "seed": "20261206",
+  "alignment_columns": 689,
+  "mptp_minbr": "0.0016658974",
+  "mptp_reference_species": 28,
+  "mptp_mode": "multi",
+  "mptp_mode_scores": null,
+  "far_pendant_threshold": 0.33,
+  "cumulative_lwr": 0.95,
+  "calibration": {
+    "cut": 0.9966,
+    "far": 0.33,
+    "file": "calibration.json"
+  },
+  "placement_model": "TIM2uf+R4 (from the tree's TIM2+F+R4), parameters re-estimated by RAxML-NG --evaluate on the reference tree",
+  "asap": {
+    "binary": "asap",
+    "distance": "Jukes-Cantor (ASAP default)",
+    "seed": "clock (this ASAP build ignores -x; see docs/methods.md)",
+    "partition_used": "rank 1 (best ASAP score)",
+    "reference_only_groups": 2
+  },
+  "programs": {
+    "MAFFT": "v7.526 (2024/Apr/26)",
+    "trimAl": "trimAl v1.5.rev1 build[2025-11-25]",
+    "RAxML_NG": "RAxML-NG v. 2.0.4 released on 28.10.2026 by The Exelixis Lab.",
+    "EPA_ng": "EPA-ng v0.3.8",
+    "gappa": "v0.9.0",
+    "mPTP": "mptp 0.2.4_osx_x86_64"
+  }
+}
