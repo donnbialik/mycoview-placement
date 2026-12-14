@@ -1,0 +1,867 @@
+tip_label	seq_id	name	provenance	specimen	role	role_reason	source_url
+KU725993.1	genbank:KU725993.1	[Panaeolus] guttulatus var. guttulatus	unknown	AMB n. 18101	outgroup	root of the tree	https://www.ncbi.nlm.nih.gov/nuccore/KU725993.1
+KU725994.1	genbank:KU725994.1	[Panaeolus] guttulatus var. merrisianoi	type	AMB n. 18102	outgroup	root of the tree	https://www.ncbi.nlm.nih.gov/nuccore/KU725994.1
+LC458688.1	genbank:LC458688.1	[Panaeolus] guttulatus var. guttulatus	unknown	STA5	outgroup	root of the tree	https://www.ncbi.nlm.nih.gov/nuccore/LC458688.1
+PP447495.1	genbank:PP447495.1	[Panaeolus] guttulatus var. guttulatus	unknown	AMB 20073	outgroup	root of the tree	https://www.ncbi.nlm.nih.gov/nuccore/PP447495.1
+AB158633.1	genbank:AB158633.1	Panaeolus cambodginiensis	unknown	NBRC-30222 (National Institute of Technology and Evaluation, Biological Resource Center)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/AB158633.1
+AB520418	unite:AB520418	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520419	unite:AB520419	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520420	unite:AB520420	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520423	unite:AB520423	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520424	unite:AB520424	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520425	unite:AB520425	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520426	unite:AB520426	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520427	unite:AB520427	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520428	unite:AB520428	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520429	unite:AB520429	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AB520430	unite:AB520430	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+AY194534.1	genbank:AY194534.1	Panaeolus desertorum	published	PR 154181	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/AY194534.1
+DQ403253.1	genbank:DQ403253.1	Panaeolus sp. 705-2	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/DQ403253.1
+EF635665	unite:EF635665	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+EU834287.1	genbank:EU834287.1	Panaeolus cyanescens var. bisporus	published	n. 6576 AQUI	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/EU834287.1
+FJ478119.1	genbank:FJ478119.1	Panaeolus retirugis	unknown	xsd08077	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/FJ478119.1
+FJ755221.1	genbank:FJ755221.1	Panaeolus sphinctrinus	unknown	CZ465	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/FJ755221.1
+FJ755227.1	genbank:FJ755227.1	Panaeolus sphinctrinus	unknown	CZ519-3	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/FJ755227.1
+FJ820563	unite:FJ820563	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+FR682187	unite:FR682187	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+GU054248	unite:GU054248	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+GU054252	unite:GU054252	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+GU565007	unite:GU565007	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+GU993548	unite:GU993548	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+HE819397.1	genbank:HE819397.1	Panaeolus sphinctrinus	unknown	K-41	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/HE819397.1
+HG936436	unite:HG936436	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936437	unite:HG936437	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936438	unite:HG936438	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936439	unite:HG936439	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936440	unite:HG936440	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936442	unite:HG936442	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936444	unite:HG936444	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936445	unite:HG936445	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936446	unite:HG936446	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936447	unite:HG936447	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936448	unite:HG936448	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+HG936676	unite:HG936676	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+HG936677	unite:HG936677	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+HG936679	unite:HG936679	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+HG936681	unite:HG936681	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+HM035084.1	genbank:HM035084.1	Panaeolus cyanescens	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/HM035084.1
+HM035085.1	genbank:HM035085.1	Panaeolus sp. MW-2010	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/HM035085.1
+JF908513.1	genbank:JF908513.1	Panaeolus sphinctrinus	published	232	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908513.1
+JF908514.1	genbank:JF908514.1	Panaeolus fimicola	published	474	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908514.1
+JF908515.1	genbank:JF908515.1	Panaeolus antillarum	published	748	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908515.1
+JF908516.1	genbank:JF908516.1	Panaeolus rickenii	published	749	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908516.1
+JF908517.1	genbank:JF908517.1	Panaeolus semiovatus	published	4083	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908517.1
+JF908518.1	genbank:JF908518.1	Panaeolus acuminatus	published	4084	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908518.1
+JF908519.1	genbank:JF908519.1	Panaeolus fimicola	published	4350	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908519.1
+JF908520.1	genbank:JF908520.1	Panaeolus foenisecii	published	6643	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908520.1
+JF908521.1	genbank:JF908521.1	Panaeolus retirugis	published	7070	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908521.1
+JF908522.1	genbank:JF908522.1	Panaeolus campanulatus	published	10141	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908522.1
+JF908523.1	genbank:JF908523.1	Panaeolus rickenii	published	12446	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF908523.1
+JF961370.1	genbank:JF961370.1	Panaeolus subbalteatus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF961370.1
+JF961376.1	genbank:JF961376.1	Panaeolus campanulatus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF961376.1
+JF961377.1	genbank:JF961377.1	Panaeolus tropicalis	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JF961377.1
+JQ775579	unite:JQ775579	Basidiomycota	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+JX968154.1	genbank:JX968154.1	Panaeolus desertorum	published	NL-1863	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JX968154.1
+JX974751	unite:JX974751	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844415.10FU
+KC176293.1	genbank:KC176293.1	Panaeolus foenisecii	published	Z-39, dried culture, UWO	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KC176293.1
+KC414234.1	genbank:KC414234.1	Panaeolus papilionaceus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KC414234.1
+KC438398	unite:KC438398	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+KM982723.1	genbank:KM982723.1	Panaeolus alcis	unknown	Mushroom Observer #88085	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KM982723.1
+KP764810.1	genbank:KP764810.1	Panaeolus foenisecii	unknown	UOC-KAUNP-MK62	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP764810.1
+KP826787.1	genbank:KP826787.1	Panaeolus sphinctrinus	unknown	UOC SIGWI S47	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP826787.1
+KR867660.1	genbank:KR867660.1	Panaeolus foenisecii	unknown	UOC KAUNP K01	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KR867660.1
+KR998382.1	genbank:KR998382.1	Panaeolus antillarum	unknown	WANG 140007	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KR998382.1
+KT002152.1	genbank:KT002152.1	Panaeolus cyanescens	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KT002152.1
+KT202837	unite:KT202837	Fungi	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+KT202838	unite:KT202838	Fungi	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+KU640168.1	genbank:KU640168.1	Panaeolus cyanescens	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KU640168.1
+KU640172.1	genbank:KU640172.1	Panaeolus cyanescens	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KU640172.1
+KX010428.2	genbank:KX010428.2	Panaeolus castaneifolius	expert_unvouchered	Mushroom Observer 90428	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KX010428.2
+KY462319.1	genbank:KY462319.1	Panaeolus sp.	published	CT-4279	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KY462319.1
+KY559329.1	genbank:KY559329.1	Panaeolus rickenii	expert_vouchered	TENN:054965	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KY559329.1
+KY559331.1	genbank:KY559331.1	Panaeolus sphinctrinus	expert_vouchered	TENN:054966	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KY559331.1
+KY636363.1	genbank:KY636363.1	Panaeolus sp.	published	S1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KY636363.1
+LC458685.1	genbank:LC458685.1	Panaeolus papilionaceus	unknown	STA2	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LC458685.1
+LC832126.1	genbank:LC832126.1	Panaeolus cinctulus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LC832126.1
+LT716041.1	genbank:LT716041.1	Panaeolus papilionaceus	unknown	ZRL2015022_1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/LT716041.1
+MF497585.1	genbank:MF497585.1	Panaeolus antillarum	published	SFSU:DED 7874	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF497585.1
+MF628989.1	genbank:MF628989.1	Panaeolus papilionaceus	unknown	Mushroom Observer # 114447	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF628989.1
+MF629829.1	genbank:MF629829.1	Panaeolus cf. olivaceus	unknown	MushroomObserver.org/158389	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF629829.1
+MF955153.1	genbank:MF955153.1	Panaeolus olivaceus	unknown	UBC F-32268	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF955153.1
+MF955154.1	genbank:MF955154.1	Panaeolus semiovatus	unknown	UBC F-23942	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF955154.1
+MF955155.1	genbank:MF955155.1	Panaeolus subbalteatus	unknown	UBC F-23948	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF955155.1
+MF955156.1	genbank:MF955156.1	Panaeolus subbalteatus	unknown	UBC F-31098	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF955156.1
+MF955157.1	genbank:MF955157.1	Panaeolus subbalteatus	unknown	UBC F-32530	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MF955157.1
+MF971504	unite:MF971504	Fungi	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+MG250381.1	genbank:MG250381.1	Panaeolus sp.	unknown	Mushroom Observer #294130	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MG250381.1
+MG773818.1	genbank:MG773818.1	Panaeolus sp.	expert_vouchered	TENN:071849	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp.', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/MG773818.1
+MG966283.1	genbank:MG966283.1	Panaeolus bisporus	unknown	MushroomObserver.org/188954	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MG966283.1
+MG969989.1	genbank:MG969989.1	Panaeolus foenisecii	unknown	ubc F32593	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MG969989.1
+MH055383.1	genbank:MH055383.1	Panaeolus desertorum	published	LE 2865	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH055383.1
+MH055384.1	genbank:MH055384.1	Panaeolus desertorum	published	LE 2864	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH055384.1
+MH100681.1	genbank:MH100681.1	Panaeolus papilionaceus	unknown	MushroomObserver.org/312173	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH100681.1
+MH169580.1	genbank:MH169580.1	Panaeolus pantropicalis	unknown	Mushroom Observer # 288725	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH169580.1
+MH285992.1	genbank:MH285992.1	Panaeolus olivaceus	unknown	MushroomObserver.org/89608	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH285992.1
+MH380188.1	genbank:MH380188.1	Panaeolus sp.	unknown	PDD:105318	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH380188.1
+MH547103.1	genbank:MH547103.1	Panaeolus cyanescens	unknown	Mushroom Observer # 317041	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH547103.1
+MH590045.1	genbank:MH590045.1	Panaeolus cinctulus	unknown	Mushroom Observer # 321948	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH590045.1
+MH593015.1	genbank:MH593015.1	Panaeolus olivaceus	unknown	139	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH593015.1
+MH632116.1	genbank:MH632116.1	Panaeolus papilionaceus	unknown	RA400	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH632116.1
+MH718217.1	genbank:MH718217.1	Panaeolus sp.	expert_unvouchered	F32564	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH718217.1
+MH718257.1	genbank:MH718257.1	Panaeolus sp.	unknown	F34562	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH718257.1
+MH855549.1	genbank:MH855549.1	Panaeolus retirugis	published	CBS:324.34	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH855549.1
+MH855550.1	genbank:MH855550.1	Panaeolus subbalteatus	published	CBS:326.34	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH855550.1
+MH855551.1	genbank:MH855551.1	Panaeolus subbalteatus	published	CBS:327.34	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH855551.1
+MH855552.1	genbank:MH855552.1	Panaeolus subbalteatus	published	CBS:328.34	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH855552.1
+MH855904.1	genbank:MH855904.1	Panaeolus foenisecii	published	CBS:251.37	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH855904.1
+MH856012.1	genbank:MH856012.1	Panaeolus semiovatus	published	CBS:276.39	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH856012.1
+MH856067.1	genbank:MH856067.1	Panaeolus foenisecii	published	CBS:142.40	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH856067.1
+MH856068.1	genbank:MH856068.1	Panaeolus foenisecii	published	CBS:143.40	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH856068.1
+MH856250.1	genbank:MH856250.1	Panaeolus acuminatus	published	CBS:269.47	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH856250.1
+MH856251.1	genbank:MH856251.1	Panaeolus acuminatus	published	CBS:270.47	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH856251.1
+MH856253.1	genbank:MH856253.1	Panaeolus retirugis	published	CBS:272.47	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH856253.1
+MH856254.1	genbank:MH856254.1	Panaeolus retirugis	published	CBS:273.47	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH856254.1
+MH856675.1	genbank:MH856675.1	Panaeolus semiovatus	published	CBS:388.50	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH856675.1
+MH873000.1	genbank:MH873000.1	Panaeolus sphinctrinus	published	CBS:582.79	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MH873000.1
+MK028487.1	genbank:MK028487.1	Panaeolus papilionaceus	published	Montri-76	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK028487.1
+MK351680.1	genbank:MK351680.1	Panaeolus rickenii	unknown	KA16-1041	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK351680.1
+MK386836.1	genbank:MK386836.1	Panaeolus semiovatus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK386836.1
+MK394183.1	genbank:MK394183.1	Panaeolus fimicola	unknown	MushroomObserver.org/277746	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK394183.1
+MK397542.1	genbank:MK397542.1	Panaeolus desertorum	type	AH 9990, holotype	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397542.1
+MK397543.1	genbank:MK397543.1	Panaeolus desertorum	type	AH 9993, paratype	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397543.1
+MK397545.1	genbank:MK397545.1	Panaeolus desertorum	published	AH 42860	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397545.1
+MK397546.1	genbank:MK397546.1	Panaeolus desertorum	published	AH 10493	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397546.1
+MK397566.1	genbank:MK397566.1	Panaeolus desertorum	published	LE 313090	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397566.1
+MK397567.1	genbank:MK397567.1	Panaeolus desertorum	published	LE 313091	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397567.1
+MK397568.1	genbank:MK397568.1	Panaeolus desertorum	published	LE 313250	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397568.1
+MK397571.1	genbank:MK397571.1	Panaeolus papilionaceus	published	LE 269012	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397571.1
+MK397572.1	genbank:MK397572.1	Panaeolus plantaginiformis	published	LE 2869	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397572.1
+MK397573.1	genbank:MK397573.1	Panaeolus plantaginiformis	published	LE 313092	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397573.1
+MK397574.1	genbank:MK397574.1	Galeropsis andina	published	BAFC31514, isotype	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397574.1
+MK397575.1	genbank:MK397575.1	Panaeolus plantaginiformis	published	LE 2867	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397575.1
+MK397576.1	genbank:MK397576.1	Panaeolus plantaginiformis	published	LE 2870	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397576.1
+MK397577.1	genbank:MK397577.1	Panaeolus plantaginiformis	type	LE 2862, lectotype	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397577.1
+MK397580.1	genbank:MK397580.1	Galeropsis bispora	published	LE 2863, holotype	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK397580.1
+MK439503.1	genbank:MK439503.1	Panaeolus papilionaceus	unknown	MHHNU31392	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK439503.1
+MK627501.1	genbank:MK627501.1	Panaeolus sp.	unknown	204	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK627501.1
+MK855515.1	genbank:MK855515.1	Panaeolus cyanescens	unknown	BP1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK855515.1
+MK855516.1	genbank:MK855516.1	Panaeolus cyanescens	unknown	FS1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK855516.1
+MK855517.1	genbank:MK855517.1	Panaeolus cyanescens	unknown	SIV1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK855517.1
+MK855518.1	genbank:MK855518.1	Panaeolus cyanescens	unknown	SIV2	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK855518.1
+MK966648.1	genbank:MK966648.1	Panaeolus rickenii	unknown	HMAS 290093	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK966648.1
+MK966649.1	genbank:MK966649.1	Panaeolus rickenii	unknown	HMAS 290109	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK966649.1
+MK966651.1	genbank:MK966651.1	Panaeolus sphinctrinus	unknown	HMAS 290139	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK966651.1
+MN258670.1	genbank:MN258670.1	Panaeolus papilionaceus	unknown	HFJAU0032	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN258670.1
+MN294885.1	genbank:MN294885.1	Panaeolus sp.	unknown	KA17-0330	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN294885.1
+MN482689.1	genbank:MN482689.1	Panaeolus axfordii	type		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN482689.1
+MN622762.1	genbank:MN622762.1	Panaeolus subbalteatus	unknown	HFJAU-ND146	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN622762.1
+MN894012.1	genbank:MN894012.1	Panaeolus fimicola	unknown	SD20190321-02	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN894012.1
+MN960188.1	genbank:MN960188.1	Panaeolus subbalteatus	unknown	NX180911-04	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN960188.1
+MT110229.1	genbank:MT110229.1	Panaeolus bisporus	published		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MT110229.1
+MT451920.1	genbank:MT451920.1	Panaeolus campanulatus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MT451920.1
+MT571659.1	genbank:MT571659.1	Panaeolus detriticola	type	PERTH:08944954	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MT571659.1
+MT712776.1	genbank:MT712776.1	Panaeolus semiovatus	unknown	Mushroom Observer 377584	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MT712776.1
+MW018891.1	genbank:MW018891.1	Panaeolus cyanescens	unknown	HAW-F-00544	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW018891.1
+MW183929.1	genbank:MW183929.1	Panaeolopsis sp.	published	personal:C.R.J. Hay's Personal Herbarium:GNP4 (MushroomObserver 161213)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW183929.1
+MW192454.1	genbank:MW192454.1	Panaeolus subbalteatus	unknown	4	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW192454.1
+MW352021.1	genbank:MW352021.1	Panaeolus olivaceus	published	PRM 935914	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW352021.1
+MW352022.1	genbank:MW352022.1	Panaeolus cinctulus	published	PRM 935916, Mushroom Observer 204889	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW352022.1
+MW376698.1	genbank:MW376698.1	Panaeolus acuminatus	unknown	LUGO:ECC17111604	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW376698.1
+MW380834	unite:MW380834	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+MW452990.1	genbank:MW452990.1	Panaeolus cyanescens	unknown	inat:921315	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW452990.1
+MW597122.1	genbank:MW597122.1	Panaeolus alcis	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW597122.1
+MW633031.1	genbank:MW633031.1	Panaeolus papilionaceus	unknown	Mushroom Observer 428579	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW633031.1
+MW750695.1	genbank:MW750695.1	Panaeolus cf. cinctulus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW750695.1
+MW812344.1	genbank:MW812344.1	Panaeolus sp.	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW812344.1
+MW915589.1	genbank:MW915589.1	Panaeolus papilionaceus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW915589.1
+MZ016063	unite:MZ016063	Fungi	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844424.10FU
+MZ159663	unite:MZ159663	Deconica	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+MZ159698.1	genbank:MZ159698.1	Panaeolus foenisecii	unknown	K(M):250281	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ159698.1
+MZ197976.1	genbank:MZ197976.1	Panaeolus subbalteatus	unknown	inat:16440988	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ197976.1
+MZ265143.1	genbank:MZ265143.1	Panaeolus punjabensis	published		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ265143.1
+MZ426871.1	genbank:MZ426871.1	Panaeolus sp.	unknown	HKAS114390	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ426871.1
+MZ508900.1	genbank:MZ508900.1	Panaeolus sp.	unknown	HKAS109495	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ508900.1
+MZ725481.1	genbank:MZ725481.1	Panaeolus cyanescens	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ725481.1
+MZ735416.1	genbank:MZ735416.1	Panaeolus antillarum	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ735416.1
+MZ781515.1	genbank:MZ781515.1	Panaeolus sp.	unknown	HKAS113405	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ781515.1
+MZ781528.1	genbank:MZ781528.1	Panaeolus sp.	unknown	HKAS113418	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ781528.1
+MZ781529.1	genbank:MZ781529.1	Panaeolus sp.	unknown	HKAS113419	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ781529.1
+MZ781589.1	genbank:MZ781589.1	Panaeolus sp.	unknown	HKAS113480	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ781589.1
+MZ781590.1	genbank:MZ781590.1	Panaeolus sp.	unknown	HKAS113481	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ781590.1
+MZ781739.1	genbank:MZ781739.1	Panaeolus sp.	unknown	HKAS113638	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ781739.1
+MZ781891.1	genbank:MZ781891.1	Panaeolus sp.	unknown	HKAS113799	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ781891.1
+MZ782082.1	genbank:MZ782082.1	Crucispora rhombisperma	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ782082.1
+MZ823627.1	genbank:MZ823627.1	Panaeolus punjabensis	type	LAH36793	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ823627.1
+MZ825206.1	genbank:MZ825206.1	Panaeolus sp.	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ825206.1
+MZ825207.1	genbank:MZ825207.1	Panaeolus sp. QF-2021b	unknown	LAH05071008	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ825207.1
+MZ856314.1	genbank:MZ856314.1	Panaeolus mexicanus	published	ANGE1557	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ856314.1
+MZ997244.1	genbank:MZ997244.1	Panaeolus sp.	published	biocode08-94	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ997244.1
+OK165595	unite:OK165595	Panaeolus foenisecii	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+OK446756.1	genbank:OK446756.1	Panaeolus foenisecii	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OK446756.1
+OK643762.1	genbank:OK643762.1	Panaeolus sp.	unknown	DMS2021-8-1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OK643762.1
+OL584501.1	genbank:OL584501.1	Panaeolus sp.	unknown	iNAT:99905220	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OL584501.1
+OL629088.1	genbank:OL629088.1	Panaeolus fraxinophilus	unknown	MushroomObserver.org/455364	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OL629088.1
+OL739389.1	genbank:OL739389.1	Panaeolus papilionaceus	published	CIRM-BRFM 715	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OL739389.1
+OM338968.1	genbank:OM338968.1	Panaeolus papilionaceus	unknown	iNAT:22477730	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OM338968.1
+OM952184.1	genbank:OM952184.1	Panaeolus cf. cinctulus	unknown	MushroomObserver.org/450460	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OM952184.1
+ON129348.1	genbank:ON129348.1	Panaeolus rickenii	expert_unvouchered	iNat62642486	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON129348.1
+ON256818.1	genbank:ON256818.1	Panaeolus antillarum	expert_vouchered	MO430764	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON256818.1
+ON314881.1	genbank:ON314881.1	Panaeolus olivaceus	unknown	iNAT:100066497	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON314881.1
+ON561649.1	genbank:ON561649.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00034551	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON561649.1
+ON561650.1	genbank:ON561650.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00034548	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON561650.1
+ON561651.1	genbank:ON561651.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00033840	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON561651.1
+ON561652.1	genbank:ON561652.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00033835	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON561652.1
+ON561653.1	genbank:ON561653.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00038201	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON561653.1
+ON712017.1	genbank:ON712017.1	Panaeolus subbalteatus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON712017.1
+OP035383.1	genbank:OP035383.1	Panaeolus cf. cyanescens	unknown	MushroomObserver.org/495827	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP035383.1
+OP035384.1	genbank:OP035384.1	Panaeolus cf. cinctulus	unknown	MushroomObserver.org/252185	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP035384.1
+OP035385.1	genbank:OP035385.1	Panaeolus cf. cinctulus	unknown	MushroomObserver.org/251982	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP035385.1
+OP163246.1	genbank:OP163246.1	Panaeolus pantropicalis	unknown	FLAS-F-69055	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP163246.1
+OP456264.1	genbank:OP456264.1	Panaeolus sp.	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP456264.1
+OP549138.1	genbank:OP549138.1	Panaeolus cinctulus	expert_unvouchered	BA289; 03760	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP549138.1
+OP549249.1	genbank:OP549249.1	Panaeolus foenisecii	expert_unvouchered	BA238; HMS22-00041	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP549249.1
+OP749347.1	genbank:OP749347.1	Panaeolus foenisecii	expert_unvouchered	AW29	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP749347.1
+OP751540.1	genbank:OP751540.1	Panaeolus sp. 'cinctulus-CA01'	sequence_derived	inat:126276059	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP751540.1
+OP862800.1	genbank:OP862800.1	Panaeolus papilionaceus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP862800.1
+OP862802.1	genbank:OP862802.1	Panaeolus cyanescens	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP862802.1
+OP862803.1	genbank:OP862803.1	Panaeolus rickenii	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP862803.1
+OQ147191.1	genbank:OQ147191.1	Panaeolus cinctulus	expert_unvouchered	inat:56796374	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ147191.1
+OQ297023.1	genbank:OQ297023.1	Panaeolus foenisecii	expert_unvouchered	HMS22-04309	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ297023.1
+OQ311002.1	genbank:OQ311002.1	Panaeolus sylvaticus	expert_vouchered	ANGE1393	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ311002.1
+OQ318238.1	genbank:OQ318238.1	Panaeolus olivaceus	unknown	inaturalist.org/observations/142384612	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ318238.1
+OQ318239.1	genbank:OQ318239.1	Panaeolus cinctulus	unknown	inaturalist.org/observations/140842771	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ318239.1
+OQ383438.1	genbank:OQ383438.1	Panaeolus sp.	unknown	inat:986889	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ383438.1
+OQ389417.1	genbank:OQ389417.1	Panaeolus cinctulus	unknown	inat:856915	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ389417.1
+OQ392409.1	genbank:OQ392409.1	Panaeolus subbalteatus	unknown	IF9	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ392409.1
+OQ450458.1	genbank:OQ450458.1	Panaeolus cyanescens	unknown	AF163	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ450458.1
+OQ457536.1	genbank:OQ457536.1	Panaeolus cyanescens	unknown	inat:250165	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ457536.1
+OQ740139.1	genbank:OQ740139.1	Panaeolus sp.	unknown	JLF9258	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ740139.1
+OQ746433.1	genbank:OQ746433.1	Panaeolus pantropicalis	unknown	FLAS-F-69481	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ746433.1
+OQ746434.1	genbank:OQ746434.1	Panaeolus antillarum	unknown	FLAS-F-69480	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ746434.1
+OQ846029.1	genbank:OQ846029.1	Panaeolus papilionaceus	expert_vouchered	GC 01026	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ846029.1
+OQ846030.1	genbank:OQ846030.1	Panaeolus papilionaceus	expert_vouchered	GC 10063bis	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ846030.1
+OQ859921.1	genbank:OQ859921.1	Panaeolus foenisecii	unknown	JLF9301 iNaturalist # 81665784	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ859921.1
+OQ872001.1	genbank:OQ872001.1	Panaeolus sp.	published	Herbario Nacional del Ecuador (QCNE) 244618	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ872001.1
+OQ927089.1	genbank:OQ927089.1	Panaeolus fimicola	unknown	HMJAU66147	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ927089.1
+OQ927092.1	genbank:OQ927092.1	Panaeolus acuminatus	unknown	HMJAU66503	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ927092.1
+OQ980182.1	genbank:OQ980182.1	Panaeolus subbalteatus	unknown	KM196	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ980182.1
+OR035487.1	genbank:OR035487.1	Panaeolus semiovatus	unknown	132007	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035487.1
+OR035489.1	genbank:OR035489.1	Panaeolus rickenii	unknown	4474	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035489.1
+OR035491.1	genbank:OR035491.1	Panaeolus rickenii	unknown	72999	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035491.1
+OR035496.1	genbank:OR035496.1	Panaeolus foenisecii	unknown	BR5020160357160	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035496.1
+OR035504.1	genbank:OR035504.1	Panaeolus sp.	unknown	BR5020211847626V	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035504.1
+OR035507.1	genbank:OR035507.1	Panaeolus foenisecii	unknown	GS6	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035507.1
+OR035510.1	genbank:OR035510.1	Panaeolus fimicola	unknown	HL02	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035510.1
+OR035518.1	genbank:OR035518.1	Panaeolus bisporus	unknown	HYW197	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035518.1
+OR035520.1	genbank:OR035520.1	Panaeolus antillarum	unknown	HYW21	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035520.1
+OR035522.1	genbank:OR035522.1	Panaeolus antillarum	unknown	HYW22	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035522.1
+OR035523.1	genbank:OR035523.1	Panaeolus papilionaceus	unknown	HYW235	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035523.1
+OR035534.1	genbank:OR035534.1	Panaeolus cyanescens	unknown	HYW7	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035534.1
+OR035540.1	genbank:OR035540.1	Panaeolus acuminatus	unknown	SGL09	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035540.1
+OR035542.1	genbank:OR035542.1	Panaeolus bisporus	unknown	T2507	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035542.1
+OR035543.1	genbank:OR035543.1	Panaeolus fimicola	unknown	T2914	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR035543.1
+OR062405.1	genbank:OR062405.1	Panaeolus cyanescens	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR062405.1
+OR231875.1	genbank:OR231875.1	Panaeolus cyanescens	unknown	MIB_-_Doma_ITS4R_H04	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR231875.1
+OR236998.1	genbank:OR236998.1	Panaeolus antillarum	unknown	HMAS 293875	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR236998.1
+OR237000.1	genbank:OR237000.1	Panaeolus papilionaceus	unknown	HMAS 281828	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR237000.1
+OR237001.1	genbank:OR237001.1	Panaeolus retirugis	unknown	HMAS 292462	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR237001.1
+OR258062.1	genbank:OR258062.1	Galeropsis polytrichoides	unknown	inaturalist.org/observations/125335344	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR258062.1
+OR336202.1	genbank:OR336202.1	Panaeolus sp. V160	unknown	MO506030	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR336202.1
+OR364524.1	genbank:OR364524.1	Panaeolus foenisecii	unknown	NSK 1017353	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR364524.1
+OR392456.1	genbank:OR392456.1	Panaeolus subbalteatus	unknown	GM-104	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR392456.1
+OR593548.1	genbank:OR593548.1	Panaeolus papilionaceus	unknown	HAY-F-000587	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR593548.1
+OR662143.1	genbank:OR662143.1	Panaeolus foenisecii	unknown	WA162928	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR662143.1
+OR664054.1	genbank:OR664054.1	Panaeolus pantropicalis	unknown	FLAS-F-71934-iNaturalist-178886308	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR664054.1
+OR664094.1	genbank:OR664094.1	Panaeolus cyanescens	unknown	MES-4248	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR664094.1
+OR668690.1	genbank:OR668690.1	Panaeolus cyanescens	unknown	LAH37983_Panaeolus_cyanescens_sm38	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR668690.1
+OR668691.1	genbank:OR668691.1	Panaeolus cyanescens	unknown	LAH37984_Panaeolus_cyanescens_sm39	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR668691.1
+OR668692.1	genbank:OR668692.1	Panaeolus cyanescens	unknown	LAH37985_Panaeolus_cyanescens_sm40	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR668692.1
+OR668693.1	genbank:OR668693.1	Panaeolus cyanescens	unknown	LAH37986_Panaeolus_cyanescens_sm41	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR668693.1
+OR732073.1	genbank:OR732073.1	Panaeolus cinctulus	unknown	OMDL00282	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR732073.1
+OR732074.1	genbank:OR732074.1	Panaeolus foenisecii	unknown	OMDL00387	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR732074.1
+OR767856.1	genbank:OR767856.1	Galeropsis polytrichoides	unknown	HAY-F-005182	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR767856.1
+OR778336.1	genbank:OR778336.1	Panaeolus papilionaceus	unknown	HAY-F-004654	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR778336.1
+OR785902.1	genbank:OR785902.1	Panaeolus cinctulus	expert_unvouchered	OMDL00747	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR785902.1
+OR805465.1	genbank:OR805465.1	Panaeolus antillarum	published		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR805465.1
+OR882614.1	genbank:OR882614.1	Panaeolus cinctulus	unknown	inat:178521600	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR882614.1
+OR886744.1	genbank:OR886744.1	Panaeolus rickenii	sequence_derived	HAY-F-000715	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR886744.1
+OR987159.1	genbank:OR987159.1	Panaeolus cinctulus	unknown	inat:169757989	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR987159.1
+OR987162.1	genbank:OR987162.1	Panaeolus cinctulus	unknown	OMDL00048	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR987162.1
+OR987259.1	genbank:OR987259.1	Panaeolus pantropicalis	unknown	inat:137209237	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR987259.1
+OR987260.1	genbank:OR987260.1	Panaeolus cinctulus	unknown	inat:170057671	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR987260.1
+OR987324.1	genbank:OR987324.1	Panaeolus fraxinophilus	unknown	inat:170758482	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR987324.1
+OR987380.1	genbank:OR987380.1	Panaeolus cinctulus	unknown	inat:170925026	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR987380.1
+OU939884	unite:OU939884	Fungi	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+OU953732	unite:OU953732	Bolbitiaceae	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+PP156181.1	genbank:PP156181.1	Panaeolus punjabensis	unknown	inat:151001118	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP156181.1
+PP291829.1	genbank:PP291829.1	Panaeolus papilionaceus	unknown	JLF12489 CSNM iNaturalist # 197518182	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP291829.1
+PP346186.1	genbank:PP346186.1	Panaeolus subbalteatus	unknown	NXSZSPL-03	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP346186.1
+PP346187.1	genbank:PP346187.1	Panaeolus subbalteatus	unknown	NXSZSPL-03-1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP346187.1
+PP436557.1	genbank:PP436557.1	Panaeolus cinctulus	unknown	inat:179892478	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP436557.1
+PP447475.1	genbank:PP447475.1	Panaeolus acuminatus	published	AMB 20065	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447475.1
+PP447476.1	genbank:PP447476.1	Panaeolus acuminatus	type	Gerhardt 83049 (B)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447476.1
+PP447477.1	genbank:PP447477.1	Panaeolus acuminatus	published	AMB 20069	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447477.1
+PP447481.1	genbank:PP447481.1	Panaeolus acuminatus	published	AMB 20066	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447481.1
+PP447484.1	genbank:PP447484.1	Panaeolus cyanescens	published	AMB 20070	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447484.1
+PP447486.1	genbank:PP447486.1	Panaeolus desertorum	published	GB-0073426	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447486.1
+PP447487.1	genbank:PP447487.1	Panaeolus desertorum	published	B. Dima BG-2022-10-19-1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447487.1
+PP447488.1	genbank:PP447488.1	Panaeolus desertorum	published	B. Dima DB 2022-11-19-8	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447488.1
+PP447491.1	genbank:PP447491.1	Panaeolus fimicola	type	Gerhardt 75349 (B)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447491.1
+PP447493.1	genbank:PP447493.1	Panaeolus foenisecii	published	AMB 20071	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447493.1
+PP447494.1	genbank:PP447494.1	Panaeolus foenisecii	published	AMB 20072	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447494.1
+PP447496.1	genbank:PP447496.1	Panaeolus mediterraneus	published	AMB 20074	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447496.1
+PP447497.1	genbank:PP447497.1	Panaeolus mediterraneus	type	AMB 20075	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447497.1
+PP447498.1	genbank:PP447498.1	Panaeolus olivaceus	published	AMB 20076	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447498.1
+PP447500.1	genbank:PP447500.1	Panaeolus papilionaceus	type	Gerhardt 87085 (B)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447500.1
+PP447501.1	genbank:PP447501.1	Panaeolus parvisporus	type	Gerhardt 5.7.1988 (B)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447501.1
+PP447502.1	genbank:PP447502.1	Panaeolus plantaginiformis	published	TAAM120547	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447502.1
+PP447504.1	genbank:PP447504.1	Panaeolus retirugis	published	AMB 20081	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447504.1
+PP447505.1	genbank:PP447505.1	Panaeolus retirugis	published	AMB 20078	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447505.1
+PP447507.1	genbank:PP447507.1	Panaeolus retirugis	published	AMB 20080	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447507.1
+PP447508.1	genbank:PP447508.1	Panaeolus retirugis	published	AMB 20077	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447508.1
+PP447509.1	genbank:PP447509.1	Panaeolus semiovatus	published	AMB 20084	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447509.1
+PP447511.1	genbank:PP447511.1	Panaeolus semiovatus	published	AMB 20082	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP447511.1
+PP475202.1	genbank:PP475202.1	Panaeolus cyanescens	published	HMAS57723	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475202.1
+PP475203.1	genbank:PP475203.1	Panaeolus sp.	published	HMAS63187	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475203.1
+PP475204.1	genbank:PP475204.1	Panaeolus sp.	published	HMAS69980	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475204.1
+PP475205.1	genbank:PP475205.1	Panaeolus sp.	published	HMAS69959	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475205.1
+PP475206.1	genbank:PP475206.1	Panaeolus sp.	published	HMAS69846	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475206.1
+PP475207.1	genbank:PP475207.1	Panaeolus sp.	published	HMAS69946	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475207.1
+PP475208.1	genbank:PP475208.1	Panaeolus sp.	published	HMAS30524	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475208.1
+PP475209.1	genbank:PP475209.1	Panaeolus sp.	published	HMAS72941	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475209.1
+PP475210.1	genbank:PP475210.1	Panaeolus sp.	published	HMAS57752	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475210.1
+PP475212.1	genbank:PP475212.1	Panaeolus papilionaceus	published	ZRL20170604	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475212.1
+PP475213.1	genbank:PP475213.1	Panaeolus papilionaceus	published	HMAS69762	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475213.1
+PP475214.1	genbank:PP475214.1	Panaeolus papilionaceus	published	ZRL20170602	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475214.1
+PP475215.1	genbank:PP475215.1	Panaeolus papilionaceus	published	ZRL20170654	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475215.1
+PP475216.1	genbank:PP475216.1	Panaeolus papilionaceus	published	ZRL20170603	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475216.1
+PP475218.1	genbank:PP475218.1	Panaeolus sphinctrinus	published	HMAS51233	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475218.1
+PP475219.1	genbank:PP475219.1	Panaeolus sphinctrinus	published	ZRL20220201	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475219.1
+PP475220.1	genbank:PP475220.1	Panaeolus sp.	published	ZRL20210707	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475220.1
+PP475221.1	genbank:PP475221.1	Panaeolus sp.	published	HMAS69910	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475221.1
+PP475223.1	genbank:PP475223.1	Panaeolus sp. MQH-2024a	published	ZRL20160575	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475223.1
+PP475224.1	genbank:PP475224.1	Panaeolus sp. MQH-2024a	published	ZRL20220381	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475224.1
+PP475225.1	genbank:PP475225.1	Panaeolus sp. MQH-2024a	published	ZRL20220560	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475225.1
+PP475226.1	genbank:PP475226.1	Panaeolus sphinctrinus	published	ZRL20220358	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475226.1
+PP475227.1	genbank:PP475227.1	Panaeolus sphinctrinus	published	ZRL20220202	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475227.1
+PP475228.1	genbank:PP475228.1	Panaeolus sphinctrinus	published	ZRL20220360	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475228.1
+PP475229.1	genbank:PP475229.1	Panaeolus sphinctrinus	published	ZRL20181046	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475229.1
+PP475230.1	genbank:PP475230.1	Panaeolus sphinctrinus	published	HMAS72699	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475230.1
+PP475231.1	genbank:PP475231.1	Panaeolus sp. MQH-2024a	published	ZRL20220452	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475231.1
+PP475232.1	genbank:PP475232.1	Panaeolus sp. MQH-2024a	published	ZRL20220039	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475232.1
+PP475233.1	genbank:PP475233.1	Panaeolus sphinctrinus	published	ZRL20190135	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475233.1
+PP475234.1	genbank:PP475234.1	Panaeolus sphinctrinus	published	ZRL20210692	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475234.1
+PP475235.1	genbank:PP475235.1	Panaeolus sphinctrinus	published	ZRL20191490	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475235.1
+PP475236.1	genbank:PP475236.1	Panaeolus sp. MQH-2024a	published	ZRL20220154	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475236.1
+PP475237.1	genbank:PP475237.1	Panaeolus sphinctrinus	published	ZRL20170629	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475237.1
+PP475238.1	genbank:PP475238.1	Panaeolus sphinctrinus	published	ZRL20220203	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475238.1
+PP475239.1	genbank:PP475239.1	Panaeolus sphinctrinus	published	ZRL20220153	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475239.1
+PP475240.1	genbank:PP475240.1	Panaeolus sphinctrinus	published	ZRL2012412	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475240.1
+PP475241.1	genbank:PP475241.1	Panaeolus sp. MQH-2024a	published	ZRL20220451	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475241.1
+PP475242.1	genbank:PP475242.1	Panaeolus sp. MQH-2024a	published	ZRL20220031	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475242.1
+PP475243.1	genbank:PP475243.1	Panaeolus sp. MQH-2024a	published	ZRL20220155	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475243.1
+PP475244.1	genbank:PP475244.1	Panaeolus sp. MQH-2024a	published	ZRL20220044	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475244.1
+PP475245.1	genbank:PP475245.1	Panaeolus sphinctrinus	published	ZRL20220092	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475245.1
+PP475247.1	genbank:PP475247.1	Panaeolus sphinctrinus	published	ZRL20210652	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475247.1
+PP475251.1	genbank:PP475251.1	[Panaeolina] sp. MQH-2024a	published	ZRL20220801	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475251.1
+PP475252.1	genbank:PP475252.1	[Panaeolina] sp. MQH-2024a	published	ZRL20220850	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475252.1
+PP475253.1	genbank:PP475253.1	Panaeolus foenisecii	published	ZRL20220802	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475253.1
+PP475254.1	genbank:PP475254.1	Panaeolus foenisecii	published	ZRL20210661	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475254.1
+PP475255.1	genbank:PP475255.1	Panaeolus foenisecii	published	ZRL20210662	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475255.1
+PP475256.1	genbank:PP475256.1	Panaeolus antillarum	published	HMAS37291	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475256.1
+PP475257.1	genbank:PP475257.1	Panaeolus antillarum	published	ZRL20191951	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475257.1
+PP475261.1	genbank:PP475261.1	Panaeolus semiovatus	published	ZRL20201261	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475261.1
+PP475263.1	genbank:PP475263.1	Panaeolus semiovatus	published	ZRL20201260	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475263.1
+PP475266.1	genbank:PP475266.1	Panaeolus semiovatus	published	ZRL20181933	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475266.1
+PP475267.1	genbank:PP475267.1	Panaeolus semiovatus	published	ZRL2015429	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475267.1
+PP475268.1	genbank:PP475268.1	Panaeolus semiovatus	published	ZRL20190162	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475268.1
+PP475272.1	genbank:PP475272.1	Panaeolus semiovatus	published	ZRL20201190	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475272.1
+PP475273.1	genbank:PP475273.1	Panaeolus semiovatus	published	ZRL20210938	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475273.1
+PP475274.1	genbank:PP475274.1	Panaeolus semiovatus	published	ZRL20210939	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP475274.1
+PP475275	unite:PP475275	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475277	unite:PP475277	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475278	unite:PP475278	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475279	unite:PP475279	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475280	unite:PP475280	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475281	unite:PP475281	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475282	unite:PP475282	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475283	unite:PP475283	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475284	unite:PP475284	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475285	unite:PP475285	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475286	unite:PP475286	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475287	unite:PP475287	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475288	unite:PP475288	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475289	unite:PP475289	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475290	unite:PP475290	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475291	unite:PP475291	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475292	unite:PP475292	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP475293	unite:PP475293	Agaricales	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+PP574007.1	genbank:PP574007.1	Panaeolus papilionaceus	unknown	inat:183708466	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP574007.1
+PP590035.1	genbank:PP590035.1	Panaeolus sp.	published	NY04449017	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP590035.1
+PP590036.1	genbank:PP590036.1	Panaeolus pantropicalis	type	JBSD 130972	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP590036.1
+PP590037.1	genbank:PP590037.1	Panaeolus pantropicalis	published	PAD H0061940	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP590037.1
+PP590038.1	genbank:PP590038.1	Panaeolus pantropicalis	published	PAD H0061941	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP590038.1
+PP590039.1	genbank:PP590039.1	Panaeolus pantropicalis	published	PERTH 09605894	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP590039.1
+PP590040.1	genbank:PP590040.1	Panaeolus pantropicalis	published	B700108104	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP590040.1
+PP590041.1	genbank:PP590041.1	Panaeolus parvisporus	published	B700108103	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP590041.1
+PP590042.1	genbank:PP590042.1	Panaeolus parvisporus	published	B700108102	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP590042.1
+PP594833.1	genbank:PP594833.1	Panaeolus sp. 'CA01'	sequence_derived	HAY-F-005754	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'CA01'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PP594833.1
+PP732381.1	genbank:PP732381.1	Panaeolus sp.	unknown	MushroomObserver.org/525063	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp.', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PP732381.1
+PP734642.1	genbank:PP734642.1	Panaeolus cyanescens	unknown	EF386	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP734642.1
+PP789499.1	genbank:PP789499.1	Galeropsis polytrichoides	unknown	HAY-F-005410	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP789499.1
+PP791107.1	genbank:PP791107.1	Panaeolus foenisecii	unknown	FLAS-F-73032	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP791107.1
+PP791116.1	genbank:PP791116.1	Panaeolus cinctulus	unknown	inat:148337104	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP791116.1
+PP791117.1	genbank:PP791117.1	Panaeolus cinctulus	unknown	inat:148338240	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP791117.1
+PP791124.1	genbank:PP791124.1	Panaeolus cinctulus	unknown	inat:148338235	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP791124.1
+PP808684.1	genbank:PP808684.1	Panaeolus atrobalteatus	unknown	jlh7468-14	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP808684.1
+PP850283.1	genbank:PP850283.1	Panaeolus cinctulus	specialist_unvouchered	inat:148337105	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850283.1
+PP850369.1	genbank:PP850369.1	Panaeolus antillarum	unknown	inat:130504785	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850369.1
+PP850430.1	genbank:PP850430.1	Panaeolus antillarum	specialist_unvouchered	inat:164277377	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850430.1
+PP850434.1	genbank:PP850434.1	Panaeolus cyanescens	expert_vouchered	FLAS-F-73038	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850434.1
+PP850435.1	genbank:PP850435.1	Panaeolus foenisecii	specialist_unvouchered	inat:193599729	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850435.1
+PP850444.1	genbank:PP850444.1	Panaeolus cinctulus	specialist_unvouchered	inat:148338944	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850444.1
+PP850448.1	genbank:PP850448.1	Panaeolus cinctulus	specialist_unvouchered	inat:193562384	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850448.1
+PP850449.1	genbank:PP850449.1	Panaeolus cinctulus	specialist_unvouchered	inat:193599539	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850449.1
+PP850450.1	genbank:PP850450.1	Panaeolus foenisecii	expert_vouchered	FLAS-F-73033	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850450.1
+PP850456.1	genbank:PP850456.1	Panaeolus cyanescens	expert_vouchered	FLAS-F-73036	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850456.1
+PP850536.1	genbank:PP850536.1	Panaeolus cinctulus	specialist_unvouchered	inat:148338513	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850536.1
+PP850546.1	genbank:PP850546.1	Panaeolus cyanescens	expert_vouchered	FLAS-F-73041	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850546.1
+PP850560.1	genbank:PP850560.1	Panaeolus semiovatus	expert_unvouchered	inat:168103636	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850560.1
+PP850621.1	genbank:PP850621.1	Panaeolus cinctulus	specialist_unvouchered	inat:167388182	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850621.1
+PP850658.1	genbank:PP850658.1	Panaeolus oligotrophus	published	FLAS-F-73005	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP850658.1
+PP883526.1	genbank:PP883526.1	Panaeolus fimicola	sequence_derived	FDS-CA-02265	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP883526.1
+PP897780.1	genbank:PP897780.1	Panaeolus alcis	unknown	UBAB23147	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP897780.1
+PP897796.1	genbank:PP897796.1	Panaeolus sp.	unknown	UBAB23244	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP897796.1
+PP938340.1	genbank:PP938340.1	Panaeolus sp.	unknown	FDS-CA-02180	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP938340.1
+PP956939.1	genbank:PP956939.1	Panaeolus sp.	unknown	MushroomObserver.org/466199	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp.', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PP956939.1
+PP959540.1	genbank:PP959540.1	Panaeolus cyanescens	unknown	FLAS-F-73037	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP959540.1
+PP959541.1	genbank:PP959541.1	Panaeolus cyanescens	unknown	FLAS-F-73035	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP959541.1
+PP959553.1	genbank:PP959553.1	Panaeolus cinctulus	unknown	inat:148337693	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP959553.1
+PP959554.1	genbank:PP959554.1	Panaeolus pantropicalis	unknown	FLAS-F-73039	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP959554.1
+PP959642.1	genbank:PP959642.1	Panaeolus cinctulus	unknown	inat:148337517	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP959642.1
+PP968698.1	genbank:PP968698.1	Panaeolus semiovatus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP968698.1
+PP973340.1	genbank:PP973340.1	Panaeolus foenisecii	unknown	HAY-F-004349	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP973340.1
+PP998475.1	genbank:PP998475.1	Panaeolus punjabensis	published	ANGE1898	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP998475.1
+PQ114372.1	genbank:PQ114372.1	Panaeolus cinctulus	unknown	II_15_B1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ114372.1
+PQ201973.1	genbank:PQ201973.1	Panaeolus foenisecii	unknown	HAY-F-004267	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ201973.1
+PQ256370.1	genbank:PQ256370.1	Panaeolus pantropicalis	expert_unvouchered	FLAS-F-73040	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ256370.1
+PQ256373.2	genbank:PQ256373.2	Panaeolus papilionaceus	unknown	inat:180330849	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ256373.2
+PQ256404.1	genbank:PQ256404.1	Panaeolus foenisecii	unknown	inat:180329148	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ256404.1
+PQ256472.1	genbank:PQ256472.1	Panaeolus antillarum	expert_unvouchered	FLAS-F-73034	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ256472.1
+PQ319857.1	genbank:PQ319857.1	Panaeolus acuminatus	unknown	9731-KASH	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ319857.1
+PQ368442.1	genbank:PQ368442.1	Panaeolus sp. 'CA03'	sequence_derived	FDS-CA-03702	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'CA03'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PQ368442.1
+PQ453649.1	genbank:PQ453649.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	FDS-CA-05283	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ453649.1
+PQ492915.1	genbank:PQ492915.1	Panaeolus sp. 'CA02'	sequence_derived	inat:195292481	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ492915.1
+PQ517169.1	genbank:PQ517169.1	Panaeolus sp.	unknown	iNat163328308	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ517169.1
+PQ517170.1	genbank:PQ517170.1	Panaeolus olivaceus	unknown	iNat161727456	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ517170.1
+PQ579839.1	genbank:PQ579839.1	Panaeolus olivaceus	unknown	IZSH-008	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ579839.1
+PQ586198.1	genbank:PQ586198.1	Panaeolus rickenii	sequence_derived	HAY-F-000759	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ586198.1
+PQ615545.1	genbank:PQ615545.1	Panaeolus cinctulus	unknown	inat:179340764	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ615545.1
+PQ615547.1	genbank:PQ615547.1	Panaeolus cinctulus	unknown	inat:180293221	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ615547.1
+PQ639091.1	genbank:PQ639091.1	Panaeolus cinctulus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ639091.1
+PQ639173.1	genbank:PQ639173.1	Panaeolus alcis	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ639173.1
+PQ639205.1	genbank:PQ639205.1	Panaeolus sp. 'SE103'	sequence_derived		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ639205.1
+PQ639206.1	genbank:PQ639206.1	Panaeolus foenisecii	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ639206.1
+PQ641276.1	genbank:PQ641276.1	Panaeolus foenisecii	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ641276.1
+PQ644384.1	genbank:PQ644384.1	Panaeolus foenisecii	unknown	inat:196971701	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ644384.1
+PQ653133.1	genbank:PQ653133.1	Panaeolus sp. 'SE103'	sequence_derived		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ653133.1
+PQ653214.1	genbank:PQ653214.1	Panaeolus sp. 'SE103'	sequence_derived		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ653214.1
+PQ653312.1	genbank:PQ653312.1	Panaeolus papilionaceus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ653312.1
+PQ678530.1	genbank:PQ678530.1	Panaeolus sp. 'IN01'	sequence_derived	FLAS-F-74577	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'IN01'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PQ678530.1
+PQ678531.2	genbank:PQ678531.2	Panaeolus chlorocystis	specialist_unvouchered	inat:193561740	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ678531.2
+PQ678609.1	genbank:PQ678609.1	Panaeolus bisporus	unknown	inat:227798030	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ678609.1
+PQ678625.1	genbank:PQ678625.1	Panaeolus antillarum	specialist_unvouchered	inat:192340762	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ678625.1
+PQ691301.1	genbank:PQ691301.1	Panaeolus pantropicalis	expert_vouchered	FLAS-F-74562	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ691301.1
+PQ691307.1	genbank:PQ691307.1	Panaeolus cinctulus	specialist_unvouchered	inat:218769267	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ691307.1
+PQ691308.1	genbank:PQ691308.1	Panaeolus cinctulus	specialist_unvouchered	inat:218769271	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ691308.1
+PQ691310.1	genbank:PQ691310.1	Panaeolus cinctulus	specialist_unvouchered	inat:220257551	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ691310.1
+PQ691312.1	genbank:PQ691312.1	Panaeolus cinctulus	expert_vouchered	FLAS-F-73042	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ691312.1
+PQ691325.1	genbank:PQ691325.1	Panaeolus oligotrophus	published	TENN-F-079010	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ691325.1
+PQ691386.1	genbank:PQ691386.1	Panaeolus cinctulus	expert_vouchered	FLAS-F-73043	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ691386.1
+PQ721037.1	genbank:PQ721037.1	Panaeolus papilionaceus	unknown	B23183	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ721037.1
+PQ725995.1	genbank:PQ725995.1	Panaeolus oligotrophus	type	FLAS-F-73004	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ725995.1
+PQ732332.1	genbank:PQ732332.1	Panaeolus alcis	unknown	UBA23104	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ732332.1
+PQ732745.1	genbank:PQ732745.1	Panaeolus alcis	unknown	UBA23093	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ732745.1
+PQ756931.1	genbank:PQ756931.1	Panaeolus sp.	unknown	FJAU72431	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756931.1
+PQ756932.1	genbank:PQ756932.1	Panaeolus sp.	unknown	FJAU72432	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756932.1
+PQ756933.1	genbank:PQ756933.1	Panaeolus sp.	unknown	FJAU72433	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756933.1
+PQ756934.1	genbank:PQ756934.1	Panaeolus sp.	unknown	FJAU72434	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756934.1
+PQ756935.1	genbank:PQ756935.1	Panaeolus sp.	unknown	FJAU72435	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756935.1
+PQ756936.1	genbank:PQ756936.1	Panaeolus sp.	unknown	FJAU72436	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756936.1
+PQ756937.1	genbank:PQ756937.1	Panaeolus sp.	unknown	FJAU72437	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756937.1
+PQ756938.1	genbank:PQ756938.1	Panaeolus sp.	unknown	FJAU72438	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756938.1
+PQ756939.1	genbank:PQ756939.1	Panaeolus sp.	unknown	FJAU72439	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756939.1
+PQ756940.1	genbank:PQ756940.1	Panaeolus sp.	unknown	FJAU72440	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756940.1
+PQ756941.1	genbank:PQ756941.1	Panaeolus sp.	unknown	FJAU72441	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756941.1
+PQ756942.1	genbank:PQ756942.1	Panaeolus sp.	unknown	FJAU72442	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756942.1
+PQ756943.1	genbank:PQ756943.1	Panaeolus sp.	unknown	FJAU72443	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ756943.1
+PQ763355.1	genbank:PQ763355.1	Panaeolus sp. 'PNW05'	sequence_derived	inat:207822542	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'PNW05'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PQ763355.1
+PQ773211.1	genbank:PQ773211.1	Panaeolus papilionaceus	unknown	inat:228803962	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ773211.1
+PQ778812.1	genbank:PQ778812.1	Panaeolus sp. 'IN01'	sequence_derived	MYCO1000002	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'IN01'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PQ778812.1
+PQ778813.1	genbank:PQ778813.1	Panaeolus sp. 'IN01'	sequence_derived	MYCO1000001	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'IN01'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PQ778813.1
+PQ778949.1	genbank:PQ778949.1	Panaeolus sp. 'IN01'	sequence_derived	TENN-F-076324	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'IN01'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PQ778949.1
+PQ847636.1	genbank:PQ847636.1	Panaeolus sp. 'NSW01'	sequence_derived	inat:192302793	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ847636.1
+PQ847821.1	genbank:PQ847821.1	Panaeolus foenisecii	unknown	inat:189386126	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ847821.1
+PQ847853.1	genbank:PQ847853.1	Panaeolus papilionaceus	unknown	inat:197263481	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ847853.1
+PV020825.1	genbank:PV020825.1	Panaeolus sp. 'CA04'	sequence_derived	FDS-CA-02041	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV020825.1
+PV020834.1	genbank:PV020834.1	Panaeolus sp. 'CA04'	sequence_derived	FDS-CA-02023	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV020834.1
+PV020837.1	genbank:PV020837.1	Panaeolus sp. 'CA04'	sequence_derived	FDS-CA-02055	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV020837.1
+PV101319.1	genbank:PV101319.1	Panaeolus foenisecii	unknown	inat:118692317	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV101319.1
+PV107989.1	genbank:PV107989.1	Panaeolus sphinctrinus	unknown	CIRM-CF:658	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV107989.1
+PV108009.1	genbank:PV108009.1	Panaeolus fimicola	unknown	CIRM-CF:714	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV108009.1
+PV176080.1	genbank:PV176080.1	Panaeolus sp. 'ECU01'	sequence_derived	KUNIK334	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV176080.1
+PV176081.1	genbank:PV176081.1	Panaeolus fraxinophilus	sequence_derived	CM23-09856	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV176081.1
+PV210948.1	genbank:PV210948.1	Panaeolus sp. 'SA01'	sequence_derived	inat:260932110	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV210948.1
+PV223634.1	genbank:PV223634.1	Panaeolus cinctulus	unknown	inat:196946693	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV223634.1
+PV235292.1	genbank:PV235292.1	Panaeolus cyanescens	unknown	W10	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV235292.1
+PV299258.1	genbank:PV299258.1	Panaeolus sp. MA-2024a	published	LAH38167	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV299258.1
+PV299260.1	genbank:PV299260.1	Panaeolus sp. MA-2024b	published	LAH38169	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV299260.1
+PV412257.1	genbank:PV412257.1	Panaeolus sp.	unknown	inat:20774973	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV412257.1
+PV444409.1	genbank:PV444409.1	Panaeolus acuminatus	unknown	MM24-11	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV444409.1
+PV484629.1	genbank:PV484629.1	Panaeolus oligotrophus	published	FLAS-F-73128	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV484629.1
+PV491905.1	genbank:PV491905.1	Panaeolus antillarum	unknown	UBA240428	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV491905.1
+PV544379.1	genbank:PV544379.1	Panaeolus sp.	unknown	UBA24000034	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV544379.1
+PV544380.1	genbank:PV544380.1	Panaeolus sp.	unknown	UBA24000100	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV544380.1
+PV544668.1	genbank:PV544668.1	Panaeolus sp.	unknown	UBA24000894	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV544668.1
+PV576357.1	genbank:PV576357.1	Panaeolus cyanescens	unknown	HBCZ20240801-01	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV576357.1
+PV595915.1	genbank:PV595915.1	Panaeolus antillarum	unknown	ao-141	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV595915.1
+PV626778.1	genbank:PV626778.1	Panaeolus sp. 'CA04'	sequence_derived	HAY-F-001289	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV626778.1
+PV706701.1	genbank:PV706701.1	Panaeolus fimicola	unknown	HKAS 134202	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV706701.1
+PV706714.1	genbank:PV706714.1	Panaeolus foenisecii	unknown	HKAS 133762	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV706714.1
+PV708594.1	genbank:PV708594.1	Panaeolus pantropicalis	unknown	inat:229478852	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV708594.1
+PV780678.1	genbank:PV780678.1	Galeropsis sp. 'polytrichoides-CA01'	sequence_derived	HAY-F-011580	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV780678.1
+PV843198.1	genbank:PV843198.1	Panaeolus antillarum	unknown	GC19101804	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV843198.1
+PV911410.1	genbank:PV911410.1	Panaeolus foenisecii	unknown	inat:119603228	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV911410.1
+PV995509.1	genbank:PV995509.1	Panaeolus cinctulus	unknown	inat:235048271	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV995509.1
+PX098023.1	genbank:PX098023.1	Panaeolus foenisecii	unknown	ZJNU87	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX098023.1
+PX219645.1	genbank:PX219645.1	Panaeolus plantaginiformis	unknown	ERE-Fungi-00026	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX219645.1
+PX334270.1	genbank:PX334270.1	Panaeolus chlorocystis	unknown	FLAS-F-74567	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX334270.1
+PX375883.1	genbank:PX375883.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	inat:228549861	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX375883.1
+PX404191.1	genbank:PX404191.1	Panaeolus fraxinophilus	unknown	inat:233635248	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX404191.1
+PX657735.1	genbank:PX657735.1	Panaeolus acuminatus	unknown	OSC:iNat#252434333	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX657735.1
+PX686158.1	genbank:PX686158.1	Panaeolus cinctulus	unknown	inat:235048274	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX686158.1
+PX687368.1	genbank:PX687368.1	Panaeolus olivaceus	unknown	inat:213274920	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX687368.1
+PX720574.1	genbank:PX720574.1	Panaeolus foenisecii	unknown	OKA-TR3288	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX720574.1
+PX843585.1	genbank:PX843585.1	Panaeolus cinctulus	unknown	inat:319972954	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX843585.1
+PX843621.1	genbank:PX843621.1	Panaeolus sp. 'IND01'	sequence_derived	inat:177908874	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX843621.1
+PX860249.1	genbank:PX860249.1	Panaeolus cinctulus	unknown	inat:227879170	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX860249.1
+PX860266.1	genbank:PX860266.1	Panaeolus pantropicalis	unknown	MYCO-2025-992790	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX860266.1
+PX860287.1	genbank:PX860287.1	Panaeolus bisporus	unknown	inat:216604446	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX860287.1
+PX860289.1	genbank:PX860289.1	Panaeolus cyanescens	unknown	inat:295842318	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX860289.1
+PX860295.1	genbank:PX860295.1	Panaeolus cinctulus	sequence_derived	inat:280384724	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX860295.1
+PX868520.1	genbank:PX868520.1	Panaeolus cyanescens	published	FJAU78366	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868520.1
+PX868521.1	genbank:PX868521.1	Panaeolus sp.	published	FJAU78350	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868521.1
+PX868522.1	genbank:PX868522.1	Panaeolus bambusicola	published	FJAU78369	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868522.1
+PX868523.1	genbank:PX868523.1	Panaeolus latifolius	type	FJAU78340	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868523.1
+PX868524.1	genbank:PX868524.1	Panaeolus semiovatus	published	FJAU78355	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868524.1
+PX868525.1	genbank:PX868525.1	Panaeolus papilionaceus	published	FJAU78334	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868525.1
+PX868526.1	genbank:PX868526.1	Panaeolus semiovatus	published	FJAU78354	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868526.1
+PX868527.1	genbank:PX868527.1	Panaeolus subbalteatus	published	FJAU78343	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868527.1
+PX868528.1	genbank:PX868528.1	Panaeolus praecox	published	FJAU78356	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868528.1
+PX868529.1	genbank:PX868529.1	Panaeolus fraxinophilus	published	FJAU78347	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868529.1
+PX868530.1	genbank:PX868530.1	Panaeolus bambusicola	type	FJAU78368	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868530.1
+PX868531.1	genbank:PX868531.1	Crucispora rhombisperma	published	FJAU78367	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868531.1
+PX868532.1	genbank:PX868532.1	Panaeolus bisporus	published	FJAU78365	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868532.1
+PX868533.1	genbank:PX868533.1	Panaeolus latifolius	published	FJAU78341	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868533.1
+PX868534.1	genbank:PX868534.1	Panaeolus ovinus	type	FJAU78336	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868534.1
+PX868535.1	genbank:PX868535.1	Panaeolus ovinus	published	FJAU78337	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868535.1
+PX868536.1	genbank:PX868536.1	Panaeolus foenisecii	published	FJAU78358	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868536.1
+PX868537.1	genbank:PX868537.1	Panaeolus antillarum	published	FJAU78353	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868537.1
+PX868538.1	genbank:PX868538.1	Panaeolus cinctulus	published	FJAU78345	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868538.1
+PX868539.1	genbank:PX868539.1	Panaeolus foenisecii	published	FJAU78360	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868539.1
+PX868540.1	genbank:PX868540.1	Panaeolus alcis	published	FJAU78332	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868540.1
+PX868541.1	genbank:PX868541.1	Panaeolus sp.	published	FJAU78349	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868541.1
+PX868542.1	genbank:PX868542.1	Panaeolus foenisecii	published	FJAU78359	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868542.1
+PX868543.1	genbank:PX868543.1	Panaeolus acuminatus	published	FJAU78351	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868543.1
+PX868544.1	genbank:PX868544.1	Panaeolus fraxinophilus	published	FJAU78346	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868544.1
+PX868545.1	genbank:PX868545.1	Panaeolus sp.	published	FJAU78339	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868545.1
+PX868546.1	genbank:PX868546.1	Panaeolus antillarum	published	FJAU78352	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868546.1
+PX868547.1	genbank:PX868547.1	Panaeolus bisporus	published	FJAU78362	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868547.1
+PX868549.1	genbank:PX868549.1	Panaeolus papilionaceus	published	FJAU78333	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868549.1
+PX868552.1	genbank:PX868552.1	Panaeolus subbalteatus	published	FJAU78342	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868552.1
+PX868553.1	genbank:PX868553.1	Panaeolus sp.	published	FJAU78364	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868553.1
+PX868554.1	genbank:PX868554.1	Panaeolus foenisecii	published	FJAU78361	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868554.1
+PX868555.1	genbank:PX868555.1	Panaeolus sp.	published	FJAU78338	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868555.1
+PX868556.1	genbank:PX868556.1	Panaeolus parvisporus	published	FJAU78330	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868556.1
+PX868557.1	genbank:PX868557.1	Panaeolus cinctulus	published	FJAU78344	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868557.1
+PX868558.1	genbank:PX868558.1	Panaeolus praecox	type	FJAU78357	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868558.1
+PX868559.1	genbank:PX868559.1	Panaeolus ovinus	published	FJAU78335	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX868559.1
+PX870847.1	genbank:PX870847.1	Panaeolus papilionaceus	published	K(M):188466	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX870847.1
+PX914105.1	genbank:PX914105.1	Panaeolus chlorocystis	type	F:C0004074F	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX914105.1
+PX966860.1	genbank:PX966860.1	Panaeolus acuminatus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX966860.1
+PZ011502.1	genbank:PZ011502.1	Panaeolus sp. 'JC5473'	sequence_derived	MO593372	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'JC5473'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PZ011502.1
+PZ018032.1	genbank:PZ018032.1	Panaeolus mexicanus	unknown	inat:220573243	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ018032.1
+PZ112146.1	genbank:PZ112146.1	Panaeolus acuminatus	unknown	NFSG_20251020_01TL	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ112146.1
+PZ179937.1	genbank:PZ179937.1	Panaeolus foenisecii	unknown	NSK 1017417	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ179937.1
+PZ201912.1	genbank:PZ201912.1	Panaeolus sp. 'SA02'	sequence_derived	inat:277394640	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ201912.1
+PZ250500.1	genbank:PZ250500.1	Panaeolus oligotrophus	sequence_derived	FLAS-F-74569	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ250500.1
+PZ259545.1	genbank:PZ259545.1	Panaeolus pantropicalis	unknown	MYCO KCP-23-320-03	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ259545.1
+PZ272443.1	genbank:PZ272443.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	MICH:212224	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ272443.1
+PZ282989.1	genbank:PZ282989.1	Panaeolus fontinalis	unknown	TENN:076324	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus fontinalis', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.ncbi.nlm.nih.gov/nuccore/PZ282989.1
+PZ330412.1	genbank:PZ330412.1	Panaeolus alcis	published	20190808-17a	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ330412.1
+PZ330496.1	genbank:PZ330496.1	Panaeolus sp.	published	20190809-3b	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ330496.1
+PZ331610.1	genbank:PZ331610.1	Panaeolus papilionaceus	published	20200923-24a	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ331610.1
+PZ331623.1	genbank:PZ331623.1	Panaeolus papilionaceus	published	20200923-32b	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ331623.1
+PZ331730.1	genbank:PZ331730.1	Panaeolus papilionaceus	published	20200927-14a	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ331730.1
+PZ331744.1	genbank:PZ331744.1	Panaeolus rickenii	published	20200927-1b	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ331744.1
+PZ337948.1	genbank:PZ337948.1	Panaeolus sp. 'NL01'	sequence_derived	inat:326182479	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ337948.1
+PZ340416.1	genbank:PZ340416.1	Panaeolus foenisecii	unknown	CORS:FNG/NS/23092203	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ340416.1
+PZ340418.1	genbank:PZ340418.1	Panaeolus foenisecii	unknown	CORS:FNG/NS/23092204	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ340418.1
+PZ356690.1	genbank:PZ356690.1	Panaeolus acuminatus	unknown	MICH:207903	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ356690.1
+PZ356703.1	genbank:PZ356703.1	Panaeolus papilionaceus	unknown	MICH:207484	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ356703.1
+PZ356704.1	genbank:PZ356704.1	Panaeolus sp. 'PNW03'	sequence_derived	MICH:213169	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ356704.1
+PZ382182.1	genbank:PZ382182.1	Panaeolus cinctulus	unknown	inat:57989503	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ382182.1
+PZ382183.1	genbank:PZ382183.1	Panaeolus cinctulus	unknown	inat:58065466	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ382183.1
+PZ382555.1	genbank:PZ382555.1	Panaeolus fimicola	unknown	142721290	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ382555.1
+PZ455011.1	genbank:PZ455011.1	Panaeolus papilionaceus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ455011.1
+PZ455033.1	genbank:PZ455033.1	Panaeolus foenisecii	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ455033.1
+PZ484199.1	genbank:PZ484199.1	Panaeolus acuminatus	unknown	BC25-09261	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ484199.1
+PZ484203.1	genbank:PZ484203.1	Panaeolus sp. 'CA02'	sequence_derived	FRFLL-166	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ484203.1
+PZ484205.1	genbank:PZ484205.1	Panaeolus olivaceus	sequence_derived	BC26-15660	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ484205.1
+PZ506183.1	genbank:PZ506183.1	Panaeolus cyanescens	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ506183.1
+PZ517081.1	genbank:PZ517081.1	Panaeolus sp. 'SE102'	sequence_derived		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ517081.1
+PZ517101.1	genbank:PZ517101.1	Panaeolus sp. 'SE101'	sequence_derived		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ517101.1
+PZ536860.1	genbank:PZ536860.1	Panaeolus sp. 'WA01'	sequence_derived	inat:509038	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ536860.1
+PZ547522.1	genbank:PZ547522.1	Panaeolus sp. 'SE105'	sequence_derived		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ547522.1
+PZ596733.1	genbank:PZ596733.1	Panaeolus papilionaceus	published	LQ23	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ596733.1
+PZ617386.1	genbank:PZ617386.1	Panaeolus texensis	type	MICH:350	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ617386.1
+PZ623332.1	genbank:PZ623332.1	Panaeolus cinctulus	unknown	WM1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ623332.1
+PZ716327.1	genbank:PZ716327.1	Panaeolus detriticola	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ716327.1
+PZ716330.1	genbank:PZ716330.1	Panaeolus sp.	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ716330.1
+PZ735505.1	genbank:PZ735505.1	Panaeolus sp. 'AR01'	sequence_derived	MO25-02999	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ735505.1
+PZ786488.1	genbank:PZ786488.1	Panaeolus antillarum	unknown	NFSG_20250817_01JB	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ786488.1
+PZ843620.1	genbank:PZ843620.1	Panaeolus acuminatus	unknown	OTA:76411	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ843620.1
+PZ924030.1	genbank:PZ924030.1	Panaeolus semiovatus	unknown	LTS704	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ924030.1
+PZ924390.1	genbank:PZ924390.1	Panaeolus acuminatus	unknown	DMJ278	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ924390.1
+PZ924487.1	genbank:PZ924487.1	Panaeolus rickenii	unknown	GuHB169	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ924487.1
+PZ955544.1	genbank:PZ955544.1	Panaeolus cinctulus	unknown	WM3	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ955544.1
+PZ996858.1	genbank:PZ996858.1	Panaeolus cinctulus	unknown	WM13	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ996858.1
+PZ997316.1	genbank:PZ997316.1	Panaeolus sp.	unknown	MNHN-PC-PC0715446	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ997316.1
+PZ997548.1	genbank:PZ997548.1	Panaeolus dunensis	unknown	MNHN-PC-PC0715779	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ997548.1
+PZ999112.1	genbank:PZ999112.1	Panaeolus acuminatus	unknown	MNHN-PC-PC0855872	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ999112.1
+PZ999238.1	genbank:PZ999238.1	Panaeolus sp.	unknown	MNHN-PC-PC0855772	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ999238.1
+PZ999522.1	genbank:PZ999522.1	Panaeolus mediterraneus	unknown		ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ999522.1
+QB009936.1	genbank:QB009936.1	Panaeolus acuminatus	unknown	LTS994	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB009936.1
+QB139683.1	genbank:QB139683.1	Panaeolus cinctulus	unknown	KUNIK605	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB139683.1
+QB200595.1	genbank:QB200595.1	Panaeolus pantropicalis	unknown	inat:247177979	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB200595.1
+QB260358.1	genbank:QB260358.1	Panaeolus olivaceus	unknown	MONI26091901	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB260358.1
+QB282938.1	genbank:QB282938.1	Panaeolus sp.	unknown	INAT376442038 ITS	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB282938.1
+QB354898.1	genbank:QB354898.1	Panaeolus fimbriatus	unknown	inat:288975121	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB354898.1
+QB354970.1	genbank:QB354970.1	Panaeolus sylvaticus	sequence_derived	inat:398889948	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB354970.1
+UDB011744	unite:UDB011744	Panaeolus papilionaceus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB011799	unite:UDB011799	Panaeolus semiovatus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+UDB015314	unite:UDB015314	Panaeolus papilionaceus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB015321	unite:UDB015321	Panaeolus fimicola	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+UDB015326	unite:UDB015326	Panaeolus cinctulus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+UDB015330	unite:UDB015330	Panaeolus papilionaceus var. parvisporus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB015423	unite:UDB015423	Panaeolina foenisecii	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB015515	unite:UDB015515	Panaeolus acuminatus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB015729	unite:UDB015729	Panaeolus papilionaceus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB018810	unite:UDB018810	Panaeolina foenisecii	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB019537	unite:UDB019537	Panaeolus papilionaceus var. capitatocystis	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB024638	unite:UDB024638	Panaeolus fimicola	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+UDB0261298	unite:UDB0261298		sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991495	unite:UDB02991495	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991498	unite:UDB02991498	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991760	unite:UDB02991760	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991799	unite:UDB02991799	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991802	unite:UDB02991802	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991823	unite:UDB02991823	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991825	unite:UDB02991825	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991842	unite:UDB02991842	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991848	unite:UDB02991848	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991855	unite:UDB02991855	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02991857	unite:UDB02991857	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02992161	unite:UDB02992161	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02992269	unite:UDB02992269	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02992275	unite:UDB02992275	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02992279	unite:UDB02992279	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+UDB02992288	unite:UDB02992288	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02992542	unite:UDB02992542	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02992573	unite:UDB02992573	Panaeolus	sequence_derived		neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844406.10FU
+UDB02992576	unite:UDB02992576	Panaeolus	sequence_derived		neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844406.10FU
+UDB02992587	unite:UDB02992587	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02992595	unite:UDB02992595	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02992610	unite:UDB02992610	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844409.10FU
+UDB02992620	unite:UDB02992620	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844431.10FU
+UDB02992626	unite:UDB02992626	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844409.10FU
+UDB02992644	unite:UDB02992644	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844415.10FU
+UDB02992686	unite:UDB02992686	Panaeolus	sequence_derived		neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844420.10FU
+UDB02992696	unite:UDB02992696	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844409.10FU
+UDB02992698	unite:UDB02992698	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844409.10FU
+UDB02992973	unite:UDB02992973	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844409.10FU
+UDB02993000	unite:UDB02993000	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02993001	unite:UDB02993001	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB02993005	unite:UDB02993005	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844415.10FU
+UDB02993008	unite:UDB02993008	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+UDB02993014	unite:UDB02993014	Panaeolus	sequence_derived		neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844417.10FU
+UDB0314218	unite:UDB0314218	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB033807	unite:UDB033807	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844415.10FU
+UDB033869	unite:UDB033869	Panaeolus papilionaceus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB033926	unite:UDB033926	Panaeolus papilionaceus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB034188	unite:UDB034188	Panaeolina foenisecii	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB035977	unite:UDB035977	Panaeolus fimicola	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+UDB037501	unite:UDB037501	Panaeolus papilionaceus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB0456330	unite:UDB0456330		sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB0497881	unite:UDB0497881		sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB0710115	unite:UDB0710115	Panaeolina	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB0717287	unite:UDB0717287		sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB0746702	unite:UDB0746702	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB0747570	unite:UDB0747570	Fungi	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB0747798	unite:UDB0747798	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB0748078	unite:UDB0748078	Fungi	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844410.10FU
+UDB0748179	unite:UDB0748179	Fungi	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844428.10FU
+UDB0750047	unite:UDB0750047	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844421.10FU
+UDB07672891	unite:UDB07672891	Panaeolus papilionaceus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844410.10FU
+UDB07674900	unite:UDB07674900	Panaeolus olivaceus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB07686055	unite:UDB07686055	Panaeolus fimicola	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB0770146	unite:UDB0770146		sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+UDB0780292	unite:UDB0780292	Panaeolus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844425.10FU
+UDB0800254	unite:UDB0800254	Panaeolus papilionaceus	sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844407.10FU
+UDB098683	unite:UDB098683		sequence_derived		ingroup		https://unite.ut.ee/bl_forw_sh.php?sh_name=SH0844427.10FU
+inat_101525221	inat:101525221	Panaeolus acuminatus	unknown	inat:101525221	ingroup		https://www.inaturalist.org/observations/101525221
+inat_10328011	inat:10328011	Panaeolus retirugis	sequence_derived	inat:10328011	ingroup		https://www.inaturalist.org/observations/10328011
+inat_1075111	inat:1075111	Panaeolus foenisecii	unknown	PDD 95260 https://scd.landcareresearch.co.nz/Specimen/PDD%2095260	ingroup		https://www.inaturalist.org/observations/1075111
+inat_108623021	inat:108623021	Panaeolus semiovatus phalaenarum	unknown	inat:108623021	ingroup		https://www.inaturalist.org/observations/108623021
+inat_110553757	inat:110553757	Panaeolus acuminatus	unknown	inat:110553757	ingroup		https://www.inaturalist.org/observations/110553757
+inat_111738559	inat:111738559	Panaeolina	sequence_derived	inat:111738559	ingroup		https://www.inaturalist.org/observations/111738559
+inat_113999872	inat:113999872	Panaeolus fimicola	sequence_derived	inat:113999872	ingroup		https://www.inaturalist.org/observations/113999872
+inat_117188093	inat:117188093	Panaeolus foenisecii	sequence_derived	inat:117188093	ingroup		https://www.inaturalist.org/observations/117188093
+inat_121622198	inat:121622198	Panaeolus foenisecii	sequence_derived	inat:121622198	ingroup		https://www.inaturalist.org/observations/121622198
+inat_121798501	inat:121798501	Panaeolus acuminatus	unknown	inat:121798501	ingroup		https://www.inaturalist.org/observations/121798501
+inat_123027279	inat:123027279	Galeropsis polytrichoides	unknown	123027279	ingroup		https://www.inaturalist.org/observations/123027279
+inat_124980551	inat:124980551	Panaeolus papilionaceus	unknown	inat:124980551	ingroup		https://www.inaturalist.org/observations/124980551
+inat_130255349	inat:130255349	Panaeolus retirugis	unknown	FDS00140	ingroup		https://www.inaturalist.org/observations/130255349
+inat_133701304	inat:133701304	Panaeolus foenisecii	unknown	inat:133701304	ingroup		https://www.inaturalist.org/observations/133701304
+inat_135335805	inat:135335805	Panaeolus cinctulus	sequence_derived	inat:135335805	ingroup		https://www.inaturalist.org/observations/135335805
+inat_144833225	inat:144833225	Panaeolus olivaceus	unknown	inat:144833225	ingroup		https://www.inaturalist.org/observations/144833225
+inat_144951676	inat:144951676	Panaeolus acuminatus rickenii	sequence_derived	inat:144951676	ingroup		https://www.inaturalist.org/observations/144951676
+inat_1456037	inat:1456037	Panaeolus olivaceus	unknown	PDD 87787 https://scd.landcareresearch.co.nz/Specimen/PDD%2087787	ingroup		https://www.inaturalist.org/observations/1456037
+inat_147235413	inat:147235413	Panaeolus olivaceus	unknown	inat:147235413	ingroup		https://www.inaturalist.org/observations/147235413
+inat_147470615	inat:147470615	Panaeolus cyanescens	unknown	inat:147470615	ingroup		https://www.inaturalist.org/observations/147470615
+inat_15087042	inat:15087042	Panaeolus sp. 'cinctulus-CA01'	sequence_derived	inat:15087042	ingroup		https://www.inaturalist.org/observations/15087042
+inat_161291102	inat:161291102	Panaeolus foenisecii	unknown	inat:161291102	ingroup		https://www.inaturalist.org/observations/161291102
+inat_162209929	inat:162209929	Panaeolus foenisecii	unknown	MYCO-1003627	ingroup		https://www.inaturalist.org/observations/162209929
+inat_162890305	inat:162890305	Panaeolus foenisecii	unknown	BD308	ingroup		https://www.inaturalist.org/observations/162890305
+inat_165952988	inat:165952988	Panaeolus foenisecii	unknown	MYCO-1003642	ingroup		https://www.inaturalist.org/observations/165952988
+inat_168778053	inat:168778053	Panaeolus cylindrosporus	unknown	inat:168778053	ingroup		https://www.inaturalist.org/observations/168778053
+inat_171732501	inat:171732501	Panaeolus foenisecii	unknown	inat:171732501	ingroup		https://www.inaturalist.org/observations/171732501
+inat_178088160	inat:178088160	Panaeolus foenisecii	unknown	MYCO CM23-06881	ingroup		https://www.inaturalist.org/observations/178088160
+inat_179417880	inat:179417880	Panaeolus cinctulus	unknown	MYCO 3226	ingroup		https://www.inaturalist.org/observations/179417880
+inat_180360097	inat:180360097	Panaeolus cinctulus	unknown	inat:180360097	ingroup		https://www.inaturalist.org/observations/180360097
+inat_184403124	inat:184403124	Panaeolus	unknown	inat:184403124	ingroup		https://www.inaturalist.org/observations/184403124
+inat_186501819	inat:186501819	Panaeolus foenisecii	unknown	MYCO WF23-0069	ingroup		https://www.inaturalist.org/observations/186501819
+inat_187988432	inat:187988432	Panaeolus cinctulus	unknown	MYCO CM23-19541	ingroup		https://www.inaturalist.org/observations/187988432
+inat_188274516	inat:188274516	Panaeolus foenisecii	unknown	MYCO CM23-04815	ingroup		https://www.inaturalist.org/observations/188274516
+inat_188320476	inat:188320476	Panaeolus olivaceus	unknown	MYCO CM23-21096	ingroup		https://www.inaturalist.org/observations/188320476
+inat_188631580	inat:188631580	Panaeolus cinctulus	unknown	MYCO CM23-19542	ingroup		https://www.inaturalist.org/observations/188631580
+inat_189287031	inat:189287031	Panaeolus papilionaceus	unknown	MYCO CM23-26104	ingroup		https://www.inaturalist.org/observations/189287031
+inat_189677534	inat:189677534	Panaeolus cyanescens	unknown	inat:189677534	ingroup		https://www.inaturalist.org/observations/189677534
+inat_18992829	inat:18992829	Panaeolus fimbriatus	unknown	PDD 87362 https://scd.landcareresearch.co.nz/Specimen/PDD%2087362	ingroup		https://www.inaturalist.org/observations/18992829
+inat_19171838	inat:19171838	Panaeolus foenisecii	unknown	inat:19171838	ingroup		https://www.inaturalist.org/observations/19171838
+inat_193562650	inat:193562650	Panaeolus cinctulus	unknown	inat:193562650	ingroup		https://www.inaturalist.org/observations/193562650
+inat_195352534	inat:195352534	Panaeolus cinctulus	unknown	MYCO-1011093	ingroup		https://www.inaturalist.org/observations/195352534
+inat_198963633	inat:198963633	Panaeolus cinctulus	unknown	inat:198963633	ingroup		https://www.inaturalist.org/observations/198963633
+inat_200246314	inat:200246314	Panaeolus papilionaceus	sequence_derived	inat:200246314	ingroup		https://www.inaturalist.org/observations/200246314
+inat_203644814	inat:203644814	Panaeolus antillarum	unknown	inat:203644814	ingroup		https://www.inaturalist.org/observations/203644814
+inat_203645985	inat:203645985	Panaeolus cinctulus	unknown	inat:203645985	ingroup		https://www.inaturalist.org/observations/203645985
+inat_203646461	inat:203646461	Panaeolus pantropicalis	unknown	inat:203646461	ingroup		https://www.inaturalist.org/observations/203646461
+inat_208153319	inat:208153319	Panaeolus sp. 'SA02'	sequence_derived	inat:208153319	ingroup		https://www.inaturalist.org/observations/208153319
+inat_216347563	inat:216347563	Panaeolus cinctulus	sequence_derived	inat:216347563	ingroup		https://www.inaturalist.org/observations/216347563
+inat_216348428	inat:216348428	Panaeolus foenisecii	sequence_derived	inat:216348428	ingroup		https://www.inaturalist.org/observations/216348428
+inat_216446436	inat:216446436	Panaeolus cinctulus	unknown	inat:216446436	ingroup		https://www.inaturalist.org/observations/216446436
+inat_216964253	inat:216964253	Panaeolina	sequence_derived	inat:216964253	ingroup		https://www.inaturalist.org/observations/216964253
+inat_219226386	inat:219226386	Panaeolus cinctulus	sequence_derived	inat:219226386	ingroup		https://www.inaturalist.org/observations/219226386
+inat_219803393	inat:219803393	Panaeolus cinctulus	sequence_derived	inat:219803393	ingroup		https://www.inaturalist.org/observations/219803393
+inat_221572029	inat:221572029	Panaeolus foenisecii	unknown	HF240174	ingroup		https://www.inaturalist.org/observations/221572029
+inat_222932221	inat:222932221	Panaeolus sp. 'CA01'	sequence_derived	inat:222932221	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'CA01'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.inaturalist.org/observations/222932221
+inat_224131316	inat:224131316	Panaeolus foenisecii	unknown	0059	ingroup		https://www.inaturalist.org/observations/224131316
+inat_226598848	inat:226598848	Panaeolus foenisecii	unknown	392	ingroup		https://www.inaturalist.org/observations/226598848
+inat_227379367	inat:227379367	Panaeolus foenisecii	unknown	410	ingroup		https://www.inaturalist.org/observations/227379367
+inat_22944941	inat:22944941	Panaeolina	sequence_derived	inat:22944941	ingroup		https://www.inaturalist.org/observations/22944941
+inat_232811305	inat:232811305	Panaeolus chlorocystis	unknown	inat:232811305	ingroup		https://www.inaturalist.org/observations/232811305
+inat_234750045	inat:234750045	Panaeolina	sequence_derived	inat:234750045	ingroup		https://www.inaturalist.org/observations/234750045
+inat_234816361	inat:234816361	Panaeolus foenisecii	sequence_derived	inat:234816361	ingroup		https://www.inaturalist.org/observations/234816361
+inat_235850567	inat:235850567	Panaeolus foenisecii	sequence_derived	CM24-16044	ingroup		https://www.inaturalist.org/observations/235850567
+inat_237300137	inat:237300137	Panaeolus papilionaceus	unknown	inat:237300137	ingroup		https://www.inaturalist.org/observations/237300137
+inat_240439962	inat:240439962	Panaeolus subfirmus	unknown	inat:240439962	ingroup		https://www.inaturalist.org/observations/240439962
+inat_24360597	inat:24360597	Panaeolus cinctulus	unknown	inat:24360597	ingroup		https://www.inaturalist.org/observations/24360597
+inat_251020859	inat:251020859	Panaeolus olivaceus	unknown	inat:251020859	ingroup		https://www.inaturalist.org/observations/251020859
+inat_251447171	inat:251447171	Panaeolus olivaceus	unknown	inat:251447171	ingroup		https://www.inaturalist.org/observations/251447171
+inat_259441095	inat:259441095	Panaeolus cinctulus	sequence_derived	CA24-03873	ingroup		https://www.inaturalist.org/observations/259441095
+inat_263911942	inat:263911942	Panaeolus retirugis	sequence_derived	CA25-00880	ingroup		https://www.inaturalist.org/observations/263911942
+inat_269044677	inat:269044677	Panaeolus retirugis	sequence_derived	CA25-01732	ingroup		https://www.inaturalist.org/observations/269044677
+inat_269373197	inat:269373197	Panaeolus sp. 'CA04'	sequence_derived	CA25-01756	ingroup		https://www.inaturalist.org/observations/269373197
+inat_271280153	inat:271280153	Panaeolus foenisecii	unknown	CA25-01878	ingroup		https://www.inaturalist.org/observations/271280153
+inat_27207063	inat:27207063	Panaeolus	unknown	inat:27207063	ingroup		https://www.inaturalist.org/observations/27207063
+inat_272104241	inat:272104241	Panaeolus sp. 'SA02'	sequence_derived	inat:272104241	ingroup		https://www.inaturalist.org/observations/272104241
+inat_27279452	inat:27279452	Galeropsis polytrichoides	unknown	inat:27279452	ingroup		https://www.inaturalist.org/observations/27279452
+inat_276681406	inat:276681406	Panaeolus foenisecii	unknown	inat:276681406	ingroup		https://www.inaturalist.org/observations/276681406
+inat_277412413	inat:277412413	Panaeolus sp. 'SA02'	sequence_derived	inat:277412413	ingroup		https://www.inaturalist.org/observations/277412413
+inat_277574024	inat:277574024	Panaeolus foenisecii	unknown	inat:277574024	ingroup		https://www.inaturalist.org/observations/277574024
+inat_279512482	inat:279512482	Panaeolus sp. 'MT01'	sequence_derived	05349	neighbour_not_panaeolus	Staktophyllus, not Panaeolus: filed as 'Panaeolus sp. 'MT01'', it sits in one clade with Staktophyllus guttulatus (KU725993, the holotype of var. merrisianoi KU725994, LC458688, PP447495) in an exploratory ITS tree (MAFFT --auto, IQ-TREE -fast, 2026-12-14); He et al. 2026 list MG773818 (TENN 071849) as Staktophyllus sp. (decided by Claude (2026-12-14), pending review by Donn Bialik and Scott Ostuni)	https://www.inaturalist.org/observations/279512482
+inat_280929457	inat:280929457	Panaeolus cinctulus	unknown	inat:280929457	ingroup		https://www.inaturalist.org/observations/280929457
+inat_281134369	inat:281134369	Panaeolus foenisecii	sequence_derived	RO25-00380	ingroup		https://www.inaturalist.org/observations/281134369
+inat_281170271	inat:281170271	Panaeolus oligotrophus	sequence_derived	inat:281170271	ingroup		https://www.inaturalist.org/observations/281170271
+inat_283062255	inat:283062255	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	CA25-01984	ingroup		https://www.inaturalist.org/observations/283062255
+inat_283300599	inat:283300599	Panaeolus	unknown	CA25-01982	ingroup		https://www.inaturalist.org/observations/283300599
+inat_284303583	inat:284303583	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	MYCO CA25-01985	ingroup		https://www.inaturalist.org/observations/284303583
+inat_28521937	inat:28521937	Panaeolus foenisecii	sequence_derived	inat:28521937	ingroup		https://www.inaturalist.org/observations/28521937
+inat_285960777	inat:285960777	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	inat:285960777	ingroup		https://www.inaturalist.org/observations/285960777
+inat_286894497	inat:286894497	Panaeolus foenisecii	sequence_derived	inat:286894497	ingroup		https://www.inaturalist.org/observations/286894497
+inat_288313908	inat:288313908	Panaeolus cinctulus	unknown	inat:288313908	ingroup		https://www.inaturalist.org/observations/288313908
+inat_288317529	inat:288317529	Panaeolus sp. 'CA04'	sequence_derived	inat:288317529	ingroup		https://www.inaturalist.org/observations/288317529
+inat_289364131	inat:289364131	Panaeolus	unknown	inat:289364131	ingroup		https://www.inaturalist.org/observations/289364131
+inat_292402378	inat:292402378	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	292402378	ingroup		https://www.inaturalist.org/observations/292402378
+inat_293008306	inat:293008306	Panaeolus bisporus	sequence_derived	inat:293008306	ingroup		https://www.inaturalist.org/observations/293008306
+inat_293425184	inat:293425184	Panaeolus retirugis	unknown	inat:293425184	ingroup		https://www.inaturalist.org/observations/293425184
+inat_293737010	inat:293737010	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	RO25-00876	ingroup		https://www.inaturalist.org/observations/293737010
+inat_293937771	inat:293937771	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	RO25-00880	ingroup		https://www.inaturalist.org/observations/293937771
+inat_297714361	inat:297714361	Panaeolus cinctulus	unknown	inat:297714361	ingroup		https://www.inaturalist.org/observations/297714361
+inat_297920485	inat:297920485	Panaeolus foenisecii	unknown	inat:297920485	ingroup		https://www.inaturalist.org/observations/297920485
+inat_300971874	inat:300971874	Panaeolus atrobalteatus	unknown	inat:300971874	ingroup		https://www.inaturalist.org/observations/300971874
+inat_302604049	inat:302604049	Panaeolus acuminatus	unknown	inat:302604049	ingroup		https://www.inaturalist.org/observations/302604049
+inat_302604360	inat:302604360	Panaeolus	unknown	inat:302604360	ingroup		https://www.inaturalist.org/observations/302604360
+inat_302614425	inat:302614425	Panaeolus antillarum	sequence_derived	inat:302614425	ingroup		https://www.inaturalist.org/observations/302614425
+inat_31321843	inat:31321843	Panaeolus cinctulus	unknown	AO151; 82162	ingroup		https://www.inaturalist.org/observations/31321843
+inat_313794332	inat:313794332	Panaeolus foenisecii	sequence_derived	n/a	ingroup		https://www.inaturalist.org/observations/313794332
+inat_314129278	inat:314129278	Panaeolus foenisecii	sequence_derived	0	ingroup		https://www.inaturalist.org/observations/314129278
+inat_315631799	inat:315631799	Panaeolus papilionaceus	sequence_derived	HF252073	ingroup		https://www.inaturalist.org/observations/315631799
+inat_317162010	inat:317162010	Panaeolus papilionaceus	sequence_derived	inat:317162010	ingroup		https://www.inaturalist.org/observations/317162010
+inat_317837577	inat:317837577	Panaeolus	unknown	inat:317837577	ingroup		https://www.inaturalist.org/observations/317837577
+inat_321978032	inat:321978032	Panaeolus cinctulus	unknown	inat:321978032	ingroup		https://www.inaturalist.org/observations/321978032
+inat_321994839	inat:321994839	Panaeolus acuminatus	sequence_derived	18184	ingroup		https://www.inaturalist.org/observations/321994839
+inat_322157094	inat:322157094	Panaeolus foenisecii	sequence_derived	MO25-02751	ingroup		https://www.inaturalist.org/observations/322157094
+inat_323571708	inat:323571708	Panaeolus foenisecii	sequence_derived	20341	ingroup		https://www.inaturalist.org/observations/323571708
+inat_328931814	inat:328931814	Panaeolus antillarum	sequence_derived	CA25-03442	ingroup		https://www.inaturalist.org/observations/328931814
+inat_330316175	inat:330316175	Panaeolina	sequence_derived	inat:330316175	ingroup		https://www.inaturalist.org/observations/330316175
+inat_333909508	inat:333909508	Panaeolus	sequence_derived	CA26-05100	ingroup		https://www.inaturalist.org/observations/333909508
+inat_334841641	inat:334841641	Panaeolus retirugis	sequence_derived	CA26-04651	ingroup		https://www.inaturalist.org/observations/334841641
+inat_337296222	inat:337296222	Panaeolus cinctulus	sequence_derived	BC26-15253	ingroup		https://www.inaturalist.org/observations/337296222
+inat_361055973	inat:361055973	Panaeolus sp. 'CA04'	sequence_derived	inat:361055973	ingroup		https://www.inaturalist.org/observations/361055973
+inat_364389308	inat:364389308	Panaeolus foenisecii	unknown	BC26-21547	ingroup		https://www.inaturalist.org/observations/364389308
+inat_370512196	inat:370512196	Panaeolus foenisecii	sequence_derived	BC26-20065	ingroup		https://www.inaturalist.org/observations/370512196
+inat_371949116	inat:371949116	Panaeolus foenisecii	sequence_derived	inat:371949116	ingroup		https://www.inaturalist.org/observations/371949116
+inat_376442038	inat:376442038	Panaeolus sp. 'ECU01'	sequence_derived	inat:376442038	ingroup		https://www.inaturalist.org/observations/376442038
+inat_387274740	inat:387274740	Panaeolus semiovatus	unknown	inat:387274740	ingroup		https://www.inaturalist.org/observations/387274740
+inat_389506722	inat:389506722	Panaeolus	sequence_derived	AB26-00363	ingroup		https://www.inaturalist.org/observations/389506722
+inat_390904492	inat:390904492	Panaeolus cinctulus	sequence_derived	BC26-26167	ingroup		https://www.inaturalist.org/observations/390904492
+inat_393808943	inat:393808943	Panaeolus cinctulus	sequence_derived	BC26-26178	ingroup		https://www.inaturalist.org/observations/393808943
+inat_395890228	inat:395890228	Panaeolus sp. 'WA01'	sequence_derived	RD26-0525	ingroup		https://www.inaturalist.org/observations/395890228
+inat_39592016	inat:39592016	Panaeolina	unknown	inat:39592016	ingroup		https://www.inaturalist.org/observations/39592016
+inat_397636419	inat:397636419	Panaeolus papilionaceus	sequence_derived	inat:397636419	ingroup		https://www.inaturalist.org/observations/397636419
+inat_398830864	inat:398830864	Panaeolus papilionaceus	sequence_derived	inat:398830864	ingroup		https://www.inaturalist.org/observations/398830864
+inat_402071078	inat:402071078	Panaeolus semiovatus	sequence_derived	inat:402071078	ingroup		https://www.inaturalist.org/observations/402071078
+inat_402441161	inat:402441161	Panaeolus sp. 'NY02'	sequence_derived	inat:402441161	ingroup		https://www.inaturalist.org/observations/402441161
+inat_404038212	inat:404038212	Panaeolus chlorocystis	unknown	inat:404038212	ingroup		https://www.inaturalist.org/observations/404038212
+inat_4402713	inat:4402713	Crucispora naucorioides	unknown	PDD 83713 https://scd.landcareresearch.co.nz/Specimen/PDD%2083713	ingroup		https://www.inaturalist.org/observations/4402713
+inat_4981598	inat:4981598	Panaeolus punjabensis	unknown	inat:4981598	ingroup		https://www.inaturalist.org/observations/4981598
+inat_50459419	inat:50459419	Panaeolus olivaceus	unknown	PDD 113790 https://scd.landcareresearch.co.nz/Specimen/PDD%20113790	ingroup		https://www.inaturalist.org/observations/50459419
+inat_50857437	inat:50857437	Galeropsis polytrichoides	unknown	inat:50857437	ingroup		https://www.inaturalist.org/observations/50857437
+inat_55648967	inat:55648967	Panaeolus cinctulus	unknown	AR107	ingroup		https://www.inaturalist.org/observations/55648967
+inat_63750781	inat:63750781	Panaeolus pantropicalis	unknown	inat:63750781	ingroup		https://www.inaturalist.org/observations/63750781
+inat_6998936	inat:6998936	Panaeolus foenisecii	unknown	inat:6998936	ingroup		https://www.inaturalist.org/observations/6998936
+inat_6998947	inat:6998947	Panaeolus foenisecii	unknown	inat:6998947	ingroup		https://www.inaturalist.org/observations/6998947
+inat_74713656	inat:74713656	Panaeolus foenisecii	unknown	inat:74713656	ingroup		https://www.inaturalist.org/observations/74713656
+inat_85556524	inat:85556524	Panaeolus foenisecii	unknown	inat:85556524	ingroup		https://www.inaturalist.org/observations/85556524
+inat_9535953	inat:9535953	Panaeolina	unknown	inat:9535953	ingroup		https://www.inaturalist.org/observations/9535953

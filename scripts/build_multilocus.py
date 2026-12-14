@@ -36,7 +36,10 @@ prepare
  5. One sequence per specimen and locus: fewest ambiguous bases (at most 1%), then longest.
  6. Specimens kept: those with at least two loci, and the outgroup specimens.
  7. Per locus: MAFFT (L-INS-i up to 1,000 sequences, else --auto; --adjustdirectionaccurately),
-    trimAl -gappyout. Concatenated with a NEXUS partition file, one partition per locus.
+    trimAl -gappyout. A piece whose median p-distance to the rest of its locus is above
+    MAX_MEDIAN_P (0.4) is dropped as not homologous (e.g. an LSU piece from a region the others do
+    not cover), and specimens then left with one locus are dropped too. Concatenated with a NEXUS
+    partition file, one partition per locus.
 
 trees
  8. IQ-TREE 3 per locus: ModelFinder, 1,000 UFBoot and 1,000 SH-aLRT.
@@ -55,6 +58,7 @@ import argparse
 import csv
 import gzip
 import json
+import statistics
 import re
 import shutil
 import subprocess
@@ -82,6 +86,11 @@ PATENT_RE = re.compile(r"^(JP|WO|US|EP|KR|CN) \S+[-/]", re.I)
 INAT_FIELDS = {"DNA Barcode ITS": "ITS", "DNA Barcode LSU": "LSU", "DNA Barcode SSU": "SSU",
                "DNA Barcode TEF1": "tef1", "DNA Barcode RPB1": "rpb1", "DNA Barcode RPB2": "rpb2"}
 INAT_NUM_RE = re.compile(r"(?:inat\w*|inaturalist\S*)\D{0,8}(\d{6,10})", re.I)
+# A locus piece whose median p-distance to the other sequences of its trimmed alignment is above this
+# is not aligned to homologous sites (random sequences differ at about 0.6-0.75 of sites; the most
+# distant genuine piece in Panaeolus, a Bolbitius rpb2, is at 0.33). Example: LSU D7-D8 pieces
+# (DQ071763, DQ071765) from a region the other LSU records do not cover, at 0.55.
+MAX_MEDIAN_P = 0.4
 DEFAULT_MIN = {"ITS": 350, "LSU": 400, "SSU": 400, "tef1": 300, "rpb1": 300, "rpb2": 300}
 
 
@@ -102,6 +111,24 @@ def read_fasta(p: Path) -> dict[str, str]:
         elif key:
             out[key].append(line)
     return {k: "".join(v) for k, v in out.items()}
+
+
+def median_p(k: str, aln: dict) -> float | None:
+    """Median p-distance from sequence k to the others, over sites where both have a base (pairs that
+    share fewer than 100 such sites are skipped)."""
+    a = aln[k].upper()
+    ds = []
+    for o, b in aln.items():
+        if o == k:
+            continue
+        m = d = 0
+        for x, y in zip(a, b.upper()):
+            if x in "ACGT" and y in "ACGT":
+                m += 1
+                d += x != y
+        if m >= 100:
+            ds.append(d / m)
+    return statistics.median(ds) if ds else None
 
 
 def run(cmd, log, **kw):
@@ -357,6 +384,30 @@ def prepare(G, cfg, out: Path, threads: str, log) -> dict:
         run(["trimal", "-in", work / f"{l}.mafft.fasta", "-out", aln_dir / f"{l}.fasta", "-gappyout"], log)
         aln = read_fasta(aln_dir / f"{l}.fasta")
         lengths[l] = len(next(iter(aln.values())))
+    # 7b. drop pieces not aligned to homologous sites, then specimens left with one locus
+    dropped_labels = set()
+    for l in list(lengths):
+        aln = read_fasta(aln_dir / f"{l}.fasta")
+        bad = {k: m for k, m in ((k, median_p(k, aln)) for k in aln) if m is not None and m > MAX_MEDIAN_P}
+        for s in kept:
+            if s["label"] in bad:
+                r = s["loci"].pop(l)[1]
+                report.append(({"id": r["id"], "name": s["names"][0], "filed_name": r.get("filed_name", "")},
+                               f"{l} piece dropped: median p-distance {bad[s['label']]:.2f} to the other {l} "
+                               f"sequences (> {MAX_MEDIAN_P}), not aligned to homologous sites", l))
+        if bad:
+            dropped_labels |= set(bad)
+    if dropped_labels:
+        gone = {s["label"] for s in kept if len(s["loci"]) < 2 and not s["outgroup"]}
+        kept = [s for s in kept if s["label"] not in gone]
+        for l in list(lengths):
+            has = {s["label"] for s in kept if l in s["loci"]}
+            aln = {k: v for k, v in read_fasta(aln_dir / f"{l}.fasta").items() if k in has}
+            cols = [i for i in range(lengths[l]) if any(v[i] not in "-?Nn" for v in aln.values())]
+            with open(aln_dir / f"{l}.fasta", "w") as fh:
+                for k, v in aln.items():
+                    fh.write(f">{k}\n{''.join(v[i] for i in cols)}\n")
+            lengths[l] = len(cols)
     # concatenation
     order = [l for l in loci if l in lengths]
     alns = {l: read_fasta(aln_dir / f"{l}.fasta") for l in order}
@@ -424,6 +475,7 @@ def write_info(out: Path, og: list, threads: str, seed: str) -> dict:
     info = {"built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "outgroup_tips": og,
             "best_partition_model": model, "seed": seed, "threads": threads,
             "concordance": ["concord_gcf.cf.tree", "concord_scf.cf.tree"],
+            "ufboot_converged": "did not converge" not in (out / "concat.log").read_text(errors="replace"),
             "versions": {"ITSx": version(["ITSx", "--help"]).replace("Version:", "").strip(),
                          "mafft": version(["mafft", "--version"]), "trimal": version(["trimal", "--version"]),
                          "iqtree": version(["iqtree3", "--version"])}}

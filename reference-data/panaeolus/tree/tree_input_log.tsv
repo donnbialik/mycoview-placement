@@ -1,0 +1,1373 @@
+seq_id	tip_label	name	provenance	specimen	its_length	status	reason
+genbank:AB158633.1	AB158633.1	Panaeolus cambodginiensis	unknown	NBRC-30222 (National Institute of Technology and Evaluation, Biological Resource Center)	609	kept	
+genbank:AY194534.1	AY194534.1	Panaeolus desertorum	published	PR 154181	654	kept	
+genbank:DQ403253.1	DQ403253.1	Panaeolus sp. 705-2	unknown		525	kept	
+genbank:EU834287.1	EU834287.1	Panaeolus cyanescens var. bisporus	published	n. 6576 AQUI	598	kept	
+genbank:FJ478119.1	FJ478119.1	Panaeolus retirugis	unknown	xsd08077	585	kept	
+genbank:FJ755221.1	FJ755221.1	Panaeolus sphinctrinus	unknown	CZ465	1159	kept	
+genbank:FJ755227.1	FJ755227.1	Panaeolus sphinctrinus	unknown	CZ519-3	553	kept	
+genbank:HE819397.1	HE819397.1	Panaeolus sphinctrinus	unknown	K-41	541	kept	
+genbank:HM035084.1	HM035084.1	Panaeolus cyanescens	unknown		605	kept	
+genbank:HM035085.1	HM035085.1	Panaeolus sp. MW-2010	unknown		608	kept	
+genbank:JF908513.1	JF908513.1	Panaeolus sphinctrinus	published	232	567	kept	
+genbank:JF908514.1	JF908514.1	Panaeolus fimicola	published	474	567	kept	
+genbank:JF908515.1	JF908515.1	Panaeolus antillarum	published	748	570	kept	
+genbank:JF908516.1	JF908516.1	Panaeolus rickenii	published	749	566	kept	
+genbank:JF908517.1	JF908517.1	Panaeolus semiovatus	published	4083	580	kept	
+genbank:JF908518.1	JF908518.1	Panaeolus acuminatus	published	4084	565	kept	
+genbank:JF908519.1	JF908519.1	Panaeolus fimicola	published	4350	494	kept	
+genbank:JF908520.1	JF908520.1	Panaeolus foenisecii	published	6643	566	kept	
+genbank:JF908521.1	JF908521.1	Panaeolus retirugis	published	7070	586	kept	
+genbank:JF908522.1	JF908522.1	Panaeolus campanulatus	published	10141	566	kept	
+genbank:JF908523.1	JF908523.1	Panaeolus rickenii	published	12446	565	kept	
+genbank:JF961370.1	JF961370.1	Panaeolus subbalteatus	unknown		565	kept	
+genbank:JF961376.1	JF961376.1	Panaeolus campanulatus	unknown		621	kept	
+genbank:JF961377.1	JF961377.1	Panaeolus tropicalis	unknown		619	kept	
+genbank:JX968154.1	JX968154.1	Panaeolus desertorum	published	NL-1863	573	kept	
+genbank:KC176293.1	KC176293.1	Panaeolus foenisecii	published	Z-39, dried culture, UWO	565	kept	
+genbank:KC414234.1	KC414234.1	Panaeolus papilionaceus	unknown		600	kept	
+genbank:KM982723.1	KM982723.1	Panaeolus alcis	unknown	Mushroom Observer #88085	566	kept	
+genbank:KP764810.1	KP764810.1	Panaeolus foenisecii	unknown	UOC-KAUNP-MK62	581	kept	
+genbank:KP826787.1	KP826787.1	Panaeolus sphinctrinus	unknown	UOC SIGWI S47	582	kept	
+genbank:KR867660.1	KR867660.1	Panaeolus foenisecii	unknown	UOC KAUNP K01	575	kept	
+genbank:KR998382.1	KR998382.1	Panaeolus antillarum	unknown	WANG 140007	574	kept	
+genbank:KT002152.1	KT002152.1	Panaeolus cyanescens	unknown		615	kept	
+genbank:KU640168.1	KU640168.1	Panaeolus cyanescens	unknown		598	kept	
+genbank:KU640172.1	KU640172.1	Panaeolus cyanescens	unknown		598	kept	
+genbank:KU725993.1	KU725993.1	[Panaeolus] guttulatus var. guttulatus	unknown	AMB n. 18101	644	kept	
+genbank:KU725994.1	KU725994.1	[Panaeolus] guttulatus var. merrisianoi	type	AMB n. 18102	523	kept	
+genbank:KX010428.2	KX010428.2	Panaeolus castaneifolius	expert_unvouchered	Mushroom Observer 90428	525	kept	
+genbank:KY462319.1	KY462319.1	Panaeolus sp.	published	CT-4279	570	kept	
+genbank:KY559329.1	KY559329.1	Panaeolus rickenii	expert_vouchered	TENN:054965	566	kept	
+genbank:KY559331.1	KY559331.1	Panaeolus sphinctrinus	expert_vouchered	TENN:054966	566	kept	
+genbank:KY636363.1	KY636363.1	Panaeolus sp.	published	S1	580	kept	
+genbank:LC458685.1	LC458685.1	Panaeolus papilionaceus	unknown	STA2	557	kept	
+genbank:LC458688.1	LC458688.1	[Panaeolus] guttulatus var. guttulatus	unknown	STA5	569	kept	
+genbank:LC832126.1	LC832126.1	Panaeolus cinctulus	unknown		592	kept	
+genbank:LT716041.1	LT716041.1	Panaeolus papilionaceus	unknown	ZRL2015022_1	522	kept	
+genbank:MF497585.1	MF497585.1	Panaeolus antillarum	published	SFSU:DED 7874	573	kept	
+genbank:MF628989.1	MF628989.1	Panaeolus papilionaceus	unknown	Mushroom Observer # 114447	577	kept	
+genbank:MF629829.1	MF629829.1	Panaeolus cf. olivaceus	unknown	MushroomObserver.org/158389	551	kept	
+genbank:MF955153.1	MF955153.1	Panaeolus olivaceus	unknown	UBC F-32268	570	kept	
+genbank:MF955154.1	MF955154.1	Panaeolus semiovatus	unknown	UBC F-23942	572	kept	
+genbank:MF955155.1	MF955155.1	Panaeolus subbalteatus	unknown	UBC F-23948	602	kept	
+genbank:MF955156.1	MF955156.1	Panaeolus subbalteatus	unknown	UBC F-31098	592	kept	
+genbank:MF955157.1	MF955157.1	Panaeolus subbalteatus	unknown	UBC F-32530	592	kept	
+genbank:MG250381.1	MG250381.1	Panaeolus sp.	unknown	Mushroom Observer #294130	598	kept	
+genbank:MG773818.1	MG773818.1	Panaeolus sp.	expert_vouchered	TENN:071849	633	kept	
+genbank:MG966283.1	MG966283.1	Panaeolus bisporus	unknown	MushroomObserver.org/188954	586	kept	
+genbank:MG969989.1	MG969989.1	Panaeolus foenisecii	unknown	ubc F32593	578	kept	
+genbank:MH055383.1	MH055383.1	Panaeolus desertorum	published	LE 2865	569	kept	
+genbank:MH055384.1	MH055384.1	Panaeolus desertorum	published	LE 2864	569	kept	
+genbank:MH100681.1	MH100681.1	Panaeolus papilionaceus	unknown	MushroomObserver.org/312173	551	kept	
+genbank:MH169580.1	MH169580.1	Panaeolus pantropicalis	unknown	Mushroom Observer # 288725	511	kept	
+genbank:MH285992.1	MH285992.1	Panaeolus olivaceus	unknown	MushroomObserver.org/89608	545	kept	
+genbank:MH380188.1	MH380188.1	Panaeolus sp.	unknown	PDD:105318	566	kept	
+genbank:MH547103.1	MH547103.1	Panaeolus cyanescens	unknown	Mushroom Observer # 317041	586	kept	
+genbank:MH590045.1	MH590045.1	Panaeolus cinctulus	unknown	Mushroom Observer # 321948	578	kept	
+genbank:MH593015.1	MH593015.1	Panaeolus olivaceus	unknown	139	543	kept	
+genbank:MH632116.1	MH632116.1	Panaeolus papilionaceus	unknown	RA400	557	kept	
+genbank:MH718217.1	MH718217.1	Panaeolus sp.	expert_unvouchered	F32564	582	kept	
+genbank:MH718257.1	MH718257.1	Panaeolus sp.	unknown	F34562	585	kept	
+genbank:MH855549.1	MH855549.1	Panaeolus retirugis	published	CBS:324.34	566	kept	
+genbank:MH855550.1	MH855550.1	Panaeolus subbalteatus	published	CBS:326.34	586	kept	
+genbank:MH855551.1	MH855551.1	Panaeolus subbalteatus	published	CBS:327.34	586	kept	
+genbank:MH855552.1	MH855552.1	Panaeolus subbalteatus	published	CBS:328.34	587	kept	
+genbank:MH855904.1	MH855904.1	Panaeolus foenisecii	published	CBS:251.37	564	kept	
+genbank:MH856012.1	MH856012.1	Panaeolus semiovatus	published	CBS:276.39	567	kept	
+genbank:MH856067.1	MH856067.1	Panaeolus foenisecii	published	CBS:142.40	565	kept	
+genbank:MH856068.1	MH856068.1	Panaeolus foenisecii	published	CBS:143.40	566	kept	
+genbank:MH856250.1	MH856250.1	Panaeolus acuminatus	published	CBS:269.47	565	kept	
+genbank:MH856251.1	MH856251.1	Panaeolus acuminatus	published	CBS:270.47	566	kept	
+genbank:MH856253.1	MH856253.1	Panaeolus retirugis	published	CBS:272.47	567	kept	
+genbank:MH856254.1	MH856254.1	Panaeolus retirugis	published	CBS:273.47	568	kept	
+genbank:MH856675.1	MH856675.1	Panaeolus semiovatus	published	CBS:388.50	566	kept	
+genbank:MH873000.1	MH873000.1	Panaeolus sphinctrinus	published	CBS:582.79	568	kept	
+genbank:MK028487.1	MK028487.1	Panaeolus papilionaceus	published	Montri-76	574	kept	
+genbank:MK351680.1	MK351680.1	Panaeolus rickenii	unknown	KA16-1041	566	kept	
+genbank:MK386836.1	MK386836.1	Panaeolus semiovatus	unknown		555	kept	
+genbank:MK394183.1	MK394183.1	Panaeolus fimicola	unknown	MushroomObserver.org/277746	594	kept	
+genbank:MK397542.1	MK397542.1	Panaeolus desertorum	type	AH 9990, holotype	591	kept	
+genbank:MK397543.1	MK397543.1	Panaeolus desertorum	type	AH 9993, paratype	594	kept	
+genbank:MK397545.1	MK397545.1	Panaeolus desertorum	published	AH 42860	588	kept	
+genbank:MK397546.1	MK397546.1	Panaeolus desertorum	published	AH 10493	592	kept	
+genbank:MK397566.1	MK397566.1	Panaeolus desertorum	published	LE 313090	573	kept	
+genbank:MK397567.1	MK397567.1	Panaeolus desertorum	published	LE 313091	573	kept	
+genbank:MK397568.1	MK397568.1	Panaeolus desertorum	published	LE 313250	568	kept	
+genbank:MK397571.1	MK397571.1	Panaeolus papilionaceus	published	LE 269012	495	kept	
+genbank:MK397572.1	MK397572.1	Panaeolus plantaginiformis	published	LE 2869	569	kept	
+genbank:MK397573.1	MK397573.1	Panaeolus plantaginiformis	published	LE 313092	569	kept	
+genbank:MK397574.1	MK397574.1	Galeropsis andina	published	BAFC31514, isotype	551	kept	
+genbank:MK397575.1	MK397575.1	Panaeolus plantaginiformis	published	LE 2867	563	kept	
+genbank:MK397576.1	MK397576.1	Panaeolus plantaginiformis	published	LE 2870	575	kept	
+genbank:MK397577.1	MK397577.1	Panaeolus plantaginiformis	type	LE 2862, lectotype	564	kept	
+genbank:MK397580.1	MK397580.1	Galeropsis bispora	published	LE 2863, holotype	564	kept	
+genbank:MK439503.1	MK439503.1	Panaeolus papilionaceus	unknown	MHHNU31392	575	kept	
+genbank:MK627501.1	MK627501.1	Panaeolus sp.	unknown	204	582	kept	
+genbank:MK855515.1	MK855515.1	Panaeolus cyanescens	unknown	BP1	605	kept	
+genbank:MK855516.1	MK855516.1	Panaeolus cyanescens	unknown	FS1	579	kept	
+genbank:MK855517.1	MK855517.1	Panaeolus cyanescens	unknown	SIV1	613	kept	
+genbank:MK855518.1	MK855518.1	Panaeolus cyanescens	unknown	SIV2	574	kept	
+genbank:MK966648.1	MK966648.1	Panaeolus rickenii	unknown	HMAS 290093	570	kept	
+genbank:MK966649.1	MK966649.1	Panaeolus rickenii	unknown	HMAS 290109	571	kept	
+genbank:MK966651.1	MK966651.1	Panaeolus sphinctrinus	unknown	HMAS 290139	572	kept	
+genbank:MN258670.1	MN258670.1	Panaeolus papilionaceus	unknown	HFJAU0032	588	kept	
+genbank:MN294885.1	MN294885.1	Panaeolus sp.	unknown	KA17-0330	630	kept	
+genbank:MN482689.1	MN482689.1	Panaeolus axfordii	type		613	kept	
+genbank:MN622762.1	MN622762.1	Panaeolus subbalteatus	unknown	HFJAU-ND146	545	kept	
+genbank:MN894012.1	MN894012.1	Panaeolus fimicola	unknown	SD20190321-02	584	kept	
+genbank:MN960188.1	MN960188.1	Panaeolus subbalteatus	unknown	NX180911-04	584	kept	
+genbank:MT110229.1	MT110229.1	Panaeolus bisporus	published		592	kept	
+genbank:MT451920.1	MT451920.1	Panaeolus campanulatus	unknown		566	kept	
+genbank:MT571659.1	MT571659.1	Panaeolus detriticola	type	PERTH:08944954	578	kept	
+genbank:MT712776.1	MT712776.1	Panaeolus semiovatus	unknown	Mushroom Observer 377584	584	kept	
+genbank:MW018891.1	MW018891.1	Panaeolus cyanescens	unknown	HAW-F-00544	598	kept	
+genbank:MW183929.1	MW183929.1	Panaeolopsis sp.	published	personal:C.R.J. Hay's Personal Herbarium:GNP4 (MushroomObserver 161213)	635	kept	
+genbank:MW192454.1	MW192454.1	Panaeolus subbalteatus	unknown	4	583	kept	
+genbank:MW352021.1	MW352021.1	Panaeolus olivaceus	published	PRM 935914	565	kept	
+genbank:MW352022.1	MW352022.1	Panaeolus cinctulus	published	PRM 935916, Mushroom Observer 204889	594	kept	
+genbank:MW376698.1	MW376698.1	Panaeolus acuminatus	unknown	LUGO:ECC17111604	564	kept	
+genbank:MW452990.1	MW452990.1	Panaeolus cyanescens	unknown	inat:921315	581	kept	
+genbank:MW597122.1	MW597122.1	Panaeolus alcis	unknown		532	kept	
+genbank:MW633031.1	MW633031.1	Panaeolus papilionaceus	unknown	Mushroom Observer 428579	582	kept	
+genbank:MW750695.1	MW750695.1	Panaeolus cf. cinctulus	unknown		556	kept	
+genbank:MW812344.1	MW812344.1	Panaeolus sp.	unknown		598	kept	
+genbank:MW915589.1	MW915589.1	Panaeolus papilionaceus	unknown		572	kept	
+genbank:MZ159698.1	MZ159698.1	Panaeolus foenisecii	unknown	K(M):250281	566	kept	
+genbank:MZ197976.1	MZ197976.1	Panaeolus subbalteatus	unknown	inat:16440988	601	kept	
+genbank:MZ265143.1	MZ265143.1	Panaeolus punjabensis	published		593	kept	
+genbank:MZ426871.1	MZ426871.1	Panaeolus sp.	unknown	HKAS114390	566	kept	
+genbank:MZ508900.1	MZ508900.1	Panaeolus sp.	unknown	HKAS109495	568	kept	
+genbank:MZ725481.1	MZ725481.1	Panaeolus cyanescens	unknown		621	kept	
+genbank:MZ735416.1	MZ735416.1	Panaeolus antillarum	unknown		604	kept	
+genbank:MZ781515.1	MZ781515.1	Panaeolus sp.	unknown	HKAS113405	553	kept	
+genbank:MZ781528.1	MZ781528.1	Panaeolus sp.	unknown	HKAS113418	550	kept	
+genbank:MZ781529.1	MZ781529.1	Panaeolus sp.	unknown	HKAS113419	549	kept	
+genbank:MZ781589.1	MZ781589.1	Panaeolus sp.	unknown	HKAS113480	583	kept	
+genbank:MZ781590.1	MZ781590.1	Panaeolus sp.	unknown	HKAS113481	582	kept	
+genbank:MZ781739.1	MZ781739.1	Panaeolus sp.	unknown	HKAS113638	566	kept	
+genbank:MZ781891.1	MZ781891.1	Panaeolus sp.	unknown	HKAS113799	565	kept	
+genbank:MZ782082.1	MZ782082.1	Crucispora rhombisperma	unknown		630	kept	
+genbank:MZ823627.1	MZ823627.1	Panaeolus punjabensis	type	LAH36793	595	kept	
+genbank:MZ825206.1	MZ825206.1	Panaeolus sp.	unknown		635	kept	
+genbank:MZ825207.1	MZ825207.1	Panaeolus sp. QF-2021b	unknown	LAH05071008	596	kept	
+genbank:MZ856314.1	MZ856314.1	Panaeolus mexicanus	published	ANGE1557	611	kept	
+genbank:MZ997244.1	MZ997244.1	Panaeolus sp.	published	biocode08-94	596	kept	
+genbank:OK446756.1	OK446756.1	Panaeolus foenisecii	unknown		550	kept	
+genbank:OK643762.1	OK643762.1	Panaeolus sp.	unknown	DMS2021-8-1	598	kept	
+genbank:OL584501.1	OL584501.1	Panaeolus sp.	unknown	iNAT:99905220	502	kept	
+genbank:OL629088.1	OL629088.1	Panaeolus fraxinophilus	unknown	MushroomObserver.org/455364	553	kept	
+genbank:OL739389.1	OL739389.1	Panaeolus papilionaceus	published	CIRM-BRFM 715	566	kept	
+genbank:OM338968.1	OM338968.1	Panaeolus papilionaceus	unknown	iNAT:22477730	505	kept	
+genbank:OM952184.1	OM952184.1	Panaeolus cf. cinctulus	unknown	MushroomObserver.org/450460	549	kept	
+genbank:ON129348.1	ON129348.1	Panaeolus rickenii	expert_unvouchered	iNat62642486	555	kept	
+genbank:ON256818.1	ON256818.1	Panaeolus antillarum	expert_vouchered	MO430764	534	kept	
+genbank:ON314881.1	ON314881.1	Panaeolus olivaceus	unknown	iNAT:100066497	540	kept	
+genbank:ON561649.1	ON561649.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00034551	583	kept	
+genbank:ON561650.1	ON561650.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00034548	566	kept	
+genbank:ON561651.1	ON561651.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00033840	533	kept	
+genbank:ON561652.1	ON561652.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00033835	565	kept	
+genbank:ON561653.1	ON561653.1	Panaeolus foenisecii	expert_vouchered	PUL:PUL00038201	566	kept	
+genbank:ON712017.1	ON712017.1	Panaeolus subbalteatus	unknown		525	kept	
+genbank:OP035383.1	OP035383.1	Panaeolus cf. cyanescens	unknown	MushroomObserver.org/495827	585	kept	
+genbank:OP035384.1	OP035384.1	Panaeolus cf. cinctulus	unknown	MushroomObserver.org/252185	582	kept	
+genbank:OP035385.1	OP035385.1	Panaeolus cf. cinctulus	unknown	MushroomObserver.org/251982	582	kept	
+genbank:OP163246.1	OP163246.1	Panaeolus pantropicalis	unknown	FLAS-F-69055	551	kept	
+genbank:OP456264.1	OP456264.1	Panaeolus sp.	unknown		567	kept	
+genbank:OP549138.1	OP549138.1	Panaeolus cinctulus	expert_unvouchered	BA289; 03760	597	kept	
+genbank:OP549249.1	OP549249.1	Panaeolus foenisecii	expert_unvouchered	BA238; HMS22-00041	568	kept	
+genbank:OP749347.1	OP749347.1	Panaeolus foenisecii	expert_unvouchered	AW29	566	kept	
+genbank:OP751540.1	OP751540.1	Panaeolus sp. 'cinctulus-CA01'	sequence_derived	inat:126276059	584	kept	
+genbank:OP862800.1	OP862800.1	Panaeolus papilionaceus	unknown		591	kept	
+genbank:OP862802.1	OP862802.1	Panaeolus cyanescens	unknown		621	kept	
+genbank:OP862803.1	OP862803.1	Panaeolus rickenii	unknown		587	kept	
+genbank:OQ147191.1	OQ147191.1	Panaeolus cinctulus	expert_unvouchered	inat:56796374	582	kept	
+genbank:OQ297023.1	OQ297023.1	Panaeolus foenisecii	expert_unvouchered	HMS22-04309	566	kept	
+genbank:OQ311002.1	OQ311002.1	Panaeolus sylvaticus	expert_vouchered	ANGE1393	573	kept	
+genbank:OQ318238.1	OQ318238.1	Panaeolus olivaceus	unknown	inaturalist.org/observations/142384612	552	kept	
+genbank:OQ318239.1	OQ318239.1	Panaeolus cinctulus	unknown	inaturalist.org/observations/140842771	536	kept	
+genbank:OQ383438.1	OQ383438.1	Panaeolus sp.	unknown	inat:986889	565	kept	
+genbank:OQ389417.1	OQ389417.1	Panaeolus cinctulus	unknown	inat:856915	597	kept	
+genbank:OQ392409.1	OQ392409.1	Panaeolus subbalteatus	unknown	IF9	598	kept	
+genbank:OQ450458.1	OQ450458.1	Panaeolus cyanescens	unknown	AF163	562	kept	
+genbank:OQ457536.1	OQ457536.1	Panaeolus cyanescens	unknown	inat:250165	597	kept	
+genbank:OQ740139.1	OQ740139.1	Panaeolus sp.	unknown	JLF9258	568	kept	
+genbank:OQ746433.1	OQ746433.1	Panaeolus pantropicalis	unknown	FLAS-F-69481	578	kept	
+genbank:OQ746434.1	OQ746434.1	Panaeolus antillarum	unknown	FLAS-F-69480	573	kept	
+genbank:OQ846029.1	OQ846029.1	Panaeolus papilionaceus	expert_vouchered	GC 01026	567	kept	
+genbank:OQ846030.1	OQ846030.1	Panaeolus papilionaceus	expert_vouchered	GC 10063bis	554	kept	
+genbank:OQ859921.1	OQ859921.1	Panaeolus foenisecii	unknown	JLF9301 iNaturalist # 81665784	566	kept	
+genbank:OQ872001.1	OQ872001.1	Panaeolus sp.	published	Herbario Nacional del Ecuador (QCNE) 244618	582	kept	
+genbank:OQ927089.1	OQ927089.1	Panaeolus fimicola	unknown	HMJAU66147	560	kept	
+genbank:OQ927092.1	OQ927092.1	Panaeolus acuminatus	unknown	HMJAU66503	562	kept	
+genbank:OQ980182.1	OQ980182.1	Panaeolus subbalteatus	unknown	KM196	492	kept	
+genbank:OR035487.1	OR035487.1	Panaeolus semiovatus	unknown	132007	551	kept	
+genbank:OR035489.1	OR035489.1	Panaeolus rickenii	unknown	4474	565	kept	
+genbank:OR035491.1	OR035491.1	Panaeolus rickenii	unknown	72999	541	kept	
+genbank:OR035496.1	OR035496.1	Panaeolus foenisecii	unknown	BR5020160357160	566	kept	
+genbank:OR035504.1	OR035504.1	Panaeolus sp.	unknown	BR5020211847626V	565	kept	
+genbank:OR035507.1	OR035507.1	Panaeolus foenisecii	unknown	GS6	566	kept	
+genbank:OR035510.1	OR035510.1	Panaeolus fimicola	unknown	HL02	569	kept	
+genbank:OR035518.1	OR035518.1	Panaeolus bisporus	unknown	HYW197	598	kept	
+genbank:OR035520.1	OR035520.1	Panaeolus antillarum	unknown	HYW21	591	kept	
+genbank:OR035522.1	OR035522.1	Panaeolus antillarum	unknown	HYW22	573	kept	
+genbank:OR035523.1	OR035523.1	Panaeolus papilionaceus	unknown	HYW235	566	kept	
+genbank:OR035534.1	OR035534.1	Panaeolus cyanescens	unknown	HYW7	598	kept	
+genbank:OR035540.1	OR035540.1	Panaeolus acuminatus	unknown	SGL09	566	kept	
+genbank:OR035542.1	OR035542.1	Panaeolus bisporus	unknown	T2507	607	kept	
+genbank:OR035543.1	OR035543.1	Panaeolus fimicola	unknown	T2914	569	kept	
+genbank:OR062405.1	OR062405.1	Panaeolus cyanescens	unknown		598	kept	
+genbank:OR231875.1	OR231875.1	Panaeolus cyanescens	unknown	MIB_-_Doma_ITS4R_H04	534	kept	
+genbank:OR236998.1	OR236998.1	Panaeolus antillarum	unknown	HMAS 293875	572	kept	
+genbank:OR237000.1	OR237000.1	Panaeolus papilionaceus	unknown	HMAS 281828	571	kept	
+genbank:OR237001.1	OR237001.1	Panaeolus retirugis	unknown	HMAS 292462	572	kept	
+genbank:OR258062.1	OR258062.1	Galeropsis polytrichoides	unknown	inaturalist.org/observations/125335344	620	kept	
+genbank:OR336202.1	OR336202.1	Panaeolus sp. V160	unknown	MO506030	566	kept	
+genbank:OR364524.1	OR364524.1	Panaeolus foenisecii	unknown	NSK 1017353	573	kept	
+genbank:OR392456.1	OR392456.1	Panaeolus subbalteatus	unknown	GM-104	602	kept	
+genbank:OR593548.1	OR593548.1	Panaeolus papilionaceus	unknown	HAY-F-000587	567	kept	
+genbank:OR662143.1	OR662143.1	Panaeolus foenisecii	unknown	WA162928	571	kept	
+genbank:OR664054.1	OR664054.1	Panaeolus pantropicalis	unknown	FLAS-F-71934-iNaturalist-178886308	519	kept	
+genbank:OR664094.1	OR664094.1	Panaeolus cyanescens	unknown	MES-4248	543	kept	
+genbank:OR668690.1	OR668690.1	Panaeolus cyanescens	unknown	LAH37983_Panaeolus_cyanescens_sm38	598	kept	
+genbank:OR668691.1	OR668691.1	Panaeolus cyanescens	unknown	LAH37984_Panaeolus_cyanescens_sm39	585	kept	
+genbank:OR668692.1	OR668692.1	Panaeolus cyanescens	unknown	LAH37985_Panaeolus_cyanescens_sm40	619	kept	
+genbank:OR668693.1	OR668693.1	Panaeolus cyanescens	unknown	LAH37986_Panaeolus_cyanescens_sm41	592	kept	
+genbank:OR732073.1	OR732073.1	Panaeolus cinctulus	unknown	OMDL00282	597	kept	
+genbank:OR732074.1	OR732074.1	Panaeolus foenisecii	unknown	OMDL00387	566	kept	
+genbank:OR767856.1	OR767856.1	Galeropsis polytrichoides	unknown	HAY-F-005182	607	kept	
+genbank:OR778336.1	OR778336.1	Panaeolus papilionaceus	unknown	HAY-F-004654	567	kept	
+genbank:OR785902.1	OR785902.1	Panaeolus cinctulus	expert_unvouchered	OMDL00747	601	kept	
+genbank:OR805465.1	OR805465.1	Panaeolus antillarum	published		585	kept	
+genbank:OR882614.1	OR882614.1	Panaeolus cinctulus	unknown	inat:178521600	591	kept	
+genbank:OR886744.1	OR886744.1	Panaeolus rickenii	sequence_derived	HAY-F-000715	577	kept	
+genbank:OR987159.1	OR987159.1	Panaeolus cinctulus	unknown	inat:169757989	599	kept	
+genbank:OR987162.1	OR987162.1	Panaeolus cinctulus	unknown	OMDL00048	590	kept	
+genbank:OR987259.1	OR987259.1	Panaeolus pantropicalis	unknown	inat:137209237	569	kept	
+genbank:OR987260.1	OR987260.1	Panaeolus cinctulus	unknown	inat:170057671	599	kept	
+genbank:OR987324.1	OR987324.1	Panaeolus fraxinophilus	unknown	inat:170758482	566	kept	
+genbank:OR987380.1	OR987380.1	Panaeolus cinctulus	unknown	inat:170925026	591	kept	
+genbank:PP156181.1	PP156181.1	Panaeolus punjabensis	unknown	inat:151001118	575	kept	
+genbank:PP291829.1	PP291829.1	Panaeolus papilionaceus	unknown	JLF12489 CSNM iNaturalist # 197518182	521	kept	
+genbank:PP346186.1	PP346186.1	Panaeolus subbalteatus	unknown	NXSZSPL-03	606	kept	
+genbank:PP346187.1	PP346187.1	Panaeolus subbalteatus	unknown	NXSZSPL-03-1	606	kept	
+genbank:PP436557.1	PP436557.1	Panaeolus cinctulus	unknown	inat:179892478	595	kept	
+genbank:PP447475.1	PP447475.1	Panaeolus acuminatus	published	AMB 20065	568	kept	
+genbank:PP447476.1	PP447476.1	Panaeolus acuminatus	type	Gerhardt 83049 (B)	499	kept	
+genbank:PP447477.1	PP447477.1	Panaeolus acuminatus	published	AMB 20069	573	kept	
+genbank:PP447481.1	PP447481.1	Panaeolus acuminatus	published	AMB 20066	566	kept	
+genbank:PP447484.1	PP447484.1	Panaeolus cyanescens	published	AMB 20070	598	kept	
+genbank:PP447486.1	PP447486.1	Panaeolus desertorum	published	GB-0073426	590	kept	
+genbank:PP447487.1	PP447487.1	Panaeolus desertorum	published	B. Dima BG-2022-10-19-1	573	kept	
+genbank:PP447488.1	PP447488.1	Panaeolus desertorum	published	B. Dima DB 2022-11-19-8	573	kept	
+genbank:PP447491.1	PP447491.1	Panaeolus fimicola	type	Gerhardt 75349 (B)	548	kept	
+genbank:PP447493.1	PP447493.1	Panaeolus foenisecii	published	AMB 20071	568	kept	
+genbank:PP447494.1	PP447494.1	Panaeolus foenisecii	published	AMB 20072	566	kept	
+genbank:PP447495.1	PP447495.1	[Panaeolus] guttulatus var. guttulatus	unknown	AMB 20073	635	kept	
+genbank:PP447496.1	PP447496.1	Panaeolus mediterraneus	published	AMB 20074	566	kept	
+genbank:PP447497.1	PP447497.1	Panaeolus mediterraneus	type	AMB 20075	557	kept	
+genbank:PP447498.1	PP447498.1	Panaeolus olivaceus	published	AMB 20076	565	kept	
+genbank:PP447500.1	PP447500.1	Panaeolus papilionaceus	type	Gerhardt 87085 (B)	589	kept	
+genbank:PP447501.1	PP447501.1	Panaeolus parvisporus	type	Gerhardt 5.7.1988 (B)	526	kept	
+genbank:PP447502.1	PP447502.1	Panaeolus plantaginiformis	published	TAAM120547	587	kept	
+genbank:PP447504.1	PP447504.1	Panaeolus retirugis	published	AMB 20081	559	kept	
+genbank:PP447505.1	PP447505.1	Panaeolus retirugis	published	AMB 20078	561	kept	
+genbank:PP447507.1	PP447507.1	Panaeolus retirugis	published	AMB 20080	569	kept	
+genbank:PP447508.1	PP447508.1	Panaeolus retirugis	published	AMB 20077	567	kept	
+genbank:PP447509.1	PP447509.1	Panaeolus semiovatus	published	AMB 20084	554	kept	
+genbank:PP447511.1	PP447511.1	Panaeolus semiovatus	published	AMB 20082	567	kept	
+genbank:PP475202.1	PP475202.1	Panaeolus cyanescens	published	HMAS57723	616	kept	
+genbank:PP475203.1	PP475203.1	Panaeolus sp.	published	HMAS63187	598	kept	
+genbank:PP475204.1	PP475204.1	Panaeolus sp.	published	HMAS69980	598	kept	
+genbank:PP475205.1	PP475205.1	Panaeolus sp.	published	HMAS69959	598	kept	
+genbank:PP475206.1	PP475206.1	Panaeolus sp.	published	HMAS69846	598	kept	
+genbank:PP475207.1	PP475207.1	Panaeolus sp.	published	HMAS69946	598	kept	
+genbank:PP475208.1	PP475208.1	Panaeolus sp.	published	HMAS30524	569	kept	
+genbank:PP475209.1	PP475209.1	Panaeolus sp.	published	HMAS72941	569	kept	
+genbank:PP475210.1	PP475210.1	Panaeolus sp.	published	HMAS57752	569	kept	
+genbank:PP475212.1	PP475212.1	Panaeolus papilionaceus	published	ZRL20170604	580	kept	
+genbank:PP475213.1	PP475213.1	Panaeolus papilionaceus	published	HMAS69762	567	kept	
+genbank:PP475214.1	PP475214.1	Panaeolus papilionaceus	published	ZRL20170602	568	kept	
+genbank:PP475215.1	PP475215.1	Panaeolus papilionaceus	published	ZRL20170654	577	kept	
+genbank:PP475216.1	PP475216.1	Panaeolus papilionaceus	published	ZRL20170603	566	kept	
+genbank:PP475218.1	PP475218.1	Panaeolus sphinctrinus	published	HMAS51233	567	kept	
+genbank:PP475219.1	PP475219.1	Panaeolus sphinctrinus	published	ZRL20220201	477	kept	
+genbank:PP475220.1	PP475220.1	Panaeolus sp.	published	ZRL20210707	557	kept	
+genbank:PP475221.1	PP475221.1	Panaeolus sp.	published	HMAS69910	566	kept	
+genbank:PP475223.1	PP475223.1	Panaeolus sp. MQH-2024a	published	ZRL20160575	574	kept	
+genbank:PP475224.1	PP475224.1	Panaeolus sp. MQH-2024a	published	ZRL20220381	585	kept	
+genbank:PP475225.1	PP475225.1	Panaeolus sp. MQH-2024a	published	ZRL20220560	582	kept	
+genbank:PP475226.1	PP475226.1	Panaeolus sphinctrinus	published	ZRL20220358	583	kept	
+genbank:PP475227.1	PP475227.1	Panaeolus sphinctrinus	published	ZRL20220202	581	kept	
+genbank:PP475228.1	PP475228.1	Panaeolus sphinctrinus	published	ZRL20220360	575	kept	
+genbank:PP475229.1	PP475229.1	Panaeolus sphinctrinus	published	ZRL20181046	581	kept	
+genbank:PP475230.1	PP475230.1	Panaeolus sphinctrinus	published	HMAS72699	566	kept	
+genbank:PP475231.1	PP475231.1	Panaeolus sp. MQH-2024a	published	ZRL20220452	581	kept	
+genbank:PP475232.1	PP475232.1	Panaeolus sp. MQH-2024a	published	ZRL20220039	585	kept	
+genbank:PP475233.1	PP475233.1	Panaeolus sphinctrinus	published	ZRL20190135	465	kept	
+genbank:PP475234.1	PP475234.1	Panaeolus sphinctrinus	published	ZRL20210692	509	kept	
+genbank:PP475235.1	PP475235.1	Panaeolus sphinctrinus	published	ZRL20191490	468	kept	
+genbank:PP475236.1	PP475236.1	Panaeolus sp. MQH-2024a	published	ZRL20220154	569	kept	
+genbank:PP475237.1	PP475237.1	Panaeolus sphinctrinus	published	ZRL20170629	518	kept	
+genbank:PP475238.1	PP475238.1	Panaeolus sphinctrinus	published	ZRL20220203	547	kept	
+genbank:PP475239.1	PP475239.1	Panaeolus sphinctrinus	published	ZRL20220153	567	kept	
+genbank:PP475240.1	PP475240.1	Panaeolus sphinctrinus	published	ZRL2012412	566	kept	
+genbank:PP475241.1	PP475241.1	Panaeolus sp. MQH-2024a	published	ZRL20220451	571	kept	
+genbank:PP475242.1	PP475242.1	Panaeolus sp. MQH-2024a	published	ZRL20220031	568	kept	
+genbank:PP475243.1	PP475243.1	Panaeolus sp. MQH-2024a	published	ZRL20220155	567	kept	
+genbank:PP475244.1	PP475244.1	Panaeolus sp. MQH-2024a	published	ZRL20220044	565	kept	
+genbank:PP475245.1	PP475245.1	Panaeolus sphinctrinus	published	ZRL20220092	523	kept	
+genbank:PP475247.1	PP475247.1	Panaeolus sphinctrinus	published	ZRL20210652	569	kept	
+genbank:PP475251.1	PP475251.1	[Panaeolina] sp. MQH-2024a	published	ZRL20220801	569	kept	
+genbank:PP475252.1	PP475252.1	[Panaeolina] sp. MQH-2024a	published	ZRL20220850	582	kept	
+genbank:PP475253.1	PP475253.1	Panaeolus foenisecii	published	ZRL20220802	582	kept	
+genbank:PP475254.1	PP475254.1	Panaeolus foenisecii	published	ZRL20210661	557	kept	
+genbank:PP475255.1	PP475255.1	Panaeolus foenisecii	published	ZRL20210662	556	kept	
+genbank:PP475256.1	PP475256.1	Panaeolus antillarum	published	HMAS37291	610	kept	
+genbank:PP475257.1	PP475257.1	Panaeolus antillarum	published	ZRL20191951	523	kept	
+genbank:PP475261.1	PP475261.1	Panaeolus semiovatus	published	ZRL20201261	516	kept	
+genbank:PP475263.1	PP475263.1	Panaeolus semiovatus	published	ZRL20201260	559	kept	
+genbank:PP475266.1	PP475266.1	Panaeolus semiovatus	published	ZRL20181933	568	kept	
+genbank:PP475267.1	PP475267.1	Panaeolus semiovatus	published	ZRL2015429	569	kept	
+genbank:PP475268.1	PP475268.1	Panaeolus semiovatus	published	ZRL20190162	460	kept	
+genbank:PP475272.1	PP475272.1	Panaeolus semiovatus	published	ZRL20201190	570	kept	
+genbank:PP475273.1	PP475273.1	Panaeolus semiovatus	published	ZRL20210938	571	kept	
+genbank:PP475274.1	PP475274.1	Panaeolus semiovatus	published	ZRL20210939	562	kept	
+genbank:PP574007.1	PP574007.1	Panaeolus papilionaceus	unknown	inat:183708466	567	kept	
+genbank:PP590035.1	PP590035.1	Panaeolus sp.	published	NY04449017	571	kept	
+genbank:PP590036.1	PP590036.1	Panaeolus pantropicalis	type	JBSD 130972	568	kept	
+genbank:PP590037.1	PP590037.1	Panaeolus pantropicalis	published	PAD H0061940	585	kept	
+genbank:PP590038.1	PP590038.1	Panaeolus pantropicalis	published	PAD H0061941	580	kept	
+genbank:PP590039.1	PP590039.1	Panaeolus pantropicalis	published	PERTH 09605894	568	kept	
+genbank:PP590040.1	PP590040.1	Panaeolus pantropicalis	published	B700108104	570	kept	
+genbank:PP590041.1	PP590041.1	Panaeolus parvisporus	published	B700108103	576	kept	
+genbank:PP590042.1	PP590042.1	Panaeolus parvisporus	published	B700108102	575	kept	
+genbank:PP594833.1	PP594833.1	Panaeolus sp. 'CA01'	sequence_derived	HAY-F-005754	631	kept	
+genbank:PP732381.1	PP732381.1	Panaeolus sp.	unknown	MushroomObserver.org/525063	644	kept	
+genbank:PP734642.1	PP734642.1	Panaeolus cyanescens	unknown	EF386	635	kept	
+genbank:PP789499.1	PP789499.1	Galeropsis polytrichoides	unknown	HAY-F-005410	609	kept	
+genbank:PP791107.1	PP791107.1	Panaeolus foenisecii	unknown	FLAS-F-73032	567	kept	
+genbank:PP791116.1	PP791116.1	Panaeolus cinctulus	unknown	inat:148337104	598	kept	
+genbank:PP791117.1	PP791117.1	Panaeolus cinctulus	unknown	inat:148338240	590	kept	
+genbank:PP791124.1	PP791124.1	Panaeolus cinctulus	unknown	inat:148338235	598	kept	
+genbank:PP808684.1	PP808684.1	Panaeolus atrobalteatus	unknown	jlh7468-14	567	kept	
+genbank:PP850283.1	PP850283.1	Panaeolus cinctulus	specialist_unvouchered	inat:148337105	598	kept	
+genbank:PP850369.1	PP850369.1	Panaeolus antillarum	unknown	inat:130504785	574	kept	
+genbank:PP850430.1	PP850430.1	Panaeolus antillarum	specialist_unvouchered	inat:164277377	575	kept	
+genbank:PP850434.1	PP850434.1	Panaeolus cyanescens	expert_vouchered	FLAS-F-73038	599	kept	
+genbank:PP850435.1	PP850435.1	Panaeolus foenisecii	specialist_unvouchered	inat:193599729	568	kept	
+genbank:PP850444.1	PP850444.1	Panaeolus cinctulus	specialist_unvouchered	inat:148338944	595	kept	
+genbank:PP850448.1	PP850448.1	Panaeolus cinctulus	specialist_unvouchered	inat:193562384	598	kept	
+genbank:PP850449.1	PP850449.1	Panaeolus cinctulus	specialist_unvouchered	inat:193599539	599	kept	
+genbank:PP850450.1	PP850450.1	Panaeolus foenisecii	expert_vouchered	FLAS-F-73033	567	kept	
+genbank:PP850456.1	PP850456.1	Panaeolus cyanescens	expert_vouchered	FLAS-F-73036	598	kept	
+genbank:PP850536.1	PP850536.1	Panaeolus cinctulus	specialist_unvouchered	inat:148338513	596	kept	
+genbank:PP850546.1	PP850546.1	Panaeolus cyanescens	expert_vouchered	FLAS-F-73041	599	kept	
+genbank:PP850560.1	PP850560.1	Panaeolus semiovatus	expert_unvouchered	inat:168103636	568	kept	
+genbank:PP850621.1	PP850621.1	Panaeolus cinctulus	specialist_unvouchered	inat:167388182	587	kept	
+genbank:PP850658.1	PP850658.1	Panaeolus oligotrophus	published	FLAS-F-73005	570	kept	
+genbank:PP883526.1	PP883526.1	Panaeolus fimicola	sequence_derived	FDS-CA-02265	566	kept	
+genbank:PP897780.1	PP897780.1	Panaeolus alcis	unknown	UBAB23147	566	kept	
+genbank:PP897796.1	PP897796.1	Panaeolus sp.	unknown	UBAB23244	663	kept	
+genbank:PP938340.1	PP938340.1	Panaeolus sp.	unknown	FDS-CA-02180	567	kept	
+genbank:PP956939.1	PP956939.1	Panaeolus sp.	unknown	MushroomObserver.org/466199	620	kept	
+genbank:PP959540.1	PP959540.1	Panaeolus cyanescens	unknown	FLAS-F-73037	600	kept	
+genbank:PP959541.1	PP959541.1	Panaeolus cyanescens	unknown	FLAS-F-73035	598	kept	
+genbank:PP959553.1	PP959553.1	Panaeolus cinctulus	unknown	inat:148337693	600	kept	
+genbank:PP959554.1	PP959554.1	Panaeolus pantropicalis	unknown	FLAS-F-73039	570	kept	
+genbank:PP959642.1	PP959642.1	Panaeolus cinctulus	unknown	inat:148337517	600	kept	
+genbank:PP968698.1	PP968698.1	Panaeolus semiovatus	unknown		572	kept	
+genbank:PP973340.1	PP973340.1	Panaeolus foenisecii	unknown	HAY-F-004349	566	kept	
+genbank:PP998475.1	PP998475.1	Panaeolus punjabensis	published	ANGE1898	590	kept	
+genbank:PQ114372.1	PQ114372.1	Panaeolus cinctulus	unknown	II_15_B1	587	kept	
+genbank:PQ201973.1	PQ201973.1	Panaeolus foenisecii	unknown	HAY-F-004267	566	kept	
+genbank:PQ256370.1	PQ256370.1	Panaeolus pantropicalis	expert_unvouchered	FLAS-F-73040	569	kept	
+genbank:PQ256373.2	PQ256373.2	Panaeolus papilionaceus	unknown	inat:180330849	566	kept	
+genbank:PQ256404.1	PQ256404.1	Panaeolus foenisecii	unknown	inat:180329148	567	kept	
+genbank:PQ256472.1	PQ256472.1	Panaeolus antillarum	expert_unvouchered	FLAS-F-73034	576	kept	
+genbank:PQ319857.1	PQ319857.1	Panaeolus acuminatus	unknown	9731-KASH	565	kept	
+genbank:PQ368442.1	PQ368442.1	Panaeolus sp. 'CA03'	sequence_derived	FDS-CA-03702	633	kept	
+genbank:PQ453649.1	PQ453649.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	FDS-CA-05283	607	kept	
+genbank:PQ492915.1	PQ492915.1	Panaeolus sp. 'CA02'	sequence_derived	inat:195292481	565	kept	
+genbank:PQ517169.1	PQ517169.1	Panaeolus sp.	unknown	iNat163328308	614	kept	
+genbank:PQ517170.1	PQ517170.1	Panaeolus olivaceus	unknown	iNat161727456	570	kept	
+genbank:PQ579839.1	PQ579839.1	Panaeolus olivaceus	unknown	IZSH-008	531	kept	
+genbank:PQ586198.1	PQ586198.1	Panaeolus rickenii	sequence_derived	HAY-F-000759	566	kept	
+genbank:PQ615545.1	PQ615545.1	Panaeolus cinctulus	unknown	inat:179340764	593	kept	
+genbank:PQ615547.1	PQ615547.1	Panaeolus cinctulus	unknown	inat:180293221	595	kept	
+genbank:PQ639091.1	PQ639091.1	Panaeolus cinctulus	unknown		600	kept	
+genbank:PQ639173.1	PQ639173.1	Panaeolus alcis	unknown		579	kept	
+genbank:PQ639205.1	PQ639205.1	Panaeolus sp. 'SE103'	sequence_derived		578	kept	
+genbank:PQ639206.1	PQ639206.1	Panaeolus foenisecii	unknown		579	kept	
+genbank:PQ641276.1	PQ641276.1	Panaeolus foenisecii	unknown		564	kept	
+genbank:PQ644384.1	PQ644384.1	Panaeolus foenisecii	unknown	inat:196971701	566	kept	
+genbank:PQ653133.1	PQ653133.1	Panaeolus sp. 'SE103'	sequence_derived		579	kept	
+genbank:PQ653214.1	PQ653214.1	Panaeolus sp. 'SE103'	sequence_derived		578	kept	
+genbank:PQ653312.1	PQ653312.1	Panaeolus papilionaceus	unknown		579	kept	
+genbank:PQ678530.1	PQ678530.1	Panaeolus sp. 'IN01'	sequence_derived	FLAS-F-74577	651	kept	
+genbank:PQ678531.2	PQ678531.2	Panaeolus chlorocystis	specialist_unvouchered	inat:193561740	603	kept	
+genbank:PQ678609.1	PQ678609.1	Panaeolus bisporus	unknown	inat:227798030	598	kept	
+genbank:PQ678625.1	PQ678625.1	Panaeolus antillarum	specialist_unvouchered	inat:192340762	574	kept	
+genbank:PQ691301.1	PQ691301.1	Panaeolus pantropicalis	expert_vouchered	FLAS-F-74562	568	kept	
+genbank:PQ691307.1	PQ691307.1	Panaeolus cinctulus	specialist_unvouchered	inat:218769267	593	kept	
+genbank:PQ691308.1	PQ691308.1	Panaeolus cinctulus	specialist_unvouchered	inat:218769271	593	kept	
+genbank:PQ691310.1	PQ691310.1	Panaeolus cinctulus	specialist_unvouchered	inat:220257551	594	kept	
+genbank:PQ691312.1	PQ691312.1	Panaeolus cinctulus	expert_vouchered	FLAS-F-73042	586	kept	
+genbank:PQ691325.1	PQ691325.1	Panaeolus oligotrophus	published	TENN-F-079010	567	kept	
+genbank:PQ691386.1	PQ691386.1	Panaeolus cinctulus	expert_vouchered	FLAS-F-73043	593	kept	
+genbank:PQ721037.1	PQ721037.1	Panaeolus papilionaceus	unknown	B23183	598	kept	
+genbank:PQ725995.1	PQ725995.1	Panaeolus oligotrophus	type	FLAS-F-73004	587	kept	
+genbank:PQ732332.1	PQ732332.1	Panaeolus alcis	unknown	UBA23104	603	kept	
+genbank:PQ732745.1	PQ732745.1	Panaeolus alcis	unknown	UBA23093	601	kept	
+genbank:PQ756931.1	PQ756931.1	Panaeolus sp.	unknown	FJAU72431	596	kept	
+genbank:PQ756932.1	PQ756932.1	Panaeolus sp.	unknown	FJAU72432	599	kept	
+genbank:PQ756933.1	PQ756933.1	Panaeolus sp.	unknown	FJAU72433	573	kept	
+genbank:PQ756934.1	PQ756934.1	Panaeolus sp.	unknown	FJAU72434	571	kept	
+genbank:PQ756935.1	PQ756935.1	Panaeolus sp.	unknown	FJAU72435	626	kept	
+genbank:PQ756936.1	PQ756936.1	Panaeolus sp.	unknown	FJAU72436	621	kept	
+genbank:PQ756937.1	PQ756937.1	Panaeolus sp.	unknown	FJAU72437	601	kept	
+genbank:PQ756938.1	PQ756938.1	Panaeolus sp.	unknown	FJAU72438	572	kept	
+genbank:PQ756939.1	PQ756939.1	Panaeolus sp.	unknown	FJAU72439	578	kept	
+genbank:PQ756940.1	PQ756940.1	Panaeolus sp.	unknown	FJAU72440	602	kept	
+genbank:PQ756941.1	PQ756941.1	Panaeolus sp.	unknown	FJAU72441	570	kept	
+genbank:PQ756942.1	PQ756942.1	Panaeolus sp.	unknown	FJAU72442	606	kept	
+genbank:PQ756943.1	PQ756943.1	Panaeolus sp.	unknown	FJAU72443	572	kept	
+genbank:PQ763355.1	PQ763355.1	Panaeolus sp. 'PNW05'	sequence_derived	inat:207822542	651	kept	
+genbank:PQ773211.1	PQ773211.1	Panaeolus papilionaceus	unknown	inat:228803962	576	kept	
+genbank:PQ778812.1	PQ778812.1	Panaeolus sp. 'IN01'	sequence_derived	MYCO1000002	633	kept	
+genbank:PQ778813.1	PQ778813.1	Panaeolus sp. 'IN01'	sequence_derived	MYCO1000001	633	kept	
+genbank:PQ778949.1	PQ778949.1	Panaeolus sp. 'IN01'	sequence_derived	TENN-F-076324	633	kept	
+genbank:PQ847636.1	PQ847636.1	Panaeolus sp. 'NSW01'	sequence_derived	inat:192302793	595	kept	
+genbank:PQ847821.1	PQ847821.1	Panaeolus foenisecii	unknown	inat:189386126	565	kept	
+genbank:PQ847853.1	PQ847853.1	Panaeolus papilionaceus	unknown	inat:197263481	567	kept	
+genbank:PV020825.1	PV020825.1	Panaeolus sp. 'CA04'	sequence_derived	FDS-CA-02041	565	kept	
+genbank:PV020834.1	PV020834.1	Panaeolus sp. 'CA04'	sequence_derived	FDS-CA-02023	565	kept	
+genbank:PV020837.1	PV020837.1	Panaeolus sp. 'CA04'	sequence_derived	FDS-CA-02055	565	kept	
+genbank:PV101319.1	PV101319.1	Panaeolus foenisecii	unknown	inat:118692317	567	kept	
+genbank:PV107989.1	PV107989.1	Panaeolus sphinctrinus	unknown	CIRM-CF:658	582	kept	
+genbank:PV108009.1	PV108009.1	Panaeolus fimicola	unknown	CIRM-CF:714	582	kept	
+genbank:PV176080.1	PV176080.1	Panaeolus sp. 'ECU01'	sequence_derived	KUNIK334	567	kept	
+genbank:PV176081.1	PV176081.1	Panaeolus fraxinophilus	sequence_derived	CM23-09856	565	kept	
+genbank:PV210948.1	PV210948.1	Panaeolus sp. 'SA01'	sequence_derived	inat:260932110	567	kept	
+genbank:PV223634.1	PV223634.1	Panaeolus cinctulus	unknown	inat:196946693	593	kept	
+genbank:PV235292.1	PV235292.1	Panaeolus cyanescens	unknown	W10	611	kept	
+genbank:PV299258.1	PV299258.1	Panaeolus sp. MA-2024a	published	LAH38167	602	kept	
+genbank:PV299260.1	PV299260.1	Panaeolus sp. MA-2024b	published	LAH38169	675	kept	
+genbank:PV412257.1	PV412257.1	Panaeolus sp.	unknown	inat:20774973	576	kept	
+genbank:PV444409.1	PV444409.1	Panaeolus acuminatus	unknown	MM24-11	568	kept	
+genbank:PV484629.1	PV484629.1	Panaeolus oligotrophus	published	FLAS-F-73128	568	kept	
+genbank:PV491905.1	PV491905.1	Panaeolus antillarum	unknown	UBA240428	651	kept	
+genbank:PV544379.1	PV544379.1	Panaeolus sp.	unknown	UBA24000034	602	kept	
+genbank:PV544380.1	PV544380.1	Panaeolus sp.	unknown	UBA24000100	566	kept	
+genbank:PV544668.1	PV544668.1	Panaeolus sp.	unknown	UBA24000894	566	kept	
+genbank:PV576357.1	PV576357.1	Panaeolus cyanescens	unknown	HBCZ20240801-01	607	kept	
+genbank:PV595915.1	PV595915.1	Panaeolus antillarum	unknown	ao-141	574	kept	
+genbank:PV626778.1	PV626778.1	Panaeolus sp. 'CA04'	sequence_derived	HAY-F-001289	565	kept	
+genbank:PV706701.1	PV706701.1	Panaeolus fimicola	unknown	HKAS 134202	572	kept	
+genbank:PV706714.1	PV706714.1	Panaeolus foenisecii	unknown	HKAS 133762	543	kept	
+genbank:PV708594.1	PV708594.1	Panaeolus pantropicalis	unknown	inat:229478852	568	kept	
+genbank:PV780678.1	PV780678.1	Galeropsis sp. 'polytrichoides-CA01'	sequence_derived	HAY-F-011580	608	kept	
+genbank:PV843198.1	PV843198.1	Panaeolus antillarum	unknown	GC19101804	590	kept	
+genbank:PV911410.1	PV911410.1	Panaeolus foenisecii	unknown	inat:119603228	566	kept	
+genbank:PV995509.1	PV995509.1	Panaeolus cinctulus	unknown	inat:235048271	593	kept	
+genbank:PX098023.1	PX098023.1	Panaeolus foenisecii	unknown	ZJNU87	570	kept	
+genbank:PX219645.1	PX219645.1	Panaeolus plantaginiformis	unknown	ERE-Fungi-00026	551	kept	
+genbank:PX334270.1	PX334270.1	Panaeolus chlorocystis	unknown	FLAS-F-74567	598	kept	
+genbank:PX375883.1	PX375883.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	inat:228549861	607	kept	
+genbank:PX404191.1	PX404191.1	Panaeolus fraxinophilus	unknown	inat:233635248	565	kept	
+genbank:PX657735.1	PX657735.1	Panaeolus acuminatus	unknown	OSC:iNat#252434333	565	kept	
+genbank:PX686158.1	PX686158.1	Panaeolus cinctulus	unknown	inat:235048274	589	kept	
+genbank:PX687368.1	PX687368.1	Panaeolus olivaceus	unknown	inat:213274920	565	kept	
+genbank:PX720574.1	PX720574.1	Panaeolus foenisecii	unknown	OKA-TR3288	587	kept	
+genbank:PX843585.1	PX843585.1	Panaeolus cinctulus	unknown	inat:319972954	593	kept	
+genbank:PX843621.1	PX843621.1	Panaeolus sp. 'IND01'	sequence_derived	inat:177908874	594	kept	
+genbank:PX860249.1	PX860249.1	Panaeolus cinctulus	unknown	inat:227879170	594	kept	
+genbank:PX860266.1	PX860266.1	Panaeolus pantropicalis	unknown	MYCO-2025-992790	568	kept	
+genbank:PX860287.1	PX860287.1	Panaeolus bisporus	unknown	inat:216604446	598	kept	
+genbank:PX860289.1	PX860289.1	Panaeolus cyanescens	unknown	inat:295842318	598	kept	
+genbank:PX860295.1	PX860295.1	Panaeolus cinctulus	sequence_derived	inat:280384724	593	kept	
+genbank:PX868520.1	PX868520.1	Panaeolus cyanescens	published	FJAU78366	610	kept	
+genbank:PX868521.1	PX868521.1	Panaeolus sp.	published	FJAU78350	575	kept	
+genbank:PX868522.1	PX868522.1	Panaeolus bambusicola	published	FJAU78369	591	kept	
+genbank:PX868523.1	PX868523.1	Panaeolus latifolius	type	FJAU78340	575	kept	
+genbank:PX868524.1	PX868524.1	Panaeolus semiovatus	published	FJAU78355	577	kept	
+genbank:PX868525.1	PX868525.1	Panaeolus papilionaceus	published	FJAU78334	576	kept	
+genbank:PX868526.1	PX868526.1	Panaeolus semiovatus	published	FJAU78354	593	kept	
+genbank:PX868527.1	PX868527.1	Panaeolus subbalteatus	published	FJAU78343	618	kept	
+genbank:PX868528.1	PX868528.1	Panaeolus praecox	published	FJAU78356	590	kept	
+genbank:PX868529.1	PX868529.1	Panaeolus fraxinophilus	published	FJAU78347	590	kept	
+genbank:PX868530.1	PX868530.1	Panaeolus bambusicola	type	FJAU78368	606	kept	
+genbank:PX868531.1	PX868531.1	Crucispora rhombisperma	published	FJAU78367	596	kept	
+genbank:PX868532.1	PX868532.1	Panaeolus bisporus	published	FJAU78365	622	kept	
+genbank:PX868533.1	PX868533.1	Panaeolus latifolius	published	FJAU78341	590	kept	
+genbank:PX868534.1	PX868534.1	Panaeolus ovinus	type	FJAU78336	601	kept	
+genbank:PX868535.1	PX868535.1	Panaeolus ovinus	published	FJAU78337	600	kept	
+genbank:PX868536.1	PX868536.1	Panaeolus foenisecii	published	FJAU78358	600	kept	
+genbank:PX868537.1	PX868537.1	Panaeolus antillarum	published	FJAU78353	598	kept	
+genbank:PX868538.1	PX868538.1	Panaeolus cinctulus	published	FJAU78345	611	kept	
+genbank:PX868539.1	PX868539.1	Panaeolus foenisecii	published	FJAU78360	591	kept	
+genbank:PX868540.1	PX868540.1	Panaeolus alcis	published	FJAU78332	591	kept	
+genbank:PX868541.1	PX868541.1	Panaeolus sp.	published	FJAU78349	590	kept	
+genbank:PX868542.1	PX868542.1	Panaeolus foenisecii	published	FJAU78359	601	kept	
+genbank:PX868543.1	PX868543.1	Panaeolus acuminatus	published	FJAU78351	590	kept	
+genbank:PX868544.1	PX868544.1	Panaeolus fraxinophilus	published	FJAU78346	589	kept	
+genbank:PX868545.1	PX868545.1	Panaeolus sp.	published	FJAU78339	599	kept	
+genbank:PX868546.1	PX868546.1	Panaeolus antillarum	published	FJAU78352	597	kept	
+genbank:PX868547.1	PX868547.1	Panaeolus bisporus	published	FJAU78362	623	kept	
+genbank:PX868549.1	PX868549.1	Panaeolus papilionaceus	published	FJAU78333	591	kept	
+genbank:PX868552.1	PX868552.1	Panaeolus subbalteatus	published	FJAU78342	619	kept	
+genbank:PX868553.1	PX868553.1	Panaeolus sp.	published	FJAU78364	623	kept	
+genbank:PX868554.1	PX868554.1	Panaeolus foenisecii	published	FJAU78361	591	kept	
+genbank:PX868555.1	PX868555.1	Panaeolus sp.	published	FJAU78338	598	kept	
+genbank:PX868556.1	PX868556.1	Panaeolus parvisporus	published	FJAU78330	592	kept	
+genbank:PX868557.1	PX868557.1	Panaeolus cinctulus	published	FJAU78344	611	kept	
+genbank:PX868558.1	PX868558.1	Panaeolus praecox	type	FJAU78357	590	kept	
+genbank:PX868559.1	PX868559.1	Panaeolus ovinus	published	FJAU78335	599	kept	
+genbank:PX870847.1	PX870847.1	Panaeolus papilionaceus	published	K(M):188466	566	kept	
+genbank:PX914105.1	PX914105.1	Panaeolus chlorocystis	type	F:C0004074F	598	kept	
+genbank:PX966860.1	PX966860.1	Panaeolus acuminatus	unknown		562	kept	
+genbank:PZ011502.1	PZ011502.1	Panaeolus sp. 'JC5473'	sequence_derived	MO593372	631	kept	
+genbank:PZ018032.1	PZ018032.1	Panaeolus mexicanus	unknown	inat:220573243	612	kept	
+genbank:PZ112146.1	PZ112146.1	Panaeolus acuminatus	unknown	NFSG_20251020_01TL	530	kept	
+genbank:PZ179937.1	PZ179937.1	Panaeolus foenisecii	unknown	NSK 1017417	566	kept	
+genbank:PZ201912.1	PZ201912.1	Panaeolus sp. 'SA02'	sequence_derived	inat:277394640	600	kept	
+genbank:PZ250500.1	PZ250500.1	Panaeolus oligotrophus	sequence_derived	FLAS-F-74569	572	kept	
+genbank:PZ259545.1	PZ259545.1	Panaeolus pantropicalis	unknown	MYCO KCP-23-320-03	568	kept	
+genbank:PZ272443.1	PZ272443.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	MICH:212224	606	kept	
+genbank:PZ282989.1	PZ282989.1	Panaeolus fontinalis	unknown	TENN:076324	633	kept	
+genbank:PZ330412.1	PZ330412.1	Panaeolus alcis	published	20190808-17a	557	kept	
+genbank:PZ330496.1	PZ330496.1	Panaeolus sp.	published	20190809-3b	570	kept	
+genbank:PZ331610.1	PZ331610.1	Panaeolus papilionaceus	published	20200923-24a	584	kept	
+genbank:PZ331623.1	PZ331623.1	Panaeolus papilionaceus	published	20200923-32b	585	kept	
+genbank:PZ331730.1	PZ331730.1	Panaeolus papilionaceus	published	20200927-14a	570	kept	
+genbank:PZ331744.1	PZ331744.1	Panaeolus rickenii	published	20200927-1b	570	kept	
+genbank:PZ337948.1	PZ337948.1	Panaeolus sp. 'NL01'	sequence_derived	inat:326182479	564	kept	
+genbank:PZ340416.1	PZ340416.1	Panaeolus foenisecii	unknown	CORS:FNG/NS/23092203	531	kept	
+genbank:PZ340418.1	PZ340418.1	Panaeolus foenisecii	unknown	CORS:FNG/NS/23092204	573	kept	
+genbank:PZ356690.1	PZ356690.1	Panaeolus acuminatus	unknown	MICH:207903	566	kept	
+genbank:PZ356703.1	PZ356703.1	Panaeolus papilionaceus	unknown	MICH:207484	567	kept	
+genbank:PZ356704.1	PZ356704.1	Panaeolus sp. 'PNW03'	sequence_derived	MICH:213169	565	kept	
+genbank:PZ382182.1	PZ382182.1	Panaeolus cinctulus	unknown	inat:57989503	593	kept	
+genbank:PZ382183.1	PZ382183.1	Panaeolus cinctulus	unknown	inat:58065466	597	kept	
+genbank:PZ382555.1	PZ382555.1	Panaeolus fimicola	unknown	142721290	566	kept	
+genbank:PZ455011.1	PZ455011.1	Panaeolus papilionaceus	unknown		579	kept	
+genbank:PZ455033.1	PZ455033.1	Panaeolus foenisecii	unknown		579	kept	
+genbank:PZ484199.1	PZ484199.1	Panaeolus acuminatus	unknown	BC25-09261	566	kept	
+genbank:PZ484203.1	PZ484203.1	Panaeolus sp. 'CA02'	sequence_derived	FRFLL-166	565	kept	
+genbank:PZ484205.1	PZ484205.1	Panaeolus olivaceus	sequence_derived	BC26-15660	565	kept	
+genbank:PZ506183.1	PZ506183.1	Panaeolus cyanescens	unknown		598	kept	
+genbank:PZ517081.1	PZ517081.1	Panaeolus sp. 'SE102'	sequence_derived		610	kept	
+genbank:PZ517101.1	PZ517101.1	Panaeolus sp. 'SE101'	sequence_derived		580	kept	
+genbank:PZ536860.1	PZ536860.1	Panaeolus sp. 'WA01'	sequence_derived	inat:509038	585	kept	
+genbank:PZ547522.1	PZ547522.1	Panaeolus sp. 'SE105'	sequence_derived		574	kept	
+genbank:PZ596733.1	PZ596733.1	Panaeolus papilionaceus	published	LQ23	642	kept	
+genbank:PZ617386.1	PZ617386.1	Panaeolus texensis	type	MICH:350	566	kept	
+genbank:PZ623332.1	PZ623332.1	Panaeolus cinctulus	unknown	WM1	566	kept	
+genbank:PZ716327.1	PZ716327.1	Panaeolus detriticola	unknown		586	kept	
+genbank:PZ716330.1	PZ716330.1	Panaeolus sp.	unknown		595	kept	
+genbank:PZ735505.1	PZ735505.1	Panaeolus sp. 'AR01'	sequence_derived	MO25-02999	567	kept	
+genbank:PZ786488.1	PZ786488.1	Panaeolus antillarum	unknown	NFSG_20250817_01JB	583	kept	
+genbank:PZ843620.1	PZ843620.1	Panaeolus acuminatus	unknown	OTA:76411	566	kept	
+genbank:PZ924030.1	PZ924030.1	Panaeolus semiovatus	unknown	LTS704	512	kept	
+genbank:PZ924390.1	PZ924390.1	Panaeolus acuminatus	unknown	DMJ278	563	kept	
+genbank:PZ924487.1	PZ924487.1	Panaeolus rickenii	unknown	GuHB169	521	kept	
+genbank:PZ955544.1	PZ955544.1	Panaeolus cinctulus	unknown	WM3	523	kept	
+genbank:PZ996858.1	PZ996858.1	Panaeolus cinctulus	unknown	WM13	609	kept	
+genbank:PZ997316.1	PZ997316.1	Panaeolus sp.	unknown	MNHN-PC-PC0715446	574	kept	
+genbank:PZ997548.1	PZ997548.1	Panaeolus dunensis	unknown	MNHN-PC-PC0715779	572	kept	
+genbank:PZ999112.1	PZ999112.1	Panaeolus acuminatus	unknown	MNHN-PC-PC0855872	573	kept	
+genbank:PZ999238.1	PZ999238.1	Panaeolus sp.	unknown	MNHN-PC-PC0855772	572	kept	
+genbank:PZ999522.1	PZ999522.1	Panaeolus mediterraneus	unknown		571	kept	
+genbank:QB009936.1	QB009936.1	Panaeolus acuminatus	unknown	LTS994	568	kept	
+genbank:QB139683.1	QB139683.1	Panaeolus cinctulus	unknown	KUNIK605	586	kept	
+genbank:QB200595.1	QB200595.1	Panaeolus pantropicalis	unknown	inat:247177979	568	kept	
+genbank:QB260358.1	QB260358.1	Panaeolus olivaceus	unknown	MONI26091901	533	kept	
+genbank:QB282938.1	QB282938.1	Panaeolus sp.	unknown	INAT376442038 ITS	567	kept	
+genbank:QB354898.1	QB354898.1	Panaeolus fimbriatus	unknown	inat:288975121	611	kept	
+genbank:QB354970.1	QB354970.1	Panaeolus sylvaticus	sequence_derived	inat:398889948	578	kept	
+inat:101525221	inat_101525221	Panaeolus acuminatus	unknown	inat:101525221	556	kept	
+inat:10328011	inat_10328011	Panaeolus retirugis	sequence_derived	inat:10328011	552	kept	
+inat:1075111	inat_1075111	Panaeolus foenisecii	unknown	PDD 95260 https://scd.landcareresearch.co.nz/Specimen/PDD%2095260	567	kept	
+inat:108623021	inat_108623021	Panaeolus semiovatus phalaenarum	unknown	inat:108623021	567	kept	
+inat:110553757	inat_110553757	Panaeolus acuminatus	unknown	inat:110553757	553	kept	
+inat:111738559	inat_111738559	Panaeolina	sequence_derived	inat:111738559	565	kept	
+inat:113999872	inat_113999872	Panaeolus fimicola	sequence_derived	inat:113999872	565	kept	
+inat:117188093	inat_117188093	Panaeolus foenisecii	sequence_derived	inat:117188093	566	kept	
+inat:121622198	inat_121622198	Panaeolus foenisecii	sequence_derived	inat:121622198	566	kept	
+inat:121798501	inat_121798501	Panaeolus acuminatus	unknown	inat:121798501	557	kept	
+inat:123027279	inat_123027279	Galeropsis polytrichoides	unknown	123027279	608	kept	
+inat:124980551	inat_124980551	Panaeolus papilionaceus	unknown	inat:124980551	586	kept	
+inat:130255349	inat_130255349	Panaeolus retirugis	unknown	FDS00140	574	kept	
+inat:133701304	inat_133701304	Panaeolus foenisecii	unknown	inat:133701304	566	kept	
+inat:135335805	inat_135335805	Panaeolus cinctulus	sequence_derived	inat:135335805	501	kept	
+inat:144833225	inat_144833225	Panaeolus olivaceus	unknown	inat:144833225	580	kept	
+inat:144951676	inat_144951676	Panaeolus acuminatus rickenii	sequence_derived	inat:144951676	566	kept	
+inat:1456037	inat_1456037	Panaeolus olivaceus	unknown	PDD 87787 https://scd.landcareresearch.co.nz/Specimen/PDD%2087787	565	kept	
+inat:147235413	inat_147235413	Panaeolus olivaceus	unknown	inat:147235413	566	kept	
+inat:147470615	inat_147470615	Panaeolus cyanescens	unknown	inat:147470615	599	kept	
+inat:15087042	inat_15087042	Panaeolus sp. 'cinctulus-CA01'	sequence_derived	inat:15087042	586	kept	
+inat:161291102	inat_161291102	Panaeolus foenisecii	unknown	inat:161291102	565	kept	
+inat:162209929	inat_162209929	Panaeolus foenisecii	unknown	MYCO-1003627	567	kept	
+inat:162890305	inat_162890305	Panaeolus foenisecii	unknown	BD308	567	kept	
+inat:165952988	inat_165952988	Panaeolus foenisecii	unknown	MYCO-1003642	567	kept	
+inat:168778053	inat_168778053	Panaeolus cylindrosporus	unknown	inat:168778053	573	kept	
+inat:171732501	inat_171732501	Panaeolus foenisecii	unknown	inat:171732501	568	kept	
+inat:178088160	inat_178088160	Panaeolus foenisecii	unknown	MYCO CM23-06881	566	kept	
+inat:179417880	inat_179417880	Panaeolus cinctulus	unknown	MYCO 3226	589	kept	
+inat:180360097	inat_180360097	Panaeolus cinctulus	unknown	inat:180360097	598	kept	
+inat:184403124	inat_184403124	Panaeolus	unknown	inat:184403124	567	kept	
+inat:186501819	inat_186501819	Panaeolus foenisecii	unknown	MYCO WF23-0069	568	kept	
+inat:187988432	inat_187988432	Panaeolus cinctulus	unknown	MYCO CM23-19541	592	kept	
+inat:188274516	inat_188274516	Panaeolus foenisecii	unknown	MYCO CM23-04815	566	kept	
+inat:188320476	inat_188320476	Panaeolus olivaceus	unknown	MYCO CM23-21096	566	kept	
+inat:188631580	inat_188631580	Panaeolus cinctulus	unknown	MYCO CM23-19542	589	kept	
+inat:189287031	inat_189287031	Panaeolus papilionaceus	unknown	MYCO CM23-26104	567	kept	
+inat:189677534	inat_189677534	Panaeolus cyanescens	unknown	inat:189677534	599	kept	
+inat:18992829	inat_18992829	Panaeolus fimbriatus	unknown	PDD 87362 https://scd.landcareresearch.co.nz/Specimen/PDD%2087362	611	kept	
+inat:19171838	inat_19171838	Panaeolus foenisecii	unknown	inat:19171838	555	kept	
+inat:193562650	inat_193562650	Panaeolus cinctulus	unknown	inat:193562650	607	kept	
+inat:195352534	inat_195352534	Panaeolus cinctulus	unknown	MYCO-1011093	598	kept	
+inat:198963633	inat_198963633	Panaeolus cinctulus	unknown	inat:198963633	586	kept	
+inat:200246314	inat_200246314	Panaeolus papilionaceus	sequence_derived	inat:200246314	567	kept	
+inat:203644814	inat_203644814	Panaeolus antillarum	unknown	inat:203644814	575	kept	
+inat:203645985	inat_203645985	Panaeolus cinctulus	unknown	inat:203645985	591	kept	
+inat:203646461	inat_203646461	Panaeolus pantropicalis	unknown	inat:203646461	568	kept	
+inat:208153319	inat_208153319	Panaeolus sp. 'SA02'	sequence_derived	inat:208153319	602	kept	
+inat:216347563	inat_216347563	Panaeolus cinctulus	sequence_derived	inat:216347563	586	kept	
+inat:216348428	inat_216348428	Panaeolus foenisecii	sequence_derived	inat:216348428	565	kept	
+inat:216446436	inat_216446436	Panaeolus cinctulus	unknown	inat:216446436	586	kept	
+inat:216964253	inat_216964253	Panaeolina	sequence_derived	inat:216964253	565	kept	
+inat:219226386	inat_219226386	Panaeolus cinctulus	sequence_derived	inat:219226386	586	kept	
+inat:219803393	inat_219803393	Panaeolus cinctulus	sequence_derived	inat:219803393	594	kept	
+inat:221572029	inat_221572029	Panaeolus foenisecii	unknown	HF240174	566	kept	
+inat:222932221	inat_222932221	Panaeolus sp. 'CA01'	sequence_derived	inat:222932221	631	kept	
+inat:224131316	inat_224131316	Panaeolus foenisecii	unknown	0059	566	kept	
+inat:226598848	inat_226598848	Panaeolus foenisecii	unknown	392	566	kept	
+inat:227379367	inat_227379367	Panaeolus foenisecii	unknown	410	566	kept	
+inat:22944941	inat_22944941	Panaeolina	sequence_derived	inat:22944941	565	kept	
+inat:232811305	inat_232811305	Panaeolus chlorocystis	unknown	inat:232811305	598	kept	
+inat:234750045	inat_234750045	Panaeolina	sequence_derived	inat:234750045	587	kept	
+inat:234816361	inat_234816361	Panaeolus foenisecii	sequence_derived	inat:234816361	566	kept	
+inat:235850567	inat_235850567	Panaeolus foenisecii	sequence_derived	CM24-16044	566	kept	
+inat:237300137	inat_237300137	Panaeolus papilionaceus	unknown	inat:237300137	581	kept	
+inat:240439962	inat_240439962	Panaeolus subfirmus	unknown	inat:240439962	574	kept	
+inat:24360597	inat_24360597	Panaeolus cinctulus	unknown	inat:24360597	556	kept	
+inat:251020859	inat_251020859	Panaeolus olivaceus	unknown	inat:251020859	538	kept	
+inat:251447171	inat_251447171	Panaeolus olivaceus	unknown	inat:251447171	571	kept	
+inat:259441095	inat_259441095	Panaeolus cinctulus	sequence_derived	CA24-03873	586	kept	
+inat:263911942	inat_263911942	Panaeolus retirugis	sequence_derived	CA25-00880	567	kept	
+inat:269044677	inat_269044677	Panaeolus retirugis	sequence_derived	CA25-01732	567	kept	
+inat:269373197	inat_269373197	Panaeolus sp. 'CA04'	sequence_derived	CA25-01756	564	kept	
+inat:271280153	inat_271280153	Panaeolus foenisecii	unknown	CA25-01878	566	kept	
+inat:27207063	inat_27207063	Panaeolus	unknown	inat:27207063	603	kept	
+inat:272104241	inat_272104241	Panaeolus sp. 'SA02'	sequence_derived	inat:272104241	642	kept	
+inat:27279452	inat_27279452	Galeropsis polytrichoides	unknown	inat:27279452	603	kept	
+inat:276681406	inat_276681406	Panaeolus foenisecii	unknown	inat:276681406	566	kept	
+inat:277412413	inat_277412413	Panaeolus sp. 'SA02'	sequence_derived	inat:277412413	600	kept	
+inat:277574024	inat_277574024	Panaeolus foenisecii	unknown	inat:277574024	566	kept	
+inat:279512482	inat_279512482	Panaeolus sp. 'MT01'	sequence_derived	05349	631	kept	
+inat:280929457	inat_280929457	Panaeolus cinctulus	unknown	inat:280929457	594	kept	
+inat:281134369	inat_281134369	Panaeolus foenisecii	sequence_derived	RO25-00380	566	kept	
+inat:281170271	inat_281170271	Panaeolus oligotrophus	sequence_derived	inat:281170271	568	kept	
+inat:283062255	inat_283062255	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	CA25-01984	607	kept	
+inat:283300599	inat_283300599	Panaeolus	unknown	CA25-01982	607	kept	
+inat:284303583	inat_284303583	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	MYCO CA25-01985	607	kept	
+inat:28521937	inat_28521937	Panaeolus foenisecii	sequence_derived	inat:28521937	566	kept	
+inat:285960777	inat_285960777	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	inat:285960777	592	kept	
+inat:286894497	inat_286894497	Panaeolus foenisecii	sequence_derived	inat:286894497	566	kept	
+inat:288313908	inat_288313908	Panaeolus cinctulus	unknown	inat:288313908	595	kept	
+inat:288317529	inat_288317529	Panaeolus sp. 'CA04'	sequence_derived	inat:288317529	565	kept	
+inat:289364131	inat_289364131	Panaeolus	unknown	inat:289364131	565	kept	
+inat:292402378	inat_292402378	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	292402378	607	kept	
+inat:293008306	inat_293008306	Panaeolus bisporus	sequence_derived	inat:293008306	598	kept	
+inat:293425184	inat_293425184	Panaeolus retirugis	unknown	inat:293425184	567	kept	
+inat:293737010	inat_293737010	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	RO25-00876	607	kept	
+inat:293937771	inat_293937771	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	RO25-00880	607	kept	
+inat:297714361	inat_297714361	Panaeolus cinctulus	unknown	inat:297714361	588	kept	
+inat:297920485	inat_297920485	Panaeolus foenisecii	unknown	inat:297920485	565	kept	
+inat:300971874	inat_300971874	Panaeolus atrobalteatus	unknown	inat:300971874	570	kept	
+inat:302604049	inat_302604049	Panaeolus acuminatus	unknown	inat:302604049	501	kept	
+inat:302604360	inat_302604360	Panaeolus	unknown	inat:302604360	519	kept	
+inat:302614425	inat_302614425	Panaeolus antillarum	sequence_derived	inat:302614425	568	kept	
+inat:31321843	inat_31321843	Panaeolus cinctulus	unknown	AO151; 82162	594	kept	
+inat:313794332	inat_313794332	Panaeolus foenisecii	sequence_derived	n/a	566	kept	
+inat:314129278	inat_314129278	Panaeolus foenisecii	sequence_derived	0	566	kept	
+inat:315631799	inat_315631799	Panaeolus papilionaceus	sequence_derived	HF252073	567	kept	
+inat:317162010	inat_317162010	Panaeolus papilionaceus	sequence_derived	inat:317162010	566	kept	
+inat:317837577	inat_317837577	Panaeolus	unknown	inat:317837577	565	kept	
+inat:321978032	inat_321978032	Panaeolus cinctulus	unknown	inat:321978032	573	kept	
+inat:321994839	inat_321994839	Panaeolus acuminatus	sequence_derived	18184	566	kept	
+inat:322157094	inat_322157094	Panaeolus foenisecii	sequence_derived	MO25-02751	566	kept	
+inat:323571708	inat_323571708	Panaeolus foenisecii	sequence_derived	20341	566	kept	
+inat:328931814	inat_328931814	Panaeolus antillarum	sequence_derived	CA25-03442	573	kept	
+inat:330316175	inat_330316175	Panaeolina	sequence_derived	inat:330316175	566	kept	
+inat:333909508	inat_333909508	Panaeolus	sequence_derived	CA26-05100	567	kept	
+inat:334841641	inat_334841641	Panaeolus retirugis	sequence_derived	CA26-04651	567	kept	
+inat:337296222	inat_337296222	Panaeolus cinctulus	sequence_derived	BC26-15253	585	kept	
+inat:361055973	inat_361055973	Panaeolus sp. 'CA04'	sequence_derived	inat:361055973	565	kept	
+inat:364389308	inat_364389308	Panaeolus foenisecii	unknown	BC26-21547	566	kept	
+inat:370512196	inat_370512196	Panaeolus foenisecii	sequence_derived	BC26-20065	566	kept	
+inat:371949116	inat_371949116	Panaeolus foenisecii	sequence_derived	inat:371949116	566	kept	
+inat:376442038	inat_376442038	Panaeolus sp. 'ECU01'	sequence_derived	inat:376442038	567	kept	
+inat:387274740	inat_387274740	Panaeolus semiovatus	unknown	inat:387274740	611	kept	
+inat:389506722	inat_389506722	Panaeolus	sequence_derived	AB26-00363	588	kept	
+inat:390904492	inat_390904492	Panaeolus cinctulus	sequence_derived	BC26-26167	594	kept	
+inat:393808943	inat_393808943	Panaeolus cinctulus	sequence_derived	BC26-26178	595	kept	
+inat:395890228	inat_395890228	Panaeolus sp. 'WA01'	sequence_derived	RD26-0525	574	kept	
+inat:39592016	inat_39592016	Panaeolina	unknown	inat:39592016	603	kept	
+inat:397636419	inat_397636419	Panaeolus papilionaceus	sequence_derived	inat:397636419	566	kept	
+inat:398830864	inat_398830864	Panaeolus papilionaceus	sequence_derived	inat:398830864	567	kept	
+inat:402071078	inat_402071078	Panaeolus semiovatus	sequence_derived	inat:402071078	565	kept	
+inat:402441161	inat_402441161	Panaeolus sp. 'NY02'	sequence_derived	inat:402441161	565	kept	
+inat:404038212	inat_404038212	Panaeolus chlorocystis	unknown	inat:404038212	598	kept	
+inat:4402713	inat_4402713	Crucispora naucorioides	unknown	PDD 83713 https://scd.landcareresearch.co.nz/Specimen/PDD%2083713	571	kept	
+inat:4981598	inat_4981598	Panaeolus punjabensis	unknown	inat:4981598	573	kept	
+inat:50459419	inat_50459419	Panaeolus olivaceus	unknown	PDD 113790 https://scd.landcareresearch.co.nz/Specimen/PDD%20113790	565	kept	
+inat:50857437	inat_50857437	Galeropsis polytrichoides	unknown	inat:50857437	610	kept	
+inat:55648967	inat_55648967	Panaeolus cinctulus	unknown	AR107	609	kept	
+inat:63750781	inat_63750781	Panaeolus pantropicalis	unknown	inat:63750781	526	kept	
+inat:6998936	inat_6998936	Panaeolus foenisecii	unknown	inat:6998936	564	kept	
+inat:6998947	inat_6998947	Panaeolus foenisecii	unknown	inat:6998947	553	kept	
+inat:74713656	inat_74713656	Panaeolus foenisecii	unknown	inat:74713656	532	kept	
+inat:85556524	inat_85556524	Panaeolus foenisecii	unknown	inat:85556524	555	kept	
+inat:9535953	inat_9535953	Panaeolina	unknown	inat:9535953	586	kept	
+unite:AB520418	AB520418	Bolbitiaceae	sequence_derived		586	kept	
+unite:AB520419	AB520419	Bolbitiaceae	sequence_derived		586	kept	
+unite:AB520420	AB520420	Bolbitiaceae	sequence_derived		586	kept	
+unite:AB520423	AB520423	Bolbitiaceae	sequence_derived		586	kept	
+unite:AB520424	AB520424	Bolbitiaceae	sequence_derived		586	kept	
+unite:AB520425	AB520425	Bolbitiaceae	sequence_derived		586	kept	
+unite:AB520426	AB520426	Bolbitiaceae	sequence_derived		586	kept	
+unite:AB520427	AB520427	Bolbitiaceae	sequence_derived		586	kept	
+unite:AB520428	AB520428	Bolbitiaceae	sequence_derived		585	kept	
+unite:AB520429	AB520429	Bolbitiaceae	sequence_derived		586	kept	
+unite:AB520430	AB520430	Bolbitiaceae	sequence_derived		586	kept	
+unite:EF635665	EF635665	Bolbitiaceae	sequence_derived		542	kept	
+unite:FJ820563	FJ820563	Bolbitiaceae	sequence_derived		566	kept	
+unite:FR682187	FR682187	Bolbitiaceae	sequence_derived		574	kept	
+unite:GU054248	GU054248	Panaeolus	sequence_derived		566	kept	
+unite:GU054252	GU054252	Bolbitiaceae	sequence_derived		565	kept	
+unite:GU565007	GU565007	Bolbitiaceae	sequence_derived		587	kept	
+unite:GU993548	GU993548	Bolbitiaceae	sequence_derived		536	kept	
+unite:HG936436	HG936436	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936437	HG936437	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936438	HG936438	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936439	HG936439	Panaeolina	sequence_derived		566	kept	
+unite:HG936440	HG936440	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936442	HG936442	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936444	HG936444	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936445	HG936445	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936446	HG936446	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936447	HG936447	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936448	HG936448	Bolbitiaceae	sequence_derived		566	kept	
+unite:HG936676	HG936676	Bolbitiaceae	sequence_derived		587	kept	
+unite:HG936677	HG936677	Bolbitiaceae	sequence_derived		587	kept	
+unite:HG936679	HG936679	Bolbitiaceae	sequence_derived		587	kept	
+unite:HG936681	HG936681	Bolbitiaceae	sequence_derived		587	kept	
+unite:JQ775579	JQ775579	Basidiomycota	sequence_derived		566	kept	
+unite:JX974751	JX974751	Panaeolus	sequence_derived		598	kept	
+unite:KC438398	KC438398	Bolbitiaceae	sequence_derived		565	kept	
+unite:KT202837	KT202837	Fungi	sequence_derived		568	kept	
+unite:KT202838	KT202838	Fungi	sequence_derived		565	kept	
+unite:MF971504	MF971504	Fungi	sequence_derived		572	kept	
+unite:MW380834	MW380834	Bolbitiaceae	sequence_derived		567	kept	
+unite:MZ016063	MZ016063	Fungi	sequence_derived		592	kept	
+unite:MZ159663	MZ159663	Deconica	sequence_derived		567	kept	
+unite:OK165595	OK165595	Panaeolus foenisecii	sequence_derived		471	kept	
+unite:OU939884	OU939884	Fungi	sequence_derived		579	kept	
+unite:OU953732	OU953732	Bolbitiaceae	sequence_derived		585	kept	
+unite:PP475275	PP475275	Agaricales	sequence_derived		567	kept	
+unite:PP475277	PP475277	Agaricales	sequence_derived		534	kept	
+unite:PP475278	PP475278	Agaricales	sequence_derived		582	kept	
+unite:PP475279	PP475279	Agaricales	sequence_derived		566	kept	
+unite:PP475280	PP475280	Agaricales	sequence_derived		568	kept	
+unite:PP475281	PP475281	Agaricales	sequence_derived		481	kept	
+unite:PP475282	PP475282	Agaricales	sequence_derived		578	kept	
+unite:PP475283	PP475283	Agaricales	sequence_derived		574	kept	
+unite:PP475284	PP475284	Agaricales	sequence_derived		534	kept	
+unite:PP475285	PP475285	Agaricales	sequence_derived		582	kept	
+unite:PP475286	PP475286	Agaricales	sequence_derived		579	kept	
+unite:PP475287	PP475287	Agaricales	sequence_derived		568	kept	
+unite:PP475288	PP475288	Agaricales	sequence_derived		531	kept	
+unite:PP475289	PP475289	Agaricales	sequence_derived		568	kept	
+unite:PP475290	PP475290	Agaricales	sequence_derived		582	kept	
+unite:PP475291	PP475291	Agaricales	sequence_derived		557	kept	
+unite:PP475292	PP475292	Agaricales	sequence_derived		566	kept	
+unite:PP475293	PP475293	Agaricales	sequence_derived		586	kept	
+unite:UDB011744	UDB011744	Panaeolus papilionaceus	sequence_derived		586	kept	
+unite:UDB011799	UDB011799	Panaeolus semiovatus	sequence_derived		586	kept	
+unite:UDB015314	UDB015314	Panaeolus papilionaceus	sequence_derived		587	kept	
+unite:UDB015321	UDB015321	Panaeolus fimicola	sequence_derived		585	kept	
+unite:UDB015326	UDB015326	Panaeolus cinctulus	sequence_derived		607	kept	
+unite:UDB015330	UDB015330	Panaeolus papilionaceus var. parvisporus	sequence_derived		587	kept	
+unite:UDB015423	UDB015423	Panaeolina foenisecii	sequence_derived		587	kept	
+unite:UDB015515	UDB015515	Panaeolus acuminatus	sequence_derived		587	kept	
+unite:UDB015729	UDB015729	Panaeolus papilionaceus	sequence_derived		586	kept	
+unite:UDB018810	UDB018810	Panaeolina foenisecii	sequence_derived		566	kept	
+unite:UDB019537	UDB019537	Panaeolus papilionaceus var. capitatocystis	sequence_derived		567	kept	
+unite:UDB024638	UDB024638	Panaeolus fimicola	sequence_derived		565	kept	
+unite:UDB0261298	UDB0261298		sequence_derived		534	kept	
+unite:UDB02991495	UDB02991495	Panaeolina	sequence_derived		566	kept	
+unite:UDB02991498	UDB02991498	Panaeolina	sequence_derived		565	kept	
+unite:UDB02991760	UDB02991760	Panaeolina	sequence_derived		565	kept	
+unite:UDB02991799	UDB02991799	Panaeolina	sequence_derived		565	kept	
+unite:UDB02991802	UDB02991802	Panaeolina	sequence_derived		565	kept	
+unite:UDB02991823	UDB02991823	Panaeolina	sequence_derived		565	kept	
+unite:UDB02991825	UDB02991825	Panaeolina	sequence_derived		565	kept	
+unite:UDB02991842	UDB02991842	Panaeolina	sequence_derived		565	kept	
+unite:UDB02991848	UDB02991848	Panaeolina	sequence_derived		565	kept	
+unite:UDB02991855	UDB02991855	Panaeolina	sequence_derived		565	kept	
+unite:UDB02991857	UDB02991857	Panaeolina	sequence_derived		565	kept	
+unite:UDB02992161	UDB02992161	Panaeolina	sequence_derived		566	kept	
+unite:UDB02992269	UDB02992269	Panaeolina	sequence_derived		565	kept	
+unite:UDB02992275	UDB02992275	Panaeolina	sequence_derived		565	kept	
+unite:UDB02992279	UDB02992279	Panaeolus	sequence_derived		564	kept	
+unite:UDB02992288	UDB02992288	Panaeolus	sequence_derived		564	kept	
+unite:UDB02992542	UDB02992542	Panaeolus	sequence_derived		564	kept	
+unite:UDB02992573	UDB02992573	Panaeolus	sequence_derived		633	kept	
+unite:UDB02992576	UDB02992576	Panaeolus	sequence_derived		633	kept	
+unite:UDB02992587	UDB02992587	Panaeolus	sequence_derived		565	kept	
+unite:UDB02992595	UDB02992595	Panaeolus	sequence_derived		565	kept	
+unite:UDB02992610	UDB02992610	Panaeolus	sequence_derived		574	kept	
+unite:UDB02992620	UDB02992620	Panaeolus	sequence_derived		564	kept	
+unite:UDB02992626	UDB02992626	Panaeolus	sequence_derived		574	kept	
+unite:UDB02992644	UDB02992644	Panaeolus	sequence_derived		597	kept	
+unite:UDB02992686	UDB02992686	Panaeolus	sequence_derived		629	kept	
+unite:UDB02992696	UDB02992696	Panaeolus	sequence_derived		574	kept	
+unite:UDB02992698	UDB02992698	Panaeolus	sequence_derived		574	kept	
+unite:UDB02992973	UDB02992973	Panaeolus	sequence_derived		574	kept	
+unite:UDB02993000	UDB02993000	Panaeolus	sequence_derived		564	kept	
+unite:UDB02993001	UDB02993001	Panaeolus	sequence_derived		564	kept	
+unite:UDB02993005	UDB02993005	Panaeolus	sequence_derived		597	kept	
+unite:UDB02993008	UDB02993008	Panaeolus	sequence_derived		564	kept	
+unite:UDB02993014	UDB02993014	Panaeolus	sequence_derived		633	kept	
+unite:UDB0314218	UDB0314218	Panaeolus	sequence_derived		566	kept	
+unite:UDB033807	UDB033807	Panaeolus	sequence_derived		598	kept	
+unite:UDB033869	UDB033869	Panaeolus papilionaceus	sequence_derived		568	kept	
+unite:UDB033926	UDB033926	Panaeolus papilionaceus	sequence_derived		569	kept	
+unite:UDB034188	UDB034188	Panaeolina foenisecii	sequence_derived		565	kept	
+unite:UDB035977	UDB035977	Panaeolus fimicola	sequence_derived		576	kept	
+unite:UDB037501	UDB037501	Panaeolus papilionaceus	sequence_derived		577	kept	
+unite:UDB0456330	UDB0456330		sequence_derived		565	kept	
+unite:UDB0497881	UDB0497881		sequence_derived		565	kept	
+unite:UDB0710115	UDB0710115	Panaeolina	sequence_derived		566	kept	
+unite:UDB0717287	UDB0717287		sequence_derived		566	kept	
+unite:UDB0746702	UDB0746702	Panaeolus	sequence_derived		565	kept	
+unite:UDB0747570	UDB0747570	Fungi	sequence_derived		565	kept	
+unite:UDB0747798	UDB0747798	Panaeolus	sequence_derived		565	kept	
+unite:UDB0748078	UDB0748078	Fungi	sequence_derived		572	kept	
+unite:UDB0748179	UDB0748179	Fungi	sequence_derived		586	kept	
+unite:UDB0750047	UDB0750047	Panaeolus	sequence_derived		565	kept	
+unite:UDB07672891	UDB07672891	Panaeolus papilionaceus	sequence_derived		571	kept	
+unite:UDB07674900	UDB07674900	Panaeolus olivaceus	sequence_derived		566	kept	
+unite:UDB07686055	UDB07686055	Panaeolus fimicola	sequence_derived		565	kept	
+unite:UDB0770146	UDB0770146		sequence_derived		502	kept	
+unite:UDB0780292	UDB0780292	Panaeolus	sequence_derived		580	kept	
+unite:UDB0800254	UDB0800254	Panaeolus papilionaceus	sequence_derived		589	kept	
+unite:UDB098683	UDB098683		sequence_derived		565	kept	
+genbank:AB092794.1	AB092794.1	Panaeolus subbalteatus	published			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:AY129348.1	AY129348.1	Panaeolus sphinctrinus	published	Canadian Collection of Fungal Cultures, DAOM 180389		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:AY129363.1	AY129363.1	Panaeolus uliginosus	published	Canadian Collection of Fungal Cultures, DAOM 176594		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:AY152728.1	AY152728.1	Panaeolus sphinctrinus	published			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:DQ182503.1	DQ182503.1	Panaeolus sphinctrinus	unknown	PBM 2009 (WTU) Washington	566	collapsed	identical ITS and same name as genbank:KY559331.1 (shares its tip)
+genbank:HM035081.1	HM035081.1	Panaeolus sphinctrinus	unknown	CBS 582.79	573	collapsed	same specimen CBS:582.79 as genbank:MH873000.1 (different ITS)
+genbank:KF830093.1	KF830093.1	Panaeolus pantropicalis	unknown	DNA1940	568	collapsed	identical ITS and same name as genbank:PQ691301.1 (shares its tip)
+genbank:LC481956.1	LC481956.1	Panaeolus papilionaceus	unknown	Zeena		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:LS483603.1	LS483603.1	Panaeolus foenisecii	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MF156263.1	MF156263.1	Panaeolus papilionaceus	unknown	ECO-TA-HO 7877	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:MF497586.1	MF497586.1	Panaeolus antillarum	published	CORT:013830	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:MH100727.1	MH100727.1	Panaeolus papilionaceus	unknown	MushroomObserver.org/312080	551	collapsed	identical ITS and same name as genbank:MH100681.1 (shares its tip)
+genbank:MH101639.1	MH101639.1	Panaeolus retirugis	unknown	MushroomObserver.org/312079	552	collapsed	identical ITS and same name as inat:10328011 (shares its tip)
+genbank:MH289758.1	MH289758.1	Panaeolus sp.	unknown	MushroomObserver.org/188943		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MH289768.1	MH289768.1	Panaeolus sp.	unknown	MushroomObserver.org/188934		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MH298753.1	MH298753.1	Panaeolus sp.	unknown	MushroomObserver.org/188944		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MH374533.1	MH374533.1	Galeropsis andina	unknown	isotype BAFC31514	551	collapsed	identical ITS and same name as genbank:MK397574.1 (shares its tip)
+genbank:MH855553.1	MH855553.1	Panaeolus subbalteatus	published	CBS:329.34	586	collapsed	identical ITS and same name as genbank:MH855551.1 (shares its tip)
+genbank:MH855554.1	MH855554.1	Panaeolus subbalteatus	published	CBS:331.34	586	collapsed	identical ITS and same name as genbank:MH855551.1 (shares its tip)
+genbank:MH856252.1	MH856252.1	Panaeolus retirugis	published	CBS:271.47	566	collapsed	identical ITS and same name as genbank:MH855549.1 (shares its tip)
+genbank:MH856255.1	MH856255.1	Panaeolus retirugis	published	CBS:274.47	566	collapsed	identical ITS and same name as genbank:MH855549.1 (shares its tip)
+genbank:MH979305.1	MH979305.1	Panaeolus papilionaceus	unknown	NAMA 2017-161	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:MK018229.1	MK018229.1	Panaeolus sp.	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MK018373.1	MK018373.1	Panaeolus sp.	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MK386822.1	MK386822.1	Panaeolus semiovatus	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MK397544.1	MK397544.1	Panaeolus desertorum	published	AH 10396	591	collapsed	identical ITS and same name as genbank:MK397542.1 (shares its tip)
+genbank:MK397569.1	MK397569.1	Panaeolus desertorum	published	BRNM772116		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MK397570.1	MK397570.1	Panaeolus desertorum	published	BRNM126071		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MK397578.1	MK397578.1	Panaeolus plantaginiformis	published	LE 2864	569	collapsed	same specimen LE 2864 as genbank:MH055384.1 (identical ITS)
+genbank:MK397579.1	MK397579.1	Panaeolus plantaginiformis	published	LE 2865	569	collapsed	same specimen LE 2865 as genbank:MH055383.1 (identical ITS)
+genbank:MK397581.1	MK397581.1	Panaeolus plantaginiformis	published	LE 2868		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MK500858.1	MK500858.1	Panaeolus papilionaceus	unknown	INNASA1	447	dropped	covers 78.8% of the ITS region (< 80%)
+genbank:MK895682.1	MK895682.1	Panaeolus foenisecii	published	USDA:BPI 900360		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MK895696.1	MK895696.1	Panaeolus foenisecii	published	USDA:BPI 900360		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MK966650.1	MK966650.1	Panaeolus rickenii	unknown	HMAS 290022	570	collapsed	identical ITS and same name as genbank:MK966648.1 (shares its tip)
+genbank:MN492645.1	MN492645.1	Panaeolus sp.	unknown		598	collapsed	identical ITS and same name as genbank:PP475204.1 (shares its tip)
+genbank:MN898684.1	MN898684.1	Panaeolus papilionaceus	published			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MT347601.1	MT347601.1	Panaeolus fimicola	unknown	20180624002	567	collapsed	identical ITS and same name as genbank:JF908514.1 (shares its tip)
+genbank:MT451924.1	MT451924.1	Panaeolus fimicola	unknown		567	collapsed	identical ITS and same name as genbank:JF908514.1 (shares its tip)
+genbank:MT596398.1	MT596398.1	Panaeolus sp.	unknown	OTU871		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:MZ666372.1	MZ666372.1	Panaeolus papilionaceus	unknown	inat:69899192	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:NR_199086.1	NR_199086.1	Panaeolus detriticola	type	PERTH:08944954	578	collapsed	same specimen PERTH:08944954 as genbank:MT571659.1 (identical ITS)
+genbank:OM212934.1	OM212934.1	Panaeolus foenisecii	unknown	iNAT:21657597	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:OM212937.1	OM212937.1	Panaeolus retirugis	unknown	iNAT:21623086	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+genbank:OM744864.1	OM744864.1	Panaeolus papilionaceus	unknown	8e3d678e0bb7ca12ce51ba28b9f706f2		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OM744946.1	OM744946.1	Panaeolus fimicola	unknown	2f50f56ab9a12c0c2d126352d40dbff8		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OM745169.1	OM745169.1	Panaeolus fimicola	unknown	27bc9c762b6b38d2c7f6b5d16b75eb96		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OM745223.1	OM745223.1	Panaeolus papilionaceus	unknown	ebf5668c92ab8673150130d29f2cdb9d		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OM745263.1	OM745263.1	Panaeolus papilionaceus	unknown	4b9fe80615524162943379efd84d15c7		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OM745466.1	OM745466.1	Panaeolus fimicola	unknown	0df63d40803d5fb285c2cc3faf01cb24		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OM745546.1	OM745546.1	Panaeolus fimicola	unknown	2dc8487af7775d56934b41366be30a3f		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:ON024905.1	ON024905.1	Panaeolus antillarum	unknown	EGDA-N15	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:ON059337.1	ON059337.1	Panaeolus antillarum	unknown	JL27	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:ON245337.1	ON245337.1	Panaeolus papilionaceus	expert_vouchered	PUL:PUL00038188	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:OP150248.1	OP150248.1	Panaeolus fimicola	published	DBG:F-020207		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OP150258.1	OP150258.1	Panaeolus foenisecii	published	DBG:F-020128		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OP178182.1	OP178182.1	Panaeolus papilionaceus	published	DBG:F-030559		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OP470404.1	OP470404.1	Panaeolus foenisecii	expert_unvouchered	BA129	568	collapsed	identical ITS and same name as genbank:PP850435.1 (shares its tip)
+genbank:OP681142.1	OP681142.1	Panaeolus punjabensis	published	LAH37417	593	collapsed	identical ITS and same name as genbank:MZ265143.1 (shares its tip)
+genbank:OQ029266.1	OQ029266.1	Panaeolus foenisecii	unknown	M8	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:OQ064958.1	OQ064958.1	Panaeolus foenisecii	unknown	OTA:71571	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:OQ318240.1	OQ318240.1	Panaeolus olivaceus	unknown	inaturalist.org/observations/141678308	427	dropped	covers 75.3% of the ITS region (< 80%)
+genbank:OQ372246.1	OQ372246.1	Panaeolus acuminatus	unknown	inat:352004	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+genbank:OQ450353.1	OQ450353.1	Panaeolus subbalteatus	unknown	IF9A	598	collapsed	identical ITS and same name as genbank:OQ392409.1 (shares its tip)
+genbank:OQ846017.1	OQ846017.1	Panaeolus cyanescens	unknown	0709305JG	598	collapsed	same specimen 0709305/JG as genbank:PP447485.1 (identical ITS)
+genbank:OQ846020.1	OQ846020.1	Panaeolus dunensis	expert_vouchered	MM 931021/127		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OQ846021.1	OQ846021.1	Panaeolus dunensis	expert_vouchered	MM 921030/1		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OQ846022.1	OQ846022.1	Panaeolus cyanescens	expert_vouchered	GC 13228	598	collapsed	identical ITS and same name as genbank:PP447484.1 (shares its tip)
+genbank:OQ846023.1	OQ846023.1	Panaeolus foenisecii	expert_vouchered	GC 13218	566	collapsed	identical ITS and same name as genbank:PP447494.1 (shares its tip)
+genbank:OQ846024.1	OQ846024.1	Panaeolus olivaceus	expert_vouchered	GC 04324		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OQ846025.1	OQ846025.1	Panaeolus acuminatus	expert_vouchered	GC 06076	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+genbank:OQ846026.1	OQ846026.1	Panaeolus semiovatus	expert_vouchered	GC 10063		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OQ846027.1	OQ846027.1	Panaeolus semiovatus	expert_vouchered	MM 1628		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OQ846028.1	OQ846028.1	Panaeolus semiovatus	expert_vouchered	GC 10022	567	collapsed	identical ITS and same name as genbank:PP447511.1 (shares its tip)
+genbank:OQ846031.1	OQ846031.1	Panaeolus olivaceus	expert_vouchered	GC 10009	565	collapsed	identical ITS and same name as genbank:PP447498.1 (shares its tip)
+genbank:OR035499.1	OR035499.1	Panaeolus antillarum	unknown	BR5020167127933	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:OR035501.1	OR035501.1	Panaeolus cinctulus	unknown	BR5020180462561	587	collapsed	identical ITS and same name as genbank:PP850621.1 (shares its tip)
+genbank:OR035506.1	OR035506.1	Panaeolus semiovatus	unknown	GS2	567	collapsed	identical ITS and same name as genbank:PP447511.1 (shares its tip)
+genbank:OR035508.1	OR035508.1	Panaeolus semiovatus	unknown	GSNO	554	collapsed	identical ITS and same name as genbank:PP447509.1 (shares its tip)
+genbank:OR035509.1	OR035509.1	Panaeolus papilionaceus	unknown	GSX	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:OR035517.1	OR035517.1	Panaeolus cinctulus	unknown	HYW186	585	collapsed	identical ITS and same name as inat:337296222 (shares its tip)
+genbank:OR231876.1	OR231876.1	Panaeolus cyanescens	unknown	MIB_-_Doma_ITS1F__D04	534	collapsed	identical ITS and same name as genbank:OR231875.1 (shares its tip)
+genbank:OR231913.1	OR231913.1	Panaeolus cyanescens	unknown	TTBVI_-_paul_ITS4R_F04		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OR231914.1	OR231914.1	Panaeolus cyanescens	unknown	TTBVI_-_paul_ITS1F__B04		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OR236999.1	OR236999.1	Panaeolus foenisecii	unknown	HMAS 292863	427	dropped	covers 75.3% of the ITS region (< 80%)
+genbank:OR242695.1	OR242695.1	Panaeolus fimicola	unknown	NSK 1017274	567	collapsed	identical ITS and same name as genbank:JF908514.1 (shares its tip)
+genbank:OR297669.1	OR297669.1	Panaeolus sp.	unknown	JO2138	590	dropped	1.0% ambiguous bases (> 1%)
+genbank:OR602191.1	OR602191.1	Panaeolus foenisecii	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:OR732083.1	OR732083.1	Panaeolus foenisecii	unknown	OMDL00386	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:OR785929.1	OR785929.1	Panaeolus foenisecii	expert_unvouchered	OMDL00621	567	collapsed	identical ITS and same name as genbank:PP850450.1 (shares its tip)
+genbank:OR813885.1	OR813885.1	Panaeolus pantropicalis	unknown	inat:187363055	568	collapsed	identical ITS and same name as genbank:PQ691301.1 (shares its tip)
+genbank:OR825597.1	OR825597.1	Panaeolus foenisecii	expert_unvouchered	OMDL00686	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:OR825598.1	OR825598.1	Panaeolus foenisecii	expert_unvouchered	OMDL00691	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:OR896102.1	OR896102.1	Panaeolus antillarum	unknown	HFRG_JE220905_1	431	dropped	covers 76.0% of the ITS region (< 80%)
+genbank:PP419026.1	PP419026.1	Panaeolus sp.	unknown	JLF12052	567	collapsed	identical ITS and same name as genbank:OP456264.1 (shares its tip)
+genbank:PP447478.1	PP447478.1	Panaeolus acuminatus	published	AMB 20067	568	collapsed	identical ITS and same name as genbank:PP447475.1 (shares its tip)
+genbank:PP447479.1	PP447479.1	Panaeolus acuminatus	published	AMB 20067	568	collapsed	same specimen AMB 20067 as genbank:PP447478.1 (different ITS)
+genbank:PP447480.1	PP447480.1	Panaeolus acuminatus	published	AMB 20068	568	collapsed	identical ITS and same name as genbank:PP447475.1 (shares its tip)
+genbank:PP447482.1	PP447482.1	Panaeolus cinctulus	published	MCVE 1084	447	dropped	covers 78.8% of the ITS region (< 80%)
+genbank:PP447483.1	PP447483.1	Panaeolus cinctulus	type	Gerhardt 83052 (B)	423	dropped	covers 74.6% of the ITS region (< 80%)
+genbank:PP447485.1	PP447485.1	Panaeolus cyanescens	published	0709305/JG	598	collapsed	identical ITS and same name as genbank:PP447484.1 (shares its tip)
+genbank:PP447489.1	PP447489.1	Panaeolus dunensis	published	AMB 20210		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PP447490.1	PP447490.1	Panaeolus dunensis	published	AMB 20211		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PP447492.1	PP447492.1	Panaeolus fimicola	type	Gerhardt 75349 (B)	545	collapsed	same specimen Gerhardt 75349 (B) as genbank:PP447491.1 (different ITS)
+genbank:PP447499.1	PP447499.1	Panaeolus papilionaceus	type	Gerhardt 87085 (B)	588	collapsed	same specimen Gerhardt 87085 (B) as genbank:PP447500.1 (different ITS)
+genbank:PP447503.1	PP447503.1	Panaeolus plantaginiformis	published	TAAM120647	571	dropped	1.4% ambiguous bases (> 1%)
+genbank:PP447506.1	PP447506.1	Panaeolus retirugis	published	AMB 20078	561	collapsed	same specimen AMB 20078 as genbank:PP447505.1 (different ITS)
+genbank:PP447510.1	PP447510.1	Panaeolus semiovatus	published	AMB 20083		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PP447512.1	PP447512.1	Panaeolus semiovatus	published	MM 1628		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PP475211.1	PP475211.1	Panaeolus sphinctrinus	published	HMAS23784	566	dropped	2.1% ambiguous bases (> 1%)
+genbank:PP475217.1	PP475217.1	Panaeolus papilionaceus	published	ZRL20170634		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PP475222.1	PP475222.1	Panaeolus sphinctrinus	published	ZRL20220703		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PP475246.1	PP475246.1	Panaeolus sphinctrinus	published	ZRL20170653	393	dropped	covers 69.3% of the ITS region (< 80%)
+genbank:PP475248.1	PP475248.1	Panaeolus sphinctrinus	published	ZRL20210750	569	collapsed	identical ITS and same name as genbank:PP475247.1 (shares its tip)
+genbank:PP475249.1	PP475249.1	Panaeolus sp. MQH-2024a	published	ZRL20220697	569	collapsed	identical ITS and same name as genbank:PP475236.1 (shares its tip)
+genbank:PP475250.1	PP475250.1	Panaeolus subbalteatus	published	HMAS63178	474	dropped	1.5% ambiguous bases (> 1%)
+genbank:PP475258.1	PP475258.1	Panaeolus antillarum	published	HMAS52750	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PP475259.1	PP475259.1	Panaeolus antillarum	published	HMAS52751	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PP475260.1	PP475260.1	Panaeolus antillarum	published	HMAS69911	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PP475262.1	PP475262.1	Panaeolus semiovatus	published	HMAS59847	567	collapsed	identical ITS and same name as genbank:PP447511.1 (shares its tip)
+genbank:PP475264.1	PP475264.1	Panaeolus semiovatus	published	ZRL20201278		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PP475265.1	PP475265.1	Panaeolus semiovatus	published	ZRL20220286		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PP475269.1	PP475269.1	Panaeolus semiovatus	published	HMAS61642	567	collapsed	identical ITS and same name as genbank:PP447511.1 (shares its tip)
+genbank:PP475270.1	PP475270.1	Panaeolus semiovatus	published	HMAS86009	567	collapsed	identical ITS and same name as genbank:PP447511.1 (shares its tip)
+genbank:PP475271.1	PP475271.1	Panaeolus semiovatus	published	ZRL20201375	417	dropped	covers 73.5% of the ITS region (< 80%)
+genbank:PP532968.1	PP532968.1	Panaeolus papilionaceus	unknown	ZO30	446	dropped	covers 78.7% of the ITS region (< 80%)
+genbank:PP532969.1	PP532969.1	Panaeolus papilionaceus	unknown	ZO25	440	dropped	covers 77.6% of the ITS region (< 80%)
+genbank:PP590043.1	PP590043.1	Panaeolus antillarum	published	PAD H0061942	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PP732382.1	PP732382.1	Panaeolus cinctulus	unknown	MushroomObserver.org/521962	594	collapsed	identical ITS and same name as inat:219803393 (shares its tip)
+genbank:PP791108.1	PP791108.1	Panaeolus foenisecii	unknown	FLAS-F-73031	566	collapsed	identical ITS and same name as genbank:OQ859921.1 (shares its tip)
+genbank:PP791146.1	PP791146.1	Panaeolus cyanescens	unknown	inat:142019879	599	collapsed	identical ITS and same name as genbank:PP850546.1 (shares its tip)
+genbank:PP826405.1	PP826405.1	Panaeolus papilionaceus	unknown	HAY-F-006762	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PP850455.1	PP850455.1	Panaeolus antillarum	specialist_unvouchered	inat:133249929	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PP850501.1	PP850501.1	Panaeolus foenisecii	expert_unvouchered	inat:178599250	567	collapsed	identical ITS and same name as genbank:PP850450.1 (shares its tip)
+genbank:PP938288.1	PP938288.1	Panaeolus fimicola	sequence_derived	FDS-CA-02187	566	collapsed	identical ITS and same name as genbank:PP883526.1 (shares its tip)
+genbank:PP938320.1	PP938320.1	Panaeolus fimicola	sequence_derived	FDS-CA-02184	566	collapsed	identical ITS and same name as genbank:PP883526.1 (shares its tip)
+genbank:PP959545.1	PP959545.1	Panaeolus papilionaceus	unknown	inat:193599876	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PP983248.1	PP983248.1	Panaeolus foenisecii	unknown	OMDL00686	566	collapsed	same specimen OMDL00686 as genbank:OR825597.1 (identical ITS)
+genbank:PQ256368.1	PQ256368.1	Panaeolus cyanescens	specialist_unvouchered	inat:203646586	598	collapsed	identical ITS and same name as genbank:PP850456.1 (shares its tip)
+genbank:PQ316816.1	PQ316816.1	Panaeolus papilionaceus	unknown	inat:180330383	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PQ316846.1	PQ316846.1	Panaeolus papilionaceus	unknown	inat:180330383	566	collapsed	same specimen inat:180330383 as genbank:PQ316816.1 (identical ITS)
+genbank:PQ316855.1	PQ316855.1	Panaeolus foenisecii	unknown	inat:180521715	567	collapsed	identical ITS and same name as genbank:PP850450.1 (shares its tip)
+genbank:PQ492914.1	PQ492914.1	Panaeolus cinctulus	unknown	inat:195286750	594	collapsed	identical ITS and same name as inat:219803393 (shares its tip)
+genbank:PQ498208.1	PQ498208.1	Panaeolus antillarum	unknown	95	574	collapsed	identical ITS and same name as genbank:PP850369.1 (shares its tip)
+genbank:PQ607873.1	PQ607873.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	FDS-CA-04262	607	collapsed	identical ITS and same name as genbank:PQ453649.1 (shares its tip)
+genbank:PQ615550.1	PQ615550.1	Panaeolus foenisecii	unknown	inat:178045239	565	collapsed	identical ITS and same name as genbank:KC176293.1 (shares its tip)
+genbank:PQ678543.1	PQ678543.1	Panaeolus foenisecii	unknown	inat:224425207	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:PQ678568.1	PQ678568.1	Panaeolus foenisecii	unknown	inat:224424993	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:PQ691309.1	PQ691309.1	Panaeolus cinctulus	specialist_unvouchered	inat:218769274	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+genbank:PQ691311.1	PQ691311.1	Panaeolus cinctulus	specialist_unvouchered	FLAS-F-73042	594	collapsed	same specimen FLAS-F-73042 as genbank:PQ691312.1 (different ITS)
+genbank:PQ691336.1	PQ691336.1	Panaeolus antillarum	specialist_unvouchered	inat:192340750	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PQ691352.1	PQ691352.1	Panaeolus cinctulus	specialist_unvouchered	inat:218769272	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+genbank:PQ691374.1	PQ691374.1	Panaeolus cinctulus	specialist_unvouchered	inat:220258196	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+genbank:PQ691387.1	PQ691387.1	Panaeolus cinctulus	specialist_unvouchered	FLAS-F-73043	586	collapsed	same specimen FLAS-F-73043 as genbank:PQ691386.1 (different ITS)
+genbank:PQ691388.1	PQ691388.1	Panaeolus cinctulus	specialist_unvouchered	inat:220257557	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+genbank:PQ691389.1	PQ691389.1	Panaeolus cinctulus	specialist_unvouchered	inat:220257557	586	collapsed	same specimen inat:220257557 as genbank:PQ691388.1 (different ITS)
+genbank:PQ732460.1	PQ732460.1	Panaeolus sphinctrinus	unknown	UBA23224	566	collapsed	identical ITS and same name as genbank:KY559331.1 (shares its tip)
+genbank:PQ732742.1	PQ732742.1	Panaeolus alcis	unknown	UBA23115	566	collapsed	identical ITS and same name as genbank:PP897780.1 (shares its tip)
+genbank:PQ773208.1	PQ773208.1	Panaeolus acuminatus	unknown	inat:228802694	452	dropped	covers 79.7% of the ITS region (< 80%)
+genbank:PQ807294.1	PQ807294.1	Panaeolus cinctulus	specialist_unvouchered	inat:217417974	587	collapsed	identical ITS and same name as genbank:PP850621.1 (shares its tip)
+genbank:PQ822070.1	PQ822070.1	Panaeolus foenisecii	unknown	inat:178599250	567	collapsed	same specimen inat:178599250 as genbank:PP850501.1 (identical ITS)
+genbank:PQ871246.1	PQ871246.1	Panaeolus cinctulus	unknown	inat:218769270	585	collapsed	same specimen inat:218769270 as genbank:PQ871247.1 (different ITS)
+genbank:PQ871247.1	PQ871247.1	Panaeolus cinctulus	unknown	inat:218769270	594	collapsed	identical ITS and same name as inat:219803393 (shares its tip)
+genbank:PQ871347.1	PQ871347.1	Panaeolus cinctulus	unknown	inat:224517373	593	collapsed	identical ITS and same name as genbank:PQ691307.1 (shares its tip)
+genbank:PQ998761.2	PQ998761.2	Panaeolus chlorocystis	unknown	FLAS-F-74568	598	collapsed	identical ITS and same name as genbank:PX914105.1 (shares its tip)
+genbank:PV020840.1	PV020840.1	Panaeolus sp. 'CA04'	sequence_derived	FDS-CA-02042	565	collapsed	identical ITS and same name as genbank:PV020825.1 (shares its tip)
+genbank:PV069779.1	PV069779.1	Panaeolus cyanescens	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV069780.1	PV069780.1	Panaeolus cyanescens	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV069781.1	PV069781.1	Panaeolus cyanescens	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV069782.1	PV069782.1	Panaeolus cyanescens	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV069783.1	PV069783.1	Panaeolus cyanescens	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV069784.1	PV069784.1	Panaeolus cyanescens	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV069785.1	PV069785.1	Panaeolus cambodginiensis	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV069786.1	PV069786.1	Panaeolus cambodginiensis	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV069787.1	PV069787.1	Panaeolus cambodginiensis	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV069788.1	PV069788.1	Panaeolus cyanescens	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV176082.1	PV176082.1	Panaeolus oligotrophus	published	FLAS-F-73067	567	collapsed	identical ITS and same name as genbank:PQ691325.1 (shares its tip)
+genbank:PV225713.1	PV225713.1	Panaeolus antillarum	unknown		573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PV235293.1	PV235293.1	Panaeolus cyanescens	unknown	W51	611	collapsed	identical ITS and same name as genbank:PV235292.1 (shares its tip)
+genbank:PV299259.1	PV299259.1	Panaeolus sp. MA-2024a	published	LAH38171	602	collapsed	identical ITS and same name as genbank:PV299258.1 (shares its tip)
+genbank:PV299261.1	PV299261.1	Panaeolus sp. MA-2024b	published	LAH38170	675	collapsed	identical ITS and same name as genbank:PV299260.1 (shares its tip)
+genbank:PV330416.1	PV330416.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	FDS-CA-05161	607	collapsed	identical ITS and same name as genbank:PQ453649.1 (shares its tip)
+genbank:PV430931.1	PV430931.1	Panaeolus fimicola	unknown	NSK 1017503	567	collapsed	identical ITS and same name as genbank:JF908514.1 (shares its tip)
+genbank:PV440497.1	PV440497.1	Panaeolus foenisecii	unknown	FDS-CA-06722	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:PV484598.1	PV484598.1	Panaeolus pantropicalis	unknown	inat:193565670	568	collapsed	identical ITS and same name as genbank:PQ691301.1 (shares its tip)
+genbank:PV501070.1	PV501070.1	Panaeolus sp. 'IN01'	sequence_derived	FLAS-F-74576	633	collapsed	identical ITS and same name as genbank:PQ778812.1 (shares its tip)
+genbank:PV534588.1	PV534588.1	Panaeolus pantropicalis	unknown	inat:216859418	568	collapsed	identical ITS and same name as genbank:PQ691301.1 (shares its tip)
+genbank:PV534623.1	PV534623.1	Panaeolus cyanescens	unknown	inat:154428381	598	collapsed	identical ITS and same name as genbank:PP850456.1 (shares its tip)
+genbank:PV544369.1	PV544369.1	Panaeolus fimicola	unknown	UBA240010	567	collapsed	identical ITS and same name as genbank:JF908514.1 (shares its tip)
+genbank:PV544811.1	PV544811.1	Panaeolus sp.	unknown	UBA24000235	567	collapsed	identical ITS and same name as genbank:OP456264.1 (shares its tip)
+genbank:PV547837.1	PV547837.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	FDS-CA-04049	607	collapsed	identical ITS and same name as genbank:PQ453649.1 (shares its tip)
+genbank:PV576358.1	PV576358.1	Panaeolus cyanescens	unknown	HBCZ20240801-02	607	collapsed	identical ITS and same name as genbank:PV576357.1 (shares its tip)
+genbank:PV704626.1	PV704626.1	Panaeolus cyanescens	unknown	inat:234409504	598	collapsed	identical ITS and same name as genbank:PP850456.1 (shares its tip)
+genbank:PV710182.1	PV710182.1	Panaeolus papilionaceus	unknown	PERTH 09186271	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:PV710232.1	PV710232.1	Panaeolus papilionaceus	unknown	PERTH 09175687	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:PV780564.1	PV780564.1	Panaeolus papilionaceus	unknown	HAY-F-000587	567	collapsed	same specimen HAY-F-000587 as genbank:OR593548.1 (identical ITS)
+genbank:PV780679.1	PV780679.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	HAY-F-010838	607	collapsed	identical ITS and same name as genbank:PQ453649.1 (shares its tip)
+genbank:PV780680.1	PV780680.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	HAY-F-011365	607	collapsed	identical ITS and same name as genbank:PQ453649.1 (shares its tip)
+genbank:PV780681.1	PV780681.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	HAY-F-011587	607	collapsed	identical ITS and same name as genbank:PQ453649.1 (shares its tip)
+genbank:PV818646.1	PV818646.1	Panaeolus pantropicalis	unknown	inat:234408380	568	collapsed	identical ITS and same name as genbank:PQ691301.1 (shares its tip)
+genbank:PV818686.1	PV818686.1	Panaeolus bisporus	unknown	inat:233859797	598	collapsed	identical ITS and same name as genbank:PQ678609.1 (shares its tip)
+genbank:PV911492.1	PV911492.1	Panaeolus cinctulus	unknown	inat:237223556	587	collapsed	identical ITS and same name as genbank:PP850621.1 (shares its tip)
+genbank:PV911502.1	PV911502.1	Panaeolus cinctulus	unknown	inat:237223557	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+genbank:PV920705.1	PV920705.1	Panaeolus papilionaceus	unknown	inat:220380544	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PV921314.1	PV921314.1	Panaeolus acuminatus	unknown	CA24-02295	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+genbank:PV938545.1	PV938545.1	Panaeolus chlorocystis	unknown	FLAS-F-51989		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PV939015.1	PV939015.1	Panaeolus foenisecii	unknown	inat:191812531	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:PV939040.1	PV939040.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	inat:130067409	607	collapsed	identical ITS and same name as genbank:PQ453649.1 (shares its tip)
+genbank:PV962349.1	PV962349.1	Panaeolus papilionaceus	unknown	YU0198	449	dropped	covers 79.2% of the ITS region (< 80%)
+genbank:PV995465.1	PV995465.1	Panaeolus foenisecii	unknown	inat:235047406	566	collapsed	identical ITS and same name as inat:281134369 (shares its tip)
+genbank:PV995510.1	PV995510.1	Panaeolus cinctulus	unknown	inat:235048271	587	collapsed	same specimen inat:235048271 as genbank:PV995509.1 (different ITS)
+genbank:PV995511.1	PV995511.1	Panaeolus cinctulus	unknown	inat:235048271	593	collapsed	same specimen inat:235048271 as genbank:PV995509.1 (different ITS)
+genbank:PV995520.1	PV995520.1	Panaeolus foenisecii	unknown	inat:235048272	566	collapsed	identical ITS and same name as genbank:ON561653.1 (shares its tip)
+genbank:PX118740.1	PX118740.1	Panaeolus foenisecii	unknown	inat:218480392	566	collapsed	identical ITS and same name as genbank:ON561653.1 (shares its tip)
+genbank:PX118789.1	PX118789.1	Panaeolus retirugis	unknown	inat:214091880	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+genbank:PX139363.1	PX139363.1	Panaeolus papilionaceus	unknown	OMDL01680	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PX307041.1	PX307041.1	Panaeolus retirugis	unknown	inat:255353781	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+genbank:PX307042.1	PX307042.1	Galeropsis sp. 'polytrichoides-CA02'	sequence_derived	DTL81	607	collapsed	identical ITS and same name as genbank:PQ453649.1 (shares its tip)
+genbank:PX404154.1	PX404154.1	Panaeolus foenisecii	unknown	564	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:PX404227.1	PX404227.1	Panaeolus cyanescens	unknown	inat:232690230	598	collapsed	identical ITS and same name as genbank:PP850456.1 (shares its tip)
+genbank:PX418460.1	PX418460.1	Panaeolus sp. 'CA04'	sequence_derived	inat:154312612	565	collapsed	identical ITS and same name as genbank:PV626778.1 (shares its tip)
+genbank:PX623239.1	PX623239.1	Panaeolus semiovatus	unknown	JLF14241B AZ iNaturalist # 326251878	567	collapsed	identical ITS and same name as genbank:PP447511.1 (shares its tip)
+genbank:PX720575.1	PX720575.1	Panaeolus foenisecii	unknown	OKA-TR3290	587	collapsed	identical ITS and same name as genbank:PX720574.1 (shares its tip)
+genbank:PX720576.1	PX720576.1	Panaeolus foenisecii	unknown	OKA-TR3289	587	collapsed	identical ITS and same name as genbank:PX720574.1 (shares its tip)
+genbank:PX843470.1	PX843470.1	Panaeolus sylvaticus	unknown	inat:320660597	575	collapsed	same specimen inat:320660597 as genbank:PX843471.1 (different ITS)
+genbank:PX843471.1	PX843471.1	Panaeolus sylvaticus	unknown	inat:320660597	578	collapsed	identical ITS and same name as genbank:QB354970.1 (shares its tip)
+genbank:PX843491.1	PX843491.1	Panaeolus sylvaticus	unknown	inat:257624706	575	collapsed	same specimen inat:257624706 as genbank:PX843492.1 (different ITS)
+genbank:PX843492.1	PX843492.1	Panaeolus sylvaticus	unknown	inat:257624706	578	collapsed	identical ITS and same name as genbank:QB354970.1 (shares its tip)
+genbank:PX843527.1	PX843527.1	Panaeolus cinctulus	unknown	inat:261494944	594	collapsed	identical ITS and same name as inat:219803393 (shares its tip)
+genbank:PX843562.1	PX843562.1	Panaeolus antillarum	unknown	inat:303994950	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PX860233.1	PX860233.1	Panaeolus pantropicalis	unknown	inat:295842315	568	collapsed	identical ITS and same name as genbank:PP590039.1 (shares its tip)
+genbank:PX860262.1	PX860262.1	Panaeolus cinctulus	unknown	inat:270463782	586	collapsed	same specimen inat:270463782 as genbank:PX860263.1 (different ITS)
+genbank:PX860263.1	PX860263.1	Panaeolus cinctulus	unknown	inat:270463782	594	collapsed	identical ITS and same name as inat:219803393 (shares its tip)
+genbank:PX860264.1	PX860264.1	Panaeolus cinctulus	unknown	inat:270463782	588	collapsed	same specimen inat:270463782 as genbank:PX860263.1 (different ITS)
+genbank:PX860265.1	PX860265.1	Panaeolus cinctulus	unknown	inat:270463782	592	collapsed	same specimen inat:270463782 as genbank:PX860263.1 (different ITS)
+genbank:PX868548.1	PX868548.1	Panaeolus sp.	published	FJAU78348	590	collapsed	identical ITS and same name as genbank:PX868541.1 (shares its tip)
+genbank:PX868550.1	PX868550.1	Panaeolus bisporus	published	FJAU78363	623	collapsed	identical ITS and same name as genbank:PX868547.1 (shares its tip)
+genbank:PX868551.1	PX868551.1	Panaeolus alcis	published	FJAU78331	591	collapsed	identical ITS and same name as genbank:PX868540.1 (shares its tip)
+genbank:PZ005682.1	PZ005682.1	Panaeolus foenisecii	unknown	inat:120960911	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+genbank:PZ011424.1	PZ011424.1	Panaeolus fraxinophilus	unknown	TREEfool: Personal Fungarium TREEfool 25-7-17g	565	collapsed	identical ITS and same name as genbank:PX404191.1 (shares its tip)
+genbank:PZ113271.1	PZ113271.1	Panaeolus pantropicalis	unknown	inat:257875025		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ124048.1	PZ124048.1	Panaeolus foenisecii	unknown	inat:183739906	566	collapsed	identical ITS and same name as genbank:ON561653.1 (shares its tip)
+genbank:PZ201896.1	PZ201896.1	Panaeolus antillarum	unknown	inat:280827630	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PZ250472.1	PZ250472.1	Panaeolus oligotrophus	unknown	inat:319378984	567	collapsed	identical ITS and same name as genbank:PQ691325.1 (shares its tip)
+genbank:PZ250498.1	PZ250498.1	Panaeolus oligotrophus	unknown	inat:319378990	572	collapsed	identical ITS and same name as genbank:PZ250500.1 (shares its tip)
+genbank:PZ272442.1	PZ272442.1	Galeropsis sp. 'polytrichoides-CA01'	sequence_derived	MICH:212221		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ298099.1	PZ298099.1	Panaeolus cinctulus	unknown	POLARIS	593	collapsed	identical ITS and same name as genbank:PX860295.1 (shares its tip)
+genbank:PZ330467.1	PZ330467.1	Panaeolus semiovatus	published	20190809-12a	415	dropped	covers 73.2% of the ITS region (< 80%)
+genbank:PZ344893.1	PZ344893.1	Panaeolus semilanceatus	type	NYS:F-2744		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ349481.1	PZ349481.1	Panaeolus antillarum	unknown	inat:298977891	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:PZ356686.1	PZ356686.1	Panaeolus sp. 'cinctulus-CA01'	sequence_derived	MICH:207483		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ356687.1	PZ356687.1	Panaeolus acuminatus	unknown	MICH:208025	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+genbank:PZ356688.1	PZ356688.1	Panaeolus acuminatus	unknown	MICH:208015	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+genbank:PZ356689.1	PZ356689.1	Panaeolus acuminatus	unknown	MICH:207912	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+genbank:PZ356691.1	PZ356691.1	Panaeolus acuminatus	unknown	MICH:207798		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ356692.1	PZ356692.1	Panaeolus acuminatus	unknown	MICH:207439	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+genbank:PZ356693.1	PZ356693.1	Panaeolus acuminatus	unknown	MICH:207375	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+genbank:PZ356694.1	PZ356694.1	Panaeolus antillarum	unknown	MICH:207521		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ356695.1	PZ356695.1	Panaeolus papilionaceus	unknown	MICH:207598	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PZ356696.1	PZ356696.1	Panaeolus papilionaceus	unknown	MICH:207590	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PZ356697.1	PZ356697.1	Panaeolus papilionaceus	unknown	MICH:207588	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:PZ356698.1	PZ356698.1	Panaeolus papilionaceus	unknown	MICH:207602	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:PZ356699.1	PZ356699.1	Panaeolus papilionaceus	unknown	MICH:208030	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:PZ356700.1	PZ356700.1	Panaeolus papilionaceus	unknown	MICH:207587	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PZ356701.1	PZ356701.1	Panaeolus papilionaceus	unknown	MICH:207829	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PZ356702.1	PZ356702.1	Panaeolus papilionaceus	unknown	MICH:207489	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:PZ356705.1	PZ356705.1	Panaeolus semiovatus	unknown	MICH:207732	567	collapsed	identical ITS and same name as genbank:PP447511.1 (shares its tip)
+genbank:PZ356706.1	PZ356706.1	Panaeolus semiovatus	unknown	MICH:207733	568	collapsed	identical ITS and same name as genbank:PP850560.1 (shares its tip)
+genbank:PZ356707.1	PZ356707.1	Panaeolus semiovatus	unknown	MICH:207730	567	collapsed	identical ITS and same name as genbank:PP447511.1 (shares its tip)
+genbank:PZ356708.1	PZ356708.1	Panaeolus semiovatus	unknown	MICH:207520		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ374729.1	PZ374729.1	Panaeolus cyanescens	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ374730.1	PZ374730.1	Panaeolus cyanescens	unknown			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ379588.1	PZ379588.1	Panaeolus sp. 'ECU01'	sequence_derived	inat:278065470	567	collapsed	identical ITS and same name as genbank:PV176080.1 (shares its tip)
+genbank:PZ382181.1	PZ382181.1	Panaeolus cinctulus	unknown	inat:57989442	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+genbank:PZ454651.1	PZ454651.1	Panaeolus papilionaceus	unknown		567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+genbank:PZ455084.1	PZ455084.1	Panaeolus papilionaceus	unknown		579	collapsed	identical ITS and same name as genbank:PZ455011.1 (shares its tip)
+genbank:PZ455626.1	PZ455626.1	Panaeolus cinctulus	unknown		600	collapsed	identical ITS and same name as genbank:PQ639091.1 (shares its tip)
+genbank:PZ466452.1	PZ466452.1	Panaeolus semiovatus	unknown	DTL210	568	collapsed	identical ITS and same name as genbank:PP850560.1 (shares its tip)
+genbank:PZ481801.1	PZ481801.1	Panaeolus olivaceus	unknown	HGASMF01-30984	441	dropped	covers 77.8% of the ITS region (< 80%)
+genbank:PZ484201.1	PZ484201.1	Panaeolus olivaceus	unknown	RO26-02484	565	collapsed	identical ITS and same name as genbank:MW352021.1 (shares its tip)
+genbank:PZ484204.1	PZ484204.1	Panaeolus sp. 'CA02'	sequence_derived	FRFLL-150	565	collapsed	identical ITS and same name as genbank:PZ484203.1 (shares its tip)
+genbank:PZ484206.1	PZ484206.1	Panaeolus papilionaceus	sequence_derived	BC25 - 04647	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+genbank:PZ518248.1	PZ518248.1	Panaeolus fraxinophilus	type	MICH:11611	565	dropped	7.4% ambiguous bases (> 1%)
+genbank:PZ585398.1	PZ585398.1	Panaeolus papilionaceus	published	LQ24	429	dropped	covers 75.7% of the ITS region (< 80%)
+genbank:PZ617382.1	PZ617382.1	Panaeolus fontinalis	type	MICH:11610	570	dropped	13.3% ambiguous bases (> 1%)
+genbank:PZ617385.1	PZ617385.1	Panaeolus acuminatus f. gracilis	unknown	MICH:348		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ674590.1	PZ674590.1	Panaeolus cinctulus	unknown	WM2	611	collapsed	identical ITS and same name as genbank:PX868557.1 (shares its tip)
+genbank:PZ744824.1	PZ744824.1	Panaeolus pumilus	type	MICH:10067		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+genbank:PZ785392.1	PZ785392.1	Panaeolus sp. 'ECU01'	sequence_derived	inat:255938621	567	collapsed	identical ITS and same name as genbank:PV176080.1 (shares its tip)
+genbank:PZ997737.1	PZ997737.1	Panaeolus cyanescens	unknown	MNHN-PC-PC0855215	605	collapsed	identical ITS and same name as genbank:MK855515.1 (shares its tip)
+genbank:QB252518.1	QB252518.1	Panaeolus pantropicalis	unknown	inat:234409758	568	collapsed	identical ITS and same name as genbank:PQ691301.1 (shares its tip)
+genbank:QB252519.1	QB252519.1	Panaeolus pantropicalis	unknown	inat:234409660	568	collapsed	identical ITS and same name as genbank:PQ691301.1 (shares its tip)
+genbank:QB328278.1	QB328278.1	Panaeolus cinctulus	unknown	inat:237223560	594	collapsed	identical ITS and same name as inat:219803393 (shares its tip)
+genbank:QB354942.1	QB354942.1	Panaeolus chlorocystis	unknown	FLAS-F-74572	598	collapsed	identical ITS and same name as genbank:PX914105.1 (shares its tip)
+genbank:QB354946.1	QB354946.1	Panaeolus chlorocystis	unknown	FLAS-F-74571	598	collapsed	identical ITS and same name as genbank:PX914105.1 (shares its tip)
+genbank:QB354962.1	QB354962.1	Panaeolus chlorocystis	unknown	inat:401913318	598	collapsed	identical ITS and same name as genbank:PX914105.1 (shares its tip)
+genbank:QB354971.1	QB354971.1	Panaeolus sylvaticus	sequence_derived	inat:398889948	575	collapsed	same specimen inat:398889948 as genbank:QB354970.1 (different ITS)
+genbank:QB355911.1	QB355911.1	Panaeolus antillarum	unknown	inat:234410178	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+genbank:QB428539.1	QB428539.1	Panaeolus detriticola	unknown		574	dropped	1.7% ambiguous bases (> 1%)
+inat:102006425	inat_102006425	Panaeolus acuminatus	unknown	inat:102006425		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:1040113	inat_1040113	Panaeolus papilionaceus	unknown	PDD 97129 https://scd.landcareresearch.co.nz/Specimen/PDD%2097129	428	dropped	covers 75.5% of the ITS region (< 80%)
+inat:1043079	inat_1043079	Panaeolus acuminatus	unknown	PDD 96761 https://scd.landcareresearch.co.nz/Specimen/PDD%2096761	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+inat:1072867	inat_1072867	Panaeolus cinctulus	unknown	PDD 95268 https://scd.landcareresearch.co.nz/Specimen/PDD%2095268		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:108623021/its-2	inat_108623021_its-2	Panaeolus semiovatus phalaenarum	unknown	inat:108623021		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:110553544	inat_110553544	Panaeolus acuminatus	unknown	inat:110553544	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+inat:113272629	inat_113272629	Panaeolus cyanescens	unknown	inat:113272629		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:119621623	inat_119621623	Panaeolus foenisecii	unknown	inat:119621623	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:121154723	inat_121154723	Panaeolus cinctulus	unknown	AY2	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+inat:126161887	inat_126161887	Panaeolus sp. 'cinctulus-CA01'	sequence_derived	inat:126161887	584	collapsed	identical ITS and same name as genbank:OP751540.1 (shares its tip)
+inat:130255349/its-2	inat_130255349_its-2	Panaeolus retirugis	unknown	FDS00140	567	collapsed	same specimen FDS00140 as inat:130255349 (different ITS)
+inat:130596090	inat_130596090	Panaeolus sp. 'CA01'	sequence_derived	inat:130596090		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:131288768	inat_131288768	Panaeolus sp. 'CA02'	sequence_derived	inat:131288768	565	collapsed	identical ITS and same name as genbank:PQ492915.1 (shares its tip)
+inat:141352004	inat_141352004	Panaeolus acuminatus	unknown	19	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+inat:143944819	inat_143944819	Panaeolus foenisecii	unknown	PUL 20171013SDR003		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:143944819/its-2	inat_143944819_its-2	Panaeolus foenisecii	unknown	PUL 20171013SDR003		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:143953924	inat_143953924	Panaeolus foenisecii	unknown	PUL 20171016TEMP005	565	collapsed	identical ITS and same name as genbank:KC176293.1 (shares its tip)
+inat:148337105/its-2	inat_148337105_its-2	Panaeolus cinctulus	unknown	inat:148337105	389	dropped	covers 68.6% of the ITS region (< 80%)
+inat:148721293	inat_148721293	Panaeolus acuminatus	unknown	inat:148721293	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+inat:16009812	inat_16009812	Panaeolus foenisecii	unknown	inat:16009812	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:164565436	inat_164565436	Panaeolus papilionaceus	unknown	MYCO-1016767	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:165320317	inat_165320317	Panaeolus foenisecii	unknown	BD216; Kankakee23-BB002	567	collapsed	identical ITS and same name as genbank:PP850450.1 (shares its tip)
+inat:167731993	inat_167731993	Panaeolus foenisecii	unknown	MYCO-1003606	566	collapsed	identical ITS and same name as genbank:PQ644384.1 (shares its tip)
+inat:168739346	inat_168739346	Panaeolus oligotrophus	unknown	FLAS-F-74560		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:169803360	inat_169803360	Panaeolus foenisecii	unknown	MYCO FDS-01926	566	collapsed	identical ITS and same name as genbank:OQ297023.1 (shares its tip)
+inat:172350321	inat_172350321	Panaeolus papilionaceus	unknown	MYCO FDS-04404	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:173674673	inat_173674673	Panaeolus antillarum	unknown	MYCO 214	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:174960840	inat_174960840	Panaeolus pantropicalis	unknown	MYCO 236	568	collapsed	identical ITS and same name as genbank:PQ691301.1 (shares its tip)
+inat:175142648	inat_175142648	Panaeolus foenisecii	unknown	CM23-23283	567	collapsed	identical ITS and same name as genbank:PP850450.1 (shares its tip)
+inat:179248487/its-2	inat_179248487_its-2	Panaeolus fraxinophilus	sequence_derived	CM23-09856		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:187448110	inat_187448110	Panaeolus foenisecii	unknown	HF232258	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:187978776	inat_187978776	Panaeolus foenisecii	unknown	HF232475	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:188576565	inat_188576565	Panaeolus foenisecii	unknown	MYCO 25881	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:188631580/its-2	inat_188631580_its-2	Panaeolus cinctulus	unknown	MYCO CM23-19542		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:188954651	inat_188954651	Panaeolus olivaceus	unknown	MYCO CM23-26371	565	collapsed	identical ITS and same name as genbank:MW352021.1 (shares its tip)
+inat:189170575	inat_189170575	Panaeolus foenisecii	unknown	inat:189170575	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:189385710	inat_189385710	Panaeolus papilionaceus	unknown	MYCO CM23-26114	567	collapsed	identical ITS and same name as genbank:PQ847853.1 (shares its tip)
+inat:18992754	inat_18992754	Panaeolus foenisecii	unknown	PDD 96364 https://scd.landcareresearch.co.nz/Specimen/PDD%2096364	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:190314950	inat_190314950	Panaeolus foenisecii	unknown	MYCO CM23-04815	566	collapsed	same specimen MYCO CM23-04815 as inat:188274516 (identical ITS)
+inat:190584108	inat_190584108	Panaeolus foenisecii	unknown	MYCO CM23-22996	565	collapsed	identical ITS and same name as inat:161291102 (shares its tip)
+inat:191212583/its-2	inat_191212583_its-2	Panaeolus pantropicalis	unknown	MYCO KCP-23-320-03		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:191243991	inat_191243991	Panaeolus papilionaceus	unknown	MYCO Mycofest23-WV-0744		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:191812531/its-2	inat_191812531_its-2	Panaeolus foenisecii	unknown	inat:191812531		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:195224830	inat_195224830	Panaeolus cyanescens	unknown	inat:195224830	598	collapsed	identical ITS and same name as genbank:PP850456.1 (shares its tip)
+inat:198934353	inat_198934353	Panaeolus foenisecii	unknown	LAMS24-119	567	collapsed	identical ITS and same name as genbank:PP850450.1 (shares its tip)
+inat:207822542/its-2	inat_207822542_its-2	Panaeolus sp. 'PNW05'	sequence_derived	inat:207822542	630	collapsed	same specimen inat:207822542 as genbank:PQ763355.1 (different ITS)
+inat:208402643	inat_208402643	Panaeolus olivaceus	unknown	inat:208402643	565	collapsed	identical ITS and same name as genbank:MW352021.1 (shares its tip)
+inat:208546725	inat_208546725	Panaeolus antillarum	sequence_derived	inat:208546725	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:216458672	inat_216458672	Panaeolus foenisecii	unknown	inat:216458672	565	collapsed	identical ITS and same name as genbank:KC176293.1 (shares its tip)
+inat:218769270/its-2	inat_218769270_its-2	Panaeolus cinctulus	unknown	inat:218769270	594	collapsed	same specimen inat:218769270 as genbank:PQ871247.1 (identical ITS)
+inat:218769272/its-2	inat_218769272_its-2	Panaeolus cinctulus	unknown	inat:218769272	586	collapsed	same specimen inat:218769272 as genbank:PQ691352.1 (different ITS)
+inat:218813926	inat_218813926	Panaeolus cylindrosporus	unknown	inat:218813926	573	collapsed	identical ITS and same name as inat:168778053 (shares its tip)
+inat:220257553/its-2	inat_220257553_its-2	Panaeolus cinctulus	unknown	FLAS-F-73042	586	collapsed	same specimen FLAS-F-73042 as genbank:PQ691312.1 (identical ITS)
+inat:220257557/its-2	inat_220257557_its-2	Panaeolus cinctulus	unknown	inat:220257557	586	collapsed	same specimen inat:220257557 as genbank:PQ691388.1 (different ITS)
+inat:220258196/its-2	inat_220258196_its-2	Panaeolus cinctulus	unknown	inat:220258196	586	collapsed	same specimen inat:220258196 as genbank:PQ691374.1 (different ITS)
+inat:220368965	inat_220368965	Panaeolus foenisecii	unknown	HF240145	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:223887800	inat_223887800	Panaeolus papilionaceus	unknown	24-8616		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:223888385	inat_223888385	Panaeolina	unknown	24-9185		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:224094456	inat_224094456	Panaeolus foenisecii	unknown	0057	566	collapsed	identical ITS and same name as genbank:ON561653.1 (shares its tip)
+inat:224131317	inat_224131317	Panaeolus cinctulus	unknown	0060	587	collapsed	identical ITS and same name as genbank:PP850621.1 (shares its tip)
+inat:224182429	inat_224182429	Panaeolus foenisecii	unknown	326	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:227222097	inat_227222097	Panaeolus cinctulus	unknown	inat:227222097	595	dropped	1.3% ambiguous bases (> 1%)
+inat:227222097/variant-A	inat_227222097_variant-A	Panaeolus cinctulus	unknown	inat:227222097	587	collapsed	same specimen inat:227222097 as inat:227222097/variant-B (different ITS)
+inat:227222097/variant-B	inat_227222097_variant-B	Panaeolus cinctulus	unknown	inat:227222097	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+inat:227891891	inat_227891891	Panaeolus foenisecii	unknown	519	566	collapsed	identical ITS and same name as genbank:OP749347.1 (shares its tip)
+inat:228921205	inat_228921205	Panaeolus cinctulus	unknown	MYCO-1015517	593	collapsed	identical ITS and same name as genbank:PQ691386.1 (shares its tip)
+inat:231376302	inat_231376302	Panaeolus foenisecii	unknown	HF240848		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:231411660	inat_231411660	Galeropsis polytrichoides	unknown	inat:231411660		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:232384754	inat_232384754	Panaeolus foenisecii	unknown	797	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:233371040	inat_233371040	Panaeolus antillarum	unknown	MYCO CBFS_0214; DrS_118	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:233884128	inat_233884128	Panaeolus antillarum	unknown	MYCO CBFS_0141; DrS_045	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:233978151	inat_233978151	Panaeolus cinctulus	sequence_derived	CA24-03874	593	collapsed	identical ITS and same name as genbank:PX860295.1 (shares its tip)
+inat:234369421	inat_234369421	Panaeolus antillarum	unknown	MYCO CBFS_0172; DrS_076	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:234769546	inat_234769546	Panaeolus foenisecii	sequence_derived	AC24-04898		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:235446510	inat_235446510	Panaeolus foenisecii	unknown	1271	566	collapsed	identical ITS and same name as genbank:OP749347.1 (shares its tip)
+inat:235662923	inat_235662923	Panaeolus acuminatus	unknown	WTU-F-073813 (RHM-20-23)		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:236152396	inat_236152396	Panaeolus foenisecii	unknown	MYCO CM24-14934	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:238546884	inat_238546884	Panaeolus papilionaceus	unknown	inat:238546884		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:239413153	inat_239413153	Panaeolus papilionaceus	unknown	PSMS2471	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:239436842	inat_239436842	Panaeolus sp. 'CA01'	sequence_derived	inat:239436842	631	collapsed	identical ITS and same name as inat:222932221 (shares its tip)
+inat:239436842/its-2	inat_239436842_its-2	Panaeolus sp. 'CA01'	sequence_derived	inat:239436842		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:240170119	inat_240170119	Panaeolus cinctulus	unknown	MYF24-0080	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+inat:240670051	inat_240670051	Panaeolus papilionaceus	unknown	PSMS2478	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:242370398	inat_242370398	Panaeolus olivaceus	unknown	inat:242370398	565	collapsed	identical ITS and same name as genbank:MW352021.1 (shares its tip)
+inat:245732620	inat_245732620	Panaeolus cinctulus	unknown	inat:245732620	586	collapsed	identical ITS and same name as genbank:PQ691312.1 (shares its tip)
+inat:247178832	inat_247178832	Panaeolus sylvaticus	unknown	inat:247178832	578	collapsed	identical ITS and same name as genbank:QB354970.1 (shares its tip)
+inat:247178832/its-2	inat_247178832_its-2	Panaeolus sylvaticus	unknown	inat:247178832	575	collapsed	same specimen inat:247178832 as inat:247178832 (different ITS)
+inat:247234778	inat_247234778	Panaeolus papilionaceus	sequence_derived	inat:247234778	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:248687630	inat_248687630	Panaeolus foenisecii	unknown	CA24-01531	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:250722787	inat_250722787	Panaeolus cinctulus	unknown	inat:250722787	595	dropped	1.5% ambiguous bases (> 1%)
+inat:250722787/variant-A	inat_250722787_variant-A	Panaeolus cinctulus	unknown	inat:250722787	594	collapsed	identical ITS and same name as inat:219803393 (shares its tip)
+inat:250722787/variant-B	inat_250722787_variant-B	Panaeolus cinctulus	unknown	inat:250722787	586	collapsed	same specimen inat:250722787 as inat:250722787/variant-A (different ITS)
+inat:251965361	inat_251965361	Panaeolus cyanescens	sequence_derived	inat:251965361	598	collapsed	identical ITS and same name as genbank:PP850456.1 (shares its tip)
+inat:252200077	inat_252200077	Panaeolus foenisecii	unknown	inat:252200077	566	collapsed	identical ITS and same name as genbank:ON561653.1 (shares its tip)
+inat:252435080	inat_252435080	Panaeolus acuminatus	unknown	https://www.inaturalist.org/observations/252435080	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+inat:256061695	inat_256061695	Panaeolus acuminatus	unknown	2024-NAMA-5254	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+inat:257624706/its-2	inat_257624706_its-2	Panaeolus sylvaticus	unknown	inat:257624706	578	collapsed	same specimen inat:257624706 as genbank:PX843492.1 (identical ITS)
+inat:258361324	inat_258361324	Panaeolus acuminatus	unknown	PSMS1953	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+inat:264848274	inat_264848274	Panaeolus antillarum	unknown	inat:264848274	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:264853021	inat_264853021	Panaeolus olivaceus	unknown	inat:264853021	565	collapsed	identical ITS and same name as genbank:MW352021.1 (shares its tip)
+inat:265347018	inat_265347018	Panaeolus foenisecii	unknown	CA25-00966	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:268149824	inat_268149824	Panaeolus retirugis	unknown	CA25-01717	567	collapsed	identical ITS and same name as inat:263911942 (shares its tip)
+inat:269166340	inat_269166340	Panaeolus papilionaceus	sequence_derived	CA25-01742	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+inat:269166535	inat_269166535	Panaeolus papilionaceus	unknown	CA25-01747	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:270463782/its-2	inat_270463782_its-2	Panaeolus cinctulus	unknown	inat:270463782	594	collapsed	same specimen inat:270463782 as genbank:PX860263.1 (identical ITS)
+inat:272104006	inat_272104006	Panaeolus bisporus	unknown	inat:272104006	598	collapsed	identical ITS and same name as inat:293008306 (shares its tip)
+inat:272327759	inat_272327759	Panaeolus papilionaceus	unknown	inat:272327759	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:283274219	inat_283274219	Panaeolus foenisecii	unknown	inat:283274219	566	collapsed	identical ITS and same name as genbank:ON561653.1 (shares its tip)
+inat:283396968	inat_283396968	Panaeolus antillarum	sequence_derived	inat:283396968	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:285426477	inat_285426477	Panaeolus foenisecii	sequence_derived	BC25-00632	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:291361627	inat_291361627	Panaeolus foenisecii	sequence_derived	CA25-00169	566	collapsed	identical ITS and same name as inat:235850567 (shares its tip)
+inat:295285747	inat_295285747	Panaeolus foenisecii	sequence_derived	RO25-00896	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:296402263	inat_296402263	Panaeolus cyanescens	unknown	inat:296402263	598	collapsed	identical ITS and same name as genbank:PP850456.1 (shares its tip)
+inat:297637705	inat_297637705	Panaeolus retirugis	sequence_derived	inat:297637705	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+inat:297785623	inat_297785623	Panaeolus retirugis	unknown	inat:297785623	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+inat:299049030	inat_299049030	Panaeolus papilionaceus	sequence_derived	inat:299049030	567	collapsed	identical ITS and same name as genbank:PP475213.1 (shares its tip)
+inat:299411426	inat_299411426	Panaeolus foenisecii	sequence_derived	inat:299411426	566	collapsed	identical ITS and same name as inat:117188093 (shares its tip)
+inat:301739192	inat_301739192	Panaeolus semiovatus	sequence_derived	inat:301739192	567	collapsed	identical ITS and same name as genbank:PP447511.1 (shares its tip)
+inat:306499523	inat_306499523	Panaeolus cinctulus	sequence_derived	BC25-00182	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+inat:309019178	inat_309019178	Panaeolus cinctulus	sequence_derived	inat:309019178	594	collapsed	identical ITS and same name as genbank:MW352022.1 (shares its tip)
+inat:312948960	inat_312948960	Panaeolus antillarum	sequence_derived	CM25-08226	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:313127877	inat_313127877	Panaeolus semiovatus	unknown	RO25-01058	568	collapsed	identical ITS and same name as genbank:PP850560.1 (shares its tip)
+inat:315058797	inat_315058797	Panaeolus antillarum	sequence_derived	CM25-08234	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:315295499	inat_315295499	Panaeolus sp. 'CA04'	sequence_derived	EA0264	565	collapsed	identical ITS and same name as genbank:PV626778.1 (shares its tip)
+inat:31529566	inat_31529566	Panaeolus antillarum	unknown	AM18; 35194	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:318020600	inat_318020600	Panaeolus cyanescens	unknown	CM23-08942	598	collapsed	identical ITS and same name as genbank:PP850456.1 (shares its tip)
+inat:318325812	inat_318325812	Panaeolus retirugis	sequence_derived	HF252300	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+inat:318716858	inat_318716858	Panaeolus sp. 'JC5473'	sequence_derived	inat:318716858	631	collapsed	identical ITS and same name as genbank:PZ011502.1 (shares its tip)
+inat:319651394	inat_319651394	Panaeolus acuminatus	sequence_derived	n/a	566	collapsed	same specimen n/a as inat:313794332 (different ITS)
+inat:320073351	inat_320073351	Panaeolus semiovatus	sequence_derived	BC25-02235	568	collapsed	identical ITS and same name as genbank:PP850560.1 (shares its tip)
+inat:320660597/its-2	inat_320660597_its-2	Panaeolus sylvaticus	unknown	inat:320660597	578	collapsed	same specimen inat:320660597 as genbank:PX843471.1 (identical ITS)
+inat:322606593	inat_322606593	Panaeolus antillarum	sequence_derived	inat:322606593	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:322796624	inat_322796624	Panaeolus foenisecii	sequence_derived	inat:322796624	565	collapsed	identical ITS and same name as genbank:KC176293.1 (shares its tip)
+inat:322800659	inat_322800659	Panaeolus papilionaceus	sequence_derived	CM25-19758	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:325072416	inat_325072416	Panaeolus acuminatus	sequence_derived	n/a	566	collapsed	same specimen n/a as inat:313794332 (different ITS)
+inat:328962821	inat_328962821	Panaeolus cinctulus	sequence_derived	CA25-03445	594	collapsed	identical ITS and same name as inat:219803393 (shares its tip)
+inat:334358860	inat_334358860	Panaeolus antillarum	sequence_derived	CM26-03293	573	collapsed	identical ITS and same name as genbank:MF497585.1 (shares its tip)
+inat:334414539	inat_334414539	Panaeolus retirugis	sequence_derived	CA26-05097	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+inat:334918271	inat_334918271	Panaeolus retirugis	sequence_derived	CA26-04673	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+inat:335053190	inat_335053190	Panaeolus nirimbii	unknown	inat:335053190	531	dropped	8.7% ambiguous bases (> 1%)
+inat:335744153	inat_335744153	Panaeolus retirugis	unknown	Kent State University Mycology Collection SOMA-02264	567	collapsed	identical ITS and same name as inat:263911942 (shares its tip)
+inat:337296221	inat_337296221	Panaeolus cinctulus	sequence_derived	BC26-15252	594	collapsed	identical ITS and same name as inat:219803393 (shares its tip)
+inat:340795461	inat_340795461	Panaeolus retirugis	sequence_derived	inat:340795461	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+inat:344733058	inat_344733058	Panaeolus acuminatus	sequence_derived	EA26-0139	566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+inat:357013442	inat_357013442	Panaeolus papilionaceus	sequence_derived	WPMC26-03268	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:362130473	inat_362130473	Panaeolus foenisecii	sequence_derived	BC26-17031	566	collapsed	identical ITS and same name as inat:121622198 (shares its tip)
+inat:363115503	inat_363115503	Panaeolus foenisecii	sequence_derived	inat:363115503	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:366495753	inat_366495753	Panaeolus foenisecii	unknown	CM26-05420	566	collapsed	identical ITS and same name as inat:133701304 (shares its tip)
+inat:367903296	inat_367903296	Panaeolus papilionaceus	sequence_derived	BC26-20808	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:372182228	inat_372182228	Panaeolus foenisecii	sequence_derived	BC26-22866	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:372781206	inat_372781206	Panaeolus bisporus	unknown	inat:372781206	598	collapsed	identical ITS and same name as inat:293008306 (shares its tip)
+inat:372849728	inat_372849728	Panaeolus foenisecii	sequence_derived	LSR-1513	566	collapsed	identical ITS and same name as inat:314129278 (shares its tip)
+inat:372923140	inat_372923140	Panaeolus foenisecii	sequence_derived	inat:372923140	566	collapsed	identical ITS and same name as genbank:ON561653.1 (shares its tip)
+inat:374451112	inat_374451112	Panaeolus foenisecii	unknown	SDR26-00023	565	collapsed	identical ITS and same name as genbank:KC176293.1 (shares its tip)
+inat:377629154	inat_377629154	Panaeolus papilionaceus	sequence_derived	LSR-1361	567	collapsed	identical ITS and same name as inat:200246314 (shares its tip)
+inat:380110753	inat_380110753	Panaeolus retirugis	sequence_derived	inat:380110753	567	collapsed	identical ITS and same name as inat:269044677 (shares its tip)
+inat:380887670	inat_380887670	Panaeolus papilionaceus	sequence_derived	inat:380887670		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:386995634	inat_386995634	Panaeolus semiovatus	sequence_derived	inat:386995634	568	collapsed	identical ITS and same name as genbank:PP850560.1 (shares its tip)
+inat:388037677	inat_388037677	Panaeolus foenisecii	sequence_derived	BC26-23269	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:397636569	inat_397636569	Panaeolus papilionaceus	sequence_derived	inat:397636569	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:398889948/its-2	inat_398889948_its-2	Panaeolus sylvaticus	sequence_derived	inat:398889948	575	collapsed	same specimen inat:398889948 as genbank:QB354970.1 (different ITS)
+inat:401913332/its-2	inat_401913332_its-2	Panaeolus chlorocystis	unknown	FLAS-F-74571	597	collapsed	same specimen FLAS-F-74571 as genbank:QB354946.1 (different ITS)
+inat:404198605	inat_404198605	Panaeolus foenisecii	sequence_derived	FF26-388	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:41921315	inat_41921315	Panaeolus cyanescens	unknown	inat:41921315	581	collapsed	identical ITS and same name as genbank:MW452990.1 (shares its tip)
+inat:4748023	inat_4748023	Panaeolus pantropicalis	unknown	inat:4748023	568	collapsed	identical ITS and same name as genbank:PQ691301.1 (shares its tip)
+inat:4748468	inat_4748468	Panaeolus antillarum	sequence_derived	inat:4748468		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:48860629	inat_48860629	Panaeolus rhombispermus	unknown	48860629	441	dropped	covers 77.8% of the ITS region (< 80%)
+inat:50411943	inat_50411943	Panaeolus papilionaceus	unknown	inat:50411943	566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+inat:65002024	inat_65002024	Panaeolus cinctulus	sequence_derived	inat:65002024		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:6998940	inat_6998940	Panaeolus foenisecii	unknown	inat:6998940		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:6998941	inat_6998941	Panaeolus cinctulus	unknown	inat:6998941		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:72986889	inat_72986889	Panaeolus fimicola	sequence_derived	inat:72986889	565	collapsed	identical ITS and same name as inat:113999872 (shares its tip)
+inat:78019016	inat_78019016	Panaeolus foenisecii	unknown	inat:78019016	566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+inat:82215625	inat_82215625	Panaeolus cinctulus	unknown	inat:82215625		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:82882580	inat_82882580	Panaeolus olivaceus	unknown	inat:82882580	565	collapsed	identical ITS and same name as genbank:MW352021.1 (shares its tip)
+inat:84755510	inat_84755510	Panaeolus cinctulus	unknown	inat:84755510	586	collapsed	identical ITS and same name as genbank:PQ691312.1 (shares its tip)
+inat:85556579	inat_85556579	Panaeolus cinctulus	unknown	inat:85556579	586	collapsed	identical ITS and same name as genbank:PQ691312.1 (shares its tip)
+inat:89418393	inat_89418393	Panaeolus foenisecii	unknown	inat:89418393	566	collapsed	identical ITS and same name as inat:227379367 (shares its tip)
+inat:90842395	inat_90842395	Panaeolus foenisecii	unknown	inat:90842395		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:97692393	inat_97692393	Panaeolus cinctulus	unknown	inat:97692393		dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+inat:9859585	inat_9859585	Panaeolus foenisecii	unknown	PDD 106905 https://scd.landcareresearch.co.nz/Specimen/PDD%20106905	566	collapsed	identical ITS and same name as inat:277574024 (shares its tip)
+unite:AB520421	AB520421	Bolbitiaceae	sequence_derived		586	collapsed	identical ITS and same name as unite:AB520420 (shares its tip)
+unite:AB520422	AB520422	Bolbitiaceae	sequence_derived		586	collapsed	identical ITS and same name as unite:AB520420 (shares its tip)
+unite:HG936449	HG936449	Bolbitiaceae	sequence_derived		566	collapsed	identical ITS and same name as unite:HG936447 (shares its tip)
+unite:HG936680	HG936680	Bolbitiaceae	sequence_derived		587	collapsed	identical ITS and same name as unite:GU565007 (shares its tip)
+unite:LC458688	LC458688	Panaeolus guttulatus var. guttulatus	sequence_derived		569	excluded	Staktophyllus guttulatus (the outgroup genus), copied from UNITE; its GenBank record LC458688.1 is already an outgroup row (decided by Claude, pending Donn's review)
+unite:MH592651	MH592651	Panaeolus guttulatus	sequence_derived		577	excluded	Staktophyllus guttulatus (the outgroup genus), copied from UNITE; not Panaeolus (He et al. 2026) (decided by Claude, pending Donn's review)
+unite:PP475276	PP475276	Agaricales	sequence_derived		567	collapsed	identical ITS and same name as unite:PP475275 (shares its tip)
+unite:PP475294	PP475294	Agaricales	sequence_derived		439	dropped	covers 77.4% of the ITS region (< 80%)
+unite:PP475295	PP475295	Agaricales	sequence_derived		448	dropped	covers 79.0% of the ITS region (< 80%)
+unite:UDB015566	UDB015566	Panaeolus cinctulus	sequence_derived		587	collapsed	identical ITS and same name as genbank:PP850621.1 (shares its tip)
+unite:UDB017992	UDB017992	Panaeolus acuminatus	sequence_derived		566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+unite:UDB018004	UDB018004	Panaeolus acuminatus	sequence_derived		566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+unite:UDB018838	UDB018838	Panaeolus papilionaceus	sequence_derived		566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+unite:UDB021217	UDB021217	Psathyrella	sequence_derived			dropped	ITSx did not find both ITS1 and ITS2 (partial sequence)
+unite:UDB023535	UDB023535	Panaeolus acuminatus	sequence_derived		566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
+unite:UDB02993017	UDB02993017	Panaeolus	sequence_derived		574	collapsed	identical ITS and same name as unite:UDB02992626 (shares its tip)
+unite:UDB034060	UDB034060	Panaeolus papilionaceus	sequence_derived		566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+unite:UDB037031	UDB037031	Panaeolus fimiputris	sequence_derived		414	dropped	covers 73.0% of the ITS region (< 80%)
+unite:UDB037556	UDB037556	Panaeolus papilionaceus	sequence_derived		566	collapsed	identical ITS and same name as genbank:PX870847.1 (shares its tip)
+unite:UDB037579	UDB037579	Panaeolus olivaceus	sequence_derived		565	collapsed	identical ITS and same name as genbank:MW352021.1 (shares its tip)
+unite:UDB037849	UDB037849	Panaeolus fimicola	sequence_derived		565	collapsed	identical ITS and same name as unite:UDB024638 (shares its tip)
+unite:UDB037975	UDB037975	Panaeolus papilionaceus	sequence_derived		577	collapsed	identical ITS and same name as unite:UDB037501 (shares its tip)
+unite:UDB0639957	UDB0639957		sequence_derived		438	dropped	covers 77.2% of the ITS region (< 80%)
+unite:UDB0688383	UDB0688383	Panaeolina	sequence_derived		566	collapsed	identical ITS and same name as unite:HG936439 (shares its tip)
+unite:UDB07686095	UDB07686095	Panaeolus foenisecii	sequence_derived		566	collapsed	identical ITS and same name as genbank:ON561650.1 (shares its tip)
+unite:UDB0781067	UDB0781067	Panaeolus acuminatus	sequence_derived		566	collapsed	identical ITS and same name as genbank:PP447481.1 (shares its tip)
