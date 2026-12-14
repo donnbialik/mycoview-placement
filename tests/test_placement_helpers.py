@@ -269,3 +269,41 @@ def test_weight_at_a_tip_on_a_zero_length_branch_is_summed(monkeypatch):
     pq = dict(p=[[0, -1, 0.34, 0, 0.01], [1, -1, 0.33, 0.05, 0.01], [2, -1, 0.30, 0.0, 0.01], [1, -1, 0.03, 0.025, 0.01]])
     row = place.placement_summary(pq, ec, ref, info, place.tip_spots(jtree))
     assert row["identical_refs"] == 1 and abs(row["identical_refs_weight"] - 0.97) < 1e-9
+
+
+def _pan_info():
+    def t(name, prov):
+        return dict(name=name, provenance=prov, role="ingroup", specimen="")
+    return {"p1": t("Panaeolus papilionaceus", "published"), "v1": t("Panaeolus parvisporus", "type"),
+            "r1": t("Panaeolus retirugis", "published"), "x1": t("Panaeolus xiaolanii", "published")}
+
+
+def test_group_verdict_separates_members_below_the_range():
+    """Rules 0.11.0: a group member below the range is not described as 'within range' (PP447501 smoke test)."""
+    place.set_genus("panaeolus")
+    try:
+        ident = _ident({"Panaeolus papilionaceus": 1.0, "Panaeolus xiaolanii": 1.0,
+                        "Panaeolus parvisporus": 0.992, "Panaeolus retirugis": 0.992})
+        mates = ["p1", "v1", "r1", "x1"]
+        out = place.leaning(ROW | dict(lands_among="Panaeolus"), mates, mates, _pan_info(), ident, 0.9966)
+        assert out.startswith("Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis "
+                              "or Panaeolus xiaolanii (a group ITS can't split)")
+        assert "within range of Panaeolus xiaolanii 100.0%" in out
+        assert "Panaeolus parvisporus 99.2%, Panaeolus retirugis 99.2% are below the range here but in the same group" in out
+    finally:
+        place.set_genus("clitocybula")
+
+
+def test_doubtful_record_is_not_a_rival_but_is_named():
+    """Rules 0.11.0: a record in doubtful_names.tsv neither blocks nor supports, and the verdict lists it."""
+    info = _info()
+    info["c1"] = dict(name="Clitocybula abundans", provenance="unknown", role="ingroup", specimen="",
+                      name_doubtful=True)
+    hits = [(0.999, 1.0, "a1", None), (1.0, 1.0, "c1", None)]
+    ident = place.name_identity(hits, info)
+    assert "Clitocybula abundans" not in ident["any"] and ident["doubtful"] == {"c1": ("Clitocybula abundans", 1.0)}
+    out = place.leaning(ROW, ["a1", "c1"], ["a1", "c1"], info, ident, 0.986)
+    assert out.startswith("Same as Clitocybula oculus")
+    note = place.doubtful_note(ident, 0.986)
+    assert "Not counted as rivals: c1 filed as Clitocybula abundans (100.0%)" in note
+    assert place.doubtful_note(ident, 1.01) == ""

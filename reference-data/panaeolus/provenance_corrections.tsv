@@ -1,2 +1,3 @@
 seq_id	provenance	decided_by	date	reason
 genbank:OQ846030.1	unknown	Claude (2026-12-14), pending review by Scott Ostuni	2026-12-14	Filed as P. papilionaceus (GC 10063bis), but its ITS is 100% identical to 11 documented P. semiovatus and to no documented P. papilionaceus within range; probably a mix-up, so the name cannot back a verdict until checked
+genbank:JF908514.1	unknown	Claude (2026-12-14), pending review by Scott Ostuni	2026-12-14	Filed and kept by Voto & Angelini 2024 as P. fimicola, but its ITS is inside the identity range of 14 documented P. semiovatus and of no documented P. fimicola (closest JF908519.1, 98.98%); probably a mix-up, so the name cannot back a verdict until checked (curator question)

@@ -374,7 +374,7 @@ def build_result(job: dict, labels: list[str], results_rows: list[dict], details
             q["walkthrough"] = walkthrough(q)
         queries.append(q)
     files = {f: sha16(genus_dir / f) for f in ("refset.tsv", "tree/tree.treefile", "tree/tips.tsv",
-                                                 "name_corrections.tsv", "provenance_corrections.tsv",
+                                                 "name_corrections.tsv", "provenance_corrections.tsv", "doubtful_names.tsv",
                                                  "benchmark/calibration.json") if (genus_dir / f).exists()}
     result = dict(
         contract=RESULT_CONTRACT,

@@ -24,9 +24,10 @@
       "names": [
         "Panaeolus axfordii",
         "Panaeolus bisporus",
-        "Panaeolus chlorocystis"
+        "Panaeolus chlorocystis",
+        "Panaeolus cyanescens"
       ],
-      "decided_by": "Claude (2026-12-14, at Donn Bialik's request to turn ITS look-alike \"Unresolved\" results into \"A or B\" answers; no species merged); pending review by Scott Ostuni. Evidence: every documented record of each (axfordii 1, bisporus 2, chlorocystis 2) is >= 99.66% identical to the others. P. cyanescens is left out: only 2 of its 8 documented records reach them."
+      "decided_by": "Claude (2026-12-14, at Donn Bialik's request to turn ITS look-alike \"Unresolved\" results into \"A or B\" answers; no species merged); pending review by Scott Ostuni. Evidence: every documented record of each (axfordii 1, bisporus 2, chlorocystis 2) is >= 99.66% identical to the others. P. cyanescens added on 2026-12-14 (second pass): only 2 of its 8 documented records reach the other three (MT110229.1, published, 100% to the P. axfordii type MN482689.1 and the P. chlorocystis type PX914105.1; PP447484.1), so most P. cyanescens queries still get a single name; the group answer applies only when a query is inside the range of both. Whether MT110229.1 and PP447484.1 are P. cyanescens is a curator question."
     },
     {
       "names": [
