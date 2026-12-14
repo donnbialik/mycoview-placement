@@ -402,11 +402,44 @@ def prepare(G, cfg, out: Path, threads: str, log) -> dict:
     return summary
 
 
-def trees(G, cfg, out: Path, threads: str, seed: str, log) -> dict:
+def concord(out: Path, threads: str, seed: str, log) -> None:
+    """Gene and site concordance factors (Minh et al. 2020) on the concatenated tree. IQ-TREE 3 refuses
+    --gcf together with --scfl, so they are two runs. Site concordance uses the merged partition scheme
+    and models that the concatenated run chose (concat.best_scheme.nex), on the fixed tree (-te; -t would
+    start a new tree search)."""
+    run(["iqtree3", "-t", out / "concat.treefile", "--gcf", out / "loci.treefiles",
+         "--prefix", out / "concord_gcf", "-redo"], log)
+    scheme = out / "concat.best_scheme.nex"
+    run(["iqtree3", "-te", out / "concat.treefile", "-s", out / "concatenated.fasta",
+         "-p", scheme if scheme.exists() else out / "partitions.nex", "--scfl", "100",
+         "-T", threads, "--seed", seed, "--prefix", out / "concord_scf", "-redo"], log)
+
+
+def write_info(out: Path, og: list, threads: str, seed: str) -> dict:
+    prep = json.loads((out / "prepare_summary.json").read_text())
+    model = ""
+    for line in (out / "concat.iqtree").read_text().splitlines():
+        if line.startswith("Best-fit model"):
+            model = line.split(":", 1)[1].strip()
+    info = {"built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "outgroup_tips": og,
+            "best_partition_model": model, "seed": seed, "threads": threads,
+            "concordance": ["concord_gcf.cf.tree", "concord_scf.cf.tree"],
+            "versions": {"ITSx": version(["ITSx", "--help"]).replace("Version:", "").strip(),
+                         "mafft": version(["mafft", "--version"]), "trimal": version(["trimal", "--version"]),
+                         "iqtree": version(["iqtree3", "--version"])}}
+    (out / "build_info.json").write_text(json.dumps({**prep, **info}, indent=1))
+    return info
+
+
+def outgroup_tips(cfg, out: Path) -> list:
     spec = read_tsv(out / "specimens.tsv")
-    og = [s["tip_label"] for s in spec if s["role"] == "outgroup" and
-          any(a in s["all_records"] for a in cfg.get("root", []))] or \
-         [s["tip_label"] for s in spec if s["role"] == "outgroup"]
+    return [s["tip_label"] for s in spec if s["role"] == "outgroup" and
+            any(a in s["all_records"] for a in cfg.get("root", []))] or \
+           [s["tip_label"] for s in spec if s["role"] == "outgroup"]
+
+
+def trees(G, cfg, out: Path, threads: str, seed: str, log) -> dict:
+    og = outgroup_tips(cfg, out)
     prep = json.loads((out / "prepare_summary.json").read_text())
     gene_dir = out / "loci"
     gene_dir.mkdir(exist_ok=True)
@@ -422,26 +455,15 @@ def trees(G, cfg, out: Path, threads: str, seed: str, log) -> dict:
     with open(out / "loci.treefiles", "w") as fh:
         for l in prep["loci"]:
             fh.write((gene_dir / f"{l}.treefile").read_text())
-    run(["iqtree3", "-t", out / "concat.treefile", "--gcf", out / "loci.treefiles", "-s", out / "concatenated.fasta",
-         "-p", out / "partitions.nex", "--scfl", "100", "-T", threads, "--seed", seed,
-         "--prefix", out / "concord", "-redo"], log)
-    model = ""
-    for line in (out / "concat.iqtree").read_text().splitlines():
-        if line.startswith("Best-fit model according to") or line.startswith("Best-fit model"):
-            model = line.split(":", 1)[1].strip()
-    info = {"built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "outgroup_tips": og,
-            "best_partition_model": model, "seed": seed, "threads": threads,
-            "versions": {"ITSx": version(["ITSx", "--help"]).replace("Version:", "").strip(),
-                         "mafft": version(["mafft", "--version"]), "trimal": version(["trimal", "--version"]),
-                         "iqtree": version(["iqtree3", "--version"])}}
-    (out / "build_info.json").write_text(json.dumps({**prep, **info}, indent=1))
-    return info
+    concord(out, threads, seed, log)
+    return write_info(out, og, threads, seed)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--genus", required=True)
-    ap.add_argument("--step", choices=["prepare", "trees", "all"], default="all")
+    ap.add_argument("--step", choices=["prepare", "trees", "concord", "all"], default="all",
+                    help="concord: only the concordance factors and build_info.json, on trees already built")
     ap.add_argument("--out")
     ap.add_argument("--threads", default="4")
     ap.add_argument("--seed", default="20261214")
@@ -460,6 +482,9 @@ def main():
         print(json.dumps(prepare(G, cfg, out, a.threads, log), indent=1))
     if a.step in ("trees", "all"):
         print(json.dumps(trees(G, cfg, out, a.threads, a.seed, log), indent=1))
+    if a.step == "concord":
+        concord(out, a.threads, a.seed, log)
+        print(json.dumps(write_info(out, outgroup_tips(cfg, out), a.threads, a.seed), indent=1))
 
 
 if __name__ == "__main__":
