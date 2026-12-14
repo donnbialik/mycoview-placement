@@ -282,6 +282,41 @@ def edge_clades(jplace_tree_text, outgroup):
     return out
 
 
+SPOT_TOL = 0.001   # substitutions per site: a placement this close to a node is at that node
+
+
+def tip_spots(jplace_tree_text):
+    """tip -> [(edge, end, length)]: the edges meeting at the point where the tip sits.
+
+    A tip on a branch of length zero sits on the node above it, and that node can be joined to others by
+    zero-length branches (copies of one sequence). EPA-ng then splits a query's weight over every edge meeting
+    at that point (iNat 417378280 next to the one PNW10 tip: about a third each on three edges), though all of
+    it points at that tip. end says which end of the edge touches the point: "child" (the placement must be
+    within SPOT_TOL of the edge's lower end; jplace distal_length is measured from that end) or "parent"."""
+    root = parse_newick(re.sub(r"\[[^\]]*\]", "", jplace_tree_text))
+    nodes = list(root.walk())
+    # clusters of nodes joined by zero-length edges
+    rep_of = {id(n): n for n in nodes}
+
+    def find(n):
+        while rep_of[id(n)] is not n:
+            n = rep_of[id(n)]
+        return n
+    for n in nodes:
+        if n.parent is not None and n.length < 1e-6:
+            a, b = find(n), find(n.parent)
+            if a is not b:
+                rep_of[id(a)] = b
+    edges_at = {}
+    for n in nodes:
+        if n.edge is None:
+            continue
+        edges_at.setdefault(id(find(n)), []).append((n.edge, "child", n.length))
+        if n.parent is not None:
+            edges_at.setdefault(id(find(n.parent)), []).append((n.edge, "parent", n.length))
+    return {n.name: edges_at.get(id(find(n)), []) for n in nodes if not n.children}
+
+
 # ----------------------------------------------------------------------------- query sets
 
 PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "specialist_unvouchered": 2.5, "expert_unvouchered": 3,
@@ -385,7 +420,7 @@ def load_calibration(path):
     return CAL
 
 
-def placement_summary(pq, ec, ref, tipinfo):
+def placement_summary(pq, ec, ref, tipinfo, spots=None):
     pl = sorted(pq["p"], key=lambda x: (-x[2], x[0]))     # edge, logL, lwr, distal, pendant; ties by edge
     best = pl[0]
     keep, cum = [], 0.0
@@ -418,8 +453,22 @@ def placement_summary(pq, ec, ref, tipinfo):
     # (iNat 417378280: 14% on the best spot, spread over four identical PNW10 tips). The weight on all spots
     # next to references identical to the nearest one is the share that points at that sequence.
     near_tip = min(best_clade, key=lambda t: (t not in ITS_SEQS, t))
-    same = {t for t, s in ITS_SEQS.items() if near_tip in ITS_SEQS and same_sequence(s, ITS_SEQS[near_tip])}
-    same_w = sum(p[2] for p in pl if ec[p[0]] <= same) if len(same) > 1 else None
+    # Also counted: the edges meeting at the point where those tips sit (tip_spots): next to a single tip on a
+    # zero-length branch the weight is split over three edges (417378280 next to the one PNW10 tip: 34%).
+    same = {t for t, s in ITS_SEQS.items() if near_tip in ITS_SEQS and same_sequence(s, ITS_SEQS[near_tip])} or {near_tip}
+    at = {}
+    for tip in same:
+        for e, end, ln in (spots or {}).get(tip, []):
+            at.setdefault(e, set()).add((end, ln))
+
+    def next_to(p):
+        if ec[p[0]] <= same:
+            return True
+        return any(ln < 1e-6 or (p[3] <= SPOT_TOL if end == "child" else ln - p[3] <= SPOT_TOL)
+                   for end, ln in at.get(p[0], ()))
+    same_w = sum(p[2] for p in pl if next_to(p))
+    if len(same) < 2 and same_w <= best[2] + 0.005:
+        same_w = None            # nothing to add to the best spot's own share
     return dict(
         identical_refs=len(same) if same_w is not None else "",
         identical_refs_weight=round(min(same_w, 1.0), 4) if same_w is not None else "",
@@ -524,6 +573,17 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         if best_doc[1] >= cut:
             return (f"Unresolved: mPTP and ASAP keep it on its own, but it is {_pct(best_doc[1])} identical "
                     f"to documented {best_doc[0]}, inside the {RANGE} (>= {_pct(cut)})")
+        # an undocumented or provisional record inside the range: it can't count as support, but a sequence that
+        # close is most likely the same species, so "distinct" would overstate it (14 Dec 2026, job 10: 99.6% to
+        # Rutstroemia sp. MK213356 with all the placement weight beside it, called "Sister but distinct")
+        best_any = max(((n, v) for n, v in ident["any"].items() if v >= cut), key=lambda kv: kv[1], default=None)
+        if best_any:
+            nm = CODED_SP.sub(r"sp. '\1'", best_any[0])
+            return (f"Unresolved: mPTP and ASAP keep it on its own, but it is {_pct(best_any[1])} identical to "
+                    f"{nm} (no independent evidence for that name, so it is shown, not counted), "
+                    f"inside the {RANGE} (>= {_pct(cut)}); its closest documented reference "
+                    f"({best_doc[0] or 'none'}, {_pct(best_doc[1])}) is below it. It most likely belongs with that "
+                    f"record; a documented specimen of it would settle the name")
         return (f"Sister but distinct: mPTP and ASAP both keep it on its own, and its closest documented "
                 f"reference ({best_doc[0] or 'none'}, {_pct(best_doc[1])}) is below the {RANGE} "
                 f"(>= {_pct(cut)}); an exploratory reading: on ITS alone this is not evidence of a new species")
@@ -1073,10 +1133,11 @@ def main():
         write_fasta(work / "setA.query.fasta", {q["query"]: q_aln[q["query"]] for q in set_a})
         jp, by_name, edpl, _ = place(ref_full, trimmed, work / "setA.query.fasta", a_dir)
         ec = edge_clades(jp["tree"], OUTGROUP)
+        spots_a = tip_spots(jp["tree"])
         rows_a = []
         for q in set_a:
             row = dict(q)
-            row.update(placement_summary(by_name[q["query"]], ec, ref_full, tipinfo))
+            row.update(placement_summary(by_name[q["query"]], ec, ref_full, tipinfo, spots_a))
             row["edpl"] = round(edpl.get(q["query"], float("nan")), 5)
             rows_a.append(row)
         grafted_a = (a_dir / "epa_result.newick").read_text()
@@ -1115,7 +1176,7 @@ def main():
         jpb, by_b, edpl_b, _ = place(ref_b, msa, bdir.with_suffix(".query.fasta"), bdir)
         ecb = edge_clades(jpb["tree"], OUTGROUP)
         row = dict(q)
-        row.update(placement_summary(by_b[q["query"]], ecb, ref_b, tipinfo))
+        row.update(placement_summary(by_b[q["query"]], ecb, ref_b, tipinfo, tip_spots(jpb["tree"])))
         row["edpl"] = round(edpl_b.get(q["query"], float("nan")), 5)
         before_m = {t for t, gg in base_groups.items() if gg == base_groups.get(tip) and t != tip}
         before_a = set(asap_mates(base_asap, tip) or []) if base_asap else None

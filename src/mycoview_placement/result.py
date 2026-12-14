@@ -91,6 +91,12 @@ def _pct(x) -> str:
     return "" if x is None or x == "" else f"{100 * float(x):.2f}%"
 
 
+def _identical_where(row) -> str:
+    n = str(row.get("identical_refs") or "")
+    return (f"next to the {n} references with identical ITS" if n.isdigit() and int(n) > 1
+            else "touching the nearest reference")
+
+
 def _spots(row) -> str:
     n, w = row.get("placements_for_95pct", "?"), row.get("weight_in_spots")
     try:
@@ -208,9 +214,10 @@ def evidence(row: dict, det: dict, screen_row: dict | None, calibration: dict, g
         method="Placement on the reference tree (EPA-ng)",
         result=(f"Lands {row.get('landing', '?')}; among {row.get('lands_among', '?')}. "
                 f"Best spot holds {_pct(row.get('best_lwr'))} of the placement weight"
-                + (f"; the spots next to the {row['identical_refs']} references with identical ITS hold "
-                   f"{_pct(row['identical_refs_weight'])} together (EPA-ng splits the weight among identical "
-                   f"references, so this is the share that points at that sequence)"
+                + (f"; the spots {_identical_where(row)} hold {_pct(row['identical_refs_weight'])} together "
+                   f"(EPA-ng splits the weight among spots that meet at one point, such as the branches around "
+                   f"a reference on a branch of length zero, or among identical references; this is the share "
+                   f"that points at that sequence)"
                    if row.get("identical_refs_weight") not in (None, "") else "")
                 + "; "
                 f"{_spots(row)}. EDPL {_num(row.get('edpl'))}. "

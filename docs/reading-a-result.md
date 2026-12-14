@@ -170,7 +170,8 @@ EPA-ng tries your sequence on every branch of the reference tree and scores how 
 - **Weight next to references with identical ITS**: references with exactly the same ITS sit on
   branches of length zero, and EPA-ng splits the weight among them, so the best spot alone can look weak
   (14% when four identical records shared it). When the nearest reference has identical partners, the
-  result adds the weight on all their spots together: that is the share pointing at that sequence.
+  result adds the weight on all their spots together: that is the share pointing at that sequence. The same is
+  done for a reference on a branch of length zero, where the weight is split over the branches meeting at it.
 - **Spots that hold 95%**: how many branches you need to cover 95% of the weight. When your
   sequence matches dozens of identical references this can be large (50 or more), each with a
   small share; that is expected. Results from version 0.5.1 and earlier counted only the 7 spots
