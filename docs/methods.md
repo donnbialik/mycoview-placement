@@ -357,7 +357,8 @@ over (417378280 on engine 0.8.0: 14% on the best spot, spread over identical *Ra
   - *Weight at the nearest reference* (`place_queries.tip_spots`): a tip on a zero-length branch sits on the node
     above it, so EPA-ng splits the weight over every edge meeting there. Job 7, beside the one PNW10 tip: 34% on
     the best edge, about a third on each of three. The summed weight now also counts edges whose end touches that
-    point (within 0.001 substitutions/site). Wording only.
+    point (within 0.001 substitutions/site; a branch of 1e-5 or less counts as zero, since IQ-TREE writes its
+    minimum of 1e-6 rather than 0). Wording only. The verdict for job 10 names the record's accession.
   - *Alone, but inside the range of an undocumented record → Unresolved* (`leaning_with_identity`). Job 10 was
     "Sister but distinct" though it is 99.6% identical to *Rutstroemia* sp. MK213356, with all the placement
     weight beside it, because the closest *documented* reference was 93.5%. Undocumented and provisional names

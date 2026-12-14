@@ -283,6 +283,7 @@ def edge_clades(jplace_tree_text, outgroup):
 
 
 SPOT_TOL = 0.001   # substitutions per site: a placement this close to a node is at that node
+ZERO_BRANCH = 1e-5  # a branch this short is length zero (IQ-TREE writes its minimum, 1e-6, not 0)
 
 
 def tip_spots(jplace_tree_text):
@@ -303,7 +304,7 @@ def tip_spots(jplace_tree_text):
             n = rep_of[id(n)]
         return n
     for n in nodes:
-        if n.parent is not None and n.length < 1e-6:
+        if n.parent is not None and n.length <= ZERO_BRANCH:
             a, b = find(n), find(n.parent)
             if a is not b:
                 rep_of[id(a)] = b
@@ -464,7 +465,7 @@ def placement_summary(pq, ec, ref, tipinfo, spots=None):
     def next_to(p):
         if ec[p[0]] <= same:
             return True
-        return any(ln < 1e-6 or (p[3] <= SPOT_TOL if end == "child" else ln - p[3] <= SPOT_TOL)
+        return any(ln <= ZERO_BRANCH or (p[3] <= SPOT_TOL if end == "child" else ln - p[3] <= SPOT_TOL)
                    for end, ln in at.get(p[0], ()))
     same_w = sum(p[2] for p in pl if next_to(p))
     if len(same) < 2 and same_w <= best[2] + 0.005:
@@ -525,16 +526,18 @@ def _say(method, mates, tipinfo):
 
 def name_identity(hits, tipinfo):
     """Best adjusted identity per species name: to documented references, and to any reference."""
-    doc, anyp, diffs = {}, {}, {}
+    doc, anyp, diffs, tips = {}, {}, {}, {}
     for ident, _cov, tip, r in hits:
         t = tipinfo[tip]
         nm = t["name"]
-        if ident > anyp.get(nm, -1.0) and r is not None:
-            diffs[nm] = (r.edits, r.scored_positions)    # adjusted differences behind the best identity
+        if ident > anyp.get(nm, -1.0):
+            tips[nm] = tip                               # the record behind the best identity
+            if r is not None:
+                diffs[nm] = (r.edits, r.scored_positions)    # adjusted differences behind the best identity
         anyp[nm] = max(anyp.get(nm, 0.0), ident)
         if counts_as_support(Provenance(t["provenance"])):
             doc[nm] = max(doc.get(nm, 0.0), ident)
-    return dict(doc=doc, any=anyp, diffs=diffs)
+    return dict(doc=doc, any=anyp, diffs=diffs, tips=tips)
 
 
 def closest_note(names, ident, show=lambda n: n):
@@ -579,6 +582,9 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         best_any = max(((n, v) for n, v in ident["any"].items() if v >= cut), key=lambda kv: kv[1], default=None)
         if best_any:
             nm = CODED_SP.sub(r"sp. '\1'", best_any[0])
+            tip = ident.get("tips", {}).get(best_any[0])
+            if tip in tipinfo:
+                nm += f" ({tipinfo[tip].get('seq_id', tip).split(':', 1)[-1]})"
             return (f"Unresolved: mPTP and ASAP keep it on its own, but it is {_pct(best_any[1])} identical to "
                     f"{nm} (no independent evidence for that name, so it is shown, not counted), "
                     f"inside the {RANGE} (>= {_pct(cut)}); its closest documented reference "
