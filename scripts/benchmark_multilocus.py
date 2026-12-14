@@ -53,6 +53,9 @@ def main() -> None:
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--bin", default="")
     ap.add_argument("--work", default="", help="scratch folder (default: <multilocus>/benchmark/work, removed after)")
+    ap.add_argument("--only-loci", default="",
+                    help="comma-separated loci to give each query (e.g. ITS): the same specimens and tree with fewer "
+                         "loci, to measure what the other loci add; results go to results_<loci>.tsv")
     ap.add_argument("--only-its-unresolved", action="store_true",
                     help="test only the records the ITS benchmark left unresolved")
     a = ap.parse_args()
@@ -60,7 +63,8 @@ def main() -> None:
     ml = G.path("multilocus")
     out = ml / "benchmark"
     out.mkdir(exist_ok=True)
-    work = Path(a.work) if a.work else out / "work"
+    tag = ("_" + a.only_loci.replace(",", "-")) if a.only_loci else ""
+    work = (Path(a.work) if a.work else out / "work") / (tag.strip("_") or "all")
     parts = PM.partitions(ml)
     aln = {locus: {k.split()[0]: v for k, v in PM.read_fasta(ml / "alignments" / f"{locus}.fasta").items()}
            for locus, _, _ in parts}
@@ -89,7 +93,10 @@ def main() -> None:
         its_row = its_scores.get(s.get("ITS", ""), {})
         if a.only_its_unresolved and its_row.get("outcome") != "unresolved":
             continue
-        query = {f"{tip} locus={locus}": aln[locus][tip].replace("-", "") for locus in loci}
+        use = [x for x in loci if not a.only_loci or x in a.only_loci.split(",")]
+        if not use:
+            continue
+        query = {f"{tip} locus={locus}": aln[locus][tip].replace("-", "") for locus in use}
         tests.append((a.genus, tip, query, str(work / tip), a.bin))
     print(f"{len(tests)} leave-one-out tests", flush=True)
     with ProcessPoolExecutor(a.jobs) as ex:
@@ -107,7 +114,7 @@ def main() -> None:
                          documented_in_clade=r.get("documented_in_clade", ""), clade_size=r.get("clade_size", ""),
                          sh_alrt=r.get("sh_alrt", ""), nearest_names="; ".join(r.get("nearest", {}).get("names", [])),
                          its_outcome=its_row.get("outcome", "not tested"), its_said=its_row.get("said", "")))
-    with open(out / "results.tsv", "w", newline="") as f:
+    with open(out / f"results{tag}.tsv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
@@ -121,7 +128,7 @@ def main() -> None:
         method="leave-one-out; MAFFT --add --keeplength per locus; IQ-TREE 3 constrained search (-g) under "
                "concat.best_model.nex with SH-aLRT 1000; reading = smallest clade with SH-aLRT >= 80 holding a "
                "documented specimen")
-    (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    (out / f"summary{tag}.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
     if not a.work:
         import shutil
