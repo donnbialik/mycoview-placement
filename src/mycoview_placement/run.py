@@ -397,6 +397,10 @@ def _kept_text(st: dict) -> str:
         out += (f". On the tree, records with the same name and identical ITS share one tip: {st['tips']} tips, "
                 f"{st.get('identical_copies', 0)} records listed as identical copies of a tip (each is still named in the "
                 "closest references), so many copies of one sequence don't crowd the tree or split the placement weight")
+        if st.get("copies_listed_not_built"):
+            out += (f". Past {ondemand.MAX_COPIES} records of one name on one sequence, the rest ({st['copies_listed_not_built']}) "
+                    "were listed as copies without going through the tree builder (identical over the stretch this "
+                    "sequence covers)")
     return out
 
 

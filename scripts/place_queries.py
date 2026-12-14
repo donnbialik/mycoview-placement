@@ -54,7 +54,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
+from mycoview_placement.identity import IdentityParams, align_and_score, same_sequence  # noqa: E402
 from mycoview_placement import RULES_VERSION, __version__  # noqa: E402
 from mycoview_placement.provenance import Provenance, apply_shared_tips, counts_as_support  # noqa: E402
 from mycoview_placement.genus import load_genus, iqtree_to_raxml  # noqa: E402
@@ -418,7 +418,7 @@ def placement_summary(pq, ec, ref, tipinfo):
     # (iNat 417378280: 14% on the best spot, spread over four identical PNW10 tips). The weight on all spots
     # next to references identical to the nearest one is the share that points at that sequence.
     near_tip = min(best_clade, key=lambda t: (t not in ITS_SEQS, t))
-    same = {t for t, s in ITS_SEQS.items() if near_tip in ITS_SEQS and s == ITS_SEQS[near_tip]}
+    same = {t for t, s in ITS_SEQS.items() if near_tip in ITS_SEQS and same_sequence(s, ITS_SEQS[near_tip])}
     same_w = sum(p[2] for p in pl if ec[p[0]] <= same) if len(same) > 1 else None
     return dict(
         identical_refs=len(same) if same_w is not None else "",

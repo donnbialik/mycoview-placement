@@ -65,6 +65,7 @@ MAX_GENERA = 3
 MAX_REFS = 150
 MAX_TYPES = 40
 MIN_PER_GENUS = 10
+MAX_COPIES = 10         # records of one name on one sequence sent to the tree builder; the rest are listed
 MAX_LINEAGES = 40       # documented species added so the tree covers the genus's named lineages
 MAX_GENBANK_PER_GENUS = 25000      # safety ceilings only; a fetch that reaches one says so in the result
 MAX_INAT_PER_GENUS = 25000
@@ -493,6 +494,37 @@ def _span(aligned_query: str, aligned_ref: str) -> str:
     return aligned_ref[cols[0]:cols[-1] + 1].replace("-", "") if cols else ""
 
 
+def _genus_of(r: dict, genera: list[str], home: dict | None) -> str:
+    """The candidate genus a record belongs to (see select)."""
+    first = (r["name"].split() or [""])[0]
+    fetched = (home or {}).get(r["seq_id"].split("/", 1)[0]) or []
+    if not fetched or first in fetched:
+        return first
+    return next((g for g in genera if g in fetched), first)
+
+
+def add_overflow_copies(tree_dir: Path, overflow: list[dict]) -> int:
+    """List records kept back by MAX_COPIES as identical copies of the tip standing for their kept namesake
+    (tree/identical_copies.tsv). Returns how many could be listed (a namesake can itself be dropped by the
+    tree builder, e.g. too short; then its overflow is not listed and the result counts it)."""
+    from .genus import tip_label
+    tips = {r["tip_label"] for r in _read_tsv(tree_dir / "tips.tsv")}
+    path = tree_dir / "identical_copies.tsv"
+    cols = ["tip_label", "seq_id", "name", "provenance", "specimen", "source_url", "copy_of_tip"]
+    rows = _read_tsv(path) if path.exists() else []
+    tip_of = {r["tip_label"]: r["copy_of_tip"] for r in rows}
+    added = []
+    for r in overflow:
+        mate = tip_label(r["_copy_of"])
+        tip = mate if mate in tips else tip_of.get(mate)
+        if tip:
+            added.append(dict(tip_label=tip_label(r["seq_id"]), seq_id=r["seq_id"], name=r["name"],
+                              provenance=r["provenance"], specimen=r.get("specimen", ""),
+                              source_url=r.get("source_url", ""), copy_of_tip=tip))
+    _write_tsv(path, rows + added, cols)
+    return len(added)
+
+
 def _firm(name: str) -> bool:
     """A described species name (genus + epithet; not sp./cf./aff., no quotes), as place_queries.firm_name."""
     w = name.split()
@@ -506,7 +538,8 @@ def _documented(p: str) -> bool:
         return False
 
 
-def select(rows: list[dict], queries: list[str], genera: list[str]) -> tuple[list[dict], dict]:
+def select(rows: list[dict], queries: list[str], genera: list[str],
+           home: dict | None = None) -> tuple[list[dict], dict]:
     """Records for the tree, chosen by distinct sequence (rules 0.10.0).
 
     The places on the tree go to distinct sequences, not records: records whose stretch matching the query is
@@ -518,7 +551,16 @@ def select(rows: list[dict], queries: list[str], genera: list[str]) -> tuple[lis
     Every record that shares a chosen sequence comes along, whatever its name: none is dropped. build_tree.py
     then gives records with the same name and identical ITS one tip (genus.json share_identical_tips) and
     lists the others as identical copies of it; records with identical ITS but different names keep their own
-    tips, so the disagreement shows. Before 0.10.0 a second record with the same sequence was dropped."""
+    tips, so the disagreement shows. Before 0.10.0 a second record with the same sequence was dropped.
+
+    Past MAX_COPIES records of one name on one sequence (Botrytis cinerea: hundreds), the rest are not sent to
+    the tree builder; they are marked _copy_of (a kept record of that name and sequence) and listed as identical
+    copies of its tip after the tree is built (add_overflow_copies), so none goes missing from the results.
+
+    home: seq_id -> the candidate genera whose fetch returned the record. A record's genus is the genus it was
+    fetched under (the first word of its name when it was fetched under that genus too): GenBank and iNaturalist file
+    records under the genus by taxonomy, while the name can be an old one ([Cortinarius] riederi for a
+    Thaxterogaster), a section (Vibratiles) or another genus's provisional (Phlegmacium sp. 'NC01')."""
     scored = []
     for r in rows:
         s = r["sequence"]
@@ -533,7 +575,7 @@ def select(rows: list[dict], queries: list[str], genera: list[str]) -> tuple[lis
                 best, key = a.identity, _span(a.aligned_a, a.aligned_b) or s
         if best is None:
             continue
-        scored.append(dict(r, _id=best, _key=key, _genus=(r["name"].split() or [""])[0]))
+        scored.append(dict(r, _id=best, _key=key, _genus=_genus_of(r, genera, home)))
     scored.sort(key=lambda r: (-r["_id"], r["provenance"] != "type"))
     by_key: dict[str, list[dict]] = {}
     for r in scored:
@@ -573,11 +615,20 @@ def select(rows: list[dict], queries: list[str], genera: list[str]) -> tuple[lis
                 and r["name"] not in have):
             have.add(r["name"])
             n_lin += add(r, "lineage")
-    keep = []
+    keep, overflow = [], 0
     for k in chosen:
+        first_of: dict[str, str] = {}
+        n_of: dict[str, int] = {}
         for x in by_key[k]:
+            n_of[x["name"]] = n_of.get(x["name"], 0) + 1
+            if n_of[x["name"]] > MAX_COPIES:
+                keep.append(dict(x, _why=why[k], _copy_of=first_of[x["name"]]))
+                overflow += 1
+                continue
+            first_of.setdefault(x["name"], x["seq_id"])
             keep.append(dict(x, _why=why[k]))
     stats = dict(fetched_rows=len(rows), usable=len(scored), distinct_sequences=len(chosen), kept=len(keep),
+                 copies_listed_not_built=overflow,
                  sharing_a_sequence=len(keep) - len(chosen), lineages_added=n_lin,
                  types=sum(1 for k in keep if k["provenance"] == "type"),
                  by_genus={g: sum(1 for k in keep if k["_genus"] == g) for g in genera},
@@ -606,15 +657,21 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     root = Path(workdir) / "onthefly_root"
     gdir = root / SLUG
     (gdir / "raw").mkdir(parents=True, exist_ok=True)
-    genbank, inat, taxa, coverage = [], [], {}, {}
+    genbank, inat, taxa, coverage, home = [], [], {}, {}, {}
     for g in genera:
         progress(f"fetching {g} records from GenBank and iNaturalist")
         coverage[g] = dict(genbank={}, inat={})
-        genbank += fetch_genbank(g, net, coverage[g]["genbank"])
+        gb = fetch_genbank(g, net, coverage[g]["genbank"])
+        genbank += gb
+        for x in gb:
+            home.setdefault(f"genbank:{x['acc']}", []).append(g)
         tid = inat_taxon_id(g, net)
         taxa[g] = tid
         if tid:
-            inat += fetch_inat(tid, net, report=coverage[g]["inat"])
+            ina = fetch_inat(tid, net, report=coverage[g]["inat"])
+            inat += ina
+            for x in ina:
+                home.setdefault(f"inat:{x['id']}", []).append(g)
     fetched = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     (gdir / "raw" / "sources.json.gz").write_bytes(gzip.compress(json.dumps(pack(genbank, inat, genera, taxa, fetched),
                                                                              separators=(",", ":")).encode(), mtime=0))
@@ -631,7 +688,9 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     _run([sys.executable, ROOT / "scripts" / "assign_provenance.py", "--genus", SLUG], env, log)
     rows = _read_tsv(gdir / "refset.tsv")
     cols = list(rows[0].keys()) if rows else ["seq_id", "name", "provenance", "specimen", "source_url", "curator", "note", "sequence"]
-    keep, stats = select(rows, queries, genera)
+    keep, stats = select(rows, queries, genera, home)
+    overflow = [r for r in keep if r.get("_copy_of")]
+    keep = [r for r in keep if not r.get("_copy_of")]
     if len(keep) < 4:
         raise Skip(f"only {len(keep)} usable records found for {', '.join(genera)}: too few to build a tree")
     # the genus of the record nearest the sequence is the ingroup; the other candidate genera stay on the tree as
@@ -658,6 +717,10 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
         stats.update(tips=bi.get("tips"), identical_copies=bi.get("identical_copies_sharing_a_tip", 0))
     except (OSError, ValueError):
         pass
+    if overflow:
+        listed = add_overflow_copies(gdir / "tree", overflow)
+        stats.update(identical_copies=stats.get("identical_copies", 0) + listed,
+                     copies_not_listed=len(overflow) - listed)
     (gdir / "benchmark").mkdir(exist_ok=True)
     (gdir / "benchmark" / "calibration.json").write_text(json.dumps(dict(
         genus=name, source="general",

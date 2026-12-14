@@ -295,3 +295,35 @@ def test_outgroup_leaves_the_family_of_a_genus_missing_from_refseq():
     assert ondemand.choose_outgroup(o, ["Camarophyllopsis"], DB())["name"] == "Clavulinopsis trigonospora"
     og = ondemand.choose_outgroup(o, ["Camarophyllopsis"], DB(), {"Clavariaceae"})
     assert og["name"] == "Hygrocybe x" and "family" in og["curator"]
+
+
+def test_genus_comes_from_the_fetch_when_the_name_is_old_or_a_section():
+    """Job 8 (14 Dec 2026): [Cortinarius] names, a section (Vibratiles) and Phlegmacium sp. 'NC01' were fetched
+    under Thaxterogaster but counted as other genera, so a sequence identical to Thaxterogaster records came out
+    "between Thaxterogaster and its neighbours"."""
+    q = _seq(400, 11)
+    rows = [dict(seq_id="genbank:A1", name="Thaxterogaster riederi", provenance="unknown", sequence=q),
+            dict(seq_id="genbank:A2", name="Cortinarius riederi", provenance="unknown", sequence=q),
+            dict(seq_id="inat:5/2", name="Vibratiles", provenance="unknown", sequence=q),
+            dict(seq_id="genbank:C1", name="Cortinarius alboviolaceus", provenance="unknown", sequence=_seq(400, 12))]
+    home = {"genbank:A1": ["Thaxterogaster"], "genbank:A2": ["Thaxterogaster"], "inat:5": ["Thaxterogaster"],
+            "genbank:C1": ["Cortinarius"]}
+    keep, _ = ondemand.select(rows, [q], ["Thaxterogaster", "Cortinarius"], home)
+    g = {k["seq_id"]: k["_genus"] for k in keep}
+    assert g["genbank:A2"] == g["inat:5/2"] == "Thaxterogaster"
+
+
+def test_copies_past_the_cap_are_listed_not_built(monkeypatch, tmp_path):
+    monkeypatch.setattr(ondemand, "MAX_COPIES", 2)
+    q = _seq(400, 13)
+    rows = [dict(seq_id=f"genbank:B{i}", name="Botrytis cinerea", provenance="unknown", sequence=q) for i in range(5)]
+    keep, st = ondemand.select(rows, [q], ["Botrytis"])
+    over = [k for k in keep if k.get("_copy_of")]
+    assert len(over) == 3 and st["copies_listed_not_built"] == 3 and {k["_copy_of"] for k in over} == {"genbank:B0"}
+    # after the tree: B0 is a tip, B1 its copy; the three kept back are listed as copies of B0's tip
+    (tmp_path / "tips.tsv").write_text("tip_label\tseq_id\nB0\tgenbank:B0\n")
+    (tmp_path / "identical_copies.tsv").write_text(
+        "tip_label\tseq_id\tname\tprovenance\tspecimen\tsource_url\tcopy_of_tip\nB1\tgenbank:B1\tBotrytis cinerea\tunknown\t\t\tB0\n")
+    assert ondemand.add_overflow_copies(tmp_path, over) == 3
+    lines = (tmp_path / "identical_copies.tsv").read_text().strip().splitlines()
+    assert len(lines) == 5 and all(l.endswith("\tB0") for l in lines[1:])

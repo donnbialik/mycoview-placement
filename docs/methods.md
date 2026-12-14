@@ -339,3 +339,17 @@ over (417378280 on engine 0.8.0: 14% on the best spot, spread over identical *Ra
 - **The submitted record as an identical copy**: the check that leaves a submitted record out now also finds it
   when it shares a tip as a copy (`run.same_records`); it is then taken off that tip's copies
   (`place_queries --hide`), so it never lends the tip its own evidence.
+- **Fixes after the Mac reruns of past on-the-fly jobs (14 Dec 2026):**
+  - *Identical allows compatible ambiguity codes* (`identity.same_sequence`): same length, every position agreeing,
+    a code agreeing with the bases it allows (Y with C or T), as adjusted identity scores it. Job 7's three PNW10
+    records differ only at Y/C and had stayed three tips, so the weight was still split (14% over 7 spots). Used
+    for shared tips (best-documented, then least ambiguous, becomes the tip) and the summed weight.
+  - *A record's genus is the genus it was fetched under* (`ondemand._genus_of`), not the first word of its name.
+    Job 8 (*Thaxterogaster*): records filed as [*Cortinarius*] names, the section "Vibratiles" and *Phlegmacium* sp.
+    'NC01' were fetched under *Thaxterogaster* but counted as neighbours, so a sequence 100% identical to
+    *Thaxterogaster* records was called "between *Thaxterogaster* and its neighbours" and mPTP/ASAP never ran.
+  - *At most 10 records of one name on one sequence go to the tree builder* (`MAX_COPIES`); the rest are listed
+    as identical copies of their namesake's tip (`add_overflow_copies`), identical over the stretch the submitted
+    sequence covers. Job 10 (*Botrytis*): keeping every record had sent 2,223 records (mostly *B. cinerea*) to the
+    builder, 639 tips, ~57 minutes.
+
