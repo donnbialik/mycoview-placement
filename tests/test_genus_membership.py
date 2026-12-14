@@ -204,3 +204,22 @@ def test_genus_check_not_tested_without_other_genera():
     tips = {k: (dict(v, role="ingroup") if v["role"] == NB else v) for k, v in TIPS.items()}
     assert pq.genus_check(frozenset({"V1"}), pq.RefTree(TREE), tips, pq.G.name)[0] == "not_tested"
     assert pq.genus_check(frozenset({"H1"}), pq.RefTree(TREE), TIPS, "neighbours (not X): ...")[0] == "not_genus"
+
+
+def test_a_weak_types_group_inside_a_strong_one_still_counts():
+    """The Mac rerun of iNat 375587948: the 3 Hodophilus types formed an 84.7/55 group (with 5 records filed as
+    Camarophyllopsis), inside a 100/100 group of 19; the old rule stopped at the weak group and took out none."""
+    tree = ("((((H1:0.1,P1:0.1)90/90:0.1,(H2:0.1,P2:0.1)90/99:0.1)84.7/55:0.1,(P3:0.1,P4:0.1)99/99:0.1)100/100:0.2,"
+            "((C1:0.1,C2:0.1)90/98:0.1,(C3:0.1,C4:0.1,C5:0.1)95/97:0.1)100/100:0.1,(X1:0.1,X2:0.1)90/90:0.3,OG:0.5);")
+    tips = _tips([("H1", "Hodophilus a", "type", NB), ("H2", "Hodophilus b", "type", NB),
+                  ("P1", "Camarophyllopsis phaeophylla", "published", "ingroup"),
+                  ("P2", "Camarophyllopsis phaeophylla", "published", "ingroup"),
+                  ("P3", "Camarophyllopsis phaeophylla", "published", "ingroup"),
+                  ("P4", "Camarophyllopsis sp.", "unknown", "ingroup"),
+                  ("C1", "Camarophyllopsis schulzeri", "published", "ingroup"),
+                  ("C2", "Camarophyllopsis olivaceogrisea", "type", "ingroup"),
+                  ("C3", "Camarophyllopsis sp.", "unknown", "ingroup"), ("C4", "Camarophyllopsis sp.", "unknown", "ingroup"),
+                  ("C5", "Camarophyllopsis sp.", "unknown", "ingroup"),
+                  ("X1", "Clavaria x", "type", NB), ("X2", "Clavaria y", "type", NB), ("OG", "Hygrocybe y", "type", "outgroup")])
+    out = ondemand.misfits(tree, tips, "Camarophyllopsis")
+    assert {r["tip_label"] for r in out} == {"P1", "P2", "P3", "P4"} and out[0]["support"] == "100/100"

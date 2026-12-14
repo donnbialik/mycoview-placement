@@ -410,7 +410,10 @@ def _neighbour_text(st: dict) -> str:
     if st.get("neighbour_types"):
         out += (f"To test the genus, {st['neighbour_types']} type sequences of neighbouring genera "
                 f"({', '.join(st.get('neighbour_type_genera', [])[:8])}"
-                + (f", family {st['family']}" if st.get("family") else "") + ") from NCBI's curated set are on the tree. ")
+                + (f", family {st['family']}" if st.get("family") else "") + ") from NCBI's curated set are on the tree"
+                + (f" ({len(st['neighbour_types_dropped'])} more chosen but dropped by the tree builder: "
+                   f"{', '.join(x.split(':', 1)[-1] for x in st['neighbour_types_dropped'])})"
+                   if st.get("neighbour_types_dropped") else "") + ". ")
     mis = st.get("misfits") or []
     if mis:
         by = {}

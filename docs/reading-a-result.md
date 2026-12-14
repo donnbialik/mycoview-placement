@@ -115,9 +115,10 @@ the sequence is in that genus at all, which the line "Is it this genus?" reports
 
 **Records filed under the wrong genus.** GenBank keeps old names: every "*Camarophyllopsis phaeophylla*" is
 *Hodophilus phaeophyllus*, and a fetch of *Camarophyllopsis* brings them in. A record filed under the ingroup
-that sits in a well-supported group of another genus's type sequences (no type of the ingroup in it, the other
-genus's types outnumbering the ingroup's documented records there two to one, and holding at most half the
-ingroup's records) is shown as that genus and never counted as support. The result lists them.
+that sits in the largest well-supported group around another genus's type sequences (at least 2 of them, no type
+of any other genus or of the ingroup in it, and at most half the ingroup's records) is shown as that genus and
+never counted as support, even when it cites a paper: those GenBank records cite the paper that calls them
+*Hodophilus*. The result lists them.
 
 ## Broad tree
 

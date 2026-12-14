@@ -374,10 +374,12 @@ def misfits(tree_text: str, tips: list[dict], ingroup: str) -> list[dict]:
     fetch brings them in as Camarophyllopsis. A record is taken out of the ingroup (shown as a neighbour, never
     counted as support for the ingroup's species) when it sits in the group formed by another genus's type
     sequences on the tree, and that group is trustworthy:
-      - the type sequences of that genus (at least 2) form a well-supported group (SH-aLRT >= 80, UFBoot >= 95),
-      - the group holds no type sequence of the ingroup,
-      - its other-genus types outnumber the ingroup's documented records in it at least two to one,
+      - it is the largest well-supported group (SH-aLRT >= 80, UFBoot >= 95) that holds that genus's type
+        sequences (at least 2) and no type sequence of any other genus on the tree,
+      - it holds no type sequence of the ingroup,
       - and it holds at most half of the ingroup's records (a group that size is no longer "another genus").
+    Documented records of the ingroup inside do not stop it: GenBank's "C. phaeophylla" records cite the paper
+    that calls them Hodophilus.
     Returns [{tip_label, seq_id, name, genus, support, types}] for the records taken out."""
     root = _parse_newick(tree_text)
     info = {t["tip_label"]: t for t in tips}
@@ -388,35 +390,35 @@ def misfits(tree_text: str, tips: list[dict], ingroup: str) -> list[dict]:
             types_of.setdefault((t["name"].split() or [""])[0], set()).add(k)
     out, taken = [], set()
 
-    def ok(node, types):
-        """The group at node is trustworthy as 'genus g' (the rules above); returns (inside, support) or None."""
+    def clean(node, types):
+        """The group at node holds only this genus's types (all of them), no ingroup type and at most half the
+        ingroup: (inside, support or None when not well supported), else None (stop climbing)."""
         if node is None or node.parent is None:
-            return None
-        sh, uf = _support(node.label)
-        if sh is None or sh < SUPPORT_SH or uf < SUPPORT_UF:
             return None
         below = set(_tips(node))
         inside = below & ingroup_tips
-        if any(info[k]["provenance"] == "type" for k in inside):
+        if any(info[k]["provenance"] == "type" for k in inside) or len(inside) > len(ingroup_tips) / 2:
             return None
         other_types = {k for k in below if info[k]["provenance"] == "type" and k not in ingroup_tips
                        and info[k]["role"] != "outgroup"}
-        if not types <= other_types or any(k not in types for k in other_types):
+        if other_types != types:
             return None              # the group holds another genus's types as well: not this genus's group
-        documented = sum(1 for k in inside if _documented(info[k]["provenance"]))
-        if len(other_types) < 2 * documented or len(inside) > len(ingroup_tips) / 2:
-            return None
-        return inside, f"{sh:g}/{uf:g}"
+        sh, uf = _support(node.label)
+        ok = sh is not None and sh >= SUPPORT_SH and uf >= SUPPORT_UF
+        return inside, (f"{sh:g}/{uf:g}" if ok else None)
     for g, types in sorted(types_of.items()):
         if len(types) < 2 or g == ingroup:
             continue
-        # from the group the genus's types form, go up while the bigger group still passes: the largest one
+        # climb from the group the genus's types form while it stays this genus's group; the largest
+        # well-supported group on the way decides (the types' own group can be weakly supported: Hodophilus on
+        # the iNat 375587948 tree was 84.7/55, its parent 100/100 with 16 records filed as Camarophyllopsis)
         node, best = _mrca(root, types), None
         while node is not None:
-            got = ok(node, types)
+            got = clean(node, types)
             if got is None:
                 break
-            best = got
+            if got[1]:
+                best = got
             node = node.parent
         if not best or not best[0]:
             continue
@@ -910,6 +912,11 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     tips_path = gdir / "tree" / "tips.tsv"
     if tips_path.exists() and (gdir / "tree" / "tree.treefile").exists():
         tips = _read_tsv(tips_path)
+        # count the neighbour types that reached the tree (the tree builder can drop one, e.g. too short for ITSx)
+        on_tree = {t["seq_id"] for t in tips}
+        placed = [r for r in ntypes if r["seq_id"] in on_tree]
+        stats.update(neighbour_types=len(placed), neighbour_type_genera=sorted({r["_genus"] for r in placed}),
+                     neighbour_types_dropped=[r["seq_id"] for r in ntypes if r["seq_id"] not in on_tree])
         out_rows = misfits((gdir / "tree" / "tree.treefile").read_text(), tips, ingroup)
         if out_rows:
             role = f"neighbour_not_{SLUG}"

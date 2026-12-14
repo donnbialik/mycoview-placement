@@ -385,10 +385,12 @@ From the *Camarophyllopsis* check of iNat 375587948 (Donn Bialik asked for all t
   documented record of the genus or a record of another genus decides: confirmed, not confirmed, not that genus,
   or not tested. Shown as its own evidence line and in results.tsv (`genus_check`, `genus_check_text`).
 - **Records under the wrong genus** (`ondemand.misfits`): after the tree is built, a record filed under the
-  ingroup is retagged as a neighbour when it sits in the largest well-supported group that holds only one other
-  genus's type sequences (at least 2), no type of the ingroup, at least twice as many of those types as documented
-  ingroup records, and at most half of the ingroup's records. Listed in `misfits.tsv` and in the result.
-  On the *Camarophyllopsis* genus-check tree this takes out exactly the 17 records in the *Hodophilus* clade.
+  ingroup is retagged as a neighbour when it sits in the largest well-supported group, climbing from the group that
+  one other genus's type sequences (at least 2) form, that holds no type of any other genus or of the ingroup and at
+  most half of the ingroup's records. (The types' own group can be weakly supported: on the Mac rerun of iNat
+  375587948 the 3 *Hodophilus* types formed an 84.7/55 group, inside a 100/100 group of 19 with 16 records filed as
+  *Camarophyllopsis*.) Documented ingroup records inside do not block it. Listed in `misfits.tsv` and in the result.
+  On the *Camarophyllopsis* genus-check tree this takes out exactly the 17 records in the *Hodophilus* clade; on the Mac rerun of the on-the-fly tree, the 16 in its 100/100 *Hodophilus* group.
 
 Curated trees are unchanged: no curated genus holds a listed record, and the genus check only adds an evidence
 line; no verdict depends on it.
