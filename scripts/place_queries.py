@@ -616,7 +616,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
     if pair:
         x = max(within, key=lambda n: ident["doc"][n])
         # name every species of the curator's pair or group, not only the ones within range here: with ITS
-        # that can't split them, a member with no close reference left (e.g. its type held out) is as likely
+        # that can't split them, a member with no close reference left (e.g. its type held out) is as likely as the rest
         group = sorted(pair["names"])
         both = " or ".join(group)
         listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in group)
