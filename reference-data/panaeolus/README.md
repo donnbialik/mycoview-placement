@@ -129,23 +129,44 @@ ran before the p-distance filter (see `build_info.json`).
 
 ## Benchmark (`benchmark/`)
 
-Leave-one-out over the ITS reference tree, rerun on the Mac Studio on 2026-12-14 (7 jobs, rules
-0.10.0, tree sha 3d681e3b) after the look-alike groups below were added. There were 238 tests: 220
-documented *Panaeolus* records and 18 neighbours. Calibrated pass: **141 right, 0 wrong, 97 unresolved**.
+Leave-one-out over the ITS reference tree, run 4 on the Mac Studio on 2026-12-14 (7 jobs, rules 0.11.0,
+tree sha 3d681e3b). There were 237 tests: 219 documented *Panaeolus* records and 18 neighbours.
+Calibrated pass: **181 right, 2 wrong, 54 unresolved**.
 
-- "Same as" a described species: 89 of 89 right.
-- "Same as a group ITS can't split": 35 of 35 right (all *P. papilionaceus* / *parvisporus* /
-  *retirugis* / *xiaolanii*).
+- "Same as" a described species: 114 of 114 right (95% CI 96.7-100%).
+- "Same as a group ITS can't split": 50 of 52 right.
 - "Not *Panaeolus*": 17 of 17 right.
-- Learned cut-offs (unchanged): pendant length 0.33 and identity range >= 99.66%.
-- **ITS identity alone does not separate many *Panaeolus* species.** Different species reach 100%
-  identity, so the tool leaves 97 cases unresolved instead of guessing. 81 of them are within the
-  identity range of more than one documented species. The most common names are *P. semiovatus* (15),
-  *P. cinctulus* (13), *P. acuminatus* (10), *P. parvisporus* (8), *P. papilionaceus* (8) and
-  *P. pantropicalis* (7). That is why the six-locus tree matters for curators.
+- Learned cut-offs: pendant length 0.33 and identity range >= 99.65% (99.66% in runs 1-3).
+- **The 2 wrong answers are both held-out types of species with a single documented record**: the
+  *P. axfordii* type MN482689 and the *P. texensis* type PZ617386. With the type held out no documented
+  record of the species is left, so the benchmark expects "Unresolved", but the group answer still names
+  the species because the curator group lists it. That is knowledge from the held-out record leaking into
+  the test, not a wrong name: the answer contains the true species. A user's query never meets this case,
+  because every group member has a documented record in the tree. They are counted as wrong anyway.
 
-First run, before the groups (239 tests, rules 0.9.0): 106 right, 0 wrong, 133 unresolved. So 36 of the
-133 now get an answer, and none of them is wrong.
+| run | rules | tests | right | wrong | unresolved | what changed |
+|---|---|---|---|---|---|---|
+| 1 | 0.9.0 | 239 | 106 | 0 | 133 | first run |
+| 3 | 0.10.0 | 238 | 141 | 0 | 97 | 3 look-alike groups ("A or B"); OQ846030 provenance unknown; JF908515 renamed |
+| 4 | 0.11.0 | 237 | 181 | 2 | 54 | 18 records in `doubtful_names.tsv`; *P. cyanescens* joins the bisporus group; JF908514 provenance unknown; group wording |
+
+Run 2 (an intermediate check) is not kept.
+
+### Why the 54 are still unresolved
+
+The 97 left after run 3 were sorted by cause:
+- **Misnamed reference records** (fixable): 18 records whose ITS sits inside the range of documented
+  records of another species and of no documented record of their own name. Most are undocumented GenBank,
+  UNITE or iNat records. They are listed in `doubtful_names.tsv` (rule in `scripts/find_doubtful_names.py`),
+  keep their names, but are no longer counted as rivals. A verdict that skips one names it. The list was made
+  with run 3's identity range (99.66%). Run 4 moved the range to 99.65%; at that range two borderline records
+  swap (MN894012 would join, inat:237300137 would leave). The list is kept as the benchmark used it, until
+  Scott has reviewed it.
+- **Species with too few references**: names with only sequence-derived records (P. variabilicolor,
+  P. pallidus, P. nigrescens, P. grandis, P. cylindrosporus) or a single documented record.
+- **Identical ITS between documented species**: the look-alike groups below, plus pairs a curator has to
+  judge, such as the Italian *P. acuminatus* / *P. fimicola* / *P. foenisecii* records and ON129348
+  "*P. rickenii*". These stay "Unresolved" or "A or B". The tool does not force a single name.
 
 ### Look-alike groups (`genus.json` `inseparable_pairs`)
 
@@ -155,22 +176,24 @@ species is merged: each record keeps its own name. The groups come from pairwise
 the documented records (both species of a pair reach >= 99.66% of each other in both directions):
 
 - *P. papilionaceus*, *P. parvisporus*, *P. retirugis*, *P. xiaolanii*
-- *P. axfordii*, *P. bisporus*, *P. chlorocystis*
+- *P. axfordii*, *P. bisporus*, *P. chlorocystis*, *P. cyanescens* (cyanescens added in run 4)
 - *P. alcis*, *P. ranwuensis*, *P. texensis*
 
-The last two groups did not yet change any answer: the held-out records are also 100% identical to
-one *P. cyanescens* record (bisporus group) or within range of *P. semiovatus* (texensis). *P. cyanescens*
-was left out of the group on purpose, because only 2 of its 8 documented records reach it. All three
-groups are pending Scott Ostuni's review.
+In run 3 the last two groups changed no answer. Two things blocked them: the held-out records are also 100%
+identical to one *P. cyanescens* record, or within range of undocumented records filed under other names.
+Run 4 adds *P. cyanescens* to the bisporus group. Only 2 of its 8 documented records reach that group, so
+most *P. cyanescens* queries still get a single name. The undocumented records are in `doubtful_names.tsv`.
+All three groups are pending Scott Ostuni's review.
 
 Two mislabelled records were fixed while measuring this, both with ITS identical to *P. semiovatus*:
 JF908515 (filed *P. antillarum*; Cheng & Bau 2026 treat it as *P. semiovatus*, `name_corrections.tsv`)
 and OQ846030 (filed *P. papilionaceus*; provenance set to unknown, `provenance_corrections.tsv`).
-JF908514 (*P. fimicola*, kept by Voto) has the same problem and is a curator question.
+JF908514 (*P. fimicola*, kept by Voto) has the same problem. Its provenance was set to unknown in run 4,
+pending Scott's answer to the curator question.
 
 ## Questions for the curator (Scott Ostuni)
 
-`curator_questions.tsv` holds 10 questions (50 rows, one per record), each with its evidence and a recommendation:
+`curator_questions.tsv` holds 15 questions (55 rows), each with its evidence and a recommendation:
 
 - OR364524: refiled after the paper as *P. foenisecii*, but Voto named it *P. antillarum*.
 - 'cinctulus-CA01': is it a separate species?
@@ -182,6 +205,8 @@ JF908514 (*P. fimicola*, kept by Voto) has the same problem and is a curator que
 - *Galeropsis andina*, which sits next to *P. plantaginiformis*.
 - Records whose ITS matches *P. semiovatus* (JF908514, JF908515, OQ846030).
 - The three look-alike groups above.
+- The 18 records in `doubtful_names.tsv`.
+- *P. cyanescens* MT110229 / PP447484; the Italian acuminatus/fimicola/foenisecii records; ON129348 "rickenii"; the sequence-derived names close to *P. acuminatus*.
 
 All are open.
 
