@@ -140,8 +140,9 @@ neighbours. Calibrated pass: **106 right, 0 wrong, 133 unresolved**.
 - The weak point is that **ITS identity alone does not separate *Panaeolus* species.** The pairs of
   different species reach 100% identity, and the best single identity cut-off is only 76% accurate.
   So the tool leaves 133 cases unresolved instead of guessing (132 of them are documented *Panaeolus*).
-  The *P. papilionaceus* complex and *P. cinctulus* / *P. foenisecii* look-alikes are where ITS is known
-  to be weak (Voto & Angelini 2024). That is why the six-locus tree matters for curators.
+  117 of the 133 are within the identity range of more than one documented species. The most common
+  names are *P. papilionaceus* (37), *P. semiovatus* (14), *P. cinctulus* (13), *P. parvisporus* (10) and
+  *P. acuminatus* (10). That is why the six-locus tree matters for curators.
 
 ## Questions for the curator (Scott Ostuni)
 
