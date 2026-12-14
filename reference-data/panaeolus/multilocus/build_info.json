@@ -1,0 +1,64 @@
+{
+ "built": "2026-12-14T10:46:44Z",
+ "raw": "reference-data/panaeolus/raw/multilocus_sources_2026-12-14.json.gz",
+ "loci": [
+  "ITS",
+  "LSU",
+  "SSU",
+  "tef1",
+  "rpb1",
+  "rpb2"
+ ],
+ "alignment_lengths": {
+  "ITS": 670,
+  "LSU": 1341,
+  "SSU": 1733,
+  "tef1": 990,
+  "rpb1": 1052,
+  "rpb2": 775
+ },
+ "specimens_all": 1222,
+ "specimens_kept": 247,
+ "specimens_by_locus": {
+  "ITS": 237,
+  "LSU": 227,
+  "SSU": 65,
+  "tef1": 92,
+  "rpb1": 46,
+  "rpb2": 66
+ },
+ "specimens_by_n_loci": {
+  "1": 6,
+  "2": 143,
+  "3": 21,
+  "4": 32,
+  "5": 20,
+  "6": 25
+ },
+ "ingroup_with_protein_locus": 101,
+ "names_in_tree": 58,
+ "joined_by_published_tables": 273,
+ "outgroup_tips": [
+  "Bolbitius_vitellinus_MTS5020_AY691807.1",
+  "Conocybe_apala_PBM2706_DQ437683.1",
+  "Conocybe_tenera_NL_1615_JX968180.1",
+  "Bolbitius_subvolvatus_WU28379_JX968248.1",
+  "Bolbitius_coprophilus_LE_RUS_18599_KR425526.1",
+  "Conocybe_muscicola_HMJAU64939_OQ758113.1"
+ ],
+ "best_partition_model": "GTR+F+I+G4:ITS,HKY+F+I+R2:LSU,TN+F+R3:SSU,GTR+I+R3:tef1,TNe+G4:rpb1,TIM2+R3:rpb2",
+ "seed": "20261214",
+ "threads": "4",
+ "concordance": [
+  "concord_gcf.cf.tree",
+  "concord_scf.cf.tree"
+ ],
+ "versions": {
+  "ITSx": "1.1.3",
+  "mafft": "v7.526 (2024/Apr/26)",
+  "trimal": "trimAl v1.5.rev1 build[2025-11-25]",
+  "iqtree": "IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026"
+ },
+ "ufboot_converged": false,
+ "built_on": "Claude Code cloud sandbox (Linux x86-64, 4 threads), because the Mac Studio was saturated; the first Mac build (before the median p-distance filter) is superseded"
+}

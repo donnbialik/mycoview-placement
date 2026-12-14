@@ -1,0 +1,775 @@
+IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    vm (AVX512, FMA3, 15 GB RAM)
+Command: iqtree3 -s /tmp/ml2/concatenated.fasta -p /tmp/ml2/partitions.nex -m MFP+MERGE -B 1000 -alrt 1000 -T 4 --seed 20261214 --prefix /tmp/ml2/concat -o Bolbitius_vitellinus_MTS5020_AY691807.1,Conocybe_apala_PBM2706_DQ437683.1,Conocybe_tenera_NL_1615_JX968180.1,Bolbitius_subvolvatus_WU28379_JX968248.1,Bolbitius_coprophilus_LE_RUS_18599_KR425526.1,Conocybe_muscicola_HMJAU64939_OQ758113.1 -redo
+Seed:    20261214 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Mon Dec 14 09:44:59 2026
+Kernel:  AVX+FMA - 4 threads (4 CPU cores detected)
+
+Reading partition model file /tmp/ml2/partitions.nex ...
+Partition file is in NEXUS format...
+Reading alignment file /tmp/ml2/concatenated.fasta ... Fasta format detected
+Reading fasta file: done in 0.01355 secs using 95.53% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.0215731 secs using 318.9% CPU
+Alignment has 247 sequences with 6561 columns, 2363 distinct patterns
+1447 parsimony-informative, 476 singleton sites, 4638 constant sites
+                                                                      Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 0.000524998 secs using 297.9% CPU
+   1  Panaeolus_cyanescens_NBRC_30222_National_Institute_AB158633.1          76.42%    passed     28.56%
+   2  Panaeolus_desertorum_PR_154181_AY194534.1                              82.85%    passed     66.59%
+   3  Bolbitius_vitellinus_MTS5020_AY691807.1                                 3.43%    failed      1.55%
+   4  Panaeolus_acuminatus_GLM_46071_DQ067964.1                              63.53%    passed     27.40%
+   5  Panaeolus_papilionaceus_PBM_2009_WTU_Washington_DQ182503.1             44.52%    passed     17.98%
+   6  Conocybe_apala_PBM2706_DQ437683.1                                      45.04%    passed      6.40%
+   7  Panaeolus_cyanescens_n._6576_AQUI_EU834287.1                           70.46%    passed     35.62%
+   8  Panaeolus_papilionaceus_CZ519_3_FJ755227.1                             77.56%    passed     37.14%
+   9  Panaeolus_papilionaceus_CBS_582.79_HM035081.1                          70.83%    passed     39.72%
+  10  Panaeolus_cyanescens_HM035084.1                                        70.36%    passed     33.70%
+  11  Panaeolus_cyanescens_HM035085.1                                        70.29%    passed     30.79%
+  12  Panaeolus_desertorum_NL_1863_JX968154.1                                57.17%    failed      1.35%
+  13  Conocybe_tenera_NL_1615_JX968180.1                                     57.70%    failed      4.57%
+  14  Bolbitius_subvolvatus_WU28379_JX968248.1                               58.63%    passed     23.26%
+  15  Panaeolus_foenisecii_Z_39_dried_culture_UWO_KC176293.1                 74.55%    passed     67.86%
+  16  Panaeolus_pantropicalis_DNA1940_KF830065.1                             32.78%    passed     60.27%
+  17  Bolbitius_coprophilus_LE_RUS_18599_KR425526.1                          79.96%    passed     36.63%
+  18  Panaeolus_guttulatus_var._guttulatus_AMB_n._18101_KU725993.1           90.58%    passed      7.29%
+  19  Panaeolus_guttulatus_var._merrisianoi_AMB_n._18102_KU725994.1          92.42%    passed     34.01%
+  20  Panaeolus_papilionaceus_ZRL2015022_1_KY418857.1                        52.10%    passed     81.71%
+  21  Panaeolus_guttulatus_var._guttulatus_STA5_LC458688.1                   91.65%    passed     33.99%
+  22  Panaeolus_sp._TENN_071849_MG773818.1                                   76.76%    passed     52.97%
+  23  Panaeolus_plantaginiformis_LE_2865_MH055383.1                          77.38%    passed     54.78%
+  24  Panaeolus_plantaginiformis_LE_2864_MH055384.1                          77.40%    passed     58.90%
+  25  Panaeolus_papilionaceus_PDD_105318_MH375684.1                          77.35%    passed     39.74%
+  26  Staktophyllus_guttulatus_137_MH592651.1                                91.51%    passed     52.69%
+  27  Panaeolus_cinctulus_CBS_326.34_MH855550.1                              76.77%    passed     31.88%
+  28  Panaeolus_cinctulus_CBS_327.34_MH855551.1                              76.79%    passed     26.88%
+  29  Panaeolus_cinctulus_CBS_328.34_MH855552.1                              77.29%    passed     31.28%
+  30  Panaeolus_cinctulus_CBS_329.34_MH855553.1                              77.18%    passed     20.46%
+  31  Panaeolus_cinctulus_CBS_331.34_MH855554.1                              77.17%    passed     19.98%
+  32  Panaeolus_foenisecii_CBS_251.37_MH855904.1                             77.05%    passed     31.42%
+  33  Panaeolus_foenisecii_CBS_142.40_MH856067.1                             77.08%    passed     44.42%
+  34  Panaeolus_acuminatus_CBS_269.47_MH856250.1                             77.06%    passed     44.21%
+  35  Panaeolus_acuminatus_CBS_270.47_MH856251.1                             77.08%    passed     45.27%
+  36  Panaeolus_retirugis_CBS_271.47_MH856252.1                              77.06%    passed     48.54%
+  37  Panaeolus_semiovatus_CBS_388.50_MH856675.1                             77.06%    passed     34.48%
+  38  Staktophyllus_cf._guttulatus_NL_0035_MK278432.1                        80.57%    failed      4.94%
+  39  Panaeolus_desertorum_AH_9990_holotype_MK397542.1                       81.89%    passed     34.24%
+  40  Panaeolus_desertorum_AH_9993_paratype_MK397543.1                       76.80%    passed     60.49%
+  41  Panaeolus_desertorum_AH_10396_MK397544.1                               76.80%    passed     52.01%
+  42  Panaeolus_desertorum_AH_42860_MK397545.1                               76.83%    passed     58.28%
+  43  Panaeolus_desertorum_AH_10493_MK397546.1                               81.89%    passed     35.00%
+  44  Panaeolus_desertorum_LE_313090_MK397566.1                              77.26%    passed     48.37%
+  45  Panaeolus_desertorum_LE_313091_MK397567.1                              77.34%    passed     48.88%
+  46  Panaeolus_desertorum_LE_313250_MK397568.1                              78.13%    passed     38.70%
+  47  Panaeolus_plantaginiformis_LE_2869_MK397572.1                          77.41%    passed     57.57%
+  48  Panaeolus_plantaginiformis_LE_313092_MK397573.1                        77.38%    passed     57.65%
+  49  Panaeolus_plantaginiformis_LE_2867_MK397575.1                          78.19%    passed     47.49%
+  50  Panaeolus_plantaginiformis_LE_2870_MK397576.1                          77.34%    passed     53.13%
+  51  Panaeolus_plantaginiformis_LE_2862_lectotype_MK397577.1                79.21%    passed     45.44%
+  52  Panaeolus_plantaginiformis_LE_2863_holotype_MK397580.1                 78.25%    passed     42.27%
+  53  Panaeolus_detriticola_PERTH_08944954_MT571659.1                        76.86%    passed     41.33%
+  54  Panaeolus_semiovatus_Mushroom_Observer_377584_MT712776.1               82.06%    passed     22.86%
+  55  Panaeolopsis_sp._personal_C.R.J._Hay_s_Personal_MW183929.1             80.89%    passed     74.68%
+  56  Panaeolus_olivaceus_PRM_935914_MW352021.1                              81.71%    passed     58.41%
+  57  Panaeolus_papilionaceus_Mushroom_Observer_428579_MW633031.1            82.21%    passed     34.80%
+  58  Panaeolus_punjabensis_BWN_45_MZ823627.1                                76.77%    passed     58.99%
+  59  Panaeolus_rhombispermus_CWN_11502_MZ781504.1                           76.16%    passed     71.56%
+  60  Panaeolus_mexicanus_ANGE1557_MZ856314.1                                83.52%    failed      1.68%
+  61  Panaeolus_mediterraneus_AMB_20075_NG_244000.1                          79.94%    passed     58.83%
+  62  Panaeolus_sp._DMS2021_8_1_OK643571.1                                   79.13%    passed     44.44%
+  63  Panaeolus_foenisecii_CIRM_BRFM_715_OL739389.1                          76.01%    passed     32.46%
+  64  Conocybe_muscicola_HMJAU64939_OQ758113.1                               71.07%    passed     33.57%
+  65  Panaeolus_cyanescens_0709305JG_OQ846017.1                              77.37%    passed     44.21%
+  66  Panaeolus_cyanescens_GC_13228_OQ846022.1                               79.50%    passed     40.84%
+  67  Panaeolus_foenisecii_GC_13218_OQ846023.1                               79.94%    passed     32.42%
+  68  Panaeolus_acuminatus_GC_06076_OQ846025.1                               79.61%    passed     46.06%
+  69  Panaeolus_papilionaceus_GC_01026_OQ846029.1                            77.76%    passed     46.72%
+  70  Panaeolus_papilionaceus_GC_10063bis_OQ846030.1                         78.42%    passed     46.64%
+  71  Panaeolus_olivaceus_GC_10009_OQ846031.1                                77.99%    passed     51.17%
+  72  Panaeolus_sp._RLC_1414_iNat_7004788_OQ872001.1                         82.03%    passed     25.19%
+  73  Panaeolus_foenisecii_BR5020160357160_OR035428.1                        63.12%    passed     16.58%
+  74  Panaeolus_antillarum_BR5020167127933_OR035431.1                        37.71%    passed     52.58%
+  75  Panaeolus_cinctulus_BR5020180462561_OR035433.1                         62.81%    passed      9.29%
+  76  Panaeolus_sp._BR5020211847626V_OR035436.1                              51.73%    passed     53.48%
+  77  Panaeolus_cinctulus_HYW186_OR035449.1                                  21.31%    passed     29.56%
+  78  Panaeolus_bisporus_HYW197_OR035450.1                                   30.67%    failed      3.87%
+  79  Panaeolus_antillarum_HYW21_OR035451.1                                  51.58%    passed     54.27%
+  80  Panaeolus_antillarum_HYW22_OR035453.1                                  66.88%    passed     85.22%
+  81  Panaeolus_papilionaceus_HYW235_OR035454.1                              21.28%    passed     11.18%
+  82  Panaeolus_cyanescens_HYW7_OR035467.1                                   79.94%    passed     46.80%
+  83  Panaeolus_acuminatus_SGL09_OR035473.1                                  52.81%    passed     67.66%
+  84  Panaeolus_bisporus_T2507_OR035475.1                                    30.10%    passed      6.71%
+  85  Panaeolus_fimicola_T2914_OR035476.1                                    21.43%    passed      7.76%
+  86  Panaeolus_punjabensis_OMDL_iNat_151001118_PP156181.1                   84.10%    passed      5.67%
+  87  Panaeolus_acuminatus_Gerhardt_83049_B_PP447476.1                       81.05%    passed     53.61%
+  88  Panaeolus_acuminatus_AMB_20069_PP447477.1                              78.30%    passed     33.12%
+  89  Panaeolus_acuminatus_AMB_20067_PP447478.1                              77.52%    passed     38.92%
+  90  Panaeolus_acuminatus_AMB_20068_PP447480.1                              77.66%    passed     37.37%
+  91  Panaeolus_acuminatus_AMB_20066_PP447481.1                              79.59%    passed     44.65%
+  92  Panaeolus_cinctulus_MCVE_1084_PP447482.1                               79.48%    passed     13.66%
+  93  Panaeolus_cinctulus_Gerhardt_83052_B_PP447483.1                        80.08%    passed     21.61%
+  94  Panaeolus_cyanescens_AMB_20070_PP447484.1                              79.50%    passed     40.84%
+  95  Panaeolus_cyanescens_0709305_JG_PP447485.1                             77.37%    passed     44.21%
+  96  Panaeolus_desertorum_GB_0073426_PP447486.1                             77.56%    passed     34.27%
+  97  Panaeolus_desertorum_B._Dima_BG_2022_10_19_1_PP447487.1                77.44%    passed     26.07%
+  98  Panaeolus_desertorum_B._Dima_DB_2022_11_19_8_PP447488.1                77.40%    passed     26.77%
+  99  Panaeolus_fimicola_Gerhardt_75349_B_PP447491.1                         80.28%    passed     33.13%
+ 100  Panaeolus_foenisecii_AMB_20071_PP447493.1                              77.50%    passed     35.17%
+ 101  Panaeolus_foenisecii_AMB_20072_PP447494.1                              79.94%    passed     32.42%
+ 102  Panaeolus_guttulatus_var._guttulatus_AMB_20073_PP447495.1              77.02%    passed     39.40%
+ 103  Panaeolus_olivaceus_AMB_20076_PP447498.1                               77.99%    passed     51.17%
+ 104  Panaeolus_papilionaceus_Gerhardt_87085_B_PP447500.1                    79.90%    passed     37.54%
+ 105  Panaeolus_plantaginiformis_TAAM120547_PP447502.1                       77.82%    passed     34.67%
+ 106  Panaeolus_retirugis_AMB_20078_PP447506.1                               77.78%    passed     40.43%
+ 107  Panaeolus_retirugis_AMB_20080_PP447507.1                               79.10%    passed     57.97%
+ 108  Panaeolus_retirugis_AMB_20077_PP447508.1                               77.76%    passed     46.72%
+ 109  Panaeolus_semiovatus_AMB_20084_PP447509.1                              78.42%    passed     46.64%
+ 110  Panaeolus_semiovatus_AMB_20082_PP447511.1                              77.55%    passed     27.37%
+ 111  Panaeolus_antillarum_HMAS69911_PP472753.1                              70.40%    passed     74.54%
+ 112  Panaeolus_xiaolanii_ZRL20220044_PP472759.1                             36.50%    passed     87.75%
+ 113  Panaeolus_xiaolanii_ZRL20220560_PP472760.1                             29.17%    passed     75.03%
+ 114  Panaeolus_sp._MQH_2024a_ZRL20220697_PP472761.1                         33.00%    passed     82.47%
+ 115  Panaeolus_sp._MH_2024a_ZRL20220381_PP472762.1                          35.94%    passed     85.82%
+ 116  Panaeolus_xiaolanii_ZRL20220039_PP472763.1                             37.74%    passed     79.47%
+ 117  Panaeolus_sp._MH_2024a_ZRL20160575_PP472764.1                          42.51%    passed     96.89%
+ 118  Panaeolus_sp._MH_2024a_ZRL20220155_PP472765.1                          30.44%    passed     77.52%
+ 119  Panaeolus_sp._MH_2024a_ZRL20220452_PP472766.1                          41.29%    passed     94.23%
+ 120  Panaeolus_sp._MH_2024a_ZRL20220154_PP472767.1                          26.87%    passed     85.39%
+ 121  Panaeolus_sp._MQH_2024a_ZRL20220451_PP472768.1                         61.00%    passed      8.34%
+ 122  Panaeolus_xiaolanii_ZRL20220031_PP472769.1                             29.60%    passed     31.23%
+ 123  Panaeolus_papilionaceus_ZRL20220703_PP472770.1                         45.39%    passed     32.37%
+ 124  Panaeolus_papilionaceus_ZRL20170604_PP472771.1                         49.95%    passed     59.86%
+ 125  Panaeolus_papilionaceus_ZRL20170603_PP472772.1                         25.90%    passed     39.12%
+ 126  Panaeolus_papilionaceus_ZRL20210652_PP472773.1                         39.37%    passed     54.50%
+ 127  Panaeolus_papilionaceus_ZRL20220202_PP472774.1                         49.43%    passed     47.83%
+ 128  Panaeolus_papilionaceus_ZRL20220203_PP472775.1                         62.03%    passed     19.31%
+ 129  Panaeolus_papilionaceus_ZRL20190135_PP472776.1                         43.35%    passed     81.04%
+ 130  Panaeolus_papilionaceus_ZRL20181046_PP472777.1                         38.82%    passed     95.75%
+ 131  Panaeolus_papilionaceus_ZRL20210750_PP472778.1                         32.05%    passed     57.68%
+ 132  Panaeolus_papilionaceus_ZRL20220092_PP472779.1                         34.61%    passed     36.74%
+ 133  Panaeolus_papilionaceus_ZRL20220358_PP472780.1                         42.54%    passed     86.58%
+ 134  Panaeolus_ranwuensis_HMAS69910_PP472781.1                              59.18%    passed     82.00%
+ 135  Panaeolus_papilionaceus_HMAS72699_PP472782.1                           57.89%    passed     28.13%
+ 136  Panaeolus_papilionaceus_HMAS69762_PP472783.1                           54.06%    passed      9.88%
+ 137  Panaeolus_papilionaceus_ZRL20170654_PP472784.1                         61.71%    passed     22.04%
+ 138  Panaeolus_ranwuensis_ZRL20210707_PP472785.1                            44.52%    passed     93.07%
+ 139  Panaeolus_papilionaceus_ZRL20170602_PP472786.1                         25.96%    passed     42.91%
+ 140  Panaeolus_papilionaceus_ZRL20220153_PP472787.1                         43.12%    passed     97.66%
+ 141  Panaeolus_papilionaceus_ZRL20220201_PP472788.1                         79.59%    passed     23.19%
+ 142  Panaeolus_papilionaceus_ZRL20210692_PP472789.1                         36.43%    passed     44.34%
+ 143  Panaeolus_papilionaceus_ZRL2012412_PP472790.1                          38.18%    passed     58.52%
+ 144  Panaeolus_sp._HMAS69980_PP472791.1                                     46.47%    passed     40.83%
+ 145  Panaeolus_sp._HMAS69946_PP472792.1                                     69.52%    passed     94.67%
+ 146  Panaeolus_sp._HMAS69959_PP472793.1                                     57.67%    passed     77.24%
+ 147  Panaeolus_sp._HMAS69846_PP472794.1                                     77.52%    passed     35.07%
+ 148  Panaeolus_foenisecii_ZRL20210662_PP472795.1                            38.85%    passed     90.56%
+ 149  Panaeolus_foenisecii_ZRL20220802_PP472796.1                            25.59%    passed     81.76%
+ 150  Panaeolus_subfoenisecii_ZRL20220801_PP472797.1                         30.85%    passed     69.47%
+ 151  Panaeolus_subfoenisecii_ZRL20220850_PP472798.1                         45.66%    passed     65.28%
+ 152  Panaeolus_cinctulus_ZRL20191912_PP472799.1                             57.63%    passed     30.07%
+ 153  Panaeolus_cinctulus_HMAS63178_PP472800.1                               78.34%    passed     14.68%
+ 154  Panaeolus_cinctulus_ZRL20200005_PP472801.1                             51.91%    passed     51.51%
+ 155  Panaeolus_semiovatus_HMAS86009_PP472819.1                              69.88%    passed     82.81%
+ 156  Panaeolus_semiovatus_ZRL20210939_PP472820.1                            45.18%    passed     45.50%
+ 157  Panaeolus_semiovatus_ZRL20201261_PP472821.1                            39.00%    passed     95.58%
+ 158  Panaeolus_semiovatus_ZRL20181933_PP472822.1                            25.86%    passed     76.15%
+ 159  Panaeolus_semiovatus_ZRL20210938_PP472823.1                            25.80%    passed     72.96%
+ 160  Panaeolus_semiovatus_ZRL20220286_PP472824.1                            51.88%    passed     91.15%
+ 161  Panaeolus_semiovatus_HMAS59847_PP472825.1                              70.07%    passed     83.67%
+ 162  Panaeolus_semiovatus_ZRL20201278_PP472826.1                            49.54%    passed     82.94%
+ 163  Panaeolus_semiovatus_ZRL20201375_PP472827.1                            42.65%    passed     91.21%
+ 164  Panaeolus_semiovatus_ZRL20190162_PP472828.1                            55.53%    passed     75.81%
+ 165  Panaeolus_semiovatus_ZRL20201190_PP472829.1                            38.30%    passed     92.05%
+ 166  Panaeolus_semiovatus_ZRL2015429_PP472830.1                             42.51%    passed     20.88%
+ 167  Panaeolus_antillarum_HMAS37291_PP472831.1                              77.37%    passed     31.18%
+ 168  Panaeolus_antillarum_HMAS52751_PP472832.1                              77.66%    passed     38.40%
+ 169  Panaeolus_antillarum_HMAS52750_PP472833.1                              58.06%    passed     44.96%
+ 170  Panaeolus_antillarum_ZRL20191951_PP472834.1                            31.06%    passed     75.34%
+ 171  Panaeolus_papilionaceus_ZRL20191490_PP472903.1                         57.52%    passed     17.94%
+ 172  Panaeolus_cyanescens_HMAS57723_PP475202.1                              84.35%    passed     24.60%
+ 173  Panaeolus_sp._HMAS63187_PP475203.1                                     83.04%    failed      1.30%
+ 174  Panaeolus_sp._HMAS72941_PP475209.1                                     84.62%    failed      2.37%
+ 175  Panaeolus_sp._HMAS57752_PP475210.1                                     83.63%    failed      1.34%
+ 176  Panaeolus_semiovatus_HMAS61642_PP475269.1                              83.54%    failed      1.11%
+ 177  Panaeolus_pantropicalis_PERTH_09605894_PP590039.1                      77.41%    passed     42.63%
+ 178  Panaeolus_sp._MA_2024b_LAH38169_PP889988.1                             76.21%    passed     69.85%
+ 179  Panaeolus_sp._MA_2024b_LAH38170_PP889989.1                             76.21%    passed     69.85%
+ 180  Galeropsis_polytrichoides_FDS_CA_04262_PQ607873.1                      76.77%    passed     74.31%
+ 181  Panaeolus_cinctulus_F_3529_PQ639091.1                                  76.54%    passed     20.83%
+ 182  Panaeolus_alcis_F_3731_PQ639173.1                                      76.83%    passed     38.45%
+ 183  Panaeolus_sp._SE103_F_3792_PQ639205.1                                  76.85%    passed     45.67%
+ 184  Panaeolus_foenisecii_F_3793_PQ639206.1                                 76.85%    passed     31.69%
+ 185  Panaeolus_foenisecii_F_008_PQ641276.1                                  58.56%    passed     10.86%
+ 186  Panaeolus_sp._SE103_F_1034_PQ653133.1                                  76.85%    passed     45.67%
+ 187  Panaeolus_sp._SE103_F_932_PQ653214.1                                   76.85%    passed     31.21%
+ 188  Panaeolus_papilionaceus_MV_1796_PQ653312.1                             76.83%    passed     35.76%
+ 189  Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1                          1.52%    passed     44.12%
+ 190  Panaeolus_sp._IN01_FLAS_F_74577_PQ678530.1                             82.64%    failed      4.12%
+ 191  Panaeolus_chlorocystis_FLAS_F_74568_PQ998761.2                         83.81%    passed      7.48%
+ 192  Panaeolus_guttulatus_var._guttulatus_RR22.118_PV074865.1               90.29%    passed     15.60%
+ 193  Panaeolus_sp._FMS_iNat_260932110_PV210948.1                            83.55%    failed      1.94%
+ 194  Panaeolus_sp._IN01_FLAS_F_74576_PV501070.1                             78.83%    passed     47.69%
+ 195  Galeropsis_polytrichoides_HAY_F_011580_PV780678.1                      76.51%    passed     78.46%
+ 196  Galeropsis_sp._polytrichoides_CA02_HAY_F_010838_PV780679.1             76.85%    passed     67.92%
+ 197  Galeropsis_sp._polytrichoides_CA02_HAY_F_011587_PV780681.1             76.80%    passed     72.00%
+ 198  Panaeolus_acuminatus_OSC_iNat_252434333_PX657735.1                     77.43%    passed     51.73%
+ 199  Panaeolus_sp._IND01_S._D._Russell_iNat_177908874_PX843621.1            72.37%    passed     68.40%
+ 200  Panaeolus_sp._FJAU78348_PX852296.1                                     51.26%    passed     30.82%
+ 201  Panaeolus_ovinus_FJAU78337_PX852297.1                                  46.61%    failed      0.90%
+ 202  Panaeolus_foenisecii_FJAU78361_PX852298.1                              81.07%    passed     50.61%
+ 203  Panaeolus_ovinus_FJAU78336_PX852299.1                                  46.61%    failed      0.58%
+ 204  Panaeolus_papilionaceus_FJAU78333_PX852300.1                           46.58%    failed      1.50%
+ 205  Panaeolus_cinctulus_FJAU78342_PX852301.1                               46.46%    passed     12.60%
+ 206  Panaeolus_foenisecii_FJAU78360_PX852302.1                              47.05%    passed      6.10%
+ 207  Panaeolus_cinctulus_FJAU78344_PX852303.1                               51.00%    passed     61.64%
+ 208  Panaeolus_cinctulus_FJAU78345_PX852304.1                               66.47%    failed      0.02%
+ 209  Panaeolus_alcis_FJAU78331_PX852305.1                                   46.79%    failed      2.94%
+ 210  Panaeolus_antillarum_FJAU78353_PX852306.1                              47.05%    passed      8.81%
+ 211  Panaeolus_bambusicola_FJAU78368_PX852307.1                             50.74%    failed      3.91%
+ 212  Panaeolus_fraxinophilus_FJAU78346_PX852308.1                           51.73%    passed     30.16%
+ 213  Panaeolus_praecox_FJAU78356_PX852309.1                                 46.78%    failed      3.55%
+ 214  Panaeolus_fraxinophilus_FJAU78347_PX852310.1                           51.20%    passed     28.13%
+ 215  Panaeolus_praecox_FJAU78357_PX857976.1                                 56.71%    passed      9.75%
+ 216  Panaeolus_antillarum_FJAU78352_PX857978.1                              56.71%    passed     19.08%
+ 217  Panaeolus_rhombispermus_FJAU78367_PX868531.1                           45.69%    passed      6.83%
+ 218  Panaeolus_bisporus_FJAU78365_PX868532.1                                70.81%    passed     42.74%
+ 219  Panaeolus_latifolius_FJAU78341_PX868533.1                              71.12%    passed     47.84%
+ 220  Panaeolus_sp._FJAU78349_PX868541.1                                     71.12%    passed     46.02%
+ 221  Panaeolus_acuminatus_FJAU78351_PX868543.1                              71.13%    passed     56.03%
+ 222  Panaeolus_bisporus_FJAU78362_PX868547.1                                70.63%    passed     46.77%
+ 223  Panaeolus_sp._FJAU78338_PX868555.1                                     76.41%    failed      0.00%
+ 224  Panaeolus_fraxinophilus_iNat_299969155_PX991786.1                      76.77%    passed     28.81%
+ 225  Panaeolus_mexicanus_iNat_220573243_PX998163.1                          78.74%    passed     58.13%
+ 226  Panaeolus_sp._SA02_iNat_272104241_PZ033254.1                           76.68%    passed     35.18%
+ 227  Staktophyllus_guttulatus_FSAU_2153_PZ256676.1                          77.91%    passed     50.45%
+ 228  Staktophyllus_sp._T79734_1_OKA_TR2695_PZ369529.1                       77.78%    passed     72.27%
+ 229  Staktophyllus_sp._T79734_1_OKA_TR2696_PZ369530.1                       77.78%    passed     72.27%
+ 230  Staktophyllus_sp._T79734_1_OKA_TR2697_PZ369531.1                       77.78%    passed     72.27%
+ 231  Panaeolus_sp._SE102_F_2258_PZ517081.1                                  76.41%    passed     28.36%
+ 232  Panaeolus_sp._SE101_F_2627_PZ517101.1                                  76.83%    passed     25.76%
+ 233  Panaeolus_sp._SE105_F_1311_PZ547522.1                                  76.97%    passed     28.32%
+ 234  Panaeolus_acuminatus_OTA_76411_PZ843620.1                              77.12%    passed     51.34%
+ 235  Panaeolus_sp._MNHN_PC_PC0715446_PZ997316.1                             75.06%    passed     45.26%
+ 236  Panaeolus_dunensis_MNHN_PC_PC0715779_PZ997548.1                        75.40%    passed     40.59%
+ 237  Panaeolus_cyanescens_MNHN_PC_PC0855215_PZ997737.1                      74.82%    passed     23.79%
+ 238  Panaeolus_acuminatus_MNHN_PC_PC0855872_PZ999112.1                      75.37%    passed     44.92%
+ 239  Panaeolus_sp._MNHN_PC_PC0855772_PZ999238.1                             75.17%    passed     44.01%
+ 240  Panaeolus_mediterraneus_MJ25_1097_PZ999522.1                           75.46%    passed     42.33%
+ 241  Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS                1.52%    passed     44.12%
+ 242  Panaeolus_acuminatus_iNat_252435080_inat_252435080_ITS                 77.41%    passed     50.64%
+ 243  Panaeolus_iNat_27207063_inat_27207063_ITS                              62.19%    failed      0.01%
+ 244  Galeropsis_sp._polytrichoides_CA02_iNat_285960777_inat_285960777_ITS   79.68%    passed     54.46%
+ 245  Panaeolus_acuminatus_iNat_360800443_inat_360800443_ITS                 77.12%    passed     51.34%
+ 246  Panaeolus_sp._ECU01_iNat_7004788_inat_7004788_ITS                      82.03%    passed     25.19%
+ 247  Panaeolus_foenisecii_iNat_89418393_inat_89418393_ITS                   77.44%    passed     48.19%
+WARNING: 187 sequences contain more than 50% gaps/ambiguity
+****  TOTAL                                                                  64.98%  21 sequences failed composition chi2 test (p-value<5%; df=3)
+NOTE: No CharPartition defined, use all CharSets
+Loading 6 partitions...
+Identifying sites to remove: done in 0.00111413 secs using 378.7% CPU
+Identifying sites to remove: done in 0.00232387 secs using 291.1% CPU
+Identifying sites to remove: done in 0.000697851 secs using 344.1% CPU
+Identifying sites to remove: done in 0.000746965 secs using 348.6% CPU
+Identifying sites to remove: done in 0.000512838 secs using 353.3% CPU
+Identifying sites to remove: done in 0.00048089 secs using 165.3% CPU
+Subset	Type	Seqs	Sites	Infor	Invar	Model	Name
+1		237	670	355	270	MFP+MERGE	ITS
+2		227	1341	164	1105	MFP+MERGE	LSU
+3		65	1733	41	1657	MFP+MERGE	SSU
+4		92	990	263	647	MFP+MERGE	tef1
+5		46	1052	306	609	MFP+MERGE	rpb1
+6		66	775	318	350	MFP+MERGE	rpb2
+Degree of missing data: 0.527
+Info: multi-threading strategy over partitions
+NOTE: Panaeolus_cyanescens_0709305_JG_PP447485.1 is identical to Panaeolus_cyanescens_0709305JG_OQ846017.1 but kept for subsequent analysis
+NOTE: Panaeolus_cyanescens_AMB_20070_PP447484.1 is identical to Panaeolus_cyanescens_GC_13228_OQ846022.1 but kept for subsequent analysis
+NOTE: Panaeolus_foenisecii_AMB_20072_PP447494.1 is identical to Panaeolus_foenisecii_GC_13218_OQ846023.1 but kept for subsequent analysis
+NOTE: Panaeolus_retirugis_AMB_20077_PP447508.1 is identical to Panaeolus_papilionaceus_GC_01026_OQ846029.1 but kept for subsequent analysis
+NOTE: Panaeolus_semiovatus_AMB_20084_PP447509.1 is identical to Panaeolus_papilionaceus_GC_10063bis_OQ846030.1 but kept for subsequent analysis
+NOTE: Panaeolus_olivaceus_AMB_20076_PP447498.1 is identical to Panaeolus_olivaceus_GC_10009_OQ846031.1 but kept for subsequent analysis
+NOTE: Panaeolus_sp._ECU01_iNat_7004788_inat_7004788_ITS is identical to Panaeolus_sp._RLC_1414_iNat_7004788_OQ872001.1 but kept for subsequent analysis
+NOTE: Panaeolus_sp._MA_2024b_LAH38170_PP889989.1 is identical to Panaeolus_sp._MA_2024b_LAH38169_PP889988.1 but kept for subsequent analysis
+NOTE: Panaeolus_sp._SE103_F_1034_PQ653133.1 is identical to Panaeolus_sp._SE103_F_3792_PQ639205.1 but kept for subsequent analysis
+NOTE: Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS is identical to Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1 but kept for subsequent analysis
+NOTE: Staktophyllus_sp._T79734_1_OKA_TR2696_PZ369530.1 is identical to Staktophyllus_sp._T79734_1_OKA_TR2695_PZ369529.1 but kept for subsequent analysis
+NOTE: Panaeolus_acuminatus_iNat_360800443_inat_360800443_ITS is identical to Panaeolus_acuminatus_OTA_76411_PZ843620.1 but kept for subsequent analysis
+Identifying sites to remove: done in 0.000880003 secs using 344.1% CPU
+Identifying sites to remove: done in 0.00127006 secs using 375.6% CPU
+Identifying sites to remove: done in 0.000580072 secs using 398.4% CPU
+Identifying sites to remove: done in 0.000491858 secs using 400.1% CPU
+Identifying sites to remove: done in 0.000372887 secs using 400.4% CPU
+Identifying sites to remove: done in 0.000333786 secs using 398.2% CPU
+NOTE: 1 identical sequences (see below) will be ignored for subsequent analysis
+NOTE: Staktophyllus_sp._T79734_1_OKA_TR2697_PZ369531.1 (identical to Staktophyllus_sp._T79734_1_OKA_TR2695_PZ369529.1) is ignored but added at the end
+Alignment was printed to /tmp/ml2/concat.uniqueseq.phy
+
+For your convenience alignment with unique sequences printed to /tmp/ml2/concat.uniqueseq.phy
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.062 seconds
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Initial log-likelihood: -39968.147
+Current log-likelihood at step 1: -37057.405
+Current log-likelihood at step 2: -36896.954
+Current log-likelihood at step 3: -36879.912
+Current log-likelihood at step 4: -36871.648
+Current log-likelihood at step 5: -36864.671
+Current log-likelihood at step 6: -36858.468
+Current log-likelihood at step 7: -36852.984
+Current log-likelihood at step 8: -36848.174
+Parameters optimization took 7 rounds (2.575 sec)
+
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+Initial log-likelihood: -36807.994
+Current log-likelihood at step 1: -36803.991
+Current log-likelihood at step 2: -36800.693
+Current log-likelihood at step 3: -36797.946
+Current log-likelihood at step 4: -36795.714
+Current log-likelihood at step 5: -36793.922
+Current log-likelihood at step 6: -36792.497
+Current log-likelihood at step 7: -36791.374
+Current log-likelihood at step 8: -36790.464
+Partition-specific rates:  1.122 0.273 0.126 1.303 1.644 2.845
+Parameters optimization took 7 rounds (1.863 sec)
+
+Time for fast ML tree search: 6.665 seconds
+
+NOTE: ModelFinder requires 97 MB RAM!
+
+PartitionFinder's parameters:
+Fast Relaxed Algorithm
+Percentage: 10.000
+Maximum pairs: 60
+
+Selecting individual models for 6 charsets using BIC...
+ModelFinder will allocate partition-specific threads based on partition sizes
+Full partition model BIC score: 78354.831 (LnL: -36795.624  df:542)
+Merging models to increase model fit (about 12 total partition schemes)...
+ModelFinder will allocate partition-specific threads based on partition sizes
+Best partition model BIC score: 78175.352 (LnL: -36714.674  df:540)
+Partition information was printed to /tmp/ml2/concat.best_scheme.nex
+Partition information in Raxml format was printed to /tmp/ml2/concat.best_scheme
+
+All model information printed to /tmp/ml2/concat.model.gz
+CPU time for ModelFinder: 126.703 seconds (0h:2m:6s)
+Wall-clock time for ModelFinder: 49.127 seconds (0h:0m:49s)
+Generating 1000 samples for ultrafast bootstrap (seed: 20261214)...
+
+NOTE: 40 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -37231.351
+Current log-likelihood at step 1: -36846.907
+Current log-likelihood at step 2: -36722.622
+Current log-likelihood at step 3: -36713.273
+Current log-likelihood at step 4: -36710.981
+Current log-likelihood at step 5: -36709.565
+Current log-likelihood at step 6: -36708.594
+Current log-likelihood at step 7: -36707.880
+Current log-likelihood at step 8: -36707.327
+Current log-likelihood at step 9: -36706.896
+Current log-likelihood at step 10: -36706.550
+Current log-likelihood at step 11: -36706.278
+Current log-likelihood at step 12: -36706.064
+Current log-likelihood at step 13: -36705.896
+Current log-likelihood at step 14: -36705.765
+Current log-likelihood at step 15: -36705.664
+Current log-likelihood at step 16: -36705.584
+Partition-specific rates:  1.007 0.212 0.364 1.178 1.526 2.838
+Parameters optimization took 15 rounds (2.615 sec)
+
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.00126004 secs using 406.1% CPU
+Computing ML distances took 0.001380 sec (of wall-clock time) 0.005534 sec (of CPU time)
+WARNING: Some pairwise ML distances are too long (saturated)
+Setting up auxiliary I and S matrices: done in 0.000402927 secs using 302% CPU
+Constructing RapidNJ tree: done in 0.0113499 secs using 289.1% CPU
+Computing RapidNJ tree took 0.011804 sec (of wall-clock time) 0.034189 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -70537.922
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 6.661 second
+Computing log-likelihood of 98 initial trees ... 6.457 seconds
+Current best score: -36705.584
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36703.743
+Current log-likelihood at step 1: -36703.631
+Current log-likelihood at step 2: -36703.580
+Parameters optimization took 1 rounds (0.274 sec)
+
+BETTER TREE FOUND at iteration 1: -36703.580
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36583.065
+Current log-likelihood at step 1: -36582.595
+Current log-likelihood at step 2: -36582.491
+Current log-likelihood at step 3: -36582.424
+Parameters optimization took 2 rounds (0.471 sec)
+
+BETTER TREE FOUND at iteration 2: -36582.424
+Iteration 10 / LogL: -36634.997 / Time: 0h:1m:49s
+Iteration 20 / LogL: -36625.340 / Time: 0h:2m:31s
+Finish initializing candidate tree set (20)
+Current best tree score: -36582.424 / CPU time: 98.138
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Iteration 30 / LogL: -36596.422 / Time: 0h:3m:7s (0h:5m:44s left)
+Iteration 40 / LogL: -36587.484 / Time: 0h:3m:46s (0h:4m:42s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36580.126
+Current log-likelihood at step 1: -36580.024
+Current log-likelihood at step 2: -36579.968
+Parameters optimization took 1 rounds (0.285 sec)
+
+BETTER TREE FOUND at iteration 43: -36579.968
+Iteration 50 / LogL: -36584.332 / Time: 0h:4m:23s (0h:6m:45s left)
+Log-likelihood cutoff on original alignment: -36667.412
+Iteration 60 / LogL: -36593.075 / Time: 0h:5m:1s (0h:5m:54s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36579.048
+Current log-likelihood at step 1: -36578.990
+Parameters optimization took 0 rounds (0.150 sec)
+
+BETTER TREE FOUND at iteration 63: -36578.990
+Iteration 70 / LogL: -36579.470 / Time: 0h:5m:38s (0h:6m:29s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36578.648
+Current log-likelihood at step 1: -36578.627
+Parameters optimization took 0 rounds (0.166 sec)
+
+BETTER TREE FOUND at iteration 79: -36578.627
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36574.312
+Current log-likelihood at step 1: -36573.825
+Current log-likelihood at step 2: -36573.787
+Parameters optimization took 1 rounds (0.301 sec)
+
+BETTER TREE FOUND at iteration 80: -36573.787
+Iteration 80 / LogL: -36573.787 / Time: 0h:6m:12s (0h:6m:49s left)
+Iteration 90 / LogL: -36695.006 / Time: 0h:6m:46s (0h:6m:1s left)
+Iteration 100 / LogL: -36579.747 / Time: 0h:7m:22s (0h:5m:18s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.984
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36573.753
+Current log-likelihood at step 1: -36573.729
+Parameters optimization took 0 rounds (0.146 sec)
+
+BETTER TREE FOUND at iteration 102: -36573.729
+Iteration 110 / LogL: -36584.340 / Time: 0h:7m:56s (0h:6m:0s left)
+Iteration 120 / LogL: -36590.280 / Time: 0h:8m:29s (0h:5m:17s left)
+Iteration 130 / LogL: -36597.515 / Time: 0h:9m:1s (0h:4m:35s left)
+Iteration 140 / LogL: -36574.133 / Time: 0h:9m:37s (0h:3m:55s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36573.572
+Current log-likelihood at step 1: -36573.548
+Parameters optimization took 0 rounds (0.159 sec)
+
+BETTER TREE FOUND at iteration 145: -36573.548
+Iteration 150 / LogL: -36574.784 / Time: 0h:10m:11s (0h:5m:58s left)
+Log-likelihood cutoff on original alignment: -36652.687
+Iteration 160 / LogL: -36577.250 / Time: 0h:10m:43s (0h:5m:17s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36573.220
+Current log-likelihood at step 1: -36573.197
+Parameters optimization took 0 rounds (0.174 sec)
+
+BETTER TREE FOUND at iteration 165: -36573.197
+Iteration 170 / LogL: -36573.917 / Time: 0h:11m:19s (0h:5m:54s left)
+Iteration 180 / LogL: -36584.011 / Time: 0h:11m:54s (0h:5m:16s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36573.176
+Current log-likelihood at step 1: -36573.162
+Parameters optimization took 0 rounds (0.147 sec)
+
+BETTER TREE FOUND at iteration 189: -36573.162
+Iteration 190 / LogL: -36580.828 / Time: 0h:12m:26s (0h:6m:5s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36572.963
+Current log-likelihood at step 1: -36572.952
+Parameters optimization took 0 rounds (0.164 sec)
+
+BETTER TREE FOUND at iteration 198: -36572.952
+Iteration 200 / LogL: -36582.604 / Time: 0h:12m:58s (0h:5m:59s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.994
+Iteration 210 / LogL: -36589.096 / Time: 0h:13m:34s (0h:5m:29s left)
+Iteration 220 / LogL: -36578.697 / Time: 0h:14m:6s (0h:4m:51s left)
+Iteration 230 / LogL: -36600.712 / Time: 0h:14m:40s (0h:4m:13s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36572.941
+Current log-likelihood at step 1: -36572.937
+Parameters optimization took 0 rounds (0.139 sec)
+
+BETTER TREE FOUND at iteration 232: -36572.937
+Iteration 240 / LogL: -36573.134 / Time: 0h:15m:12s (0h:5m:32s left)
+Iteration 250 / LogL: -36578.946 / Time: 0h:15m:46s (0h:4m:55s left)
+Log-likelihood cutoff on original alignment: -36652.687
+Iteration 260 / LogL: -36590.369 / Time: 0h:16m:22s (0h:4m:19s left)
+Iteration 270 / LogL: -36574.439 / Time: 0h:16m:53s (0h:3m:42s left)
+Iteration 280 / LogL: -36575.806 / Time: 0h:17m:27s (0h:3m:5s left)
+Iteration 290 / LogL: -36578.964 / Time: 0h:18m:8s (0h:2m:31s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36572.926
+Current log-likelihood at step 1: -36572.923
+Parameters optimization took 0 rounds (0.162 sec)
+
+BETTER TREE FOUND at iteration 296: -36572.923
+Iteration 300 / LogL: -36573.001 / Time: 0h:18m:45s (0h:5m:45s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.994
+Iteration 310 / LogL: -36574.798 / Time: 0h:19m:19s (0h:5m:23s left)
+Iteration 320 / LogL: -36573.784 / Time: 0h:19m:55s (0h:4m:47s left)
+Iteration 330 / LogL: -36581.985 / Time: 0h:20m:27s (0h:4m:10s left)
+Iteration 340 / LogL: -36576.034 / Time: 0h:20m:59s (0h:3m:34s left)
+Iteration 350 / LogL: -36631.667 / Time: 0h:21m:34s (0h:2m:58s left)
+Log-likelihood cutoff on original alignment: -36652.687
+BETTER TREE FOUND at iteration 353: -36572.918
+Iteration 360 / LogL: -36573.214 / Time: 0h:22m:13s (0h:5m:32s left)
+Iteration 370 / LogL: -36572.990 / Time: 0h:22m:53s (0h:4m:57s left)
+Iteration 380 / LogL: -36620.896 / Time: 0h:23m:33s (0h:4m:22s left)
+Iteration 390 / LogL: -36598.066 / Time: 0h:24m:9s (0h:3m:46s left)
+Iteration 400 / LogL: -36575.769 / Time: 0h:24m:38s (0h:3m:9s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.990
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 410 / LogL: -36591.486 / Time: 0h:25m:9s (0h:5m:21s left)
+Iteration 420 / LogL: -36573.238 / Time: 0h:25m:40s (0h:4m:44s left)
+Iteration 430 / LogL: -36573.127 / Time: 0h:26m:15s (0h:4m:9s left)
+Iteration 440 / LogL: -36590.103 / Time: 0h:26m:49s (0h:3m:33s left)
+Iteration 450 / LogL: -36603.116 / Time: 0h:27m:24s (0h:2m:57s left)
+Log-likelihood cutoff on original alignment: -36652.687
+Iteration 460 / LogL: -36574.361 / Time: 0h:28m:1s (0h:2m:22s left)
+Iteration 470 / LogL: -36583.932 / Time: 0h:28m:45s (0h:1m:47s left)
+Iteration 480 / LogL: -36577.497 / Time: 0h:29m:20s (0h:1m:11s left)
+Iteration 490 / LogL: -36585.925 / Time: 0h:29m:56s (0h:0m:35s left)
+Iteration 500 / LogL: -36642.427 / Time: 0h:30m:31s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.987
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 510 / LogL: -36601.860 / Time: 0h:31m:4s (0h:5m:21s left)
+Iteration 520 / LogL: -36588.335 / Time: 0h:31m:37s (0h:4m:44s left)
+Iteration 530 / LogL: -36576.074 / Time: 0h:32m:12s (0h:4m:9s left)
+Iteration 540 / LogL: -36575.027 / Time: 0h:32m:51s (0h:3m:33s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36572.365
+Current log-likelihood at step 1: -36572.127
+Current log-likelihood at step 2: -36572.119
+Parameters optimization took 1 rounds (0.409 sec)
+
+BETTER TREE FOUND at iteration 541: -36572.119
+Iteration 550 / LogL: -36576.876 / Time: 0h:33m:27s (0h:5m:24s left)
+Log-likelihood cutoff on original alignment: -36652.687
+Iteration 560 / LogL: -36577.226 / Time: 0h:34m:1s (0h:4m:48s left)
+Iteration 570 / LogL: -36575.126 / Time: 0h:34m:37s (0h:4m:13s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36571.759
+Current log-likelihood at step 1: -36571.539
+Current log-likelihood at step 2: -36571.530
+Parameters optimization took 1 rounds (0.296 sec)
+
+BETTER TREE FOUND at iteration 572: -36571.530
+Iteration 580 / LogL: -36572.932 / Time: 0h:35m:14s (0h:5m:28s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36571.272
+Current log-likelihood at step 1: -36571.250
+Parameters optimization took 0 rounds (0.141 sec)
+
+BETTER TREE FOUND at iteration 587: -36571.250
+Iteration 590 / LogL: -36575.482 / Time: 0h:35m:51s (0h:5m:46s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36570.945
+Current log-likelihood at step 1: -36570.925
+Parameters optimization took 0 rounds (0.169 sec)
+
+BETTER TREE FOUND at iteration 597: -36570.925
+Iteration 600 / LogL: -36574.132 / Time: 0h:36m:31s (0h:5m:46s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.983
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 610 / LogL: -36572.438 / Time: 0h:37m:11s (0h:5m:22s left)
+Iteration 620 / LogL: -36573.549 / Time: 0h:37m:52s (0h:4m:47s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36570.800
+Current log-likelihood at step 1: -36570.797
+Parameters optimization took 0 rounds (0.187 sec)
+
+BETTER TREE FOUND at iteration 627: -36570.797
+Iteration 630 / LogL: -36571.231 / Time: 0h:38m:30s (0h:5m:48s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36570.781
+Current log-likelihood at step 1: -36570.779
+Parameters optimization took 0 rounds (0.156 sec)
+
+BETTER TREE FOUND at iteration 631: -36570.779
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36570.015
+Current log-likelihood at step 1: -36570.007
+Parameters optimization took 0 rounds (0.180 sec)
+
+BETTER TREE FOUND at iteration 633: -36570.007
+Iteration 640 / LogL: -36603.995 / Time: 0h:39m:7s (0h:5m:34s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36569.920
+Current log-likelihood at step 1: -36569.918
+Parameters optimization took 0 rounds (0.179 sec)
+
+BETTER TREE FOUND at iteration 650: -36569.918
+Iteration 650 / LogL: -36569.918 / Time: 0h:39m:45s (0h:5m:59s left)
+Log-likelihood cutoff on original alignment: -36652.687
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36569.621
+Current log-likelihood at step 1: -36569.619
+Parameters optimization took 0 rounds (0.191 sec)
+
+BETTER TREE FOUND at iteration 653: -36569.619
+Iteration 660 / LogL: -36575.135 / Time: 0h:40m:27s (0h:5m:35s left)
+Iteration 670 / LogL: -36573.759 / Time: 0h:41m:6s (0h:4m:59s left)
+BETTER TREE FOUND at iteration 674: -36569.616
+BETTER TREE FOUND at iteration 678: -36569.607
+Iteration 680 / LogL: -36591.034 / Time: 0h:41m:44s (0h:5m:54s left)
+Iteration 690 / LogL: -36589.391 / Time: 0h:42m:24s (0h:5m:18s left)
+Iteration 700 / LogL: -36590.025 / Time: 0h:43m:2s (0h:4m:42s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.988
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36569.595
+Current log-likelihood at step 1: -36569.594
+Parameters optimization took 0 rounds (0.175 sec)
+
+BETTER TREE FOUND at iteration 704: -36569.594
+Iteration 710 / LogL: -36570.642 / Time: 0h:43m:41s (0h:5m:40s left)
+Iteration 720 / LogL: -36570.983 / Time: 0h:44m:18s (0h:5m:4s left)
+Iteration 730 / LogL: -36571.243 / Time: 0h:44m:55s (0h:4m:28s left)
+Iteration 740 / LogL: -36612.846 / Time: 0h:45m:30s (0h:3m:52s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36569.063
+Current log-likelihood at step 1: -36569.054
+Parameters optimization took 0 rounds (0.140 sec)
+
+BETTER TREE FOUND at iteration 743: -36569.054
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36565.726
+Current log-likelihood at step 1: -36565.614
+Current log-likelihood at step 2: -36565.576
+Parameters optimization took 1 rounds (0.281 sec)
+
+BETTER TREE FOUND at iteration 750: -36565.576
+Iteration 750 / LogL: -36565.576 / Time: 0h:46m:1s (0h:6m:2s left)
+Log-likelihood cutoff on original alignment: -36652.687
+Iteration 760 / LogL: -36574.225 / Time: 0h:46m:35s (0h:5m:25s left)
+Iteration 770 / LogL: -36579.743 / Time: 0h:47m:5s (0h:4m:48s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36565.180
+Current log-likelihood at step 1: -36565.149
+Parameters optimization took 0 rounds (0.166 sec)
+
+BETTER TREE FOUND at iteration 773: -36565.149
+Iteration 780 / LogL: -36576.167 / Time: 0h:47m:41s (0h:5m:35s left)
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36564.990
+Current log-likelihood at step 1: -36564.960
+Parameters optimization took 0 rounds (0.135 sec)
+
+BETTER TREE FOUND at iteration 785: -36564.960
+Iteration 790 / LogL: -36570.015 / Time: 0h:48m:14s (0h:5m:42s left)
+Iteration 800 / LogL: -36572.272 / Time: 0h:48m:45s (0h:5m:5s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.976
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Estimate model parameters (epsilon = 0.100)
+Initial log-likelihood: -36564.937
+Current log-likelihood at step 1: -36564.919
+Parameters optimization took 0 rounds (0.140 sec)
+
+BETTER TREE FOUND at iteration 803: -36564.919
+Iteration 810 / LogL: -36589.087 / Time: 0h:49m:18s (0h:5m:34s left)
+Iteration 820 / LogL: -36567.534 / Time: 0h:49m:52s (0h:4m:58s left)
+Iteration 830 / LogL: -36571.706 / Time: 0h:50m:27s (0h:4m:22s left)
+Iteration 840 / LogL: -36568.300 / Time: 0h:51m:2s (0h:3m:46s left)
+Iteration 850 / LogL: -36565.711 / Time: 0h:51m:37s (0h:3m:10s left)
+Log-likelihood cutoff on original alignment: -36652.687
+Iteration 860 / LogL: -36606.319 / Time: 0h:52m:19s (0h:2m:34s left)
+Iteration 870 / LogL: -36567.529 / Time: 0h:52m:54s (0h:1m:58s left)
+Iteration 880 / LogL: -36571.456 / Time: 0h:53m:34s (0h:1m:22s left)
+Iteration 890 / LogL: -36580.660 / Time: 0h:54m:16s (0h:0m:46s left)
+Iteration 900 / LogL: -36580.712 / Time: 0h:54m:57s (0h:0m:10s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.970
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 910 / LogL: -36568.072 / Time: 0h:55m:35s (0h:5m:25s left)
+Iteration 920 / LogL: -36564.929 / Time: 0h:56m:11s (0h:4m:49s left)
+Iteration 930 / LogL: -36567.613 / Time: 0h:56m:50s (0h:4m:13s left)
+Iteration 940 / LogL: -36564.925 / Time: 0h:57m:28s (0h:3m:37s left)
+Iteration 950 / LogL: -36592.418 / Time: 0h:58m:2s (0h:3m:0s left)
+Log-likelihood cutoff on original alignment: -36652.687
+Iteration 960 / LogL: -36569.751 / Time: 0h:58m:44s (0h:2m:24s left)
+Iteration 970 / LogL: -36576.455 / Time: 0h:59m:18s (0h:1m:48s left)
+Iteration 980 / LogL: -36570.050 / Time: 0h:59m:52s (0h:1m:12s left)
+Iteration 990 / LogL: -36581.718 / Time: 1h:0m:29s (0h:0m:36s left)
+Iteration 1000 / LogL: -36569.280 / Time: 1h:1m:9s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -36652.687
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.968
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+WARNING: bootstrap analysis did not converge. You should rerun with higher number of iterations (-nm option)
+TREE SEARCH COMPLETED AFTER 1001 ITERATIONS / Time: 1h:1m:14s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+Initial log-likelihood: -36564.919
+Current log-likelihood at step 1: -36564.905
+Current log-likelihood at step 2: -36564.895
+Current log-likelihood at step 3: -36564.887
+Partition-specific rates:  1.002 0.213 0.438 1.159 1.481 2.759
+Parameters optimization took 2 rounds (0.467 sec)
+
+Partition information was printed to /tmp/ml2/concat.best_model.nex
+BEST SCORE FOUND : -36564.887
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+6.215 sec.
+Creating bootstrap support values...
+Split supports printed to NEXUS file /tmp/ml2/concat.splits.nex
+Total tree length: 3.284
+
+Total number of iterations: 1001
+CPU time used for tree search: 14170.611 sec (3h:56m:10s)
+Wall-clock time used for tree search: 3621.301 sec (1h:0m:21s)
+Total CPU time used: 14341.402 sec (3h:59m:1s)
+Total wall-clock time used: 3681.991 sec (1h:1m:21s)
+
+Computing bootstrap consensus tree...
+Reading input file /tmp/ml2/concat.splits.nex...
+246 taxa and 3358 splits.
+Consensus tree written to /tmp/ml2/concat.contree
+Reading input trees file /tmp/ml2/concat.contree
+Log-likelihood of consensus tree: -36565.109
+
+Analysis results written to: 
+  IQ-TREE report:                /tmp/ml2/concat.iqtree
+  Maximum-likelihood tree:       /tmp/ml2/concat.treefile
+  Likelihood distances:          /tmp/ml2/concat.mldist
+  Best partitioning scheme:      /tmp/ml2/concat.best_scheme.nex
+           in RAxML format:      /tmp/ml2/concat.best_scheme
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          /tmp/ml2/concat.splits.nex
+  Consensus tree:                /tmp/ml2/concat.contree
+  Screen log file:               /tmp/ml2/concat.log
+
+Date and Time: Mon Dec 14 10:46:22 2026

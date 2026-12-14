@@ -1,0 +1,61 @@
+{
+ "built": "2026-12-14T09:20:46Z",
+ "raw": "reference-data/panaeolus/raw/multilocus_sources_2026-12-14.json.gz",
+ "loci": [
+  "ITS",
+  "LSU",
+  "SSU",
+  "tef1",
+  "rpb1",
+  "rpb2"
+ ],
+ "alignment_lengths": {
+  "ITS": 670,
+  "LSU": 1341,
+  "SSU": 1733,
+  "tef1": 990,
+  "rpb1": 1052,
+  "rpb2": 775
+ },
+ "specimens_all": 1222,
+ "specimens_kept": 247,
+ "specimens_by_locus": {
+  "ITS": 237,
+  "LSU": 227,
+  "SSU": 65,
+  "tef1": 92,
+  "rpb1": 46,
+  "rpb2": 66
+ },
+ "specimens_by_n_loci": {
+  "1": 6,
+  "2": 143,
+  "3": 21,
+  "4": 32,
+  "5": 20,
+  "6": 25
+ },
+ "ingroup_with_protein_locus": 101,
+ "names_in_tree": 58,
+ "joined_by_published_tables": 273,
+ "outgroup_tips": [
+  "Bolbitius_vitellinus_MTS5020_AY691807.1",
+  "Conocybe_apala_PBM2706_DQ437683.1",
+  "Conocybe_tenera_NL_1615_JX968180.1",
+  "Bolbitius_subvolvatus_WU28379_JX968248.1",
+  "Bolbitius_coprophilus_LE_RUS_18599_KR425526.1",
+  "Panaeolus_guttulatus_var._guttulatus_AMB_n._18101_KU725993.1",
+  "Panaeolus_guttulatus_var._merrisianoi_AMB_n._18102_KU725994.1",
+  "Panaeolus_guttulatus_var._guttulatus_STA5_LC458688.1",
+  "Panaeolus_sp._TENN_071849_MG773818.1",
+  "Staktophyllus_guttulatus_137_MH592651.1",
+  "Staktophyllus_cf._guttulatus_NL_0035_MK278432.1",
+  "Conocybe_muscicola_HMJAU64939_OQ758113.1",
+  "Panaeolus_guttulatus_var._guttulatus_AMB_20073_PP447495.1",
+  "Panaeolus_guttulatus_var._guttulatus_RR22.118_PV074865.1",
+  "Staktophyllus_guttulatus_FSAU_2153_PZ256676.1",
+  "Staktophyllus_sp._T79734_1_OKA_TR2695_PZ369529.1",
+  "Staktophyllus_sp._T79734_1_OKA_TR2696_PZ369530.1",
+  "Staktophyllus_sp._T79734_1_OKA_TR2697_PZ369531.1"
+ ]
+}

@@ -1,0 +1,211 @@
+IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    vm (AVX512, FMA3, 15 GB RAM)
+Command: iqtree3 -s /tmp/ml2/alignments/rpb2.fasta -m MFP -B 1000 -alrt 1000 -T 4 --seed 20261214 --prefix /tmp/ml2/loci/rpb2 -redo -o Bolbitius_vitellinus_MTS5020_AY691807.1
+Seed:    20261214 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Mon Dec 14 09:44:28 2026
+Kernel:  AVX+FMA - 4 threads (4 CPU cores detected)
+
+Reading alignment file /tmp/ml2/alignments/rpb2.fasta ... Fasta format detected
+Reading fasta file: done in 0.000479221 secs using 99.54% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.000709057 secs using 449.9% CPU
+Alignment has 66 sequences with 775 columns, 416 distinct patterns
+318 parsimony-informative, 107 singleton sites, 350 constant sites
+                                                                      Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 2.21729e-05 secs using 94.71% CPU
+   1  Bolbitius_vitellinus_MTS5020_AY691807.1                                 1.81%    passed     11.26%
+   2  Panaeolus_pantropicalis_DNA1940_KF830065.1                              0.90%    passed     98.15%
+   3  Panaeolus_papilionaceus_HYW235_OR035454.1                               2.58%    passed     66.66%
+   4  Panaeolus_sp._MQH_2024a_ZRL20220697_PP472761.1                          0.52%    passed     88.80%
+   5  Panaeolus_sp._MH_2024a_ZRL20220381_PP472762.1                           1.29%    passed     91.85%
+   6  Panaeolus_sp._MH_2024a_ZRL20220452_PP472766.1                           0.65%    passed     86.87%
+   7  Panaeolus_xiaolanii_ZRL20220031_PP472769.1                              0.77%    passed     89.09%
+   8  Panaeolus_sp._MH_2024a_ZRL20220154_PP472767.1                           5.29%    passed     88.84%
+   9  Panaeolus_sp._MH_2024a_ZRL20160575_PP472764.1                           0.52%    passed     84.10%
+  10  Panaeolus_xiaolanii_ZRL20220044_PP472759.1                              0.65%    passed     85.50%
+  11  Panaeolus_xiaolanii_ZRL20220560_PP472760.1                              0.52%    passed     81.28%
+  12  Panaeolus_sp._MH_2024a_ZRL20220155_PP472765.1                           4.13%    passed     80.09%
+  13  Panaeolus_papilionaceus_ZRL20220703_PP472770.1                          0.26%    passed     99.45%
+  14  Panaeolus_papilionaceus_ZRL20210652_PP472773.1                          2.97%    passed     99.13%
+  15  Panaeolus_papilionaceus_ZRL20220358_PP472780.1                          8.52%    passed     99.08%
+  16  Panaeolus_papilionaceus_FJAU78333_PX852300.1                           15.87%    passed     98.22%
+  17  Panaeolus_papilionaceus_ZRL20210692_PP472789.1                          0.13%    passed     98.75%
+  18  Panaeolus_papilionaceus_ZRL20220092_PP472779.1                          0.00%    passed     99.27%
+  19  Panaeolus_papilionaceus_ZRL2012412_PP472790.1                           1.29%    passed     97.95%
+  20  Panaeolus_papilionaceus_ZRL20191490_PP472903.1                          1.81%    passed     98.94%
+  21  Panaeolus_papilionaceus_ZRL20181046_PP472777.1                          0.39%    passed     99.02%
+  22  Panaeolus_papilionaceus_ZRL20190135_PP472776.1                          0.52%    passed     99.61%
+  23  Panaeolus_papilionaceus_ZRL20210750_PP472778.1                          5.68%    passed     98.57%
+  24  Panaeolus_papilionaceus_HMAS72699_PP472782.1                            0.39%    passed     98.33%
+  25  Panaeolus_papilionaceus_ZRL20220202_PP472774.1                          0.52%    passed     97.40%
+  26  Panaeolus_papilionaceus_ZRL20170604_PP472771.1                          1.03%    passed     98.42%
+  27  Panaeolus_papilionaceus_ZRL20170603_PP472772.1                          0.26%    passed     96.79%
+  28  Panaeolus_papilionaceus_ZRL20170602_PP472786.1                          0.65%    passed     98.56%
+  29  Panaeolus_ovinus_FJAU78337_PX852297.1                                  15.87%    passed     94.20%
+  30  Panaeolus_ovinus_FJAU78336_PX852299.1                                  15.87%    passed     90.97%
+  31  Panaeolus_ranwuensis_HMAS69910_PP472781.1                               1.29%    passed     86.17%
+  32  Panaeolus_alcis_FJAU78331_PX852305.1                                   16.39%    passed     96.77%
+  33  Panaeolus_ranwuensis_ZRL20210707_PP472785.1                             0.13%    passed     97.65%
+  34  Panaeolus_fimicola_T2914_OR035476.1                                     2.58%    passed     96.51%
+  35  Panaeolus_antillarum_BR5020167127933_OR035431.1                         4.26%    passed     99.65%
+  36  Panaeolus_antillarum_HMAS52750_PP472833.1                               0.13%    passed     99.18%
+  37  Panaeolus_antillarum_HYW21_OR035451.1                                   2.71%    passed     98.94%
+  38  Panaeolus_antillarum_HYW22_OR035453.1                                   3.48%    passed     99.45%
+  39  Panaeolus_antillarum_ZRL20191951_PP472834.1                             0.39%    passed     91.51%
+  40  Panaeolus_antillarum_FJAU78353_PX852306.1                              15.87%    passed     73.25%
+  41  Panaeolus_semiovatus_ZRL20181933_PP472822.1                             0.77%    passed     76.70%
+  42  Panaeolus_semiovatus_ZRL2015429_PP472830.1                              1.03%    passed     79.77%
+  43  Panaeolus_semiovatus_ZRL20210938_PP472823.1                             0.26%    passed     83.50%
+  44  Panaeolus_sp._BR5020211847626V_OR035436.1                               3.61%    passed     70.35%
+  45  Panaeolus_cinctulus_HYW186_OR035449.1                                   2.97%    passed     93.72%
+  46  Panaeolus_cinctulus_FJAU78344_PX852303.1                               15.87%    passed     85.16%
+  47  Panaeolus_cinctulus_FJAU78345_PX852304.1                               15.87%    passed     85.16%
+  48  Panaeolus_cinctulus_FJAU78342_PX852301.1                               15.87%    passed     88.53%
+  49  Panaeolus_foenisecii_ZRL20220802_PP472796.1                             0.00%    passed     95.86%
+  50  Panaeolus_foenisecii_FJAU78361_PX852298.1                              15.87%    passed     91.34%
+  51  Panaeolus_foenisecii_FJAU78360_PX852302.1                              15.87%    passed     90.96%
+  52  Panaeolus_praecox_FJAU78356_PX852309.1                                 15.87%    passed     74.36%
+  53  Panaeolus_subfoenisecii_ZRL20220801_PP472797.1                          0.13%    passed     74.22%
+  54  Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1                          0.00%    passed     93.00%
+  55  Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS                0.00%    passed     93.00%
+  56  Panaeolus_fraxinophilus_FJAU78346_PX852308.1                           15.87%    passed     94.94%
+  57  Panaeolus_fraxinophilus_FJAU78347_PX852310.1                           15.87%    passed     95.89%
+  58  Panaeolus_acuminatus_SGL09_OR035473.1                                  10.06%    passed     73.73%
+  59  Panaeolus_sp._FJAU78348_PX852296.1                                     15.87%    passed     89.23%
+  60  Panaeolus_bambusicola_FJAU78368_PX852307.1                             15.87%    passed     98.68%
+  61  Panaeolus_rhombispermus_FJAU78367_PX868531.1                            7.35%    passed     98.20%
+  62  Panaeolus_bisporus_HYW197_OR035450.1                                    2.84%    passed     96.70%
+  63  Panaeolus_bisporus_T2507_OR035475.1                                     2.84%    passed     92.55%
+  64  Panaeolus_sp._HMAS69959_PP472793.1                                      0.39%    passed     98.13%
+  65  Panaeolus_sp._HMAS69980_PP472791.1                                      1.29%    passed     99.45%
+  66  Galeropsis_sp._polytrichoides_CA02_iNat_285960777_inat_285960777_ITS    4.13%    passed     38.06%
+****  TOTAL                                                                   5.08%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+NOTE: Panaeolus_cinctulus_FJAU78345_PX852304.1 is identical to Panaeolus_cinctulus_FJAU78344_PX852303.1 but kept for subsequent analysis
+NOTE: Panaeolus_oligotrophus_iNat_184933883_inat_184933883_ITS is identical to Panaeolus_oligotrophus_FLAS_F_73004_PQ664903.1 but kept for subsequent analysis
+Checking for duplicate sequences: done in 0.00011301 secs using 395.5% CPU
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.005 seconds
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -7468.904
+Optimal log-likelihood: -7468.792
+Rate parameters:  A-C: 1.90271  A-G: 7.09036  A-T: 1.51857  C-G: 1.42489  C-T: 10.47899  G-T: 1.00000
+Base frequencies:  A: 0.259  C: 0.239  G: 0.247  T: 0.255
+Proportion of invariable sites: 0.231
+Gamma shape alpha: 0.499
+Parameters optimization took 1 rounds (0.030 sec)
+Time for fast ML tree search: 0.267 seconds
+
+NOTE: ModelFinder requires 10 MB RAM!
+ModelFinder will test up to 968 DNA models (sample size: 775 epsilon: 0.100) ...
+Akaike Information Criterion:           GTR+I+R3
+Corrected Akaike Information Criterion: TIM2+R3
+Bayesian Information Criterion:         TIM2+R3
+Best-fit model: TIM2+R3 chosen according to BIC
+
+All model information printed to /tmp/ml2/loci/rpb2.model.gz
+CPU time for ModelFinder: 38.990 seconds (0h:0m:38s)
+Wall-clock time for ModelFinder: 9.943 seconds (0h:0m:9s)
+Generating 1000 samples for ultrafast bootstrap (seed: 20261214)...
+
+NOTE: 4 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -7456.703
+2. Current log-likelihood: -7456.600
+Optimal log-likelihood: -7456.585
+Rate parameters:  A-C: 1.49810  A-G: 6.47772  A-T: 1.49810  C-G: 1.00000  C-T: 8.79818  G-T: 1.00000
+Base frequencies:  A: 0.259  C: 0.239  G: 0.247  T: 0.255
+Site proportion and rates:  (0.624,0.079) (0.284,1.731) (0.093,4.958)
+Parameters optimization took 2 rounds (0.046 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.00414205 secs using 402% CPU
+Computing ML distances took 0.004238 sec (of wall-clock time) 0.016889 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 0.000105858 secs using 307% CPU
+Constructing RapidNJ tree: done in 0.00192189 secs using 464.2% CPU
+Computing RapidNJ tree took 0.002065 sec (of wall-clock time) 0.009327 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -7542.018
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.385 second
+Computing log-likelihood of 98 initial trees ... 0.558 seconds
+Current best score: -7456.585
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -7456.521
+BETTER TREE FOUND at iteration 4: -7456.518
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 7: -7455.564
+Iteration 10 / LogL: -7456.532 / Time: 0h:0m:12s
+Iteration 20 / LogL: -7456.587 / Time: 0h:0m:14s
+Finish initializing candidate tree set (18)
+Current best tree score: -7455.564 / CPU time: 4.537
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Iteration 30 / LogL: -7458.066 / Time: 0h:0m:16s (0h:0m:16s left)
+Iteration 40 / LogL: -7477.446 / Time: 0h:0m:18s (0h:0m:14s left)
+Iteration 50 / LogL: -7553.947 / Time: 0h:0m:19s (0h:0m:11s left)
+Log-likelihood cutoff on original alignment: -7488.293
+Iteration 60 / LogL: -7455.570 / Time: 0h:0m:21s (0h:0m:9s left)
+Iteration 70 / LogL: -7455.575 / Time: 0h:0m:23s (0h:0m:7s left)
+Iteration 80 / LogL: -7455.568 / Time: 0h:0m:25s (0h:0m:5s left)
+Iteration 90 / LogL: -7455.769 / Time: 0h:0m:26s (0h:0m:3s left)
+Iteration 100 / LogL: -7455.570 / Time: 0h:0m:28s (0h:0m:1s left)
+Log-likelihood cutoff on original alignment: -7488.293
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.999
+TREE SEARCH COMPLETED AFTER 108 ITERATIONS / Time: 0h:0m:30s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -7455.564
+Optimal log-likelihood: -7455.557
+Rate parameters:  A-C: 1.50704  A-G: 6.48350  A-T: 1.50704  C-G: 1.00000  C-T: 8.76636  G-T: 1.00000
+Base frequencies:  A: 0.259  C: 0.239  G: 0.247  T: 0.255
+Site proportion and rates:  (0.626,0.079) (0.281,1.755) (0.093,4.900)
+Parameters optimization took 1 rounds (0.030 sec)
+BEST SCORE FOUND : -7455.557
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+0.259 sec.
+Creating bootstrap support values...
+Split supports printed to NEXUS file /tmp/ml2/loci/rpb2.splits.nex
+Total tree length: 4.573
+
+Total number of iterations: 108
+CPU time used for tree search: 79.396 sec (0h:1m:19s)
+Wall-clock time used for tree search: 20.250 sec (0h:0m:20s)
+Total CPU time used: 120.495 sec (0h:2m:0s)
+Total wall-clock time used: 30.733 sec (0h:0m:30s)
+
+Computing bootstrap consensus tree...
+Reading input file /tmp/ml2/loci/rpb2.splits.nex...
+66 taxa and 411 splits.
+Consensus tree written to /tmp/ml2/loci/rpb2.contree
+Reading input trees file /tmp/ml2/loci/rpb2.contree
+Log-likelihood of consensus tree: -7455.588
+
+Analysis results written to: 
+  IQ-TREE report:                /tmp/ml2/loci/rpb2.iqtree
+  Maximum-likelihood tree:       /tmp/ml2/loci/rpb2.treefile
+  Likelihood distances:          /tmp/ml2/loci/rpb2.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          /tmp/ml2/loci/rpb2.splits.nex
+  Consensus tree:                /tmp/ml2/loci/rpb2.contree
+  Screen log file:               /tmp/ml2/loci/rpb2.log
+
+Date and Time: Mon Dec 14 09:44:59 2026
