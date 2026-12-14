@@ -65,7 +65,12 @@ it and links to check it, and answers: use it, the name is wrong (and what it is
 
 1. Export the tree: `python scripts/export_tree_review.py --genus pluteus --out pluteus-tree-review.json`
    (contract `mv-tree-review/1`; it holds only what is already public in this folder).
-2. Upload the file on the Explorer's set-up page (owner only), section "Reviewer trees".
+   It also writes `<id>.alignment.fasta.gz` next to the tree file: the tree's `alignment.fasta` (MAFFT, before trimAl),
+   compressed with a fixed timestamp so the same alignment always gives the same file. The tree file names it with its
+   SHA-256 (`alignment`).
+2. Upload the file on the Explorer's set-up page (owner only), section "Reviewer trees". Then press *add alignment*
+   next to it and choose the `.alignment.fasta.gz` file: the viewer's alignment view (select tips, or right-click,
+   *Show alignment*) reads it.
 3. Send the reviewer the link `/explorer/tree/?id=<id>`; add `&tip=<tip label>` to open one tip.
 4. Download the answers from the same section (contract `mv-tree-answers/1`) to bring decisions back here.
 

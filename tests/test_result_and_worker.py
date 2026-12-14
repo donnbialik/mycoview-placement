@@ -285,3 +285,23 @@ def test_same_record_found_among_identical_copies():
                queries=[dict(label="HM562037.1", sequence=its["HM562036.1"])])
     assert RUN.same_records(job, G) == {"HM562037.1": ("HM562037.1", "accession HM562037")}
     assert "HM562037.1" not in tips          # a copy, not a tip of its own
+
+
+def test_tree_position_check_matches_the_website_contract():
+    from mycoview_placement.result import check_tree_position
+    p = dict(side_tips=["A", "B"], edge_length=0.04, side_distance=0.01, pendant_length=0.003, lwr=0.92,
+             tree_sha256="a" * 64, alignment_sha256="e" * 64, aligned_sequence="ACGT-ACGTT", absent_tips=[])
+    assert check_tree_position(p, "q") == []
+    assert any("longer than the branch" in e for e in check_tree_position({**p, "side_distance": 0.5}, "q"))
+    assert any("lwr" in e for e in check_tree_position({**p, "lwr": 1.5}, "q"))
+    assert any("side_tips" in e for e in check_tree_position({**p, "side_tips": ["bad tip!"]}, "q"))
+    assert any("alignment_sha256" in e for e in check_tree_position({**p, "alignment_sha256": ""}, "q"))
+
+
+def test_run_attaches_tree_positions_by_label(tmp_path):
+    import json as _json
+    d = tmp_path / "placement"
+    d.mkdir()
+    (d / "tree_positions.json").write_text(_json.dumps({"Q_2": {"side_tips": ["A"]}}))
+    (d / "results.tsv").write_text("set\tquery\tseq_id\nA\tQ_2\tquery:2\nB\tL_x\tgenbank:X\n")
+    assert RUN.tree_positions([d, tmp_path / "missing"], ["first", "second"]) == {"second": {"side_tips": ["A"]}}
