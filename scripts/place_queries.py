@@ -579,10 +579,16 @@ def _say(method, mates, tipinfo):
 
 def name_identity(hits, tipinfo):
     """Best adjusted identity per species name: to documented references, and to any reference."""
-    doc, anyp, diffs, tips = {}, {}, {}, {}
+    doc, anyp, diffs, tips, dbt = {}, {}, {}, {}, {}
     for ident, _cov, tip, r in hits:
         t = tipinfo[tip]
         nm = t["name"]
+        if t.get("name_doubtful"):
+            # doubtful_names.tsv: the documented records contradict this record's name, so it is not a rival
+            # (and never support); the verdict lists it (doubtful_note)
+            if ident > dbt.get(tip, (None, -1.0))[1]:
+                dbt[tip] = (nm, ident)
+            continue
         if ident > anyp.get(nm, -1.0):
             tips[nm] = tip                               # the record behind the best identity
             if r is not None:
@@ -590,7 +596,20 @@ def name_identity(hits, tipinfo):
         anyp[nm] = max(anyp.get(nm, 0.0), ident)
         if counts_as_support(Provenance(t["provenance"])):
             doc[nm] = max(doc.get(nm, 0.0), ident)
-    return dict(doc=doc, any=anyp, diffs=diffs, tips=tips)
+    return dict(doc=doc, any=anyp, diffs=diffs, tips=tips, doubtful=dbt)
+
+
+def doubtful_note(ident, cut):
+    """Name the records inside the range whose names doubtful_names.tsv sets aside, so the verdict shows them."""
+    if not ident or cut is None:
+        return ""
+    near = sorted(((v, tip, nm) for tip, (nm, v) in ident.get("doubtful", {}).items() if v >= cut and nm), reverse=True)
+    if not near:
+        return ""
+    listed = ", ".join(f"{tip} filed as {nm} ({_pct(v)})" for v, tip, nm in near[:4])
+    more = f" and {len(near) - 4} more" if len(near) > 4 else ""
+    return (f". Not counted as rivals: {listed}{more}; the documented records contradict those names "
+            f"(doubtful_names.tsv, pending curator review)")
 
 
 def closest_note(names, ident, show=lambda n: n):
@@ -672,12 +691,19 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         # that can't split them, a member with no close reference left (e.g. its type held out) is as likely as the rest
         group = sorted(pair["names"])
         both = " or ".join(group)
-        listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in group)
+        inr = [n for n in group if n != x and ident["any"].get(n, 0.0) >= cut]
+        below = [n for n in group if n != x and ident["any"].get(n, 0.0) < cut]
         kind = "a pair ITS can't split" if len(group) == 2 else "a group ITS can't split"
-        return (f"Same as {both} ({kind}): mPTP and ASAP group it with documented {x}, "
-                f"and it is {_pct(ident['doc'][x])} identical to a documented {x} ({RANGE} >= "
-                f"{_pct(cut)}), but it is also within range of others in the {kind.split()[1]} ({listed}); "
-                f"{pair['decided_by']} decided ITS can't tell these " + ("two" if len(group) == 2 else "names") + " apart")
+        word = kind.split()[1]
+        text = (f"Same as {both} ({kind}): mPTP and ASAP group it with documented {x}, "
+                f"and it is {_pct(ident['doc'][x])} identical to a documented {x} ({RANGE} >= {_pct(cut)})")
+        if inr:
+            text += (", but it is also within range of " + ", ".join(f"{n} {_pct(ident['any'][n])}" for n in inr))
+        if below:
+            text += ("; " + ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in below)
+                     + (" is" if len(below) == 1 else " are") + f" below the range here but in the same {word}")
+        return (text + f"; {pair['decided_by']} decided ITS can't tell these "
+                + ("two" if len(group) == 2 else "names") + " apart")
     if len(within) == 1 and not rivals and partial:
         x = within[0]
         wide = sorted((n for n, v in ident["any"].items()
@@ -751,6 +777,68 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
 
 MIX_DOCUMENTED = 3   # a species group holding this many documented species ...
 MIX_NAMES = 8        # ... or this many names is wider than one species (rules 0.8.0)
+
+
+
+# ----------------------------------------------------------------------------- six-locus tree (rules 0.12.0)
+SIX_LOCUS_SUPPORT = 80.0       # SH-aLRT of the clade the six-locus reading lands in
+
+
+def separated_species():
+    """Names whose documented specimens form their own clade on the six-locus tree with SH-aLRT >= 80
+    (multilocus/species_on_tree.tsv, scripts/species_on_tree.py, status "separate, supported")."""
+    f = DATA / "multilocus" / "species_on_tree.tsv"
+    if not f.exists():
+        return {}
+    return {r["name"]: r for r in read_tsv(f) if r.get("ml_status") == "separate, supported"}
+
+
+def multilocus_tip_of(seq_id, specimen=""):
+    """The six-locus tree's tip that holds this record (specimens.tsv all_records), for leave-one-out tests."""
+    f = DATA / "multilocus" / "specimens.tsv"
+    if not f.exists():
+        return ""
+    for r in read_tsv(f):
+        if seq_id in [x.strip() for x in r.get("all_records", "").split(";")]:
+            return r["tip_label"]
+    return ""
+
+
+def six_locus_verdict(verdict, seq, ident, cut, work_dir, hide="", in_ingroup=True, bin_dir=""):
+    """Rules 0.12.0 (owner's yes, 2026-12-14): when the ITS verdict is Unresolved, place the query's ITS on the
+    six-locus tree (scripts/place_multilocus.py). If it falls inside the supported clade of exactly one documented
+    species that the six-locus tree separates (separated_species), and its ITS is also within the calibrated
+    range of a documented record of that species, say "Same as" that species, with the clade's support and
+    concordance as evidence. Leave-one-out on 154 Panaeolus specimens: 50 of 51 such readings right."""
+    if not verdict.startswith("Unresolved") or not in_ingroup or cut is None or not ident:
+        return verdict
+    sep = separated_species()
+    if not sep:
+        return verdict
+    if str(ROOT / "scripts") not in sys.path:
+        sys.path.insert(0, str(ROOT / "scripts"))
+    import place_multilocus as PM
+    if bin_dir:
+        PM.BIN = bin_dir
+    try:
+        r = PM.place(G.slug, {"query locus=ITS": seq}, Path(work_dir), hide=hide, threads=1)
+    except Exception as e:      # a failed six-locus run leaves the ITS verdict as it is, and says so
+        return verdict + f". Six-locus check not run ({type(e).__name__})"
+    if r.get("status") != "placed" or len(r.get("names", [])) != 1:
+        return verdict
+    x = r["names"][0]
+    if x not in sep or (r.get("sh_alrt") or 0) < SIX_LOCUS_SUPPORT:
+        return verdict
+    if ident["doc"].get(x, 0.0) < cut:
+        return verdict
+    s = sep[x]
+    conc = (f", gCF {s['ml_gcf']}, sCF {s['ml_scf']}" if s.get("ml_gcf") else "")
+    why = verdict[len("Unresolved: "):] if verdict.startswith("Unresolved: ") else verdict
+    return (f"Same as {x}: by ITS alone it is unresolved ({why}); on the six-locus tree (ITS, LSU, SSU, tef1, "
+            f"rpb1, rpb2) it falls inside the supported clade of documented {x} ({r['documented_in_clade']} "
+            f"documented of {r['clade_size']} specimens; SH-aLRT {r['sh_alrt']:g}), one of {len(sep)} species that "
+            f"tree separates with support ({x}: {s['ml_support']}{conc}; species_on_tree.tsv), and it is "
+            f"{_pct(ident['doc'][x])} identical to a documented {x} record")
 
 
 def mixture_note(m_mates, a_mates, tipinfo):
@@ -968,6 +1056,12 @@ def main():
     prov_now = {r["seq_id"]: r["provenance"] for r in read_tsv(DATA / "refset.tsv")}
     for r in tips + log_rows:
         r["provenance"] = prov_now.get(r["seq_id"], r["provenance"])
+    # doubtful_names.tsv (scripts/find_doubtful_names.py, curator-reviewed): records whose filed name the
+    # documented records contradict; they keep their name, but it is not counted as a rival
+    doubtful = {r["seq_id"] for r in read_tsv(DATA / "doubtful_names.tsv")} \
+        if (DATA / "doubtful_names.tsv").exists() else set()
+    for r in tips:
+        r["name_doubtful"] = r["seq_id"] in doubtful
     tipinfo = {t["tip_label"]: t for t in tips}
     copy_rows = read_tsv(TREE / "identical_copies.tsv") if (TREE / "identical_copies.tsv").exists() else []
     # --hide can also name a record that shares a tip as an identical copy (the submitted record itself): it is
@@ -1222,9 +1316,13 @@ def main():
             hits, top, allhits = identity_hits(row["sequence"], its, tipinfo)
             row["top_identity_hits"] = " | ".join(hits)
             row["top_identity"] = f"{top[0]:.4f}" if top else ""
+            nid = name_identity(allhits, tipinfo) if CAL else None
             row["leaning"] = leaning(row, m_mates, a_mates, tipinfo,
-                                     name_identity(allhits, tipinfo) if CAL else None, CAL.get("cut"),
+                                     nid, CAL.get("cut"),
                                      partial_of(row["sequence"]))
+            row["leaning"] = six_locus_verdict(row["leaning"], row["sequence"], nid, CAL.get("cut"),
+                                               a_dir / f"six_{q}", in_ingroup=row["_in_ingroup"], bin_dir=a.bin)
+            row["leaning"] += doubtful_note(nid, CAL.get("cut"))
             row["_detail"] = detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial_of(row["sequence"]))
             results.append(row)
 
@@ -1270,9 +1368,14 @@ def main():
                                   tipinfo, skip_specimen=q["specimen"] or None)
         row["top_identity_hits"] = " | ".join(hits)
         row["top_identity"] = f"{top[0]:.4f}" if top else ""
+        nid = name_identity(allhits, tipinfo) if CAL else None
         row["leaning"] = leaning(row, m_mates, a_mates, tipinfo,
-                                 name_identity(allhits, tipinfo) if CAL else None, CAL.get("cut"),
+                                 nid, CAL.get("cut"),
                                  partial_of(q["sequence"]))
+        row["leaning"] = six_locus_verdict(row["leaning"], q["sequence"], nid, CAL.get("cut"), bdir / "six",
+                                           hide=multilocus_tip_of(q["seq_id"]), in_ingroup=row["_in_ingroup"],
+                                           bin_dir=a.bin)
+        row["leaning"] += doubtful_note(nid, CAL.get("cut"))
         # hide-and-put-back check: did it come back to where it was?
         if tip in neighbours:
             row["came_back_right"] = "yes" if row["lands_among"].startswith("neighbours") else "no"
@@ -1324,8 +1427,9 @@ def main():
         # spec, Rules versioning: every result records its rules, reference-set and program versions
         genus=G.name, rules_version=RULES_VERSION, package_version=__version__,
         reference_set={f: hashlib.sha256((DATA / f).read_bytes()).hexdigest()[:16]
-                       for f in ("refset.tsv", "name_corrections.tsv", "provenance_corrections.tsv",
-                                 "tree_exclusions.tsv", "tree/tips.tsv", "tree/tree.treefile")
+                       for f in ("refset.tsv", "name_corrections.tsv", "provenance_corrections.tsv", "doubtful_names.tsv",
+                                 "tree_exclusions.tsv", "tree/tips.tsv", "tree/tree.treefile",
+                                 "multilocus/species_on_tree.tsv", "multilocus/concat.treefile")
                        if (DATA / f).exists()},
         hidden_tips=hidden,
         identity_options=dict(count_boundary_substitutions=IDENTITY_PARAMS.count_boundary_substitutions),

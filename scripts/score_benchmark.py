@@ -161,7 +161,8 @@ def main(genus="clitocybula"):
     # accuracy per verdict the tool gave (spec: accuracy per confidence level)
     per_verdict = defaultdict(Counter)
     for s in scores:
-        key = ("Same as a pair ITS can't split" if "(a pair ITS can't split)" in s["said"] else
+        key = ("Same as (six-locus tree)" if s["said"].startswith("Same as") and "on the six-locus tree" in s["reason"] else
+               "Same as a pair ITS can't split" if "(a pair ITS can't split)" in s["said"] else
                "Same as a group ITS can't split" if "(a group ITS can't split)" in s["said"] else
                "Same as (a described species)" if s["said"].startswith("Same as") and "provisional" not in s["said"]
                else s["said"].split(" (")[0])

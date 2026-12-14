@@ -129,23 +129,49 @@ ran before the p-distance filter (see `build_info.json`).
 
 ## Benchmark (`benchmark/`)
 
-Leave-one-out over the ITS reference tree, rerun on the Mac Studio on 2026-12-14 (7 jobs, rules
-0.10.0, tree sha 3d681e3b) after the look-alike groups below were added. There were 238 tests: 220
-documented *Panaeolus* records and 18 neighbours. Calibrated pass: **141 right, 0 wrong, 97 unresolved**.
+Leave-one-out over the ITS reference tree, run 5 on the Mac Studio on 2026-12-14 (7 jobs, rules 0.12.0,
+commit 2dad37f, tree sha 3d681e3b). There were 237 tests: 219 documented *Panaeolus* records and 18
+neighbours. Calibrated pass: **198 right, 2 wrong, 37 unresolved**.
 
-- "Same as" a described species: 89 of 89 right.
-- "Same as a group ITS can't split": 35 of 35 right (all *P. papilionaceus* / *parvisporus* /
-  *retirugis* / *xiaolanii*).
+- "Same as" a described species: 114 of 114 right (95% CI 96.7-100%).
+- "Same as" from the six-locus tree (rules 0.12.0, below): 17 of 17 right (95% CI 81.6-100%). All 17 were
+  "Unresolved" in run 4: *P. acuminatus* 6, *cinctulus* 6, *semiovatus* 3, *fraxinophilus* 2.
+- "Same as a group ITS can't split": 50 of 52 right.
 - "Not *Panaeolus*": 17 of 17 right.
-- Learned cut-offs (unchanged): pendant length 0.33 and identity range >= 99.66%.
-- **ITS identity alone does not separate many *Panaeolus* species.** Different species reach 100%
-  identity, so the tool leaves 97 cases unresolved instead of guessing. 81 of them are within the
-  identity range of more than one documented species. The most common names are *P. semiovatus* (15),
-  *P. cinctulus* (13), *P. acuminatus* (10), *P. parvisporus* (8), *P. papilionaceus* (8) and
-  *P. pantropicalis* (7). That is why the six-locus tree matters for curators.
+- Learned cut-offs: pendant length 0.33 and identity range >= 99.65% (99.66% in runs 1-3).
+- **The 2 wrong answers are both held-out types of species with a single documented record**: the
+  *P. axfordii* type MN482689 and the *P. texensis* type PZ617386. With the type held out no documented
+  record of the species is left, so the benchmark expects "Unresolved", but the group answer still names
+  the species because the curator group lists it. That is knowledge from the held-out record leaking into
+  the test, not a wrong name: the answer contains the true species. A user's query never meets this case,
+  because every group member has a documented record in the tree. They are counted as wrong anyway.
 
-First run, before the groups (239 tests, rules 0.9.0): 106 right, 0 wrong, 133 unresolved. So 36 of the
-133 now get an answer, and none of them is wrong.
+| run | rules | tests | right | wrong | unresolved | what changed |
+|---|---|---|---|---|---|---|
+| 1 | 0.9.0 | 239 | 106 | 0 | 133 | first run |
+| 3 | 0.10.0 | 238 | 141 | 0 | 97 | 3 look-alike groups ("A or B"); OQ846030 provenance unknown; JF908515 renamed |
+| 4 | 0.11.0* | 237 | 181 | 2 | 54 | 18 records in `doubtful_names.tsv`; *P. cyanescens* joins the bisporus group; JF908514 provenance unknown; group wording |
+| 5 | 0.12.0 | 237 | 198 | 2 | 37 | six-locus tree names Unresolved queries in the 8 species it separates; no test got worse |
+
+\* Run 4 was labelled 0.11.0 on this branch before main's PR 43 took that number; its changes are part of 0.12.0.
+
+Run 2 (an intermediate check) is not kept.
+
+### Why 54 were still unresolved after run 4 (37 after run 5)
+
+The 97 left after run 3 were sorted by cause:
+- **Misnamed reference records** (fixable): 18 records whose ITS sits inside the range of documented
+  records of another species and of no documented record of their own name. Most are undocumented GenBank,
+  UNITE or iNat records. They are listed in `doubtful_names.tsv` (rule in `scripts/find_doubtful_names.py`),
+  keep their names, but are no longer counted as rivals. A verdict that skips one names it. The list was made
+  with run 3's identity range (99.66%). Run 4 moved the range to 99.65%; at that range two borderline records
+  swap (MN894012 would join, inat:237300137 would leave). The list is kept as the benchmark used it, until
+  Scott has reviewed it.
+- **Species with too few references**: names with only sequence-derived records (P. variabilicolor,
+  P. pallidus, P. nigrescens, P. grandis, P. cylindrosporus) or a single documented record.
+- **Identical ITS between documented species**: the look-alike groups below, plus pairs a curator has to
+  judge, such as the Italian *P. acuminatus* / *P. fimicola* / *P. foenisecii* records and ON129348
+  "*P. rickenii*". These stay "Unresolved" or "A or B". The tool does not force a single name.
 
 ### Look-alike groups (`genus.json` `inseparable_pairs`)
 
@@ -155,22 +181,125 @@ species is merged: each record keeps its own name. The groups come from pairwise
 the documented records (both species of a pair reach >= 99.66% of each other in both directions):
 
 - *P. papilionaceus*, *P. parvisporus*, *P. retirugis*, *P. xiaolanii*
-- *P. axfordii*, *P. bisporus*, *P. chlorocystis*
+- *P. axfordii*, *P. bisporus*, *P. chlorocystis*, *P. cyanescens* (cyanescens added in run 4)
 - *P. alcis*, *P. ranwuensis*, *P. texensis*
 
-The last two groups did not yet change any answer: the held-out records are also 100% identical to
-one *P. cyanescens* record (bisporus group) or within range of *P. semiovatus* (texensis). *P. cyanescens*
-was left out of the group on purpose, because only 2 of its 8 documented records reach it. All three
-groups are pending Scott Ostuni's review.
+In run 3 the last two groups changed no answer. Two things blocked them: the held-out records are also 100%
+identical to one *P. cyanescens* record, or within range of undocumented records filed under other names.
+Run 4 adds *P. cyanescens* to the bisporus group. Only 2 of its 8 documented records reach that group, so
+most *P. cyanescens* queries still get a single name. The undocumented records are in `doubtful_names.tsv`.
+All three groups are pending Scott Ostuni's review.
 
 Two mislabelled records were fixed while measuring this, both with ITS identical to *P. semiovatus*:
 JF908515 (filed *P. antillarum*; Cheng & Bau 2026 treat it as *P. semiovatus*, `name_corrections.tsv`)
 and OQ846030 (filed *P. papilionaceus*; provenance set to unknown, `provenance_corrections.tsv`).
-JF908514 (*P. fimicola*, kept by Voto) has the same problem and is a curator question.
+JF908514 (*P. fimicola*, kept by Voto) has the same problem. Its provenance was set to unknown in run 4,
+pending Scott's answer to the curator question.
+
+## Six-locus reading (`multilocus/benchmark/`, exploratory)
+
+`scripts/place_multilocus.py` places a specimen that has loci besides ITS on the six-locus tree:
+- Each locus is added to its alignment with MAFFT `--add --keeplength`.
+- IQ-TREE 3 searches for the specimen's position with the reference tree as a constraint, under the tree's
+  partition models.
+- The reading is the smallest clade with SH-aLRT >= 80 that holds a documented specimen.
+
+`scripts/benchmark_multilocus.py` tests the reading leave-one-out on the 154 documented specimens that have
+at least one locus besides ITS. The run was on the Mac Studio on 2026-12-14, at commit df6b7ba.
+
+| specimens | right | group | wrong |
+|---|---|---|---|
+| all 154 | 105 | 20 | 29 |
+| named species with tef1, rpb1 or rpb2 (61) | 42 | 10 | 9 |
+| named species with ITS, LSU or SSU only (72) | 51 | 9 | 12 |
+| placeholder names ("sp. MH-2024a" etc., 21) | 12 | 1 | 8 |
+| ITS verdict right (82) | 61 | 10 | 11 |
+| ITS verdict unresolved (28) | 14 | 5 | 9 |
+
+**The reading on its own is not used for verdicts.** With about 1 wrong in 5, even when protein-coding
+loci are present, it would make the tool worse, not better. Rules 0.12.0 use it only in the narrow case
+below ("Proposal", point 2), which tested 17 of 17 right.
+
+Most wrong readings fall in a few places:
+- The *P. papilionaceus* / *retirugis* / *xiaolanii* / *pantropicalis* complex and the placeholder
+  species next to it (sp. MH-2024a, sp. MQH-2024a). The six-locus tree does not keep these apart either.
+- *P. fimicola* vs *P. foenisecii*.
+- *P. bambusicola* vs *P. rhombispermus*.
+- Single specimens whose nearest supported clade belongs to another species.
+
+These are worth Scott's eye: they show where the six-locus tree itself is unsettled. `results.tsv` lists
+every test with the loci it had, the clade's names and SH-aLRT, and the ITS benchmark's answer for the same
+record.
+
+### Which loci help (2026-12-14, Mac, commit fdd9aab)
+
+The same 154 specimens were placed three times on the same six-locus tree, leave-one-out, changing only
+which of the held-out specimen's own loci were given (`benchmark_multilocus.py --only-loci`). Files:
+`results_ITS.tsv`, `results_ITS-tef1-rpb1-rpb2.tsv`, `results.tsv` (all loci).
+
+| specimens | ITS only | ITS + tef1/rpb1/rpb2 | all six loci |
+|---|---|---|---|
+| all 154 | 106 / 15 / 33 | 110 / 19 / 25 | 105 / 20 / 29 |
+| with a protein-coding locus (75) | 47 / 8 / 20 | 51 / 12 / 12 | 51 / 11 / 13 |
+| without one: ITS + LSU and/or SSU (79) | 59 / 7 / 13 | 59 / 7 / 13 | 54 / 9 / 16 |
+| 4 loci incl. protein (24) | 17 / 2 / 5 | 20 / 1 / 3 | 18 / 2 / 4 |
+| all 6 loci (20) | 10 / 3 / 7 | 10 / 7 / 3 | 11 / 5 / 4 |
+
+(right / group / wrong). What this shows:
+- **tef1, rpb1 and rpb2 help.** On the 75 specimens that have one, wrong readings fall from 20 to 12. Of
+  the 20 wrong with ITS alone, 6 become a group answer that holds the right name and 2 become right; 3
+  right answers become group answers; none becomes wrong.
+- **LSU and SSU do not help a query.** On the 79 specimens with only ITS + LSU/SSU, adding them turns 5
+  right answers into group or wrong ones and 2 group answers into wrong ones; only 1 wrong answer becomes a
+  group answer. These loci change too little between Panaeolus
+  species to place a specimen, so a short or partial LSU mostly adds alignment noise. They still help build
+  the tree: they hold the deep branches (subgenera, Galeropsis, Staktophyllus) together.
+- **Few references have protein loci.** 83 of the 154 specimens have only ITS + LSU and 20 have all six,
+  so most species in the tree are tied to their neighbours by ITS alone.
+- **The wrong answers that stay are mostly not fixable by more loci.** Of the 25 wrong with ITS + protein
+  loci, 8 carry placeholder names ("Panaeolus sp.", "sp. MH-2024a", "sp. MQH-2024a"), most of them in the
+  *papilionaceus* complex, which the six-locus tree does not split either, and 11 are the only tested
+  specimen of their name, so leaving it out leaves nothing of its species on the tree (19 of the 25 are one
+  or the other).
+
+Since this run, `place_multilocus.py` places a query with ITS, tef1, rpb1 and rpb2 only (`--loci all`
+restores the old behaviour); the tree itself is unchanged and still built from all six loci.
+
+### Species the six-locus tree separates (`multilocus/species_on_tree.tsv`)
+
+`scripts/species_on_tree.py` asks, for each name with at least 2 documented specimens, whether those
+specimens form a clade of their own on each tree. Eight form a clade of their own on the six-locus tree with
+SH-aLRT >= 80: *acuminatus, cinctulus, fraxinophilus, ovinus, plantaginiformis, praecox, semiovatus,
+subfoenisecii*. *P. acuminatus* (97.4/98, gCF 100, sCF 100), *olivaceus* and *plantaginiformis* are separate
+on the six-locus tree but share a clade on the ITS tree. *P. bisporus* goes the other way: it shares a clade
+with *cyanescens* on the six-locus tree, which agrees with the look-alike group already set.
+
+All 50 tests of these eight species were read right in all three loci runs, including the 10 whose ITS
+verdict is "Unresolved". In the other direction, 51 tests were read as one of these eight species and 50
+were right; the wrong one is *P. oligotrophus*, the only specimen of its name, which with itself left out
+lands next to *subfoenisecii*.
+
+### How the six-locus tree informs verdicts (point 2 adopted 2026-12-14, rules 0.12.0)
+
+1. **Keep building from all six loci, place with ITS + protein loci** (done above).
+2. **Use the tree's backbone for ITS-only queries in the eight separated species.** When the ITS verdict is
+   "Unresolved" and the six-locus reading puts the query inside one of the eight species' supported clades,
+   the verdict would say "Same as X (six-locus tree)", with the clade's SH-aLRT, gCF and sCF as evidence.
+   Measured leave-one-out: 50 of 51 right; it would resolve 10 of the ITS benchmark's 54 unresolved tests.
+   Guard for the *oligotrophus* case: only when the query's ITS is also within the calibrated range of a
+   documented specimen of X. **Adopted** (owner's yes on 2026-12-14) as rules 0.12.0
+   (`place_queries.py` `six_locus_verdict`); leave-one-out also hides the specimen's six-locus tip. ITS
+   benchmark run 5: 17 tests named this way, 17 right, no test worse. Known limit: `species_on_tree.tsv`
+   was made with every specimen in, so which species count as separated is not itself left out per test.
+3. **Check look-alike groups against the six-locus tree.** A curator group is kept only where the six-locus
+   tree also fails to separate its members; *P. acuminatus* vs its ITS neighbours is the first case to show
+   Scott.
+4. **Fetch more protein loci.** Most species have no tef1/rpb1/rpb2 reference; more of them is what would
+   extend point 2 beyond eight species.
 
 ## Questions for the curator (Scott Ostuni)
 
-`curator_questions.tsv` holds 10 questions (50 rows, one per record), each with its evidence and a recommendation:
+`curator_questions.tsv` holds 15 questions (55 rows), each with its evidence and a recommendation:
 
 - OR364524: refiled after the paper as *P. foenisecii*, but Voto named it *P. antillarum*.
 - 'cinctulus-CA01': is it a separate species?
@@ -182,10 +311,16 @@ JF908514 (*P. fimicola*, kept by Voto) has the same problem and is a curator que
 - *Galeropsis andina*, which sits next to *P. plantaginiformis*.
 - Records whose ITS matches *P. semiovatus* (JF908514, JF908515, OQ846030).
 - The three look-alike groups above.
+- The 18 records in `doubtful_names.tsv`.
+- *P. cyanescens* MT110229 / PP447484; the Italian acuminatus/fimicola/foenisecii records; ON129348 "rickenii"; the sequence-derived names close to *P. acuminatus*.
 
 All are open.
 
 ## Credits
+
+Six-locus reading and viewer export: MAFFT --add --keeplength (Katoh & Standley 2013); IQ-TREE 3 constrained
+search (-g) with partition models (Chernomor et al. 2016) and SH-aLRT (Guindon et al. 2010); gCF (Minh et al.
+2020) and sCF (Mo et al. 2022); Biopython Bio.Phylo (Cock et al. 2009; Talevich et al. 2012).
 
 Programs:
 - ITSx 1.1.3 (Bengtsson-Palme et al. 2013) with HMMER 3.4

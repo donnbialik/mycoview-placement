@@ -269,3 +269,70 @@ def test_weight_at_a_tip_on_a_zero_length_branch_is_summed(monkeypatch):
     pq = dict(p=[[0, -1, 0.34, 0, 0.01], [1, -1, 0.33, 0.05, 0.01], [2, -1, 0.30, 0.0, 0.01], [1, -1, 0.03, 0.025, 0.01]])
     row = place.placement_summary(pq, ec, ref, info, place.tip_spots(jtree))
     assert row["identical_refs"] == 1 and abs(row["identical_refs_weight"] - 0.97) < 1e-9
+
+
+def _pan_info():
+    def t(name, prov):
+        return dict(name=name, provenance=prov, role="ingroup", specimen="")
+    return {"p1": t("Panaeolus papilionaceus", "published"), "v1": t("Panaeolus parvisporus", "type"),
+            "r1": t("Panaeolus retirugis", "published"), "x1": t("Panaeolus xiaolanii", "published")}
+
+
+def test_group_verdict_separates_members_below_the_range():
+    """Rules 0.12.0: a group member below the range is not described as 'within range' (PP447501 smoke test)."""
+    place.set_genus("panaeolus")
+    try:
+        ident = _ident({"Panaeolus papilionaceus": 1.0, "Panaeolus xiaolanii": 1.0,
+                        "Panaeolus parvisporus": 0.992, "Panaeolus retirugis": 0.992})
+        mates = ["p1", "v1", "r1", "x1"]
+        out = place.leaning(ROW | dict(lands_among="Panaeolus"), mates, mates, _pan_info(), ident, 0.9966)
+        assert out.startswith("Same as Panaeolus papilionaceus or Panaeolus parvisporus or Panaeolus retirugis "
+                              "or Panaeolus xiaolanii (a group ITS can't split)")
+        assert "within range of Panaeolus xiaolanii 100.0%" in out
+        assert "Panaeolus parvisporus 99.2%, Panaeolus retirugis 99.2% are below the range here but in the same group" in out
+    finally:
+        place.set_genus("clitocybula")
+
+
+def test_doubtful_record_is_not_a_rival_but_is_named():
+    """Rules 0.12.0: a record in doubtful_names.tsv neither blocks nor supports, and the verdict lists it."""
+    info = _info()
+    info["c1"] = dict(name="Clitocybula abundans", provenance="unknown", role="ingroup", specimen="",
+                      name_doubtful=True)
+    hits = [(0.999, 1.0, "a1", None), (1.0, 1.0, "c1", None)]
+    ident = place.name_identity(hits, info)
+    assert "Clitocybula abundans" not in ident["any"] and ident["doubtful"] == {"c1": ("Clitocybula abundans", 1.0)}
+    out = place.leaning(ROW, ["a1", "c1"], ["a1", "c1"], info, ident, 0.986)
+    assert out.startswith("Same as Clitocybula oculus")
+    note = place.doubtful_note(ident, 0.986)
+    assert "Not counted as rivals: c1 filed as Clitocybula abundans (100.0%)" in note
+    assert place.doubtful_note(ident, 1.01) == ""
+
+
+def test_six_locus_tree_names_a_separated_species(monkeypatch, tmp_path):
+    """Rules 0.12.0: Unresolved by ITS, inside a separated species' supported six-locus clade and in range -> Same as."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import place_multilocus as PM
+    place.set_genus("panaeolus")
+    try:
+        x = "Panaeolus acuminatus"
+        assert x in place.separated_species()
+        reading = dict(status="placed", names=[x], documented_in_clade=9, clade_size=9, sh_alrt=97.0)
+        monkeypatch.setattr(PM, "place", lambda *a, **k: dict(reading))
+        unres = "Unresolved: within the calibrated identity range of more than one species (A, B)"
+        ident = _ident({x: 0.998, "Panaeolus rickenii": 0.998})
+        out = place.six_locus_verdict(unres, "ACGT", ident, 0.9966, tmp_path)
+        assert out.startswith(f"Same as {x}: by ITS alone it is unresolved (within the calibrated")
+        assert "SH-aLRT 97" in out and "species_on_tree.tsv" in out
+        # guard: ITS not in range of a documented acuminatus -> stays Unresolved
+        assert place.six_locus_verdict(unres, "ACGT", _ident({x: 0.99}), 0.9966, tmp_path) == unres
+        # weak clade, or a species the tree does not separate -> stays Unresolved
+        monkeypatch.setattr(PM, "place", lambda *a, **k: dict(reading, sh_alrt=60.0))
+        assert place.six_locus_verdict(unres, "ACGT", ident, 0.9966, tmp_path) == unres
+        monkeypatch.setattr(PM, "place", lambda *a, **k: dict(reading, names=["Panaeolus papilionaceus"]))
+        assert place.six_locus_verdict(unres, "ACGT", _ident({"Panaeolus papilionaceus": 1.0}), 0.9966, tmp_path) == unres
+        # a verdict that is not Unresolved is never touched
+        assert place.six_locus_verdict("Same as Y: z", "ACGT", ident, 0.9966, tmp_path) == "Same as Y: z"
+    finally:
+        place.set_genus("clitocybula")

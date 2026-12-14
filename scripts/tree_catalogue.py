@@ -39,7 +39,7 @@ COLUMNS = [
 KIND = {
     "tree": "reference (used for verdicts)",
     "tree-roottest": "root test only (not used for verdicts)",
-    "multilocus": "multi-locus, concatenated and partitioned (reference for curators, not used for verdicts)",
+    "multilocus": "multi-locus, concatenated and partitioned (reference for curators; in genera with species_on_tree.tsv it can name Unresolved ITS queries, rules 0.12.0)",
 }
 GENUS_CHECK = "genus check for one sequence (reference for people, not used for verdicts)"
 

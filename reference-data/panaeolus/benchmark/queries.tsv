@@ -2,7 +2,6 @@ query	set	seq_id	name	name_as_filed	provenance	specimen	why_chosen
 L_AY194534.1	B	genbank:AY194534.1	Panaeolus desertorum	Panaeolus desertorum	published	PR 154181	truth set: documented described species
 L_EU834287.1	B	genbank:EU834287.1	Panaeolus cyanescens	Panaeolus cyanescens var. bisporus	published	n. 6576 AQUI	truth set: documented described species
 L_JF908513.1	B	genbank:JF908513.1	Panaeolus parvisporus	Panaeolus sphinctrinus	published	232	truth set: documented described species
-L_JF908514.1	B	genbank:JF908514.1	Panaeolus fimicola	Panaeolus fimicola	published	474	truth set: documented described species
 L_JF908515.1	B	genbank:JF908515.1	Panaeolus semiovatus	Panaeolus antillarum	published	748	truth set: documented described species
 L_JF908516.1	B	genbank:JF908516.1	Panaeolus acuminatus	Panaeolus rickenii	published	749	truth set: documented described species
 L_JF908517.1	B	genbank:JF908517.1	Panaeolus semiovatus	Panaeolus semiovatus	published	4083	truth set: documented described species
