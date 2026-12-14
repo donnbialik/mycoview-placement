@@ -58,6 +58,7 @@ from mycoview_placement.identity import IdentityParams, align_and_score, same_se
 from mycoview_placement import RULES_VERSION, __version__  # noqa: E402
 from mycoview_placement.provenance import Provenance, apply_shared_tips, counts_as_support  # noqa: E402
 from mycoview_placement.genus import load_genus, iqtree_to_raxml  # noqa: E402
+from mycoview_placement.hidden_types import corrected_names  # noqa: E402
 
 # genus settings (reference-data/<genus>/genus.json); main() switches them with --genus
 G = DATA = TREE = OUTGROUP = None
@@ -421,6 +422,57 @@ def load_calibration(path):
     return CAL
 
 
+def genus_check(union, ref, tipinfo, among):
+    """Does the tree put the query inside its genus? (rules 0.11.0)
+
+    Walks up from the query's likely spots through the well-supported groups (SH-aLRT >= 80, UFBoot >= 95) until
+    one holds a documented record (type, publication, expert) of the genus, or a record of another genus:
+      confirmed      the first such group holds documented records of the genus and nothing of another genus;
+      not_confirmed  it also holds other genera, or no well-supported group holds documented records of the genus;
+      not_genus      the query lands among the other genera;
+      not_tested     the tree holds no other genus beside the root, so it cannot tell.
+    Returns (status, text)."""
+    genus = G.name.split(" (")[0].split()[0]
+    others = {t for t, i in tipinfo.items() if i["role"] == G.neighbour_role and t in ref.all}
+    if not others:
+        return "not_tested", (f"Not tested: the tree holds no genus beside {genus} except the root, so it cannot show "
+                              f"whether the sequence is {genus} or a neighbouring genus.")
+    if among.startswith("neighbours"):
+        return "not_genus", f"Not {genus}: it lands among the other genera on the tree."
+
+    def named(t):
+        i = tipinfo[t]
+        acc = i["seq_id"].split(":", 1)[-1]
+        kind = "type sequence" if i["provenance"] == "type" else i["provenance"].replace("_", " ") + " record"
+        return f"{i['name']} ({kind}, {acc})"
+    for clade, (sh, uf) in sorted(ref.clades.items(), key=lambda kv: len(kv[0])):
+        if not (union <= clade and union != clade and ref.supported(clade)):
+            continue
+        other = clade & others
+        docs = [t for t in clade if t in tipinfo and tipinfo[t]["role"] == "ingroup"
+                and counts_as_support(Provenance(tipinfo[t]["provenance"]))]
+        if other:
+            gs = sorted({tipinfo[t]["name"].split()[0] for t in other})
+            return "not_confirmed", (f"Not confirmed: the smallest well-supported group around it ({len(clade)} records, "
+                                     f"support {sh:g}/{uf:g}) also holds {', '.join(gs)}"
+                                     + (f" as well as documented {genus}" if docs else "") + ".")
+        if docs:
+            docs.sort(key=lambda t: (PROV_RANK.get(tipinfo[t]["provenance"], 9), tipinfo[t]["name"], t))
+            n_types = sum(1 for t in docs if tipinfo[t]["provenance"] == "type")
+            return "confirmed", (f"Confirmed {genus}: it sits in a well-supported group (support {sh:g}/{uf:g}, "
+                                 f"{len(clade)} records) with {len(docs)} documented {genus} record"
+                                 f"{'s' if len(docs) != 1 else ''}"
+                                 + (f" ({n_types} of them {'a type sequence' if n_types == 1 else 'type sequences'})"
+                                    if n_types else "")
+                                 + f", e.g. {'; '.join(named(t) for t in docs[:3])}, and no record of the "
+                                 f"{len(others)} other-genus references on the tree "
+                                 f"({', '.join(sorted({tipinfo[t]['name'].split()[0] for t in others} - {genus})[:6])}"
+                                 + (f"; with them, records filed as {genus} that sit among another genus's types"
+                                    if any(tipinfo[t]['name'].split()[0] == genus for t in others) else "") + ").")
+    return "not_confirmed", (f"Not confirmed: no well-supported group holds it together with documented {genus} "
+                             "records.")
+
+
 def placement_summary(pq, ec, ref, tipinfo, spots=None):
     pl = sorted(pq["p"], key=lambda x: (-x[2], x[0]))     # edge, logL, lwr, distal, pendant; ties by edge
     best = pl[0]
@@ -480,6 +532,7 @@ def placement_summary(pq, ec, ref, tipinfo, spots=None):
         home_clade=describe(home, tipinfo) if home else "no supported group holds all likely spots",
         home_clade_support=("/".join(f"{v:g}" for v in ref.clades[home]) if home else ""),
         _in_ingroup=(among == G.name and best[4] <= FAR_PENDANT),
+        **dict(zip(("genus_check", "genus_check_text"), genus_check(union, ref, tipinfo, among))),
     )
 
 
@@ -992,9 +1045,9 @@ def main():
     placement_model = G.placement_model or iqtree_to_raxml(tree_model)
     tips = read_tsv(TREE / "tips.tsv")
     log_rows = read_tsv(TREE / "tree_input_log.tsv")
-    # curator name corrections (name_corrections.tsv): used for every name this run shows or counts
-    corr = {r["seq_id"]: r["corrected_name"] for r in read_tsv(DATA / "name_corrections.tsv")} \
-        if (DATA / "name_corrections.tsv").exists() else {}
+    # curator name corrections (name_corrections.tsv), plus the names protologues give to types GenBank does not
+    # mark (reference-data/hidden_types.tsv): used for every name this run shows or counts
+    corr = corrected_names(DATA, [r["seq_id"] for r in tips + log_rows])
     for r in tips + log_rows:
         r["name_as_filed"] = r["name"]
         r["name"] = corr.get(r["seq_id"], r["name"])
@@ -1347,7 +1400,7 @@ def main():
     fields = ["query", "set", "seq_id", "name", "name_as_filed", "provenance", "specimen", "why_chosen", "leaning",
               "came_back_right", "reversed", "aligned_bases", "landing", "lands_among", "best_lwr",
               "placements_for_95pct", "weight_in_spots", "identical_refs", "identical_refs_weight", "edpl", "pendant_length", "far_from_references",
-              "home_clade", "home_clade_size", "home_clade_support",
+              "home_clade", "home_clade_size", "home_clade_support", "genus_check", "genus_check_text",
               "mptp_group_size", "mptp_group", "mptp_same_group_as_before",
               "asap_group_size", "asap_group", "asap_same_group_as_before",
               "asap_second_best_group_size", "asap_second_best_group",

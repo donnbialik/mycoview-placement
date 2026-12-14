@@ -279,7 +279,7 @@ def _pan_info():
 
 
 def test_group_verdict_separates_members_below_the_range():
-    """Rules 0.11.0: a group member below the range is not described as 'within range' (PP447501 smoke test)."""
+    """Rules 0.12.0: a group member below the range is not described as 'within range' (PP447501 smoke test)."""
     place.set_genus("panaeolus")
     try:
         ident = _ident({"Panaeolus papilionaceus": 1.0, "Panaeolus xiaolanii": 1.0,
@@ -295,7 +295,7 @@ def test_group_verdict_separates_members_below_the_range():
 
 
 def test_doubtful_record_is_not_a_rival_but_is_named():
-    """Rules 0.11.0: a record in doubtful_names.tsv neither blocks nor supports, and the verdict lists it."""
+    """Rules 0.12.0: a record in doubtful_names.tsv neither blocks nor supports, and the verdict lists it."""
     info = _info()
     info["c1"] = dict(name="Clitocybula abundans", provenance="unknown", role="ingroup", specimen="",
                       name_doubtful=True)

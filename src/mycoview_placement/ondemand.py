@@ -83,6 +83,10 @@ BLAST_TRIES = 2                    # a search still waiting is dropped and sent 
                                    # the same search sent again was READY in 1.3 minutes)
 BLAST_MIN_COVER = 0.6              # a BLAST hit must cover this share of the query to count as a lead
 CANDIDATE_WINDOW = 0.03            # genera within 3 points of the best lead go on the tree
+NEIGHBOUR_TYPES_PER_GENUS = 3      # rules 0.11.0: type sequences of each neighbouring genus put on the tree
+NEIGHBOUR_TYPES_MAX = 30           # at most this many in all
+NEIGHBOUR_GENERA_MIN = 2           # fewer neighbouring genera in the family: take more from the order
+SUPPORT_SH, SUPPORT_UF = 80.0, 95.0  # a well-supported group (IQ-TREE's guidance), as place_queries.py
 
 
 class Skip(Exception):
@@ -309,6 +313,185 @@ def choose_outgroup(o: dict, genera: list[str], db, extra_families: set | None =
                         curator="on-the-fly outgroup (nearest RefSeq type of another " + rule + ")",
                         note=f"TYPE MATERIAL (NCBI RefSeq); {m.get('family') or '?'}; {m['title']}", sequence=s)
     return None
+
+
+def _type_row(m: dict, s: str, curator: str) -> dict:
+    return dict(seq_id=f"genbank:{m['accession']}", name=m["name"], provenance="type", specimen="",
+                source_url=f"https://www.ncbi.nlm.nih.gov/nuccore/{m['accession']}", curator=curator,
+                note=f"TYPE MATERIAL (NCBI RefSeq); {m.get('family') or '?'}; {m['title']}", sequence=s)
+
+
+def neighbour_types(queries: list[str], ingroup: str, genera: list[str], db, family: str, skip=()) -> list[dict]:
+    """Type sequences of the genera next to the ingroup, so the tree tests the genus as well as the species
+    (rules 0.11.0).
+
+    Before 0.11.0 an on-the-fly tree held the candidate genera's own records and one outgroup from another
+    family, so it could say which species a sequence sits with but not whether it is in that genus at all: the
+    Camarophyllopsis tree for iNat 375587948 had no Hodophilus or Clavaria on it. Now the NCBI RefSeq type
+    records of the other genera in the ingroup's family go on the tree as labelled neighbours: the nearest
+    NEIGHBOUR_TYPES_PER_GENUS of each genus, nearest genera first, at most NEIGHBOUR_TYPES_MAX. When the family
+    has fewer than NEIGHBOUR_GENERA_MIN other genera with a usable record, the nearest genera of other families
+    in the same order fill in. skip: seq_ids already on the tree (the outgroup)."""
+    by_genus: dict[str, list] = {}
+    order = next((m.get("order") for m in db.meta if m.get("genus") == ingroup and m.get("order")), "")
+    if not order and family:
+        order = next((m.get("order") for m in db.meta if m.get("family") == family and m.get("order")), "")
+    for tier in ("family", "order"):
+        if tier == "order" and (len(by_genus) >= NEIGHBOUR_GENERA_MIN or not order):
+            break
+        for m, sq in zip(db.meta, db.seqs):
+            g = m.get("genus", "")
+            if (m.get("type_material") != "yes" or not g or g in genera or g == ingroup
+                    or f"genbank:{m['accession']}" in skip):
+                continue
+            if tier == "family" and (not family or m.get("family") != family):
+                continue
+            if tier == "order" and (m.get("order") != order or m.get("family") == family):
+                continue
+            best = None
+            for q in queries:
+                a = align_and_score(q, sq, IdentityParams())
+                if a.coverage_a >= 0.6 and (best is None or a.identity > best):
+                    best = a.identity
+            if best is not None:
+                by_genus.setdefault(g, []).append((best, m, sq, tier))
+    ranked = sorted(by_genus.items(), key=lambda kv: -max(x[0] for x in kv[1]))
+    out = []
+    for g, rows in ranked:
+        for best, m, sq, tier in sorted(rows, key=lambda x: -x[0])[:NEIGHBOUR_TYPES_PER_GENUS]:
+            if len(out) >= NEIGHBOUR_TYPES_MAX:
+                return out
+            where = f"another {family} genus" if tier == "family" else f"a genus of another family in {order}"
+            out.append(dict(_type_row(m, sq, f"on-the-fly neighbour: NCBI RefSeq type of {where}, added to test "
+                                             f"whether the sequence is {ingroup} (rules 0.11.0)"), _id=best, _genus=g))
+    return out
+
+
+def misfits(tree_text: str, tips: list[dict], ingroup: str) -> list[dict]:
+    """Records filed under the ingroup genus that sit among another genus's type sequences (rules 0.11.0).
+
+    GenBank keeps old names: every "Camarophyllopsis phaeophylla" is Hodophilus phaeophyllus, and a genus
+    fetch brings them in as Camarophyllopsis. A record is taken out of the ingroup (shown as a neighbour, never
+    counted as support for the ingroup's species) when it sits in the group formed by another genus's type
+    sequences on the tree, and that group is trustworthy:
+      - it is the largest well-supported group (SH-aLRT >= 80, UFBoot >= 95) that holds that genus's type
+        sequences (at least 2) and no type sequence of any other genus on the tree,
+      - it holds no type sequence of the ingroup,
+      - and it holds at most half of the ingroup's records (a group that size is no longer "another genus").
+    Documented records of the ingroup inside do not stop it: GenBank's "C. phaeophylla" records cite the paper
+    that calls them Hodophilus.
+    Returns [{tip_label, seq_id, name, genus, support, types}] for the records taken out."""
+    root = _parse_newick(tree_text)
+    info = {t["tip_label"]: t for t in tips}
+    ingroup_tips = {k for k, t in info.items() if t["role"] == "ingroup"}
+    types_of: dict[str, set] = {}
+    for k, t in info.items():
+        if t["role"].startswith("neighbour") and t["provenance"] == "type":
+            types_of.setdefault((t["name"].split() or [""])[0], set()).add(k)
+    out, taken = [], set()
+
+    def clean(node, types):
+        """The group at node holds only this genus's types (all of them), no ingroup type and at most half the
+        ingroup: (inside, support or None when not well supported), else None (stop climbing)."""
+        if node is None or node.parent is None:
+            return None
+        below = set(_tips(node))
+        inside = below & ingroup_tips
+        if any(info[k]["provenance"] == "type" for k in inside) or len(inside) > len(ingroup_tips) / 2:
+            return None
+        other_types = {k for k in below if info[k]["provenance"] == "type" and k not in ingroup_tips
+                       and info[k]["role"] != "outgroup"}
+        if other_types != types:
+            return None              # the group holds another genus's types as well: not this genus's group
+        sh, uf = _support(node.label)
+        ok = sh is not None and sh >= SUPPORT_SH and uf >= SUPPORT_UF
+        return inside, (f"{sh:g}/{uf:g}" if ok else None)
+    for g, types in sorted(types_of.items()):
+        if len(types) < 2 or g == ingroup:
+            continue
+        # climb from the group the genus's types form while it stays this genus's group; the largest
+        # well-supported group on the way decides (the types' own group can be weakly supported: Hodophilus on
+        # the iNat 375587948 tree was 84.7/55, its parent 100/100 with 16 records filed as Camarophyllopsis)
+        node, best = _mrca(root, types), None
+        while node is not None:
+            got = clean(node, types)
+            if got is None:
+                break
+            if got[1]:
+                best = got
+            node = node.parent
+        if not best or not best[0]:
+            continue
+        inside, sup = best
+        for k in sorted(inside - taken):
+            taken.add(k)
+            out.append(dict(tip_label=k, seq_id=info[k]["seq_id"], name=info[k]["name"], genus=g,
+                            support=sup, types=len(types)))
+    return out
+
+
+class _N:
+    __slots__ = ("name", "label", "children", "parent")
+
+    def __init__(self):
+        self.name, self.label, self.children, self.parent = "", "", [], None
+
+
+def _parse_newick(text: str) -> "_N":
+    text = text.strip().rstrip(";")
+    pos = 0
+
+    def parse():
+        nonlocal pos
+        n = _N()
+        if text[pos] == "(":
+            pos += 1
+            while True:
+                c = parse()
+                c.parent = n
+                n.children.append(c)
+                if text[pos] == ",":
+                    pos += 1
+                    continue
+                pos += 1
+                break
+        m = re.match(r"([^:,()\[\];]*)(?::[0-9.eE+-]+)?", text[pos:])
+        pos += m.end()
+        if n.children:
+            n.label = m.group(1)
+        else:
+            n.name = m.group(1)
+        return n
+    return parse()
+
+
+def _tips(n: "_N"):
+    if not n.children:
+        yield n.name
+    for c in n.children:
+        yield from _tips(c)
+
+
+def _mrca(root: "_N", names: set) -> "_N | None":
+    best = None
+
+    def walk(n):
+        nonlocal best
+        here = set(_tips(n))
+        if names <= here:
+            best = n
+            for c in n.children:
+                walk(c)
+    walk(root)
+    return best
+
+
+def _support(label: str) -> tuple:
+    try:
+        a, b = label.split("/")[:2]
+        return float(a), float(b)
+    except (ValueError, AttributeError):
+        return None, None
 
 
 # ----------------------------------------------------------------------------- fetch (as fetch_sources.js)
@@ -700,7 +883,15 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     outer = [r for r in keep if r["_genus"] != ingroup]
     if len(inner) < 4:
         raise Skip(f"only {len(inner)} usable records of {ingroup}: too few to build a tree")
-    stats.update(ingroup=keep_genus, ingroup_records=len(inner), neighbour_records=len(outer))
+    # type sequences of the genera around the ingroup, so the tree tests the genus too (rules 0.11.0)
+    family = next((m.get("family") for m in db.meta if m.get("genus") == ingroup and m.get("family")), "") \
+        or genus_family(ingroup, net)
+    have = {r["seq_id"] for r in keep} | {outgroup["seq_id"]}
+    ntypes = neighbour_types(queries, ingroup, genera, db, family, skip=have)
+    outer += ntypes
+    stats.update(ingroup=keep_genus, ingroup_records=len(inner), neighbour_records=len(outer), family=family,
+                 neighbour_types=len(ntypes),
+                 neighbour_type_genera=sorted({r["_genus"] for r in ntypes}))
     (gdir / "refset_fetched.tsv").write_bytes((gdir / "refset.tsv").read_bytes())
     _write_tsv(gdir / "refset.tsv", inner, cols)
     _write_tsv(gdir / "neighbour_lineages.tsv", outer, cols)
@@ -717,6 +908,31 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
         stats.update(tips=bi.get("tips"), identical_copies=bi.get("identical_copies_sharing_a_tip", 0))
     except (OSError, ValueError):
         pass
+    # records filed under the ingroup that sit among another genus's types: shown as neighbours (rules 0.11.0)
+    tips_path = gdir / "tree" / "tips.tsv"
+    if tips_path.exists() and (gdir / "tree" / "tree.treefile").exists():
+        tips = _read_tsv(tips_path)
+        # count the neighbour types that reached the tree (the tree builder can drop one, e.g. too short for ITSx)
+        on_tree = {t["seq_id"] for t in tips}
+        placed = [r for r in ntypes if r["seq_id"] in on_tree]
+        stats.update(neighbour_types=len(placed), neighbour_type_genera=sorted({r["_genus"] for r in placed}),
+                     neighbour_types_dropped=[r["seq_id"] for r in ntypes if r["seq_id"] not in on_tree])
+        out_rows = misfits((gdir / "tree" / "tree.treefile").read_text(), tips, ingroup)
+        if out_rows:
+            role = f"neighbour_not_{SLUG}"
+            gone = {r["tip_label"]: r for r in out_rows}
+            for t in tips:
+                if t["tip_label"] in gone:
+                    r = gone[t["tip_label"]]
+                    t["role"] = role
+                    t["role_reason"] = (f"filed as {ingroup}, but sits among {r['types']} {r['genus']} type sequences "
+                                        f"(group support {r['support']}): treated as not {ingroup} (rules 0.11.0)")
+            _write_tsv(tips_path, tips, list(tips[0].keys()))
+            _write_tsv(gdir / "misfits.tsv", out_rows, list(out_rows[0].keys()))
+        if out_rows:
+            stats.update(ingroup_records=stats["ingroup_records"] - len(out_rows))
+        stats.update(misfits=[dict(seq_id=r["seq_id"], name=r["name"], genus=r["genus"], support=r["support"])
+                              for r in out_rows])
     if overflow:
         listed = add_overflow_copies(gdir / "tree", overflow)
         stats.update(identical_copies=stats.get("identical_copies", 0) + listed,
