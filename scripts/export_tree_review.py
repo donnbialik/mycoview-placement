@@ -74,6 +74,15 @@ SUPPORT = dict(
     url="https://iqtree.github.io/doc/Frequently-Asked-Questions#how-do-i-interpret-ultrafast-bootstrap-ufboot-support-values")
 
 
+SUPPORT_MULTI = dict(
+    SUPPORT,
+    thresholds="A branch is well supported at SH-aLRT >= 80 and UFBoot >= 95 (IQ-TREE documentation; Guindon et al. 2010, "
+               "Hoang et al. 2018). On this six-locus tree each branch also shows gCF (% of the single-locus trees that "
+               "contain it) and sCF (% of informative sites that agree with it); values near or below 33 mean the loci "
+               "or sites are split about the branch even when SH-aLRT and UFBoot are high (Minh et al. 2020; Mo et al. "
+               "2022). UFBoot did not fully converge on this tree, so read UFBoot with that in mind.")
+
+
 def read_tsv(p: Path):
     with p.open(newline="") as f:
         return list(csv.DictReader(f, delimiter="\t"))
@@ -260,15 +269,21 @@ def main() -> int:
                          "the website refuses a second upload under the same id")
     ap.add_argument("--title", help="title shown in the viewer (default: '<Genus> reference tree (N tips, built DATE)'); "
                                     "set it for trees that are not a genus's reference tree, such as a genus check")
+    ap.add_argument("--tree-dir", default="tree",
+                    help="folder under the genus holding tree.treefile, tips.tsv and build_info.json (default: tree, the "
+                         "ITS reference tree). multilocus/viewer: the multi-locus tree, written by "
+                         "scripts/multilocus_viewer_input.py, with gene and site concordance per branch")
     a = ap.parse_args()
 
     gdir = a.data / a.genus
+    tdir = gdir / a.tree_dir
+    multi = (tdir / "concordance.json").exists()     # a multi-locus tree (scripts/multilocus_viewer_input.py)
     genus = json.loads((gdir / "genus.json").read_text())["genus"]
-    build = json.loads((gdir / "tree" / "build_info.json").read_text())
-    tree_text = (gdir / "tree" / "tree.treefile").read_text().strip()
-    tips = read_tsv(gdir / "tree" / "tips.tsv")
+    build = json.loads((tdir / "build_info.json").read_text())
+    tree_text = (tdir / "tree.treefile").read_text().strip()
+    tips = read_tsv(tdir / "tips.tsv")
     refset = {r["seq_id"]: r for r in read_tsv(gdir / "refset.tsv")}
-    copies_file = gdir / "tree" / "identical_copies.tsv"
+    copies_file = tdir / "identical_copies.tsv"
     copies = {}
     if copies_file.exists():
         for r in read_tsv(copies_file):
@@ -449,16 +464,30 @@ def main() -> int:
             concern=concern, suggestion=suggestion, context=ctx, links=links_for(row, t),
             copies=copies.get(t["tip_label"], []), tree_agrees=not question and tree_agrees(verdict, t["name"], ctx))
 
-    def seq_stats(seq_id):
-        seq = refset.get(seq_id, {}).get("sequence", "").upper().replace("-", "")
+    def seq_stats(t):
+        if t.get("bp"):                                   # multi-locus tips.tsv: counted over all the specimen's loci
+            return int(t["bp"]), int(t["ambiguous"] or 0)
+        seq = refset.get(t["seq_id"], {}).get("sequence", "").upper().replace("-", "")
         return len(seq), sum(c not in "ACGT" for c in seq)
     tip_rows = [[t["tip_label"], t["name"], t["provenance"], t["role"], t["specimen"], t["seq_id"].split(":")[0],
-                 len(copies.get(t["tip_label"], [])), *seq_stats(t["seq_id"])] for t in tips]
-    tree_sha = hashlib.sha256((gdir / "tree" / "tree.treefile").read_bytes()).hexdigest()
+                 len(copies.get(t["tip_label"], [])), *seq_stats(t)] for t in tips]
+    extra = {}
+    if multi:
+        conc = json.loads((tdir / "concordance.json").read_text())
+        extra = dict(
+            loci=build.get("loci", []), alignment_lengths=build.get("alignment_lengths", {}),
+            concordance=dict(about=conc["about"], key="the tips on the branch's smaller side, sorted, joined by '|'",
+                             branches=conc["branches"],
+                             url="https://iqtree.github.io/doc/Concordance-Factor"),
+            tip_loci={t["tip_label"]: t["loci"] for t in tips if t.get("loci")})
+    tree_sha = hashlib.sha256((tdir / "tree.treefile").read_bytes()).hexdigest()
     built = build["built"][:10]
     bundle = dict(
-        contract=CONTRACT, id=f"{a.genus}-{built}" + (f"-r{a.revision}" if a.revision > 1 else ""), genus=genus,
-        title=a.title or f"{genus} reference tree ({build['tips']:,} tips, built {built})",
+        contract=CONTRACT,
+        id=f"{a.genus}-{'multilocus-' if multi else ''}{built}" + (f"-r{a.revision}" if a.revision > 1 else ""),
+        genus=genus,
+        title=a.title or (f"{genus} six-locus tree ({', '.join(build.get('loci', []))}; {build['tips']:,} specimens, "
+                          f"built {built})" if multi else f"{genus} reference tree ({build['tips']:,} tips, built {built})"),
         built=build["built"], tree_sha256=tree_sha, model=build.get("best_model_bic", ""),
         outgroups=build.get("outgroups", []), programs=build.get("programs", {}),
         exported=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -475,14 +504,20 @@ def main() -> int:
              "name near them, or sitting with another genus). Only names backed by independent evidence count as support.",
         rule_tree_agrees=TREE_AGREES_RULE,
         tip_fields=TIP_FIELDS, tips=tip_rows, review=review, tip_notes=tip_notes, papers=papers,
-        sections=sections, clock=CLOCK, support=SUPPORT, newick=tree_text,
+        sections=sections, clock=CLOCK, support=SUPPORT_MULTI if multi else SUPPORT, newick=tree_text,
+        **extra,
         credits=[
+            ("Tree: six loci (ITS, LSU, SSU, tef1, rpb1, rpb2) concatenated and partitioned; ITSx 1.1.3, MAFFT, trimAl, "
+             "IQ-TREE 3 with partition models (Chernomor et al. 2016), gCF (Minh et al. 2020) and sCF (Mo et al. 2022); "
+             "MycoView placement pipeline (scripts/build_multilocus.py)") if multi else
             "Tree: ITSx 1.1.3, MAFFT, trimAl, IQ-TREE (versions in 'programs'); MycoView placement pipeline",
             "Paper DOIs: Crossref REST API (title match, reference-data/paper_dois.tsv)",
-            "Ages: ITS rates from Ryberg & Matheny 2012 (doi:10.1098/rspb.2011.2428)",
+            *([] if multi else ["Ages: ITS rates from Ryberg & Matheny 2012 (doi:10.1098/rspb.2011.2428)"]),
             "Viewer drawing: Dikarya tree viewer by Alan Rockefeller (MIT), built on phylotree.js (MIT) and D3 (ISC)",
         ],
     )
+    if multi:
+        bundle.pop("clock")       # the ITS clock does not apply to a concatenated six-locus tree
     a.out.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")))
     print(f"wrote {a.out} ({a.out.stat().st_size:,} bytes): {len(tips)} tips, {len(review)} need review "
           f"({sum(r['tree_agrees'] for r in review.values())} tree agrees) "

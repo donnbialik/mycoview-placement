@@ -1,12 +1,13 @@
 {
-  "built": "2026-12-14T13:46:07Z",
+  "built": "2026-12-14T19:12:59Z",
   "genus": "Panaeolus",
-  "rules_version": "0.10.0",
-  "package_version": "0.10.0",
+  "rules_version": "0.11.0",
+  "package_version": "0.11.0",
   "reference_set": {
-    "refset.tsv": "6c8a281eb949df42",
+    "refset.tsv": "2741cd5942de7faf",
     "name_corrections.tsv": "703eddc28c4dd399",
-    "provenance_corrections.tsv": "b54170b59c90f91b",
+    "provenance_corrections.tsv": "163e53524217aba6",
+    "doubtful_names.tsv": "a818f46a76d370fc",
     "tree_exclusions.tsv": "9afd4bea22c6ea14",
     "tree/tips.tsv": "5e4537f0a3c7b0c5",
     "tree/tree.treefile": "3d681e3bde28718f"
@@ -16,7 +17,7 @@
     "count_boundary_substitutions": false
   },
   "set_a": 0,
-  "set_b": 238,
+  "set_b": 237,
   "seed": "20261206",
   "alignment_columns": 689,
   "mptp_minbr": "0.0016658974",
@@ -26,7 +27,7 @@
   "far_pendant_threshold": 0.33,
   "cumulative_lwr": 0.95,
   "calibration": {
-    "cut": 0.9966,
+    "cut": 0.9965,
     "far": 0.33,
     "file": "calibration.json"
   },

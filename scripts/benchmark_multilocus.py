@@ -36,8 +36,13 @@ COLUMNS = ["tip", "name", "loci", "outcome", "reading_names", "documented_in_cla
 def one(args):
     genus, tip, query, work, bin_dir = args
     PM.BIN = bin_dir or PM.BIN
+    cache = Path(work) / "result.json"
+    if cache.exists():                     # resumable: a test that finished in an earlier run is not redone
+        return tip, json.loads(cache.read_text())
     try:
-        return tip, PM.place(genus, query, Path(work), hide=tip, threads=1)
+        r = PM.place(genus, query, Path(work), hide=tip, threads=1)
+        cache.write_text(json.dumps(r))
+        return tip, r
     except Exception as e:  # noqa: BLE001 - a failed test is reported, not hidden
         return tip, dict(status="error", note=f"{type(e).__name__}: {e}")
 

@@ -1,16 +1,18 @@
 {
   "genus": "Panaeolus",
   "truth_set": {
-    "documented_panaeolus": 220,
+    "documented_panaeolus": 219,
     "neighbours": 18
   },
   "outcomes": {
-    "unresolved": 97,
-    "right": 141
+    "unresolved": 54,
+    "right": 181,
+    "wrong": 2
   },
   "outcomes_documented": {
-    "unresolved": 96,
-    "right": 124
+    "unresolved": 53,
+    "right": 164,
+    "wrong": 2
   },
   "outcomes_neighbours": {
     "right": 17,
@@ -18,35 +20,35 @@
   },
   "accuracy_by_verdict": {
     "Unresolved": {
-      "n": 97,
+      "n": 54,
       "right": 0,
       "wrong": 0,
-      "unresolved": 97,
+      "unresolved": 54,
       "right_pct": 0.0,
       "right_pct_95ci": [
         0.0,
-        3.8
-      ]
-    },
-    "Same as (a described species)": {
-      "n": 89,
-      "right": 89,
-      "wrong": 0,
-      "unresolved": 0,
-      "right_pct": 100.0,
-      "right_pct_95ci": [
-        95.9,
-        100.0
+        6.6
       ]
     },
     "Same as a group ITS can't split": {
-      "n": 35,
-      "right": 35,
+      "n": 52,
+      "right": 50,
+      "wrong": 2,
+      "unresolved": 0,
+      "right_pct": 96.2,
+      "right_pct_95ci": [
+        87.0,
+        98.9
+      ]
+    },
+    "Same as (a described species)": {
+      "n": 114,
+      "right": 114,
       "wrong": 0,
       "unresolved": 0,
       "right_pct": 100.0,
       "right_pct_95ci": [
-        90.1,
+        96.7,
         100.0
       ]
     },
@@ -71,14 +73,14 @@
     "previous_placeholder": 0.2
   },
   "identity": {
-    "pairs_same_species": 213,
-    "pairs_other_species": 220,
+    "pairs_same_species": 212,
+    "pairs_other_species": 219,
     "lowest_same_species": 0.8166,
     "highest_other_species": 1.0,
-    "other_species_at_or_above_lowest_same": 220,
-    "range_lower_bound": 0.9966,
+    "other_species_at_or_above_lowest_same": 219,
+    "range_lower_bound": 0.9965,
     "range_rule": "halfway between the lowest same-species identity and the highest other-species identity, rounded down to 0.1%; if they overlapped, the single cut-off with the best accuracy",
-    "best_single_cutoff": 0.9966,
-    "best_single_cutoff_accuracy_pct": 76.7
+    "best_single_cutoff": 0.9965,
+    "best_single_cutoff_accuracy_pct": 80.3
   }
 }
