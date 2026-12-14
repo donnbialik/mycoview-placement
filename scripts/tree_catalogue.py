@@ -41,6 +41,7 @@ KIND = {
     "tree-roottest": "root test only (not used for verdicts)",
     "multilocus": "multi-locus, concatenated and partitioned (reference for curators, not used for verdicts)",
 }
+GENUS_CHECK = "genus check for one sequence (reference for people, not used for verdicts)"
 
 
 def sha16(p: Path) -> str:
@@ -130,8 +131,13 @@ def published_rows(genus_dir: Path):
 
 def build_table() -> str:
     rows = []
-    for genus_dir in sorted(p for p in DATA.iterdir() if p.is_dir()):
+    for genus_dir in sorted(p for p in DATA.iterdir() if p.is_dir() and p.name != "genus-checks"):
         rows += list(pipeline_rows(genus_dir)) + list(published_rows(genus_dir))
+    # reference-data/genus-checks/<check>/tree: one-off trees asking "is this sequence in genus X?" (kept one level
+    # deeper so the placement tool never loads them as a genus)
+    for check_dir in sorted(p for p in (DATA / "genus-checks").glob("*") if p.is_dir()):
+        for row in pipeline_rows(check_dir):
+            rows.append(dict(row, genus=f"genus-checks/{check_dir.name}", kind=GENUS_CHECK))
     buf = io.StringIO()
     w = csv.DictWriter(buf, COLUMNS, delimiter="\t", lineterminator="\n", restval="")
     w.writeheader()

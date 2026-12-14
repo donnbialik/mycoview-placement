@@ -1,0 +1,128 @@
+tip_label	seq_id	name	provenance	specimen	role	role_reason	source_url
+NR_119685.1	genbank:NR_119685.1	Hygrophorus tennesseensis	type	TENN 010922	outgroup	root of the tree (Hygrophoraceae type)	https://www.ncbi.nlm.nih.gov/nuccore/NR_119685.1
+NR_119781.1	genbank:NR_119781.1	Cuphophyllus impurus	type	PDD 27226	outgroup	root of the tree (Hygrophoraceae type)	https://www.ncbi.nlm.nih.gov/nuccore/NR_119781.1
+NR_119782.1	genbank:NR_119782.1	Cuphophyllus griseorufescens	type	PDD 27230	outgroup	root of the tree (Hygrophoraceae type)	https://www.ncbi.nlm.nih.gov/nuccore/NR_119782.1
+NR_119884.1	genbank:NR_119884.1	Clavaria californica	type	TENN 026785	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_119884.1
+NR_119885.1	genbank:NR_119885.1	Clavaria citrinorubra	type	TENN 040464	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_119885.1
+NR_119893.1	genbank:NR_119893.1	Hygrocybe acutoconica var. microspora	type	TENN 010798	outgroup	root of the tree (Hygrophoraceae type)	https://www.ncbi.nlm.nih.gov/nuccore/NR_119893.1
+NR_119895.1	genbank:NR_119895.1	Hygrophorus monticola	type	TENN 023684	outgroup	root of the tree (Hygrophoraceae type)	https://www.ncbi.nlm.nih.gov/nuccore/NR_119895.1
+NR_119896.1	genbank:NR_119896.1	Hodophilus rugulosus	type	TENN 023664	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_119896.1
+NR_119897.1	genbank:NR_119897.1	Hygrocybe singeri	type	TENN 023666	outgroup	root of the tree (Hygrophoraceae type)	https://www.ncbi.nlm.nih.gov/nuccore/NR_119897.1
+NR_119913.1	genbank:NR_119913.1	Ramariopsis flavescens	type	TENN 027570	neighbour	Ramariopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_119913.1
+NR_120275.2	genbank:NR_120275.2	Gliophorus europerplexus	type	K 181246	outgroup	root of the tree (Hygrophoraceae type)	https://www.ncbi.nlm.nih.gov/nuccore/NR_120275.2
+NR_154086.1	genbank:NR_154086.1	Hodophilus paupertinus	type	MICH 10923	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_154086.1
+NR_154087.1	genbank:NR_154087.1	Hodophilus smithii	type	TENN 070839	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_154087.1
+NR_154106.1	genbank:NR_154106.1	Hodophilus atropunctus	type	SAV F-4842	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_154106.1
+NR_154119.1	genbank:NR_154119.1	Lamelloclavaria petersenii	type	SAV F-3493	neighbour	Lamelloclavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_154119.1
+NR_158336.1	genbank:NR_158336.1	Clavaria griseobrunnea	type	BIO Fungi 12566	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_158336.1
+NR_158505.1	genbank:NR_158505.1	Hodophilus albofloccipes	type	LE 214946	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_158505.1
+NR_158523.1	genbank:NR_158523.1	Hodophilus variabilipes	type	SLO 723	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_158523.1
+NR_163317.1	genbank:NR_163317.1	Hodophilus fuscofoetens	type	AH 49169	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_163317.1
+NR_163318.1	genbank:NR_163318.1	Hodophilus hymenocystis	type	AH 49168	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_163318.1
+NR_163319.1	genbank:NR_163319.1	Hodophilus praecox	type	AH 49170	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_163319.1
+NR_166239.1	genbank:NR_166239.1	Hodophilus cambriensis	type	SAV F:4831	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_166239.1
+NR_166351.1	genbank:NR_166351.1	Hodophilus carpathicus	type	SLO 2498	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_166351.1
+NR_166352.1	genbank:NR_166352.1	Hodophilus decurrentior	type	SAV F:3498	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_166352.1
+NR_166353.1	genbank:NR_166353.1	Hodophilus stramineus	type	SAV F:4836	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_166353.1
+NR_166562.1	genbank:NR_166562.1	Clavaria calabrica	type	ZT Myc 58697	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_166562.1
+NR_166563.1	genbank:NR_166563.1	Clavaria tyrrhenica	type	ZT Myc 58698	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_166563.1
+NR_169919.1	genbank:NR_169919.1	Hodophilus indicus	type	CAL 1526	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_169919.1
+NR_172281.1	genbank:NR_172281.1	Hodophilus anatinus	type	BP 106947	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_172281.1
+NR_172767.1	genbank:NR_172767.1	Hodophilus glaberripes	type	GDGM 72518	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_172767.1
+NR_173169.1	genbank:NR_173169.1	Ramariopsis gilibertoi	type	AMB 17688	neighbour	Ramariopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_173169.1
+NR_174884.1	genbank:NR_174884.1	Clavaria ypsilonidia	type	PDD 46673	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_174884.1
+NR_174904.1	genbank:NR_174904.1	Clavaria sinensis	type	MHHNU 8198	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_174904.1
+NR_174905.1	genbank:NR_174905.1	Clavaria griseolilacina	type	MHHNU 9722	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_174905.1
+NR_176145.1	genbank:NR_176145.1	Clavaria apulica	type	AMB 150	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_176145.1
+NR_176720.1	genbank:NR_176720.1	Clavulinopsis trigonospora	type	AMB 18557	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_176720.1
+NR_176750.1	genbank:NR_176750.1	Clavaria pisana	type	AMB 18620	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_176750.1
+NR_185716.1	genbank:NR_185716.1	Clavaria aspersa	type	MHHNU 32157	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_185716.1
+NR_185717.1	genbank:NR_185717.1	Clavaria hupingshanensis	type	MHHNU 7362	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_185717.1
+NR_189942.1	genbank:NR_189942.1	Clavaria lametina	type	AMB 18933	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_189942.1
+NR_198425.1	genbank:NR_198425.1	Clavulinopsis aspersa	type	MHHNU 10342	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_198425.1
+NR_198426.1	genbank:NR_198426.1	Clavulinopsis bicolor	type	MHHNU 10381	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_198426.1
+NR_198427.1	genbank:NR_198427.1	Clavulinopsis bispora	type	MHHNU 11188	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_198427.1
+NR_198428.1	genbank:NR_198428.1	Clavulinopsis erubescens	type	MHHNU 8040	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_198428.1
+NR_198429.1	genbank:NR_198429.1	Clavulinopsis incarnata	type	MHHNU 11330	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_198429.1
+NR_198430.1	genbank:NR_198430.1	Clavulinopsis tropicalis	type	MHHNU 10722	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_198430.1
+NR_198797.1	genbank:NR_198797.1	Ramariopsis cremeorosea	type	MCVE 31979	neighbour	Ramariopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_198797.1
+NR_200657.1	genbank:NR_200657.1	Hodophilus kearneyi	type	DAR 73919	neighbour	Hodophilus (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_200657.1
+NR_200904.1	genbank:NR_200904.1	Clavulinopsis wumengshanensis	type	SWFC CLZhao 29612	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_200904.1
+NR_200909.1	genbank:NR_200909.1	Clavulinopsis manus-buddhae	type	TENN F-067599	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_200909.1
+NR_202151.1	genbank:NR_202151.1	Gliophorus fumosus	type	TENN F-061868	outgroup	root of the tree (Hygrophoraceae type)	https://www.ncbi.nlm.nih.gov/nuccore/NR_202151.1
+NR_202544.1	genbank:NR_202544.1	Clavulinopsis aurantiocinnabarina	type	TENN F-062778	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_202544.1
+NR_202545.1	genbank:NR_202545.1	Clavulinopsis ebrioexuberans	type	TENN F-067667	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_202545.1
+NR_202546.1	genbank:NR_202546.1	Clavulinopsis cautiocolorata	type	TENN F-067381	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_202546.1
+NR_202547.1	genbank:NR_202547.1	Clavulinopsis pasimenana	type	TENN F-067586	neighbour	Clavulinopsis (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_202547.1
+NR_202598.1	genbank:NR_202598.1	Clavaria divergens	type	UNVERIFIED:  MHHNU 9857	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_202598.1
+NR_202599.1	genbank:NR_202599.1	Clavaria orientalis	type	MHHNU 7767	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_202599.1
+NR_202600.1	genbank:NR_202600.1	Clavaria tongdaoensis	type	MHHNU 11094	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_202600.1
+NR_202942.1	genbank:NR_202942.1	Roseoclavaria unikittyae	type	HKAS 153541	neighbour	Roseoclavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_202942.1
+NR_202943.1	genbank:NR_202943.1	Clavaria paisleyae	type	HKAS 153555	neighbour	Clavaria (Clavariaceae), NCBI RefSeq type	https://www.ncbi.nlm.nih.gov/nuccore/NR_202943.1
+QB444045.1	genbank:QB444045.1	Camarophyllopsis sp.	unknown	BR589	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB444045.1
+QB382442.1	genbank:QB382442.1	Camarophyllopsis deceptiva	unknown	MycoMap iNat # 143865767	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/QB382442.1
+PZ879583.1	genbank:PZ879583.1	Camarophyllopsis schulzeri	published	JA 9374	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ879583.1
+PZ997876.1	genbank:PZ997876.1	Camarophyllopsis schulzeri	unknown	MNHN-PC-PC0855458	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ997876.1
+PZ997875.1	genbank:PZ997875.1	Camarophyllopsis atrovelutina	unknown	MNHN-PC-PC0855457	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ997875.1
+PZ847755.1	genbank:PZ847755.1	Camarophyllopsis sp.	unknown	MQ24a-HRL4480	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ847755.1
+PZ847736.1	genbank:PZ847736.1	Camarophyllopsis sp.	unknown	MQ24a-HRL4451	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ847736.1
+PZ847180.1	genbank:PZ847180.1	Camarophyllopsis sp.	unknown	MQ24a-HRL4452	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ847180.1
+PZ847024.1	genbank:PZ847024.1	Camarophyllopsis sp.	unknown	MQ24a-HRL4252	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ847024.1
+PZ846699.1	genbank:PZ846699.1	Camarophyllopsis sp.	unknown	MQ24a-HRL4192	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ846699.1
+PZ627663.1	genbank:PZ627663.1	Camarophyllopsis sp.	unknown	OTA:76375	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ627663.1
+PZ621669.1	genbank:PZ621669.1	Camarophyllopsis schulzeri	unknown	BR578	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ621669.1
+PZ578098.1	genbank:PZ578098.1	Camarophyllopsis schulzeri	unknown	MONI2024111803	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ578098.1
+PZ454980.1	genbank:PZ454980.1	Camarophyllopsis schulzeri	unknown	F-2819	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ454980.1
+PQ638426.1	genbank:PQ638426.1	Camarophyllopsis sp.	unknown	GDGM91597	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ638426.1
+PZ250483.1	genbank:PZ250483.1	Camarophyllopsis sp. 'PR01'	unknown	S. D. Russell iNat # 306853321	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ250483.1
+PX897402.1	genbank:PX897402.1	Camarophyllopsis phaeophylla	unknown	NIFG0003	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX897402.1
+PV911412.1	genbank:PV911412.1	Camarophyllopsis sp. 'PA01'	unknown	OMDL iNat # 179983905	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PV911412.1
+PX642494.1	genbank:PX642494.1	Camarophyllopsis sp.	unknown	HO616963	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX642494.1
+PQ659197.1	genbank:PQ659197.1	Camarophyllopsis sp.	unknown	HO:587537	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ659197.1
+PX369535.1	genbank:PX369535.1	Camarophyllopsis schulzeri	unknown	MJ24-1068	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PX369535.1
+PP505409.1	genbank:PP505409.1	Camarophyllopsis sp.	unknown	HO 608638	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP505409.1
+PP505408.1	genbank:PP505408.1	Camarophyllopsis sp.	unknown	HO 587532	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP505408.1
+PP505407.1	genbank:PP505407.1	Camarophyllopsis sp.	unknown	HO 558963	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP505407.1
+PQ652875.1	genbank:PQ652875.1	Camarophyllopsis schulzeri	unknown	F-2818	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ652875.1
+PQ639162.1	genbank:PQ639162.1	Camarophyllopsis schulzeri	unknown	F-3704	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ639162.1
+PQ498239.1	genbank:PQ498239.1	Camarophyllopsis sp. 'HI02'	unknown	358	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PQ498239.1
+PP831663.1	genbank:PP831663.1	Camarophyllopsis sp.	unknown	TENN:077916	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP831663.1
+PP831658.1	genbank:PP831658.1	Camarophyllopsis sp.	unknown	TENN:076450	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PP831658.1
+OR567691.1	genbank:OR567691.1	Camarophyllopsis furfuracea	unknown	PDD:81869	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR567691.1
+OR567665.1	genbank:OR567665.1	Camarophyllopsis sp.	unknown	PDD:114833	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR567665.1
+OR567582.1	genbank:OR567582.1	Camarophyllopsis furfuracea	unknown	PDD:106530	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OR567582.1
+KP257107.1	genbank:KP257107.1	Camarophyllopsis sp. JMB10101304	published	JMB10101304 (TENN)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP257107.1
+KP257105.1	genbank:KP257105.1	Camarophyllopsis sp. JMB08071206	published	JMB08071206 (TENN)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP257105.1
+KP257104.1	genbank:KP257104.1	Camarophyllopsis schulzeri	published	SAV F3500 (SAV)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP257104.1
+KP257103.1	genbank:KP257103.1	Camarophyllopsis schulzeri	published	SAV F3495 (SAV)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP257103.1
+KP257102.1	genbank:KP257102.1	Camarophyllopsis schulzeri	published	CL/F01.501 (LIP, split at TENN)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP257102.1
+KP257101.1	genbank:KP257101.1	Camarophyllopsis deceptiva	published	TENN024374 (TENN)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP257101.1
+KP257100.1	genbank:KP257100.1	Camarophyllopsis deceptiva	published	PBM3973 (TENN)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP257100.1
+KP257099.1	genbank:KP257099.1	Camarophyllopsis deceptiva	published	JMB10121301 (TENN)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP257099.1
+OQ748116.1	genbank:OQ748116.1	Camarophyllopsis phaeophylla	published	IHI-22Hod4	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OQ748116.1
+ON943255.1	genbank:ON943255.1	Camarophyllopsis deceptiva	unknown	iNat66897900	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON943255.1
+OP538809.1	genbank:OP538809.1	Camarophyllopsis schulzeri	unknown	2.2.544-1	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/OP538809.1
+ON562437.1	genbank:ON562437.1	Camarophyllopsis deceptiva	unknown	(43)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/ON562437.1
+MW018880.1	genbank:MW018880.1	Camarophyllopsis sp.	unknown	HAW-F-00282	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MW018880.1
+MZ997222.1	genbank:MZ997222.1	Camarophyllopsis sp.	published	biocode09-363	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ997222.1
+MZ997221.1	genbank:MZ997221.1	Camarophyllopsis sp.	published	biocode09-357	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ997221.1
+MZ159677.1	genbank:MZ159677.1	Camarophyllopsis schulzeri	unknown	K(M):249016	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MZ159677.1
+MN619687.1	genbank:MN619687.1	Camarophyllopsis phaeophylla	published	BFF (GC02092803)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN619687.1
+MN619686.1	genbank:MN619686.1	Camarophyllopsis phaeophylla	published	E07 sp AT H5	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN619686.1
+MN619685.1	genbank:MN619685.1	Camarophyllopsis phaeophylla	published	C8-AG20	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN619685.1
+MN619684.1	genbank:MN619684.1	Camarophyllopsis phaeophylla	published	LIP0401638 (PAM05100301)	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MN619684.1
+MK894565.1	genbank:MK894565.1	Camarophyllopsis sp.	published	GDGM44501	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK894565.1
+MK894564.1	genbank:MK894564.1	Camarophyllopsis sp. MZ-2019a	published	GDGM44519	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK894564.1
+MK894563.1	genbank:MK894563.1	Camarophyllopsis sp. MZ-2019a	published	GDGM44497	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK894563.1
+MK139805.1	genbank:MK139805.1	Camarophyllopsis phaeophylla	unknown	ERRO 2013112901	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK139805.1
+MK139804.1	genbank:MK139804.1	Camarophyllopsis phaeophylla	unknown	ERRO 2013112801	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK139804.1
+MK139803.1	genbank:MK139803.1	Camarophyllopsis phaeophylla	unknown	ERRO 2012010701	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/MK139803.1
+KU882900.1	genbank:KU882900.1	Camarophyllopsis atrovelutina	published	TL2014-682591	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KU882900.1
+KU882899.1	genbank:KU882899.1	Camarophyllopsis schulzeri	published	TENN:063543	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KU882899.1
+KP965767.1	genbank:KP965767.1	Camarophyllopsis schulzeri	published	Lueck3	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KP965767.1
+JX030200.1	genbank:JX030200.1	Camarophyllopsis sp. SGT-2012	unknown	Cam_H1GY2	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/JX030200.1
+GU187556.1	genbank:GU187556.1	Camarophyllopsis schulzeri	published	GG091005	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/GU187556.1
+KY462680.1	genbank:KY462680.1	Clavariaceae sp.	published	MES-526	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/KY462680.1
+PZ847744.1	genbank:PZ847744.1	Hygrocybe atro-olivacea	unknown	MQ23-HRL2581	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ847744.1
+PZ847752.1	genbank:PZ847752.1	Hygrocybe atro-olivacea	unknown	MQ23-HRL3846	ingroup		https://www.ncbi.nlm.nih.gov/nuccore/PZ847752.1
+QUERY_iNat375587948	inat:375587948	Camarophyllopsis sp. 'VA01'	unknown	iNat 375587948	ingroup	the sequence this check is about	https://www.inaturalist.org/observations/375587948
