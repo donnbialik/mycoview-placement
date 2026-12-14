@@ -82,11 +82,14 @@ A job can hold sequences from different genera; each goes to its own tree.
 When no curated tree fits the sequence, the tool builds one for the job (rules 0.6.0). It takes every genus
 among NCBI's curated records within 3 points of the best match (at most 3, so a sequence sitting between
 *Agrocybe* and *Hebeloma* is judged on a tree holding both), fetches their ITS records from GenBank and
-iNaturalist, keeps the 150 nearest plus every type record (up to 40), roots the tree on the nearest type
+iNaturalist, keeps the 150 nearest distinct sequences plus every type record (up to 40) and one record of each
+documented species the tree would otherwise lack (up to 40), roots the tree on the nearest type
 record of another family, and then runs the same steps as on a curated tree. Three things are weaker than on
 a curated tree, and every such result says so: the names are as filed, not checked by a curator; there is
 no benchmark; and the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one
-measured for these genera. Treat the verdict as a lead to check. The reference list, alignment and tree are
+measured for these genera. Records with the same name and the same ITS sequence share one tip on the tree
+(listed as identical copies under it, never dropped), so a common sequence filed many times doesn't crowd the
+tree or split the placement weight. Treat the verdict as a lead to check. The reference list, alignment and tree are
 kept with the job on the analysis computer.
 
 **When NCBI's curated set can't name the genus** (rules 0.9.0). NCBI's curated set holds mostly records from
@@ -153,7 +156,8 @@ If the sequence you submit is already one of the tool's references (recognised b
 accession, or its iNaturalist number, in the sequence's name, or in the title of a one-sequence job),
 that reference is left out while your sequence is judged, exactly as the benchmark hides a sequence
 before putting it back. Otherwise it would match itself at 100% and the verdict would lean on its own
-name. The result says when this happened.
+name. The result says when this happened. The same holds when your record shares a tip as an identical
+copy of another reference: it is taken off that tip's copies, so the tip doesn't borrow your record's own evidence.
 
 ## Placement
 
@@ -163,6 +167,11 @@ EPA-ng tries your sequence on every branch of the reference tree and scores how 
 - **Share of the placement weight**: how much of the total fit the best spot holds. 100% means
   one clear spot; a low share means several nearby spots fit almost as well, which is normal
   inside a species where references are nearly identical.
+- **Weight next to references with identical ITS**: references with exactly the same ITS sit on
+  branches of length zero, and EPA-ng splits the weight among them, so the best spot alone can look weak
+  (14% when four identical records shared it). When the nearest reference has identical partners, the
+  result adds the weight on all their spots together: that is the share pointing at that sequence. The same is
+  done for a reference on a branch of length zero, where the weight is split over the branches meeting at it.
 - **Spots that hold 95%**: how many branches you need to cover 95% of the weight. When your
   sequence matches dozens of identical references this can be large (50 or more), each with a
   small share; that is expected. Results from version 0.5.1 and earlier counted only the 7 spots

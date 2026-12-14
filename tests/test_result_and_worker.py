@@ -264,3 +264,24 @@ def test_same_record_is_recognised_by_its_number():
     assert RUN.same_records(job3, G) == {}
     job4 = dict(job, title="", queries=[dict(label="EU623761.1_holotype", sequence=its["EU623761.1"])])
     assert RUN.same_records(job4, G) == {"EU623761.1_holotype": ("EU623761.1", "accession EU623761")}
+
+
+def test_same_record_found_among_identical_copies():
+    """A submitted record that shares a tip as an identical copy is found too (rules 0.10.0), by its copy's
+    label, so place_queries --hide takes it off that tip's copies instead of letting it lend the tip evidence."""
+    from mycoview_placement.genus import load_genus
+    G = load_genus("pluteus")
+    import csv
+    tips = {r["tip_label"] for r in csv.DictReader(open(G.path("tree", "tips.tsv")), delimiter="\t")}
+    its, k = {}, None
+    for line in open(G.path("tree", "its.fasta")):
+        line = line.strip()
+        if line.startswith(">"):
+            k = line[1:]
+            its[k] = ""
+        else:
+            its[k] += line
+    job = dict(contract=R.JOB_CONTRACT, genus="Pluteus", title="",
+               queries=[dict(label="HM562037.1", sequence=its["HM562036.1"])])
+    assert RUN.same_records(job, G) == {"HM562037.1": ("HM562037.1", "accession HM562037")}
+    assert "HM562037.1" not in tips          # a copy, not a tip of its own

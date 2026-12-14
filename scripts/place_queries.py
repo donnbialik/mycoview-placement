@@ -54,7 +54,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
+from mycoview_placement.identity import IdentityParams, align_and_score, same_sequence  # noqa: E402
 from mycoview_placement import RULES_VERSION, __version__  # noqa: E402
 from mycoview_placement.provenance import Provenance, apply_shared_tips, counts_as_support  # noqa: E402
 from mycoview_placement.genus import load_genus, iqtree_to_raxml  # noqa: E402
@@ -282,6 +282,42 @@ def edge_clades(jplace_tree_text, outgroup):
     return out
 
 
+SPOT_TOL = 0.001   # substitutions per site: a placement this close to a node is at that node
+ZERO_BRANCH = 1e-5  # a branch this short is length zero (IQ-TREE writes its minimum, 1e-6, not 0)
+
+
+def tip_spots(jplace_tree_text):
+    """tip -> [(edge, end, length)]: the edges meeting at the point where the tip sits.
+
+    A tip on a branch of length zero sits on the node above it, and that node can be joined to others by
+    zero-length branches (copies of one sequence). EPA-ng then splits a query's weight over every edge meeting
+    at that point (iNat 417378280 next to the one PNW10 tip: about a third each on three edges), though all of
+    it points at that tip. end says which end of the edge touches the point: "child" (the placement must be
+    within SPOT_TOL of the edge's lower end; jplace distal_length is measured from that end) or "parent"."""
+    root = parse_newick(re.sub(r"\[[^\]]*\]", "", jplace_tree_text))
+    nodes = list(root.walk())
+    # clusters of nodes joined by zero-length edges
+    rep_of = {id(n): n for n in nodes}
+
+    def find(n):
+        while rep_of[id(n)] is not n:
+            n = rep_of[id(n)]
+        return n
+    for n in nodes:
+        if n.parent is not None and n.length <= ZERO_BRANCH:
+            a, b = find(n), find(n.parent)
+            if a is not b:
+                rep_of[id(a)] = b
+    edges_at = {}
+    for n in nodes:
+        if n.edge is None:
+            continue
+        edges_at.setdefault(id(find(n)), []).append((n.edge, "child", n.length))
+        if n.parent is not None:
+            edges_at.setdefault(id(find(n.parent)), []).append((n.edge, "parent", n.length))
+    return {n.name: edges_at.get(id(find(n)), []) for n in nodes if not n.children}
+
+
 # ----------------------------------------------------------------------------- query sets
 
 PROV_RANK = {"type": 0, "published": 1, "expert_vouchered": 2, "specialist_unvouchered": 2.5, "expert_unvouchered": 3,
@@ -385,7 +421,7 @@ def load_calibration(path):
     return CAL
 
 
-def placement_summary(pq, ec, ref, tipinfo):
+def placement_summary(pq, ec, ref, tipinfo, spots=None):
     pl = sorted(pq["p"], key=lambda x: (-x[2], x[0]))     # edge, logL, lwr, distal, pendant; ties by edge
     best = pl[0]
     keep, cum = [], 0.0
@@ -414,7 +450,29 @@ def placement_summary(pq, ec, ref, tipinfo):
         among = f"neighbours (not {G.name}): " + describe(union, tipinfo, limit=3)
     else:
         among = f"between {G.name} and its neighbours"
+    # Records with identical ITS sit on zero-length branches, so EPA-ng splits the weight among their spots
+    # (iNat 417378280: 14% on the best spot, spread over four identical PNW10 tips). The weight on all spots
+    # next to references identical to the nearest one is the share that points at that sequence.
+    near_tip = min(best_clade, key=lambda t: (t not in ITS_SEQS, t))
+    # Also counted: the edges meeting at the point where those tips sit (tip_spots): next to a single tip on a
+    # zero-length branch the weight is split over three edges (417378280 next to the one PNW10 tip: 34%).
+    same = {t for t, s in ITS_SEQS.items() if near_tip in ITS_SEQS and same_sequence(s, ITS_SEQS[near_tip])} or {near_tip}
+    at = {}
+    for tip in same:
+        for e, end, ln in (spots or {}).get(tip, []):
+            at.setdefault(e, set()).add((end, ln))
+
+    def next_to(p):
+        if ec[p[0]] <= same:
+            return True
+        return any(ln <= ZERO_BRANCH or (p[3] <= SPOT_TOL if end == "child" else ln - p[3] <= SPOT_TOL)
+                   for end, ln in at.get(p[0], ()))
+    same_w = sum(p[2] for p in pl if next_to(p))
+    if len(same) < 2 and same_w <= best[2] + 0.005:
+        same_w = None            # nothing to add to the best spot's own share
     return dict(
+        identical_refs=len(same) if same_w is not None else "",
+        identical_refs_weight=round(min(same_w, 1.0), 4) if same_w is not None else "",
         best_edge=best[0], best_lwr=round(best[2], 4), pendant_length=round(best[4], 5),
         far_from_references="yes" if best[4] > FAR_PENDANT else "no",
         placements_for_95pct=len(keep), weight_in_spots=round(min(cum, 1.0), 4), landing=where, lands_among=among,
@@ -468,16 +526,18 @@ def _say(method, mates, tipinfo):
 
 def name_identity(hits, tipinfo):
     """Best adjusted identity per species name: to documented references, and to any reference."""
-    doc, anyp, diffs = {}, {}, {}
+    doc, anyp, diffs, tips = {}, {}, {}, {}
     for ident, _cov, tip, r in hits:
         t = tipinfo[tip]
         nm = t["name"]
-        if ident > anyp.get(nm, -1.0) and r is not None:
-            diffs[nm] = (r.edits, r.scored_positions)    # adjusted differences behind the best identity
+        if ident > anyp.get(nm, -1.0):
+            tips[nm] = tip                               # the record behind the best identity
+            if r is not None:
+                diffs[nm] = (r.edits, r.scored_positions)    # adjusted differences behind the best identity
         anyp[nm] = max(anyp.get(nm, 0.0), ident)
         if counts_as_support(Provenance(t["provenance"])):
             doc[nm] = max(doc.get(nm, 0.0), ident)
-    return dict(doc=doc, any=anyp, diffs=diffs)
+    return dict(doc=doc, any=anyp, diffs=diffs, tips=tips)
 
 
 def closest_note(names, ident, show=lambda n: n):
@@ -516,6 +576,20 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
         if best_doc[1] >= cut:
             return (f"Unresolved: mPTP and ASAP keep it on its own, but it is {_pct(best_doc[1])} identical "
                     f"to documented {best_doc[0]}, inside the {RANGE} (>= {_pct(cut)})")
+        # an undocumented or provisional record inside the range: it can't count as support, but a sequence that
+        # close is most likely the same species, so "distinct" would overstate it (14 Dec 2026, job 10: 99.6% to
+        # Rutstroemia sp. MK213356 with all the placement weight beside it, called "Sister but distinct")
+        best_any = max(((n, v) for n, v in ident["any"].items() if v >= cut), key=lambda kv: kv[1], default=None)
+        if best_any:
+            nm = CODED_SP.sub(r"sp. '\1'", best_any[0])
+            tip = ident.get("tips", {}).get(best_any[0])
+            if tip in tipinfo:
+                nm += f" ({tipinfo[tip].get('seq_id', tip).split(':', 1)[-1]})"
+            return (f"Unresolved: mPTP and ASAP keep it on its own, but it is {_pct(best_any[1])} identical to "
+                    f"{nm} (no independent evidence for that name, so it is shown, not counted), "
+                    f"inside the {RANGE} (>= {_pct(cut)}); its closest documented reference "
+                    f"({best_doc[0] or 'none'}, {_pct(best_doc[1])}) is below it. It most likely belongs with that "
+                    f"record; a documented specimen of it would settle the name")
         return (f"Sister but distinct: mPTP and ASAP both keep it on its own, and its closest documented "
                 f"reference ({best_doc[0] or 'none'}, {_pct(best_doc[1])}) is below the {RANGE} "
                 f"(>= {_pct(cut)}); an exploratory reading: on ITS alone this is not evidence of a new species")
@@ -749,6 +823,7 @@ def detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial, k=10):
 
 
 _LOO = None
+ITS_SEQS = {}  # tip -> ITS region (tree/its.fasta), for the weight on identical references
 COPIES = {}   # tip -> records with the same name and identical ITS that share it (identical_copies.tsv)
 
 
@@ -837,9 +912,14 @@ def main():
     for r in tips + log_rows:
         r["provenance"] = prov_now.get(r["seq_id"], r["provenance"])
     tipinfo = {t["tip_label"]: t for t in tips}
-    if (TREE / "identical_copies.tsv").exists():
-        apply_shared_tips(tips, read_tsv(TREE / "identical_copies.tsv"), prov_now)
-        for r in read_tsv(TREE / "identical_copies.tsv"):
+    copy_rows = read_tsv(TREE / "identical_copies.tsv") if (TREE / "identical_copies.tsv").exists() else []
+    # --hide can also name a record that shares a tip as an identical copy (the submitted record itself): it is
+    # taken off that tip's copies, so it neither lends the tip its evidence nor is listed as a copy of itself
+    hidden_copies = {t for t in a.hide.split(",") if t} & {r["tip_label"] for r in copy_rows}
+    copy_rows = [r for r in copy_rows if r["tip_label"] not in hidden_copies]
+    if copy_rows:
+        apply_shared_tips(tips, copy_rows, prov_now)
+        for r in copy_rows:
             COPIES.setdefault(r["copy_of_tip"], []).append(dict(
                 seq_id=r["seq_id"], name=r["name"], provenance=prov_now.get(r["seq_id"], r["provenance"]),
                 specimen=r["specimen"], source_url=r["source_url"]))
@@ -847,18 +927,21 @@ def main():
     aln_full = read_fasta(TREE / "alignment.fasta")
     its = read_fasta(TREE / "its.fasta")
     ref_len = int(statistics.median(len(v) for v in its.values()))
+    ITS_SEQS.update({k: v.upper() for k, v in its.items()})
 
     def partial_of(seq):
         n = len(seq.replace("-", ""))
         return (n, ref_len) if n < PARTIAL_FRACTION * ref_len else None
     tree_text = (TREE / "tree.treefile").read_text()
-    hidden = [t for t in a.hide.split(",") if t]
+    hidden = [t for t in a.hide.split(",") if t and t not in hidden_copies]
     missing = [t for t in hidden if t not in tipinfo]
     if missing:
         sys.exit(f"--hide: not tips of the {G.name} tree: {', '.join(missing)}")
     if hidden:
         aln_full = {k: v for k, v in aln_full.items() if k not in hidden}
         its = {k: v for k, v in its.items() if k not in hidden}
+        for k in hidden:
+            ITS_SEQS.pop(k, None)
         neighbours = [n for n in neighbours if n not in hidden]
 
     # 0. trimAl's column map, re-derived and checked against the committed trimmed alignment
@@ -1056,10 +1139,11 @@ def main():
         write_fasta(work / "setA.query.fasta", {q["query"]: q_aln[q["query"]] for q in set_a})
         jp, by_name, edpl, _ = place(ref_full, trimmed, work / "setA.query.fasta", a_dir)
         ec = edge_clades(jp["tree"], OUTGROUP)
+        spots_a = tip_spots(jp["tree"])
         rows_a = []
         for q in set_a:
             row = dict(q)
-            row.update(placement_summary(by_name[q["query"]], ec, ref_full, tipinfo))
+            row.update(placement_summary(by_name[q["query"]], ec, ref_full, tipinfo, spots_a))
             row["edpl"] = round(edpl.get(q["query"], float("nan")), 5)
             rows_a.append(row)
         grafted_a = (a_dir / "epa_result.newick").read_text()
@@ -1098,7 +1182,7 @@ def main():
         jpb, by_b, edpl_b, _ = place(ref_b, msa, bdir.with_suffix(".query.fasta"), bdir)
         ecb = edge_clades(jpb["tree"], OUTGROUP)
         row = dict(q)
-        row.update(placement_summary(by_b[q["query"]], ecb, ref_b, tipinfo))
+        row.update(placement_summary(by_b[q["query"]], ecb, ref_b, tipinfo, tip_spots(jpb["tree"])))
         row["edpl"] = round(edpl_b.get(q["query"], float("nan")), 5)
         before_m = {t for t, gg in base_groups.items() if gg == base_groups.get(tip) and t != tip}
         before_a = set(asap_mates(base_asap, tip) or []) if base_asap else None
@@ -1155,7 +1239,7 @@ def main():
         reference_only_groups=len(set(base_asap[1].values())) if base_asap else None)
     fields = ["query", "set", "seq_id", "name", "name_as_filed", "provenance", "specimen", "why_chosen", "leaning",
               "came_back_right", "reversed", "aligned_bases", "landing", "lands_among", "best_lwr",
-              "placements_for_95pct", "weight_in_spots", "edpl", "pendant_length", "far_from_references",
+              "placements_for_95pct", "weight_in_spots", "identical_refs", "identical_refs_weight", "edpl", "pendant_length", "far_from_references",
               "home_clade", "home_clade_size", "home_clade_support",
               "mptp_group_size", "mptp_group", "mptp_same_group_as_before",
               "asap_group_size", "asap_group", "asap_same_group_as_before",

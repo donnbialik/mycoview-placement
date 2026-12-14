@@ -251,8 +251,12 @@ def draw(grafted_text: str, ref_text: str, query: str, info: dict, seqs: dict, q
                 clade_refs=len(refs(clade)), whole_tree_refs=len(refs(root)))
 
 
-def caption(*, tree_kind: str, placement_weight: float | None, rooted_on: str, rules: str) -> str:
+def caption(*, tree_kind: str, placement_weight: float | None, rooted_on: str, rules: str,
+            identical_weight: float | None = None, identical_refs: int | None = None) -> str:
     w = f"{placement_weight:.0%}" if placement_weight is not None else "?"
+    if identical_weight is not None and identical_refs:
+        w += (f" on the best spot, {identical_weight:.0%} next to the {identical_refs} references with identical ITS"
+              if identical_refs > 1 else f" on the best spot, {identical_weight:.0%} touching the nearest reference")
     return (f"ITS ML tree excerpt ({tree_kind}; IQ-TREE, 1,000 UFBoot; rooted on {rooted_on}); "
             f"the sequence was added by EPA-ng after the tree search (placement weight {w}), so its own branch "
             f"has no bootstrap value; support shown where UFBoot ≥ 70; \"=\" identical where they overlap, "

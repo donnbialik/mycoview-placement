@@ -209,6 +209,16 @@ def _equivalent(x: str, y: str, ambiguity: bool | str) -> bool:
     return len(sx) == 1 or len(sy) == 1
 
 
+def same_sequence(a: str, b: str) -> bool:
+    """Two sequences are the same if they have the same length and every position agrees, an ambiguity code
+    counting as agreeing with any base it allows (Y with C or T), as adjusted identity scores them. Used to give
+    identical copies one tree tip; a read with Y where another has C is the same sequence, not a new one."""
+    a, b = a.upper(), b.upper()
+    if a == b:
+        return True
+    return len(a) == len(b) and all(x == y or _equivalent(x, y, True) for x, y in zip(a, b))
+
+
 # ----------------------------------------------------------------------- alignment
 
 def _expand(cigar: str, query: str, target: str, t_start: int) -> tuple[str, str]:

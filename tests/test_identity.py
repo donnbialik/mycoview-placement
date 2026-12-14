@@ -110,3 +110,11 @@ def test_plain_substitution_next_to_repeat_is_not_a_boundary_case():
     r = score_alignment("GATCCAGAT", "GATCGAGAT")   # C vs G: only one side extends a repeat
     assert r.boundary_substitutions_forgiven == 0 and r.identity_boundary_counted is None
     assert r.edits == 1
+
+
+def test_same_sequence_allows_compatible_ambiguity_codes():
+    """Three Ramaria sp. 'PNW10' records differ only at Y against C: one sequence, one tip (rules 0.10.0)."""
+    from mycoview_placement.identity import same_sequence
+    assert same_sequence("ACGTCA", "ACGTYA") and same_sequence("acgtca", "ACGTCA")
+    assert not same_sequence("ACGTCA", "ACGTRA")      # R = A/G: not compatible with C
+    assert not same_sequence("ACGTCA", "ACGTC")       # different length

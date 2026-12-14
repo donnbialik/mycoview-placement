@@ -181,6 +181,21 @@ def same_records(job: dict, G) -> dict:
             alias_of[other] = acc
         for m in re.finditer(r"inat[:_](\d+)", t["seq_id"] + " " + t["specimen"] + " " + t["tip_label"], re.I):
             by_inat[m.group(1)] = t["tip_label"]
+    # records that share a tip as identical copies (genus.json share_identical_tips): matched the same way,
+    # compared with the tip's ITS; hiding one takes it off the tip's copies (place_queries --hide)
+    copies = G.path("tree", "identical_copies.tsv")
+    for c in (read_tsv(copies) if copies.exists() else []):
+        lab, tip = c["tip_label"], c["copy_of_tip"]
+        if tip not in its:
+            continue
+        its[lab] = its[tip]
+        acc = c["seq_id"].split(":", 1)[-1].split(".")[0].upper()
+        by_acc.setdefault(acc, lab)
+        for other in aliases.get(acc, ()):
+            by_acc.setdefault(other, lab)
+            alias_of.setdefault(other, acc)
+        for m in re.finditer(r"inat[:_](\d+)", c["seq_id"] + " " + c["specimen"] + " " + lab, re.I):
+            by_inat.setdefault(m.group(1), lab)
     out = {}
     qs = job["queries"]
     for q in qs:
@@ -360,6 +375,35 @@ def _broad_query(q: dict, info: dict, o: dict | None, why: str, fly_skip: str, r
     return q
 
 
+def _float(x) -> float | None:
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return None if v != v else v
+
+
+def _kept_text(st: dict) -> str:
+    """What the on-the-fly tree holds, in words (rules 0.10.0: places go to distinct sequences, not records)."""
+    if "distinct_sequences" not in st:            # a set built before 0.10.0
+        return (f"kept the {st['kept']} nearest usable records ({st['types']} from type material; identity "
+                f"{st['farthest']:.1%} to {st['nearest']:.1%})")
+    out = (f"kept the {st['distinct_sequences']} distinct sequences nearest it and every record carrying one of them "
+           f"({st['kept']} records; {st['types']} from type material; identity {st['farthest']:.1%} to {st['nearest']:.1%})")
+    if st.get("lineages_added"):
+        out += (f", with {st['lineages_added']} documented species added so the tree covers the genus's named lineages, "
+                "not only the nearest ones")
+    if st.get("tips"):
+        out += (f". On the tree, records with the same name and identical ITS share one tip: {st['tips']} tips, "
+                f"{st.get('identical_copies', 0)} records listed as identical copies of a tip (each is still named in the "
+                "closest references), so many copies of one sequence don't crowd the tree or split the placement weight")
+        if st.get("copies_listed_not_built"):
+            out += (f". Past {ondemand.MAX_COPIES} records of one name on one sequence, the rest ({st['copies_listed_not_built']}) "
+                    "were listed as copies without going through the tree builder (identical over the stretch this "
+                    "sequence covers)")
+    return out
+
+
 def _mptp_mode_text(info: dict) -> str:
     """How mPTP's mode was chosen for an on-the-fly tree (from the placement's run_info.json)."""
     try:
@@ -420,7 +464,9 @@ def tree_excerpts(G, pdirs: list, labels: list, tree_kind: str, rooted_on: str) 
             out[lab] = dict(text=d["text"], records=len(d["tips"]), clade_references=d["clade_refs"],
                             tree_references=d["whole_tree_refs"],
                             caption=excerpt_mod.caption(tree_kind=tree_kind, placement_weight=w,
-                                                        rooted_on=rooted_on, rules=RULES_VERSION))
+                                                        rooted_on=rooted_on, rules=RULES_VERSION,
+                                                        identical_weight=_float(r.get("identical_refs_weight")),
+                                                        identical_refs=int(r["identical_refs"]) if str(r.get("identical_refs") or "").isdigit() else None))
     return out
 
 
@@ -665,9 +711,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                 result=(f"Built for this job from {info['genbank']} GenBank and {info['inat']} iNaturalist ITS records of "
                         f"{', '.join(info['genera'])} (fetched {info['fetched'][:10]}; {_fetch_coverage_text(info)})"
                         + (f"; genera chosen because {info['candidates']}" if info.get("candidates") else "")
-                        + f"; kept the {st['kept']} nearest "
-                        f"usable records ({st['types']} from type material; identity {st['farthest']:.1%} to "
-                        f"{st['nearest']:.1%}), rooted on {info['outgroup']}. Species groups are judged inside "
+                        + f"; {_kept_text(st)}, rooted on {info['outgroup']}. Species groups are judged inside "
                         f"{st.get('ingroup', '?')}, the genus of the nearest record ({st.get('ingroup_records', '?')} records); "
                         f"the other genera stay on the tree as neighbours. {_mptp_mode_text(info)}Names are as filed, not curated, and "
                         f"the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one "

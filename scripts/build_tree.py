@@ -214,22 +214,35 @@ def main():
     #     with the tip that stands for them, and placement results name them as copies of that tip.
     copies = []
     if G.share_identical_tips:
-        same = {}
-        for lab in keep:
+        # "identical" = same length, every position agreeing, an ambiguity code agreeing with the bases it
+        # allows (Y with C), as adjusted identity scores it (rules 0.10.0; the three Ramaria sp. 'PNW10'
+        # records differ only at Y/C and had stayed three tips). Records are grouped with the first group
+        # whose first record they match, best-documented and least ambiguous first.
+        from mycoview_placement.identity import same_sequence
+        groups_by = {}
+        order = sorted((l for l in keep if by_label[l]["seq_id"] not in outgroups),
+                       key=lambda l: (PROV_RANK.get(by_label[l]["provenance"], 9),
+                                      sum(c not in "ACGT" for c in passed[l]), l))
+        for lab in order:
             r = by_label[lab]
-            if r["seq_id"] in outgroups or r["seq_id"] in neighbour_ids:
-                continue
-            same.setdefault((r["name"], passed[lab]), []).append(lab)
+            # neighbours share tips too (an on-the-fly tree's neighbour genera can hold many copies); the
+            # key holds the role, so a neighbour and an ingroup record never share a tip
+            bucket = groups_by.setdefault((r["seq_id"] in neighbour_ids, r["name"]), [])
+            home = next((g for g in bucket if same_sequence(passed[g[0]], passed[lab])), None)
+            if home is None:
+                bucket.append([lab])
+            else:
+                home.append(lab)
+        same = {(k, i): labs for k, b in groups_by.items() for i, labs in enumerate(b)}
         dropped_copies = set()
-        for (name, _s), labs in same.items():
+        for _k, labs in same.items():
             if len(labs) < 2:
                 continue
-            labs.sort(key=lambda l: (PROV_RANK.get(by_label[l]["provenance"], 9), l))
             for l in labs[1:]:
                 dropped_copies.add(l)
                 copies.append((l, labs[0]))
                 decisions.append((by_label[l], "collapsed",
-                                  f"identical ITS and same name as {by_label[labs[0]]['seq_id']} (shares its tip)"))
+                                  f"identical ITS{'' if passed[l] == passed[labs[0]] else ' (differing only at ambiguity codes)'} and same name as {by_label[labs[0]]['seq_id']} (shares its tip)"))
         keep = [l for l in keep if l not in dropped_copies]
     for lab in keep:
         decisions.append((by_label[lab], "kept", ""))

@@ -221,3 +221,51 @@ def test_a_failed_step_names_the_program_and_its_error(tmp_path):
     with open(tmp_path / "log.txt", "w") as log:
         with pytest.raises(place.StepFailed, match=r"stopped \(exit 3\): something went wrong"):
             place.run([sys.executable, script], log)
+
+
+def test_weight_on_identical_references_is_summed(monkeypatch):
+    """EPA-ng splits the weight among references with identical ITS; the summed share is reported."""
+    from types import SimpleNamespace
+    monkeypatch.setattr(place, "G", SimpleNamespace(name="Ramaria", neighbour_role="neighbour_not_genus"), raising=False)
+    s, o = "ACGT" * 100, "TTGA" * 100
+    monkeypatch.setattr(place, "ITS_SEQS", {"A": s, "B": s, "C": s, "D": o, "OUT": o})
+    jtree = "((((A:0{0},B:0{1}):0{2},C:0{3}):0.1{4},D:0.2{5}):0.1{6},OUT:0.5{7}){8};"
+    ec = place.edge_clades(jtree, "OUT")
+    ref = place.RefTree("((((A:0,B:0):0,C:0)99/100:0.1,D:0.2)99/100:0.1,OUT:0.5);")
+    info = {t: dict(name=f"Sp {t}", provenance="unknown", role="outgroup" if t == "OUT" else "ingroup", specimen="")
+            for t in "A B C D OUT".split()}
+    pq = dict(p=[[0, -1, 0.3, 0, 0.01], [1, -1, 0.25, 0, 0.01], [3, -1, 0.2, 0, 0.01], [2, -1, 0.15, 0, 0.01],
+                 [4, -1, 0.05, 0, 0.01], [5, -1, 0.05, 0, 0.01]])
+    row = place.placement_summary(pq, ec, ref, info)
+    assert row["best_lwr"] == 0.3 and row["identical_refs"] == 3
+    assert abs(row["identical_refs_weight"] - 0.95) < 1e-9    # edges 0-3 and the stem of A-C (4); not D (5)
+
+
+def test_alone_but_inside_range_of_an_undocumented_record_is_unresolved():
+    """Job 10 (14 Dec 2026): 99.6% to Rutstroemia sp. MK213356, mPTP and ASAP alone: not 'Sister but distinct'."""
+    ident = dict(doc={"Rutstroemia punicae": 0.935}, any={"Rutstroemia punicae": 0.935, "Rutstroemia sp.": 0.9958},
+                 diffs={}, tips={"Rutstroemia sp.": "MK213356.1"})
+    info = dict(_info(), **{"MK213356.1": dict(name="Rutstroemia sp.", provenance="unknown", role="ingroup",
+                                               specimen="", seq_id="genbank:MK213356.1")})
+    out = place.leaning_with_identity([], [], info, ident, 0.9841)
+    assert "Rutstroemia sp. (MK213356.1)" in out
+    assert out.startswith("Unresolved") and "Rutstroemia sp." in out and "99.6%" in out
+    ident["any"]["Rutstroemia sp."] = 0.97
+    assert place.leaning_with_identity([], [], _info(), ident, 0.9841).startswith("Sister but distinct")
+
+
+def test_weight_at_a_tip_on_a_zero_length_branch_is_summed(monkeypatch):
+    """417378280 beside the one PNW10 tip: the weight was split over the three edges meeting at it."""
+    from types import SimpleNamespace
+    monkeypatch.setattr(place, "G", SimpleNamespace(name="Ramaria", neighbour_role="neighbour_not_genus"), raising=False)
+    monkeypatch.setattr(place, "ITS_SEQS", {"P": "ACGT" * 50, "C": "TTGA" * 50, "D": "GGCA" * 50, "OUT": "CATG" * 50})
+    jtree = "(((P:0.000001{0},C:0.05{1}):0.04{2},D:0.2{3}):0.1{4},OUT:0.5{5}){6};"   # IQ-TREE's minimum, not 0
+    ec = place.edge_clades(jtree, "OUT")
+    ref = place.RefTree("(((P:0.000001,C:0.05)99/100:0.04,D:0.2)99/100:0.1,OUT:0.5);")
+    info = {t: dict(name=f"Sp {t}", provenance="unknown", role="outgroup" if t == "OUT" else "ingroup", specimen="")
+            for t in "P C D OUT".split()}
+    # edge, logL, lwr, distal, pendant: P's edge; C's edge at its top end (0.05 from C); the edge above (P,C) at its
+    # lower end; and C's edge halfway (not at P's point)
+    pq = dict(p=[[0, -1, 0.34, 0, 0.01], [1, -1, 0.33, 0.05, 0.01], [2, -1, 0.30, 0.0, 0.01], [1, -1, 0.03, 0.025, 0.01]])
+    row = place.placement_summary(pq, ec, ref, info, place.tip_spots(jtree))
+    assert row["identical_refs"] == 1 and abs(row["identical_refs_weight"] - 0.97) < 1e-9
