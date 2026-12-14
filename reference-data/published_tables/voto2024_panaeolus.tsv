@@ -1,0 +1,201 @@
+# Voto P, Angelini C (2024) Studies in the Panaeolus papilionaceus complex (Agaricales, Galeropsidaceae): two new species discovered in the Dominican Republic and Australia. MycolObs 9:1-32, Table 1
+# https://www.mycolobs-journal.org/Volumi/MycolObs09p01-32.pdf
+# All 197 ITS rows of Table 1 (pdftotext, 2026-12-14). name_in_paper = the paper's current name (its "current name" column, or the GenBank name when that column is empty); name_in_genbank as printed; type = T holotype, P paratype, L lectotype. * = name from Malysheva et al. 2019, ** = Asif et al. 2023.
+accession	name_in_paper	collection	locus	name_in_genbank	type
+MK397580	Panaeolus plantaginiformis	LE 2863/Uzbekistan	ITS	Galeropsis bispora	T
+JX968154	Panaeolus desertorum	NL-1863/Hungary	ITS	Galeropsis desertorum	
+MK397542	Panaeolus desertorum	AH 9990/Spain	ITS	Gastrocybe iberica	T
+MK397543	Panaeolus desertorum	AH 9993/Spain	ITS	Galeropsis iberica	P
+MK397544	Panaeolus desertorum	AH 10396/Spain	ITS	Galeropsis iberica	
+MK397545	Panaeolus desertorum	AH 42860/Spain	ITS	Galeropsis iberica	
+MK397546	Panaeolus desertorum	AH 10493/Spain	ITS	Galeropsis iberica	
+MH856251	Panaeolus acuminatus	CBS:270.47/?	ITS	Panaeolus acuminatus	
+OQ372246	Panaeolus acuminatus	inaturalist.org/observations/141352004/USA	ITS	Panaeolus acuminatus	
+OR035540	Panaeolus acuminatus	SGL09/China	ITS	Panaeolus acuminatus	
+MH856250	Panaeolus acuminatus	CBS 269.47/?	ITS	Panaeolus acuminatus	
+MW352021	Panaeolus olivaceus	PRM 935914/Czech Republic	ITS	Panaeolus acuminatus	
+JF908518	Panaeolus sp.	4084/Italy	ITS	Panaeolus acuminatus	
+KM982723	Panaeolus alcis	Mushroom Observer #88085/Sweden	ITS	Panaeolus alcis	
+MW597122	Panaeolus alcis	SAT-14-239-20/USA(Alaska)	ITS	Panaeolus alcis	
+MF497585	Panaeolus antillarum	SFSU:DED7874/Thailand	ITS	Panaeolus antillarum	
+PP590043	Panaeolus antillarum	PAD H0061942/Dominican Republic	ITS	Panaeolus antillarum	
+MF497586	Panaeolus antillarum	CORT:013830/Dominican Republic	ITS	Panaeolus antillarum	
+ON059337	Panaeolus antillarum	JL27/China	ITS	Panaeolus antillarum	
+OR364524	Panaeolus antillarum	NSK 1017353/Russia	ITS	Panaeolus antillarum	
+ON024905	Panaeolus antillarum	EGDA-N15/Egypt	ITS	Panaeolus antillarum	
+OR035499	Panaeolus antillarum	BR5020167127933/Togo	ITS	Panaeolus antillarum	
+KR998382	Panaeolus antillarum	WANG 140007/Taiwan	ITS	Panaeolus antillarum	
+OQ746434	Panaeolus antillarum	FLAS-F-69480/USA	ITS	Panaeolus antillarum	
+MZ735416	Panaeolus antillarum	DQS36F/Philippines	ITS	Panaeolus antillarum	
+OR035522	Panaeolus antillarum	HYW22/Thailand	ITS	Panaeolus antillarum	
+OR035520	Panaeolus antillarum	HYW21/Thailand	ITS	Panaeolus antillarum	
+NR_169700	Panaeolus axfordii	MFLU:19-2367/China	ITS	Panaeolus axfordii	T
+MT110229	Panaeolus cyanescens	KaiR95/Benin	ITS	Panaeolus bisporus	
+MG966283	Panaeolus cyanescens	MushroomObserver.org/188954/USA	ITS	Panaeolus bisporus	
+OR035518	Panaeolus cyanescens	HYW197/China	ITS	Panaeolus bisporus	
+OR035542	Panaeolus cyanescens	T2507/China	ITS	Panaeolus bisporus	
+AB158633	Panaeolus cyanescens	NBRC-30222/Japan?	ITS	Panaeolus cambodginiens	
+JF908522	Panaeolus papilionaceus	10141/Italy	ITS	Panaeolus campanulatus	
+MT451920	Panaeolus papilionaceus	Mushroom2/China	ITS	Panaeolus campanulatus	
+JF961376	Panaeolus cinctulus	/China	ITS	Panaeolus campanulatus	
+KX010428	Panaeolus foenisecii	Mushroom Observer 90428/USA	ITS	Panaeolus castaneifolius	
+OQ147191	Panaeolus cinctulus	iNAT:56796374/USA	ITS	Panaeolus cinctulus	
+OP751540	Panaeolus cinctulus	iNAT:126276059/USA	ITS	Panaeolus cinctulus	
+OP549138	Panaeolus cinctulus	S.D. Russell ONT iNaturalist 130442846/USA	ITS	Panaeolus cinctulus	
+MW352022	Panaeolus cinctulus	PRM 935916, Mushroom Observer 204889/Italy	ITS	Panaeolus cinctulus	
+MH590045	Panaeolus cinctulus	Mushroom Observer # 321948/USA	ITS	Panaeolus cinctulus	
+OR987159	Panaeolus cinctulus	OMDL K. Canan iNaturalist # 169757989/USA	ITS	Panaeolus cinctulus	
+OR987260	Panaeolus cinctulus	OMDL K. Canan iNaturalist # 170057671/USA	ITS	Panaeolus cinctulus	
+OQ389417	Panaeolus cinctulus	iNat86856915/USA	ITS	Panaeolus cinctulus	
+OR035501	Panaeolus cinctulus	BR5020180462561/Netherlands	ITS	Panaeolus cinctulus	
+OR035517	Panaeolus cinctulus	HYW186/China	ITS	Panaeolus cinctulus	
+OQ450458	Panaeolus cyanescens	AF163/China	ITS	Panaeolus cyanescens	
+KT002152	Panaeolus cyanescens	D36/China	ITS	Panaeolus cyanescens	
+OP862802	Panaeolus cyanescens	MHHNU 31855/China	ITS	Panaeolus cyanescens	
+MK855517	Panaeolus cyanescens	SIV1/India	ITS	Panaeolus cyanescens	
+MK855516	Panaeolus cyanescens	FS1/India	ITS	Panaeolus cyanescens	
+MK855518	Panaeolus cyanescens	SIV2/India	ITS	Panaeolus cyanescens	
+OR668690	Panaeolus cyanescens	LAH37983_Panaeolus_cyanescens_sm38/Pakistan	ITS	Panaeolus cyanescens	
+OR668692	Panaeolus cyanescens	LAH37985_Panaeolus_cyanescens_sm40/Pakistan	ITS	Panaeolus cyanescens	
+OR664094	Panaeolus cyanescens	MES-4248/USA	ITS	Panaeolus cyanescens	
+OR062405	Panaeolus cyanescens	BP17M/Philippines	ITS	Panaeolus cyanescens	
+KU640168	Panaeolus cyanescens	1S/Croatia?	ITS	Panaeolus cyanescens	
+HM035084	Panaeolus cyanescens	18S/?	ITS	Panaeolus cyanescens	
+EU834287	Panaeolus cyanescens	n. 6576 AQUI/Italy	ITS	Panaeolus cyanescens var. bisporus	
+MK397566	Panaeolus desertorum	LE 313090/Russia	ITS	Panaeolus desertorum	
+MK397568	Panaeolus desertorum	LE 313250/Russia	ITS	Panaeolus desertorum	
+MK397567	Panaeolus desertorum	LE 313091/Greece	ITS	Panaeolus desertorum	
+MH055384	Panaeolus plantaginiformis	LE 2864/Uzbekistan	ITS	Panaeolus desertorum	
+MH055383	Panaeolus plantaginiformis	LE 2865/Uzbekistan	ITS	Panaeolus desertorum	
+OR242695	Panaeolus fimicola	NSK 1017274/Russia	ITS	Panaeolus fimicola	
+MT451924	Panaeolus fimicola	Mushroom6/China	ITS	Panaeolus fimicola	
+MT347601	Panaeolus fimicola	20180624002/China	ITS	Panaeolus fimicola	
+JF908514	Panaeolus fimicola	474/Italy	ITS	Panaeolus fimicola	
+OQ927089	Panaeolus fimicola	HMJAU66147/China	ITS	Panaeolus fimicola	
+KC176293	Panaeolus foenisecii	T-790/USA	ITS	Panaeolus foenisecii	
+ON561649	Panaeolus foenisecii	S.D. Russell MycoMap # 5430/USA	ITS	Panaeolus foenisecii	
+OQ297023	Panaeolus foenisecii	S.D. Russell ONT iNaturalist # 141290781/USA	ITS	Panaeolus foenisecii	
+OM212934	Panaeolus foenisecii	iNAT:21657597/USA	ITS	Panaeolus foenisecii	
+ON561650	Panaeolus foenisecii	S.D. Russell MycoMap # 5431/USA	ITS	Panaeolus foenisecii	
+OR732083	Panaeolus foenisecii	OMDL K. Canan iNaturalist # 172543719/USA	ITS	Panaeolus foenisecii	
+OR825597	Panaeolus foenisecii	OMDL K. Canan iNaturalist # 169180865/USA	ITS	Panaeolus foenisecii	
+OR785929	Panaeolus foenisecii	OMDL K. Canan iNaturalist # 171232504/USA	ITS	Panaeolus foenisecii	
+OP749347	Panaeolus foenisecii	S.D. Russell ONT iNaturalist 118906067/USA	ITS	Panaeolus foenisecii	
+OP470404	Panaeolus foenisecii	S.D. Russell ONT iNaturalist # 121782791/USA	ITS	Panaeolus foenisecii	
+OR732074	Panaeolus foenisecii	OMDL K. Canan iNaturalist # 170924896/USA	ITS	Panaeolus foenisecii	
+OQ859921	Panaeolus foenisecii	JLF9301 iNaturalist # 81665784/USA	ITS	Panaeolus foenisecii	
+ON561653	Panaeolus foenisecii	S.D. Russell MycoMap # 5536/USA	ITS	Panaeolus foenisecii	
+OP549249	Panaeolus foenisecii	S.D. Russell ONT iNaturalist 127360021/USA	ITS	Panaeolus foenisecii	
+DQ403253	Panaeolus foenisecii	705-2/China	ITS	Panaeolus foenisecii	
+OR035507	Panaeolus foenisecii	GS6/China	ITS	Panaeolus foenisecii	
+OQ029266	Panaeolus foenisecii	M8/Hungary	ITS	Panaeolus foenisecii	
+OQ064958	Panaeolus foenisecii	OTA:71571/New Zealand	ITS	Panaeolus foenisecii	
+JF908520	Panaeolus foenisecii	6643/Italy	ITS	Panaeolus foenisecii	
+MZ159698	Panaeolus foenisecii	K(M):250281/United Kingdom	ITS	Panaeolus foenisecii	
+OR035496	Panaeolus foenisecii	BR5020160357160/Belgium	ITS	Panaeolus foenisecii	
+MH856067	Panaeolus foenisecii	CBS 142.40/?	ITS	Panaeolus foenisecii	
+MH856068	Panaeolus foenisecii	CBS 143.40/?	ITS	Panaeolus foenisecii	
+MH855904	Panaeolus sp.	CBS 251.37/?	ITS	Panaeolus foenisecii	
+KP764810	Panaeolus antillarum	UOC-KAUNP-MK62/Sri Lanka	ITS	Panaeolus foenisecii	
+KR867660	Panaeolus antillarum	UOC KAUNP K01/Sri Lanka	ITS	Panaeolus foenisecii	
+OK446756	Panaeolus antillarum	PC14/Philippines	ITS	Panaeolus foenisecii	
+OL629088	Panaeolus fraxinophilus	MushroomObserver.org/455364/USA	ITS	Panaeolus fraxinophilus	
+OR987324	Panaeolus fraxinophilus	OMDL K. Canan iNaturalist # 170758482/USA	ITS	Panaeolus fraxinophilus	
+LC458688	Panaeolus guttulatus	STA5/Iraq	ITS	Panaeolus guttulatus	
+KU725993	Panaeolus guttulatus	AMB n. 18101/Italy	ITS	Panaeolus guttulatus	
+KU725994	Panaeolus guttulatus var. merrisiani	AMB n. 18102/Italy	ITS	Panaeolus guttulatus var. merrisiani	
+MZ856314	Panaeolus mexicanus	ANGE1557/Dominican Republic	ITS	Panaeolus mexicanus	
+MH593015	Panaeolus olivaceus	139/Iran	ITS	Panaeolus olivaceus	
+OQ318238	Panaeolus olivaceus	Pan.Olivaceus-ITS1/USA	ITS	Panaeolus olivaceus	
+MH285992	Panaeolus olivaceus	MushroomObserver.org/89608/USA	ITS	Panaeolus olivaceus	
+MF955153	Panaeolus fraxinophilus?	UBC F-32268/Canada	ITS	Panaeolus olivaceus	
+MF629829	Panaeolus cf. olivaceus	MushroomObserver.org/158389/USA	ITS	Panaeolus cf. olivaceus	
+PP590037	Panaeolus pantropicalis	JBSD 130972/Rep. Dominicana	ITS	Panaeolus pantropicalis	T
+PP590036	Panaeolus pantropicalis	PAD H0061940/Rep. Dominicana	ITS	Panaeolus pantropicalis	P
+PP590038	Panaeolus pantropicalis	PAD H0061941/Rep. Dominicana	ITS	Panaeolus pantropicalis	P
+PP590039	Panaeolus pantropicalis	PERTH 09605894/Australia	ITS	Panaeolus pantropicalis	P
+OM338968	Panaeolus papilionaceus	iNAT:22477730/USA	ITS	Panaeolus papilionaceus	
+MH100727	Panaeolus papilionaceus	MushroomObserver.org/312080/USA	ITS	Panaeolus papilionaceus	
+MH100681	Panaeolus papilionaceus	MushroomObserver.org/312173/USA	ITS	Panaeolus papilionaceus	
+MW633031	Panaeolus papilionaceus	Mushroom Observer 428579/USA	ITS	Panaeolus papilionaceus	
+ON245337	Panaeolus papilionaceus	S.D. Russell MycoMap # 5533/USA	ITS	Panaeolus papilionaceus	
+MK028487	Panaeolus papilionaceus	Montri-76/Switzerland?	ITS	Panaeolus papilionaceus	
+MF628989	Panaeolus papilionaceus	Mushroom Observer # 114447/Mexico	ITS	Panaeolus papilionaceus	
+OR035509	Panaeolus papilionaceus	GSX/China	ITS	Panaeolus papilionaceus	
+MK439503	Panaeolus papilionaceus	MHHNU31392/China	ITS	Panaeolus papilionaceus	
+UDB033926	Panaeolus papilionaceus	HNL501769/Lao	ITS	Panaeolus papilionaceus	
+LC458685	Panaeolus papilionaceus	STA2/Iran	ITS	Panaeolus papilionaceus	
+MH632116	Panaeolus papilionaceus	RA400/Iraq	ITS	Panaeolus papilionaceus	
+MT571659	Panaeolus detriticola	PERTH 08944954/Australia	ITS	Panaeolus papilionaceus	T
+OL739389	Panaeolus foenisecii	CIRM BRFM 715/?	ITS	Panaeolus papilionaceus	
+MH169580	Panaeolus pantropicalis	Mushroom Observer # 288725/Mexico	ITS	Panaeolus papilionaceus	
+OP163246	Panaeolus pantropicalis	FLAS-F-69055/USA	ITS	Panaeolus papilionaceus	
+OQ746433	Panaeolus pantropicalis	FLAS-F-69481/USA Florida	ITS	Panaeolus papilionaceus	
+KF830093	Panaeolus pantropicalis	DNA1940/USA Florida	ITS	Panaeolus papilionaceus	
+KC414234	Panaeolus pantropicalis	D15/China	ITS	Panaeolus papilionaceus	
+MN258670	Panaeolus pantropicalis	HFJAU0032/China	ITS	Panaeolus papilionaceus	
+OP862800	Panaeolus pantropicalis	MHHNU 31396/China	ITS	Panaeolus papilionaceus	
+UDB0800254	Panaeolus punjabensis	Shelly024/Namibia	ITS	Panaeolus papilionaceus	
+MW915589	Panaeolus sp.	EGDA-Pan228/Egypt	ITS	Panaeolus papilionaceus	
+UDB0800254	Panaeolus sp.	SR024/Namibia	ITS	Panaeolus papilionaceus	
+MF156263	Panaeolus parvisporus	ECO-TA-HO 7877/Mexico	ITS	Panaeolus papilionaceus	
+MZ666372	Panaeolus parvisporus	iNAT:69899192/USA	ITS	Panaeolus papilionaceus	
+MH979305	Panaeolus parvisporus	NAMA 2017-161/USA	ITS	Panaeolus papilionaceus	
+MH101639	Panaeolus parvisporus	MushroomObserver.org/312079/USA	ITS	Panaeolus cf papilionaceus	
+UDB019537	Panaeolus parvisporus	TUF118728/Estonia	ITS	Panaeolus papilionaceus var. capitatocystis	
+PP590041	Panaeolus parvisporus	B700108103/Germany	ITS	Panaeolus papilionaceus var. parvisporus	P
+PP590042	Panaeolus parvisporus	B700108102/Germany	ITS	Panaeolus papilionaceus var. parvisporus	P
+PP590040	Panaeolus pantropicalis	B700108104/Brazil	ITS	Panaeolus papilionaceus var. parvisporus	P
+OM212937	Panaeolus parvisporus	iNAT:21623086/USA	ITS	Panaeolus papilionaceus var. retirugis	
+MK397573	Panaeolus plantaginiformis	LE 313092/Russia	ITS	Panaeolus plantaginiformis	
+MK397572	Panaeolus plantaginiformis	LE 2869/Russia	ITS	Panaeolus plantaginiformis	
+MK397577	Panaeolus plantaginiformis	LE 2862/Russia	ITS	Panaeolus plantaginiformis	L
+MK397576	Panaeolus plantaginiformis	LE 2870/Uzbekistan	ITS	Panaeolus plantaginiformis	
+MK397575	Panaeolus plantaginiformis	LE 2867/Uzbekistan	ITS	Panaeolus plantaginiformis	
+NR189851	Panaeolus punjabensis	LAH 36793/Pakistan	ITS	Panaeolus punjabensis	T
+OP681142	Panaeolus punjabensis	LAH37417/Pakistan	ITS	Panaeolus punjabensis	
+MZ265143	Panaeolus punjabensis	BWN_45/Pakistan	ITS	Panaeolus punjabensis	
+MH856253	Panaeolus parvisporus	CBS:272.47/France	ITS	Panaeolus retirugis	
+MH856254	Panaeolus parvisporus	CBS:273.47/France	ITS	Panaeolus retirugis	
+MH856255	Panaeolus parvisporus	CBS:274.47/France	ITS	Panaeolus retirugis	
+MH855549	Panaeolus parvisporus	CBS:324.34/?	ITS	Panaeolus retirugis	
+JF908521	Panaeolus parvisporus	7070/Italy	ITS	Panaeolus retirugis	
+MK351680	Panaeolus acuminatus	KA16-1041/Kyrgyzstan	ITS	Panaeolus rickenii	
+KY559329	Panaeolus acuminatus	TENN:054965/Argentina	ITS	Panaeolus rickenii	
+JF908516	Panaeolus acuminatus	749/Italy	ITS	Panaeolus rickenii	
+JF908523	Panaeolus papilionaceus	12446/Italy	ITS	Panaeolus rickenii	
+OR035489	Panaeolus sp.	4474/China	ITS	Panaeolus rickenii	
+JF908517	Panaeolus semiovatus	4083/Italy	ITS	Panaeolus semiovatus	
+MK386836	Panaeolus semiovatus	GL-13/India	ITS	Panaeolus semiovatus	
+OR035506	Panaeolus semiovatus	GS2/China	ITS	Panaeolus semiovatus	
+MT712776	Panaeolus semiovatus	Mushroom Observer 377584/USA	ITS	Panaeolus semiovatus	
+MF955154	Panaeolus semiovatus	UBC F-23942/Canada	ITS	Panaeolus semiovatus	
+MH856675	Panaeolus semiovatus	CBS 388.50/France	ITS	Panaeolus semiovatus	
+MH856012	Panaeolus parvisporus	CBS:276.39/?	ITS	Panaeolus semiovatus	
+OR035504	Panaeolus sp.	BR5020211847626V/Belgium	ITS	Panaeolus sp.	
+OQ383438	Panaeolus sp.	iNat72986889/USA	ITS	Panaeolus sp.	
+MZ825207	Panaeolus sp.	LAH05071008/Pakistan	ITS	Panaeolus sp.	
+OQ740139	Panaeolus sp.	JLF9258/USA	ITS	Panaeolus sp.	
+OP456264	Panaeolus sp.	ubco14/Canada	ITS	Panaeolus sp.	
+MZ997244	Panaeolus antillarum	biocode08-94/French Polynesia	ITS	Panaeolus sp.	
+KY636363	Panaeolus punjabensis	S1 (LAH36792)/Pakistan	ITS	Panaeolus sp.	P
+MH380188	Panaeolus papilionaceus	PDD: 105318/New Zealand	ITS	Panaeolus sp.	
+HM035081	Panaeolus papilionaceus	CBS:582.79/?	ITS	Panaeolus sphinctrinus	
+MH873000	Panaeolus papilionaceus	CBS:582.79/France	ITS	Panaeolus sphinctrinus	
+KY559331	Panaeolus papilionaceus	TFB8627/Argentina	ITS	Panaeolus sphinctrinus	
+DQ182503	Panaeolus papilionaceus	AFTOL-ID 1499/USA	ITS	Panaeolus sphinctrinus	
+MK966651	Panaeolus papilionaceus	HMAS 290139/China	ITS	Panaeolus sphinctrinus	
+JF908513	Panaeolus parvisporus	232/Italy	ITS	Panaeolus sphinctrinus	
+KP826787	?	UOC SIGWI S47/Sri Lanka	ITS	Panaeolus sphinctrinus	
+PP590035	Panaeolus sp.	NY04449017/Colombia	ITS	Panaeolus aff. sphinctrinus	
+MF955155	Panaeolus cinctulus	UBC F-23948/Canada	ITS	Panaeolus subbalteatus	
+OR987162	Panaeolus cinctulus	OMDL K. Canan iNaturalist # 148029993/USA	ITS	Panaeolus subbalteatus	
+MZ197976	Panaeolus cinctulus	iNAT:16440988/USA	ITS	Panaeolus subbalteatus	
+MH855550	Panaeolus cinctulus	CBS 326.34/USA	ITS	Panaeolus subbalteatus	
+MH855551	Panaeolus cinctulus	CBS 327.34/USA	ITS	Panaeolus subbalteatus	
+MN622762	Panaeolus cinctulus	HFJAU-ND146/China	ITS	Panaeolus subbalteatus	
+MW192454	Panaeolus cinctulus	4/China	ITS	Panaeolus subbalteatus	
+MN960188	Panaeolus cinctulus	NX180911-04/China	ITS	Panaeolus subbalteatus	
+JF961370	Panaeolus cinctulus	/China	ITS	Panaeolus subbalteatus	
+MW380834	clade 9	54A2/Colombia	ITS	undetermined (Uncultured)	
+KT202838	clade 9	C111L/USA	ITS	undetermined (fungal endophyte)	

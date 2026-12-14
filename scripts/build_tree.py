@@ -268,6 +268,13 @@ def main():
     run(["trimal", "-in", aln, "-out", trimmed, "-gappyout", "-colnumbering"], log,
         stdout=open(work / "trimal_columns.txt", "w"))
     og_labels = [label(o) for o in outgroups]
+    # genus.json "root_with_outside": rows of the outside file that belong to the outgroup's genus (Panaeolus:
+    # North American "Panaeolus sp." records that sit in the Staktophyllus clade) root the tree together with the
+    # outgroup, so the root falls between the two genera and not inside the outgroup genus
+    if G.root_with_outside and Path(a.outside).exists():
+        tip_set = set(keep)
+        og_labels += [label(e["seq_id"]) for e in read_tsv(a.outside)
+                      if e.get("root") == "yes" and label(e["seq_id"]) in tip_set]
     prefix = out / "tree"
     # model: ModelFinder (MFP) unless genus.json fixes one (Pluteus: GTR+G, as Justo et al. 2011)
     cmd = ["iqtree3", "-s", trimmed, "-m", G.tree_model or "MFP", "-o", ",".join(og_labels), "-T", a.threads,

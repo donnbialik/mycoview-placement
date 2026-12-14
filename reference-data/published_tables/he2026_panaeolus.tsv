@@ -1,0 +1,778 @@
+# He M-Q, Yang W-Q, Phurbu D, Liu F, Li J-X, Cao B, Zhao R-L (2026) Systematic study of Panaeolus (Agaricales, Galeropsidaceae) sensu lato and psilocybin-producing traits of species from China. IMA Fungus 17:e167329, Table 2
+# https://doi.org/10.3897/imafungus.17.167329
+# All rows of Table 2 (PMC12835877, 2026-12-14), one row per accession, all families (outgroups too).
+accession	name_in_paper	collection	locus
+DQ486682	Agaricus campestris	AFTOL-ID 1492	ITS
+DQ110871	Agaricus campestris	AFTOL-ID 1492	LSU
+DQ516068	Agaricus campestris	AFTOL-ID 1492	rpb1
+DQ113914	Agaricus campestris	AFTOL-ID 1492	SSU
+AJ617492	Calvatia gigantea	DSH 96-032	ITS
+AF518603	Calvatia gigantea	DSH 96-032	LSU
+AF026622	Calvatia gigantea	DSH 96-032	SSU
+DQ200928	Chlorophyllum agaricoides	AFTOL-ID 440	ITS
+AY700187	Chlorophyllum agaricoides	AFTOL-ID 440	LSU
+DQ447889	Chlorophyllum agaricoides	AFTOL-ID 440	rpb1
+AY657010	Chlorophyllum agaricoides	AFTOL-ID 440	SSU
+LT716022	Clarkeinda trachodes	xml2014104	ITS
+KY418837	Clarkeinda trachodes	xml2014104	LSU
+KY418989	Clarkeinda trachodes	xml2014104	rpb2
+HM488756	Coniolepiota spongodes	png012	ITS
+HM488774	Coniolepiota spongodes	png012	LSU
+HM488883	Coniolepiota spongodes	png012	tef1
+HM488796	Coniolepiota spongodes	png012	rpb2
+AY854066	Coprinus comatus	AFTOL-ID 626	ITS
+AY635772	Coprinus comatus	AFTOL-ID 626	LSU
+AY857983	Coprinus comatus	AFTOL-ID 626	rpb1
+AY780934	Coprinus comatus	AFTOL-ID 626	rpb2
+AY665772	Coprinus comatus	AFTOL-ID 626	SSU
+HM488753	Eriocybe chionea	ecv3616 (T)	ITS
+HM488772	Eriocybe chionea	ecv3616 (T)	LSU
+HM488801	Eriocybe chionea	ecv3616 (T)	rpb2
+KT951346	Heinemannomyces sp.	ZRL185	ITS
+KT951527	Heinemannomyces sp.	ZRL185	LSU
+KT951657	Heinemannomyces sp.	ZRL185	tef1
+DQ490633	Hymenagaricus sp.	AFTOL-ID 1383	ITS
+DQ457680	Hymenagaricus sp.	AFTOL-ID 1383	LSU
+DQ089016	Hymenagaricus sp.	AFTOL-ID 1383	SSU
+LT716026	Lepiota cristata	ZRL20151133	ITS
+KY418841	Lepiota cristata	ZRL20151133	LSU
+KY419048	Lepiota cristata	ZRL20151133	tef1
+KY418963	Lepiota cristata	ZRL20151133	rpb1
+KY418992	Lepiota cristata	ZRL20151133	rpb2
+KY418910	Lepiota cristata	ZRL20151133	SSU
+LT716029	Leucocoprinus fragilissimus	ZRL20151466	ITS
+KY418844	Leucocoprinus fragilissimus	ZRL20151466	LSU
+KY419049	Leucocoprinus fragilissimus	ZRL20151466	tef1
+KY418965	Leucocoprinus fragilissimus	ZRL20151466	rpb1
+KY418994	Leucocoprinus fragilissimus	ZRL20151466	rpb2
+KY418913	Leucocoprinus fragilissimus	ZRL20151466	SSU
+LT716030	Lycoperdon ericaeum	ZRL20151498	ITS
+KY418845	Lycoperdon ericaeum	ZRL20151498	LSU
+KY418966	Lycoperdon ericaeum	ZRL20151498	rpb1
+KY418995	Lycoperdon ericaeum	ZRL20151498	rpb2
+KY418914	Lycoperdon ericaeum	ZRL20151498	SSU
+LT716021	Macrolepiota dolichaula	xml2013058	ITS
+KY418836	Macrolepiota dolichaula	xml2013058	LSU
+KY419044	Macrolepiota dolichaula	xml2013058	tef1
+KY418988	Macrolepiota dolichaula	xml2013058	rpb2
+LT716024	Micropsalliota globocystis	ZRL2013465	ITS
+KY418839	Micropsalliota globocystis	ZRL2013465	LSU
+KY419046	Micropsalliota globocystis	ZRL2013465	tef1
+KY418991	Micropsalliota globocystis	ZRL2013465	rpb2
+DQ241779	Verrucospora flavofusca	AFTOL-ID 655	ITS
+DQ470825	Verrucospora flavofusca	AFTOL-ID 655	LSU
+AY665783	Verrucospora flavofusca	AFTOL-ID 655	SSU
+AY789079	Amanita brunnescens	AFTOL-ID 673	ITS
+AY631902	Amanita brunnescens	AFTOL-ID 673	LSU
+AY881021	Amanita brunnescens	AFTOL-ID 673	tef1
+AY788847	Amanita brunnescens	AFTOL-ID 673	rpb1
+AY780936	Amanita brunnescens	AFTOL-ID 673	rpb2
+AY707096	Amanita brunnescens	AFTOL-ID 673	SSU
+MH508439	Amanita muscaria	HKAS61888	ITS
+MH486651	Amanita muscaria	HKAS61888	LSU
+MH508908	Amanita muscaria	HKAS61888	tef1
+MH486100	Amanita muscaria	HKAS61888	rpb2
+KT833804	Catatrama costaricensis	DAOM 211663	LSU
+KT833834	Catatrama costaricensis	DAOM 211663	tef1
+KT833819	Catatrama costaricensis	DAOM 211663	rpb2
+KT833807	Limacella delicata	ZT Myc 55818	LSU
+KT833835	Limacella delicata	ZT Myc 55818	tef1
+KT833822	Limacella delicata	ZT Myc 55818	rpb2
+KT833813	Limacellopsis guttata	MB-100157	LSU
+KT833841	Limacellopsis guttata	MB-100157	tef1
+KT833828	Limacellopsis guttata	MB-100157	rpb2
+JX968248	Bolbitius subvolvatus	WU28379	ITS
+JX968365	Bolbitius subvolvatus	WU28379	LSU
+JX968454	Bolbitius subvolvatus	WU28379	tef1
+DQ200920	Bolbitius vitellinus	AFTOL-ID 730	ITS
+AY691807	Bolbitius vitellinus	AFTOL-ID 730	LSU
+DQ408148	Bolbitius vitellinus	AFTOL-ID 730	tef1
+DQ435802	Bolbitius vitellinus	AFTOL-ID 730	rpb1
+DQ385878	Bolbitius vitellinus	AFTOL-ID 730	rpb2
+AY705955	Bolbitius vitellinus	AFTOL-ID 730	SSU
+OR995677	Conobolbitina micheliana	HMJAU65015 (T)	ITS
+OR994080	Conobolbitina micheliana	HMJAU65015 (T)	LSU
+PP000869	Conobolbitina micheliana	HMJAU65015 (T)	tef1
+JX968149	Conobolbitina pygmaeoaffinis	WU16600	ITS
+JX968382	Conobolbitina pygmaeoaffinis	WU16600	tef1
+DQ486693	Conocybe lactea	AFTOL-ID 1675	ITS
+DQ457660	Conocybe lactea	AFTOL-ID 1675	LSU
+DQ447893	Conocybe lactea	AFTOL-ID 1675	rpb1
+DQ470834	Conocybe lactea	AFTOL-ID 1675	rpb2
+DQ437683	Conocybe lactea	AFTOL-ID 1675	SSU
+JX968188	Conocybe semiglobata	WU8794	ITS
+JX968304	Conocybe semiglobata	WU8794	LSU
+JX968180	Conocybe tenera	SZMC-NL-1615	ITS
+JX968296	Conocybe tenera	SZMC-NL-1615	LSU
+JX968404	Conocybe tenera	SZMC-NL-1615	tef1
+OR995662	Conocybula coprophila	HMJAU62008	ITS
+OR995712	Conocybula coprophila	HMJAU62008	LSU
+PP000855	Conocybula coprophila	HMJAU62008	tef1
+OR995664	Conocybula longistipitata	HMJAU64974	ITS
+OR995714	Conocybula longistipitata	HMJAU64974	LSU
+PP000857	Conocybula longistipitata	HMJAU64974	tef1
+AF325647	Descolea antarctica	NZ5182	ITS
+OQ780313	Descolea quercina	HMJAU64959	ITS
+OQ758213	Descolea quercina	HMJAU64959	LSU
+OQ758299	Descolea quercina	HMJAU64959	tef1
+JX968251	Galerella nigeriensis	CNF1/5859	ITS
+JX968368	Galerella nigeriensis	CNF1/5859	LSU
+JX968457	Galerella nigeriensis	CNF1/5859	tef1
+JX968154	Panaeolus desertorum	SZMC-NL-1863	ITS
+JX968271	Panaeolus desertorum	SZMC-NL-1863	LSU
+JX968387	Panaeolus desertorum	SZMC-NL-1863	tef1
+JX968260	Pholiotina aporos	SZMC-NL-1241	ITS
+JX968376	Pholiotina aporos	SZMC-NL-1241	LSU
+JX968462	Pholiotina aporos	SZMC-NL-1241	tef1
+OR995689	Pholiotina changbaishanensis	HMJAU65101	ITS
+OR994092	Pholiotina changbaishanensis	HMJAU65101	LSU
+PP000881	Pholiotina changbaishanensis	HMJAU65101	tef1
+OR995695	Pholiotina excrescenticystidiata	HMJAU65021	ITS
+OR994098	Pholiotina excrescenticystidiata	HMJAU65021	LSU
+PP000887	Pholiotina excrescenticystidiata	HMJAU65021	tef1
+OR995667	Pholiotina intermedia	HMJAU62014	ITS
+OR995717	Pholiotina intermedia	HMJAU62014	LSU
+PP000860	Pholiotina intermedia	HMJAU62014	tef1
+OP538570	Pholiotina serrata	HMJAU62006	ITS
+OQ758217	Pholiotina serrata	HMJAU62006	LSU
+OQ758301	Pholiotina serrata	HMJAU62006	tef1
+FJ157053	Aureonarius kroegeri	F15952 (T)	ITS
+NR173069	Calonarius typicus	H7068029 (T)	ITS
+NR173726	Cortinarius violaceus	Moser 74/208 (T)	ITS
+NR182475	Cystinarius rubiginosus	H7072000 (T)	ITS
+NR175772	Hygronarius renidens	Kytovuori 00-021 (T)	ITS
+KC842459	Hygronarius renidens	OS582	ITS
+KC842529	Hygronarius renidens	OS582	LSU
+NR131792	Mystinarius lustrabilis	PC0088377 (T)	ITS
+AY669586	Mystinarius lustrabilis	TUB011835	ITS
+KJ403766	Mystinarius lustrabilis	TUB011835	rpb1
+KC842448	Phlegmacium saginum	T30	ITS
+KC842518	Phlegmacium saginum	T30	LSU
+KC171290	Phlegmacium saginum	T30	SSU
+MN855079	Thaxterogaster magellanicus	EN266	ITS
+NR169962	Volvanarius chlorosplendidus	K235086 (T)	ITS
+NR172227	Crassisporium funariophilum	IB1949/0008 (T)	ITS
+NG070812	Crassisporium funariophilum	IB1949/0008 (T)	LSU
+NR171207	Romagnesiella clavus	PAM06090110 (T)	ITS
+NG070809	Romagnesiella clavus	PAM06090110 (T)	LSU
+DQ202273	Crepidotus cf. applanatus	PBM 717	ITS
+AY380406	Crepidotus cf. applanatus	PBM 717	LSU
+AY333303	Crepidotus cf. applanatus	PBM 717	rpb1
+AY333311	Crepidotus cf. applanatus	PBM 717	rpb2
+AY705951	Crepidotus cf. applanatus	PBM 717	SSU
+DQ071698	Crepidotus mollis	TUB 011566	LSU
+KF211308	Crepidotus mollis	TUB 011566	rpb1
+JN033216	Neopaxillus dominicanus	MCVE 26928	ITS
+JN033217	Neopaxillus dominicanus	MCVE 26928	LSU
+NR132860	Neopaxillus plumbeus	F 1068564 (T)	ITS
+NG060271	Neopaxillus plumbeus	F 1068564 (T)	LSU
+AY571054	Pellidiscus pallidus	C58178	ITS
+AY571017	Pellidiscus pallidus	C58178	LSU
+DQ494696	Simocybe serrulata	AFTOL-ID 970	ITS
+AY745706	Simocybe serrulata	AFTOL-ID 970	LSU
+DQ447940	Simocybe serrulata	AFTOL-ID 970	rpb1
+DQ484053	Simocybe serrulata	AFTOL-ID 970	rpb2
+DQ465343	Simocybe serrulata	AFTOL-ID 970	SSU
+MK278427	Panaeolopsis nirimbii	G1701	LSU
+MW183929	Panaeolopsis sp.	Mushroom Observer 161213	ITS
+MH856251	Panaeolus acuminatus	CBS:270.47	ITS
+MH867783	Panaeolus acuminatus	CBS:270.47	LSU
+MH856250	Panaeolus acuminatus	CBS:269.47	ITS
+MH867782	Panaeolus acuminatus	CBS:269.47	LSU
+DQ071695	Panaeolus acuminatus	GLM 46071	LSU
+DQ067964	Panaeolus acuminatus	GLM 46071	rpb1
+KY559329	Panaeolus acuminatus	TFB8626	ITS
+MF978334	Panaeolus acuminatus	TFB8626	rpb2
+KM982723	Panaeolus alcis	Mushroom Observer 88085	ITS
+MW597122	Panaeolus alcis	SAT-14-239-20	ITS
+PP475257	Panaeolus antillarum	ZRL20191951	ITS
+PP472834	Panaeolus antillarum	ZRL20191951	LSU
+PP554377	Panaeolus antillarum	ZRL20191951	tef1
+PP556837	Panaeolus antillarum	ZRL20191951	rpb1
+PP852766	Panaeolus antillarum	ZRL20191951	rpb2
+PP472859	Panaeolus antillarum	ZRL20191951	SSU
+PP475256	Panaeolus antillarum	HMAS37291	ITS
+PP472831	Panaeolus antillarum	HMAS37291	LSU
+PP472835	Panaeolus antillarum	HMAS37291	SSU
+PP475260	Panaeolus antillarum	HMAS69911	ITS
+PP472753	Panaeolus antillarum	HMAS69911	LSU
+PP554379	Panaeolus antillarum	HMAS69911	tef1
+PP475258	Panaeolus antillarum	HMAS52750	ITS
+PP472833	Panaeolus antillarum	HMAS52750	LSU
+PP554378	Panaeolus antillarum	HMAS52750	tef1
+PP852765	Panaeolus antillarum	HMAS52750	rpb2
+PP475259	Panaeolus antillarum	HMAS52751	ITS
+PP472832	Panaeolus antillarum	HMAS52751	LSU
+NR_169700	Panaeolus axfordii	MFLU 19-2367	ITS
+MT110229	Panaeolus bisporus	KaiR95	ITS
+MG966283	Panaeolus bisporus	MushroomObserver 188954	ITS
+MK278432	Staktophyllus cf. guttulatus	G0217	LSU
+PP472799	Panaeolus cinctulus	ZRL20191912	LSU
+PP556781	Panaeolus cinctulus	ZRL20191912	tef1
+PP832222	Panaeolus cinctulus	ZRL20191912	rpb1
+PP852767	Panaeolus cinctulus	ZRL20191912	rpb2
+PP472838	Panaeolus cinctulus	ZRL20191912	SSU
+PP475250	Panaeolus cinctulus	HMAS63178	ITS
+PP472800	Panaeolus cinctulus	HMAS63178	LSU
+PP556783	Panaeolus cinctulus	HMAS63178	tef1
+MH855554	Panaeolus cinctulus	CBS:331.34	ITS
+MH867059	Panaeolus cinctulus	CBS:331.34	LSU
+MN960188	Panaeolus cinctulus	NX180911-04	ITS
+PP472801	Panaeolus cinctulus	ZRL20200005	LSU
+PP556782	Panaeolus cinctulus	ZRL20200005	tef1
+PP832223	Panaeolus cinctulus	ZRL20200005	rpb1
+PP852768	Panaeolus cinctulus	ZRL20200005	rpb2
+PP472839	Panaeolus cinctulus	ZRL20200005	SSU
+PP475202	Panaeolus cyanescens	HMAS57723	ITS
+PP472752	Panaeolus cyanescens	HMAS57723	LSU
+PP556776	Panaeolus cyanescens	HMAS57723	tef1
+AB158633	Panaeolus cyanescens	NBRC-30222	ITS
+HM035085	Panaeolus cyanescens	MW-2010	ITS
+HM035085	Panaeolus cyanescens	MW-2010	LSU
+EU834287	Panaeolus cyanescens var. bisporus	n. 6576 AQUI	ITS
+EU834287	Panaeolus cyanescens var. bisporus	n. 6576 AQUI	LSU
+MK397543	Panaeolus desertorum	AH 9993 (paratype)	ITS
+MK397561	Panaeolus desertorum	AH 9993 (paratype)	LSU
+JX968154	Panaeolus desertorum	SZMC-NL-1863	ITS
+JX968271	Panaeolus desertorum	SZMC-NL-1863	LSU
+JX968387	Panaeolus desertorum	SZMC-NL-1863	tef1
+NR_199086	Panaeolus detriticola	PERTH 08944954 (T)	ITS
+JF908518	Panaeolus fimicola	4080	ITS
+MH855904	Panaeolus fimicola	CBS:251.37	ITS
+MH867411	Panaeolus fimicola	CBS:251.37	LSU
+OQ383438	Panaeolus fimicola	iNat72986889	ITS
+JF908519	Panaeolus fimicola	4350	ITS
+PP475255	Panaeolus foenisecii	ZRL20210662	ITS
+PP472795	Panaeolus foenisecii	ZRL20210662	LSU
+PP556786	Panaeolus foenisecii	ZRL20210662	tef1
+PP832226	Panaeolus foenisecii	ZRL20210662	rpb1
+PP472861	Panaeolus foenisecii	ZRL20210662	SSU
+DQ071696	Panaeolus foenisecii	FO 46609	LSU
+DQ067963	Panaeolus foenisecii	FO 46609	rpb1
+MH856067	Panaeolus foenisecii	CBS:142.40	ITS
+MH867557	Panaeolus foenisecii	CBS:142.40	LSU
+MZ159698	Panaeolus foenisecii	K(M):250281	ITS
+AF041537	Panaeolus foenisecii	J152	LSU
+DQ851578	Panaeolus foenisecii	J152	SSU
+PP475254	Panaeolus foenisecii	ZRL20210661	ITS
+PP475253	Panaeolus foenisecii	ZRL20220802	ITS
+PP472796	Panaeolus foenisecii	ZRL20220802	LSU
+PP556787	Panaeolus foenisecii	ZRL20220802	tef1
+PP832227	Panaeolus foenisecii	ZRL20220802	rpb1
+PP852770	Panaeolus foenisecii	ZRL20220802	rpb2
+PP472862	Panaeolus foenisecii	ZRL20220802	SSU
+OL629088	Panaeolus fraxinophilus	MushroomObserver 455364	ITS
+PP475283	Panaeolus grandis	ZRL20220352	ITS
+PP472808	Panaeolus grandis	ZRL20220352	LSU
+PP556823	Panaeolus grandis	ZRL20220352	tef1
+PP850999	Panaeolus grandis	ZRL20220352	rpb1
+PP852786	Panaeolus grandis	ZRL20220352	rpb2
+PP472878	Panaeolus grandis	ZRL20220352	SSU
+PP475284	Panaeolus grandis	ZRL20220208 (T)	ITS
+PP472809	Panaeolus grandis	ZRL20220208 (T)	LSU
+PP556824	Panaeolus grandis	ZRL20220208 (T)	tef1
+PP850998	Panaeolus grandis	ZRL20220208 (T)	rpb1
+PP852787	Panaeolus grandis	ZRL20220208 (T)	rpb2
+PP472879	Panaeolus grandis	ZRL20220208 (T)	SSU
+MH592651	Staktophyllus guttulatus	137	ITS
+LC458688	Staktophyllus guttulatus var. guttulatus	STA5	ITS
+PP475289	Panaeolus limoniformisporus	ZRL20220678	ITS
+PP472813	Panaeolus limoniformisporus	ZRL20220678	LSU
+PP556818	Panaeolus limoniformisporus	ZRL20220678	tef1
+PP850987	Panaeolus limoniformisporus	ZRL20220678	rpb1
+PP852774	Panaeolus limoniformisporus	ZRL20220678	rpb2
+PP472885	Panaeolus limoniformisporus	ZRL20220678	SSU
+PP475285	Panaeolus limoniformisporus	ZRL20180975	ITS
+PP472816	Panaeolus limoniformisporus	ZRL20180975	LSU
+PP556820	Panaeolus limoniformisporus	ZRL20180975	tef1
+PP850989	Panaeolus limoniformisporus	ZRL20180975	rpb1
+PP852773	Panaeolus limoniformisporus	ZRL20180975	rpb2
+PP472850	Panaeolus limoniformisporus	ZRL20180975	SSU
+PP475290	Panaeolus limoniformisporus	ZRL20181122 (T)	ITS
+PP472814	Panaeolus limoniformisporus	ZRL20181122 (T)	LSU
+PP556822	Panaeolus limoniformisporus	ZRL20181122 (T)	tef1
+PP850988	Panaeolus limoniformisporus	ZRL20181122 (T)	rpb1
+PP852776	Panaeolus limoniformisporus	ZRL20181122 (T)	rpb2
+PP472849	Panaeolus limoniformisporus	ZRL20181122 (T)	SSU
+PP475286	Panaeolus limoniformisporus	ZRL20200165	ITS
+PP472815	Panaeolus limoniformisporus	ZRL20200165	LSU
+PP556817	Panaeolus limoniformisporus	ZRL20200165	tef1
+PP850990	Panaeolus limoniformisporus	ZRL20200165	rpb1
+PP472841	Panaeolus limoniformisporus	ZRL20200165	SSU
+PP475287	Panaeolus limoniformisporus	ZRL2015390	ITS
+PP472818	Panaeolus limoniformisporus	ZRL2015390	LSU
+PP556821	Panaeolus limoniformisporus	ZRL2015390	tef1
+PP850991	Panaeolus limoniformisporus	ZRL2015390	rpb1
+PP852777	Panaeolus limoniformisporus	ZRL2015390	rpb2
+PP472884	Panaeolus limoniformisporus	ZRL2015390	SSU
+PP475288	Panaeolus limoniformisporus	ZRL20152331	ITS
+PP472817	Panaeolus limoniformisporus	ZRL20152331	LSU
+PP556819	Panaeolus limoniformisporus	ZRL20152331	tef1
+PP850986	Panaeolus limoniformisporus	ZRL20152331	rpb1
+PP852775	Panaeolus limoniformisporus	ZRL20152331	rpb2
+PP472898	Panaeolus limoniformisporus	ZRL20152331	SSU
+PP475289	Panaeolus limoniformisporus	ZRL20220678	ITS
+PP472813	Panaeolus limoniformisporus	ZRL20220678	LSU
+PP556818	Panaeolus limoniformisporus	ZRL20220678	tef1
+PP850987	Panaeolus limoniformisporus	ZRL20220678	rpb1
+PP852774	Panaeolus limoniformisporus	ZRL20220678	rpb2
+PP472885	Panaeolus limoniformisporus	ZRL20220678	SSU
+PP475291	Panaeolus medogensis	ZRL20210733 (T)	ITS
+PP472812	Panaeolus medogensis	ZRL20210733 (T)	LSU
+PP850985	Panaeolus medogensis	ZRL20210733 (T)	rpb1
+PP472840	Panaeolus medogensis	ZRL20210733 (T)	SSU
+MZ856314	Panaeolus mexicanus	ANGE1557	ITS
+PP475293	Panaeolus nigrescens	ZRL20181924	ITS
+PP472754	Panaeolus nigrescens	ZRL20181924	LSU
+PP556836	Panaeolus nigrescens	ZRL20181924	tef1
+PP850992	Panaeolus nigrescens	ZRL20181924	rpb1
+PP852779	Panaeolus nigrescens	ZRL20181924	rpb2
+PP472846	Panaeolus nigrescens	ZRL20181924	SSU
+PP475292	Panaeolus nigrescens	ZRL20180732 (T)	ITS
+PP472757	Panaeolus nigrescens	ZRL20180732 (T)	LSU
+PP852778	Panaeolus nigrescens	ZRL20180732 (T)	rpb2
+PP472848	Panaeolus nigrescens	ZRL20180732 (T)	SSU
+PP475295	Panaeolus nigrescens	ZRL20161807	ITS
+PP472756	Panaeolus nigrescens	ZRL20161807	LSU
+PP556833	Panaeolus nigrescens	ZRL20161807	tef1
+PP852780	Panaeolus nigrescens	ZRL20161807	rpb2
+PP472847	Panaeolus nigrescens	ZRL20161807	SSU
+PP475296	Panaeolus nigrescens	ZRL20161828	ITS
+PP472755	Panaeolus nigrescens	ZRL20161828	LSU
+PP556835	Panaeolus nigrescens	ZRL20161828	tef1
+PP852781	Panaeolus nigrescens	ZRL20161828	rpb2
+PP472886	Panaeolus nigrescens	ZRL20161828	SSU
+PP475294	Panaeolus nigrescens	ZRL20161875	ITS
+PP472758	Panaeolus nigrescens	ZRL20161875	LSU
+PP556834	Panaeolus nigrescens	ZRL20161875	tef1
+PP472887	Panaeolus nigrescens	ZRL20161875	SSU
+PP475293	Panaeolus nigrescens	ZRL20181924	ITS
+PP472754	Panaeolus nigrescens	ZRL20181924	LSU
+PP556836	Panaeolus nigrescens	ZRL20181924	tef1
+PP850992	Panaeolus nigrescens	ZRL20181924	rpb1
+PP852779	Panaeolus nigrescens	ZRL20181924	rpb2
+PP472846	Panaeolus nigrescens	ZRL20181924	SSU
+PP475282	Panaeolus pallidus	ZRL20180988 (T)	ITS
+PP472811	Panaeolus pallidus	ZRL20180988 (T)	LSU
+PP556826	Panaeolus pallidus	ZRL20180988 (T)	tef1
+PP850984	Panaeolus pallidus	ZRL20180988 (T)	rpb1
+PP852772	Panaeolus pallidus	ZRL20180988 (T)	rpb2
+PP472851	Panaeolus pallidus	ZRL20180988 (T)	SSU
+PP475281	Panaeolus pallidus	ZRL20190137	ITS
+PP472810	Panaeolus pallidus	ZRL20190137	LSU
+PP556825	Panaeolus pallidus	ZRL20190137	tef1
+PP852771	Panaeolus pallidus	ZRL20190137	rpb2
+PP472877	Panaeolus pallidus	ZRL20190137	SSU
+MK278434	Panaeolus paludosus	B2082	LSU
+PP590036	Panaeolus pantropicalis	JBSD 130972 (T)	ITS
+OP862800	Panaeolus pantropicalis	MHHNU 31396	ITS
+KF830093	Panaeolus pantropicalis	DNA1940	ITS
+KF830082	Panaeolus pantropicalis	DNA1940	LSU
+KF830065	Panaeolus pantropicalis	DNA1940	rpb2
+KF830073	Panaeolus pantropicalis	DNA1940	SSU
+PP475247	Panaeolus papilionaceus	ZRL20210652	ITS
+PP472773	Panaeolus papilionaceus	ZRL20210652	LSU
+PP556811	Panaeolus papilionaceus	ZRL20210652	tef1
+PP850967	Panaeolus papilionaceus	ZRL20210652	rpb1
+PP852754	Panaeolus papilionaceus	ZRL20210652	rpb2
+PP472893	Panaeolus papilionaceus	ZRL20210652	SSU
+DQ182503	Panaeolus papilionaceus	AFTOL-ID 1499	ITS
+DQ470817	Panaeolus papilionaceus	AFTOL-ID 1499	LSU
+DQ459375	Panaeolus papilionaceus	AFTOL-ID 1499	SSU
+PP475238	Panaeolus papilionaceus	ZRL20220203	ITS
+PP472775	Panaeolus papilionaceus	ZRL20220203	LSU
+PP472889	Panaeolus papilionaceus	ZRL20220203	SSU
+PP475239	Panaeolus papilionaceus	ZRL20220153	ITS
+PP472787	Panaeolus papilionaceus	ZRL20220153	LSU
+PP556807	Panaeolus papilionaceus	ZRL20220153	tef1
+PP850972	Panaeolus papilionaceus	ZRL20220153	rpb1
+PP472870	Panaeolus papilionaceus	ZRL20220153	SSU
+PP475214	Panaeolus parvisporus	ZRL20170602	ITS
+PP472786	Panaeolus parvisporus	ZRL20170602	LSU
+PP556793	Panaeolus parvisporus	ZRL20170602	tef1
+PP850963	Panaeolus parvisporus	ZRL20170602	rpb1
+PP852758	Panaeolus parvisporus	ZRL20170602	rpb2
+PP472864	Panaeolus parvisporus	ZRL20170602	SSU
+MH856012	Panaeolus parvisporus	CBS 276.39	ITS
+JF908521	Panaeolus parvisporus	7070	ITS
+PP475214	Panaeolus parvisporus	ZRL20170602	ITS
+PP472786	Panaeolus parvisporus	ZRL20170602	LSU
+PP556793	Panaeolus parvisporus	ZRL20170602	tef1
+PP850963	Panaeolus parvisporus	ZRL20170602	rpb1
+PP852758	Panaeolus parvisporus	ZRL20170602	rpb2
+PP472864	Panaeolus parvisporus	ZRL20170602	SSU
+PP475216	Panaeolus parvisporus	ZRL20170603	ITS
+PP472772	Panaeolus parvisporus	ZRL20170603	LSU
+PP556794	Panaeolus parvisporus	ZRL20170603	tef1
+PP850964	Panaeolus parvisporus	ZRL20170603	rpb1
+PP852760	Panaeolus parvisporus	ZRL20170603	rpb2
+PP472865	Panaeolus parvisporus	ZRL20170603	SSU
+PP475212	Panaeolus parvisporus	ZRL20170604	ITS
+PP472771	Panaeolus parvisporus	ZRL20170604	LSU
+PP852759	Panaeolus parvisporus	ZRL20170604	rpb2
+PP472866	Panaeolus parvisporus	ZRL20170604	SSU
+PP475215	Panaeolus parvisporus	ZRL20170654	ITS
+PP472784	Panaeolus parvisporus	ZRL20170654	LSU
+PP556792	Panaeolus parvisporus	ZRL20170654	tef1
+PP472867	Panaeolus parvisporus	ZRL20170654	SSU
+PP475213	Panaeolus parvisporus	HMAS69762	ITS
+PP472783	Panaeolus parvisporus	HMAS69762	LSU
+PP556795	Panaeolus parvisporus	HMAS69762	tef1
+PP850965	Panaeolus parvisporus	HMAS69762	rpb1
+MK397577	Panaeolus plantaginiformis	LE 2862 (lectotype)	ITS
+MK397599	Panaeolus plantaginiformis	LE 2862 (lectotype)	LSU
+MK397580	Panaeolus plantaginiformis	LE 2863 (holotype)	ITS
+MK397602	Panaeolus plantaginiformis	LE 2863 (holotype)	LSU
+ON116492	Panaeolus punjabensis	LAH36794	LSU
+ON116491	Panaeolus punjabensis	LAH36792	LSU
+MZ823627	Panaeolus punjabensis	LAH36793	ITS
+ON116490	Panaeolus punjabensis	LAH36793	LSU
+OP681142	Panaeolus punjabensis	LAH37417	ITS
+MK500858	Panaeolus punjabensis	INNASA1	ITS
+PP475220	Panaeolus ranwuensis	ZRL20210707 (T)	ITS
+PP472785	Panaeolus ranwuensis	ZRL20210707 (T)	LSU
+PP556788	Panaeolus ranwuensis	ZRL20210707 (T)	tef1
+PP850966	Panaeolus ranwuensis	ZRL20210707 (T)	rpb1
+PP852735	Panaeolus ranwuensis	ZRL20210707 (T)	rpb2
+PP472894	Panaeolus ranwuensis	ZRL20210707 (T)	SSU
+PP475221	Panaeolus ranwuensis	HMAS69910	ITS
+PP472781	Panaeolus ranwuensis	HMAS69910	LSU
+PP556789	Panaeolus ranwuensis	HMAS69910	tef1
+PP852734	Panaeolus ranwuensis	HMAS69910	rpb2
+MZ782082	Panaeolus rhombisperma	CWN 11502	ITS
+MZ781504	Panaeolus rhombisperma	CWN 11502	LSU
+PP475266	Panaeolus semiovatus	ZRL20181933	ITS
+PP472822	Panaeolus semiovatus	ZRL20181933	LSU
+PP554381	Panaeolus semiovatus	ZRL20181933	tef1
+PP556842	Panaeolus semiovatus	ZRL20181933	rpb1
+PP852763	Panaeolus semiovatus	ZRL20181933	rpb2
+PP472857	Panaeolus semiovatus	ZRL20181933	SSU
+PP475272	Panaeolus semiovatus	ZRL20201190	ITS
+PP472829	Panaeolus semiovatus	ZRL20201190	LSU
+PP554388	Panaeolus semiovatus	ZRL20201190	tef1
+PP556843	Panaeolus semiovatus	ZRL20201190	rpb1
+PP852764	Panaeolus semiovatus	ZRL20201190	rpb2
+PP472856	Panaeolus semiovatus	ZRL20201190	SSU
+PP475261	Panaeolus semiovatus	ZRL20201261	ITS
+PP472821	Panaeolus semiovatus	ZRL20201261	LSU
+PP554380	Panaeolus semiovatus	ZRL20201261	tef1
+PP472855	Panaeolus semiovatus	ZRL20201261	SSU
+PP475264	Panaeolus semiovatus	ZRL20201278	ITS
+PP472826	Panaeolus semiovatus	ZRL20201278	LSU
+PP554382	Panaeolus semiovatus	ZRL20201278	tef1
+PP556844	Panaeolus semiovatus	ZRL20201278	rpb1
+PP472895	Panaeolus semiovatus	ZRL20201278	SSU
+PP475273	Panaeolus semiovatus	ZRL20210938	ITS
+PP472823	Panaeolus semiovatus	ZRL20210938	LSU
+PP554385	Panaeolus semiovatus	ZRL20210938	tef1
+PP556841	Panaeolus semiovatus	ZRL20210938	rpb1
+PP852761	Panaeolus semiovatus	ZRL20210938	rpb2
+PP472860	Panaeolus semiovatus	ZRL20210938	SSU
+PP475274	Panaeolus semiovatus	ZRL20210939	ITS
+PP472820	Panaeolus semiovatus	ZRL20210939	LSU
+PP554386	Panaeolus semiovatus	ZRL20210939	tef1
+PP556845	Panaeolus semiovatus	ZRL20210939	rpb1
+PP472888	Panaeolus semiovatus	ZRL20210939	SSU
+PP475265	Panaeolus semiovatus	ZRL20220286	ITS
+PP472824	Panaeolus semiovatus	ZRL20220286	LSU
+PP554387	Panaeolus semiovatus	ZRL20220286	tef1
+PP556846	Panaeolus semiovatus	ZRL20220286	rpb1
+PP472900	Panaeolus semiovatus	ZRL20220286	SSU
+PP475209	Panaeolus sp.	HMAS72941	ITS
+PP472751	Panaeolus sp.	HMAS72941	LSU
+PP556791	Panaeolus sp.	HMAS72941	tef1
+PP475207	Panaeolus sp.	HMAS69946	ITS
+PP472792	Panaeolus sp.	HMAS69946	LSU
+PP556778	Panaeolus sp.	HMAS69946	tef1
+MG773818	Panaeolus sp.	PBM4141	ITS
+PP475204	Panaeolus sp.	HMAS69980	ITS
+PP472791	Panaeolus sp.	HMAS69980	LSU
+PP556777	Panaeolus sp.	HMAS69980	tef1
+PP832221	Panaeolus sp.	HMAS69980	rpb1
+PP852733	Panaeolus sp.	HMAS69980	rpb2
+MW352021	Panaeolus sp.	X540	ITS
+MW352021	Panaeolus sp.	X540	LSU
+OL584501	Panaeolus sp.	iNAT:99905220	ITS
+MK627501	Panaeolus sp.	204	ITS
+PP590035	Panaeolus sp.	NY04449017	ITS
+FJ755227	Panaeolus sp.	CZ519-3	ITS
+FJ755227	Panaeolus sp.	CZ519-3	LSU
+PP475210	Panaeolus sp.	HMAS57752	ITS
+PP556790	Panaeolus sp.	HMAS57752	tef1
+PP475209	Panaeolus sp.	HMAS72941	ITS
+PP472751	Panaeolus sp.	HMAS72941	LSU
+PP556791	Panaeolus sp.	HMAS72941	tef1
+MT571659	Panaeolus sp.	N.L. Bougher NLB 1553	ITS
+MK439503	Panaeolus sp.	MHHNU31392	ITS
+MH632116	Panaeolus sp.	RA400	ITS
+PP475203	Panaeolus sp.	HMAS63187	ITS
+PP556779	Panaeolus sp.	HMAS63187	tef1
+PP475204	Panaeolus sp.	HMAS69980	ITS
+PP472791	Panaeolus sp.	HMAS69980	LSU
+PP556777	Panaeolus sp.	HMAS69980	tef1
+PP832221	Panaeolus sp.	HMAS69980	rpb1
+PP852733	Panaeolus sp.	HMAS69980	rpb2
+PP475206	Panaeolus sp.	HMAS69846	ITS
+PP472794	Panaeolus sp.	HMAS69846	LSU
+PP475205	Panaeolus sp.	HMAS69959	ITS
+PP472793	Panaeolus sp.	HMAS69959	LSU
+PP556780	Panaeolus sp.	HMAS69959	tef1
+PP852732	Panaeolus sp.	HMAS69959	rpb2
+PP475251	Panaeolus subfoenisecii	ZRL20220801	ITS
+PP472797	Panaeolus subfoenisecii	ZRL20220801	LSU
+PP556784	Panaeolus subfoenisecii	ZRL20220801	tef1
+PP832224	Panaeolus subfoenisecii	ZRL20220801	rpb1
+PP852769	Panaeolus subfoenisecii	ZRL20220801	rpb2
+PP472863	Panaeolus subfoenisecii	ZRL20220801	SSU
+PP475252	Panaeolus subfoenisecii	ZRL20220850 (T)	ITS
+PP472798	Panaeolus subfoenisecii	ZRL20220850 (T)	LSU
+PP556785	Panaeolus subfoenisecii	ZRL20220850 (T)	tef1
+PP832225	Panaeolus subfoenisecii	ZRL20220850 (T)	rpb1
+PP472854	Panaeolus subfoenisecii	ZRL20220850 (T)	SSU
+OQ311002	Panaeolus sylvaticus	ANGE1393	ITS
+JF961377	Panaeolus tropicalis	taxon:1104351	ITS
+AY129363	Panaeolus uliginosus	DAOM 176594	ITS
+AY129384	Panaeolus uliginosus	DAOM 176594	LSU
+PP475279	Panaeolus variabilicolor	ZRL20220735	ITS
+PP472805	Panaeolus variabilicolor	ZRL20220735	LSU
+PP556829	Panaeolus variabilicolor	ZRL20220735	tef1
+PP850993	Panaeolus variabilicolor	ZRL20220735	rpb1
+PP852784	Panaeolus variabilicolor	ZRL20220735	rpb2
+PP472892	Panaeolus variabilicolor	ZRL20220735	SSU
+PP475275	Panaeolus variabilicolor	ZRL20210525	ITS
+PP472804	Panaeolus variabilicolor	ZRL20210525	LSU
+PP556827	Panaeolus variabilicolor	ZRL20210525	tef1
+PP850995	Panaeolus variabilicolor	ZRL20210525	rpb1
+PP472897	Panaeolus variabilicolor	ZRL20210525	SSU
+PP475276	Panaeolus variabilicolor	ZRL20220144	ITS
+PP472803	Panaeolus variabilicolor	ZRL20220144	LSU
+PP556830	Panaeolus variabilicolor	ZRL20220144	tef1
+PP850996	Panaeolus variabilicolor	ZRL20220144	rpb1
+PP852783	Panaeolus variabilicolor	ZRL20220144	rpb2
+PP472880	Panaeolus variabilicolor	ZRL20220144	SSU
+PP475280	Panaeolus variabilicolor	ZRL20220096 (T)	ITS
+PP472802	Panaeolus variabilicolor	ZRL20220096 (T)	LSU
+PP556831	Panaeolus variabilicolor	ZRL20220096 (T)	tef1
+PP850997	Panaeolus variabilicolor	ZRL20220096 (T)	rpb1
+PP852782	Panaeolus variabilicolor	ZRL20220096 (T)	rpb2
+PP472881	Panaeolus variabilicolor	ZRL20220096 (T)	SSU
+PP475278	Panaeolus variabilicolor	ZRL20220075	ITS
+PP472807	Panaeolus variabilicolor	ZRL20220075	LSU
+PP556828	Panaeolus variabilicolor	ZRL20220075	tef1
+PP850994	Panaeolus variabilicolor	ZRL20220075	rpb1
+PP852785	Panaeolus variabilicolor	ZRL20220075	rpb2
+PP472882	Panaeolus variabilicolor	ZRL20220075	SSU
+PP475277	Panaeolus variabilicolor	ZRL20220205	ITS
+PP472806	Panaeolus variabilicolor	ZRL20220205	LSU
+PP556832	Panaeolus variabilicolor	ZRL20220205	tef1
+PP472883	Panaeolus variabilicolor	ZRL20220205	SSU
+PP475225	Panaeolus xiaolanii	ZRL20220560	ITS
+PP472760	Panaeolus xiaolanii	ZRL20220560	LSU
+PP556799	Panaeolus xiaolanii	ZRL20220560	tef1
+PP850976	Panaeolus xiaolanii	ZRL20220560	rpb1
+PP852741	Panaeolus xiaolanii	ZRL20220560	rpb2
+PP472891	Panaeolus xiaolanii	ZRL20220560	SSU
+PP475242	Panaeolus xiaolanii	ZRL20220031 (T)	ITS
+PP472769	Panaeolus xiaolanii	ZRL20220031 (T)	LSU
+PP556803	Panaeolus xiaolanii	ZRL20220031 (T)	tef1
+PP850978	Panaeolus xiaolanii	ZRL20220031 (T)	rpb1
+PP852742	Panaeolus xiaolanii	ZRL20220031 (T)	rpb2
+PP472902	Panaeolus xiaolanii	ZRL20220031 (T)	SSU
+PP475232	Panaeolus xiaolanii	ZRL20220039	ITS
+PP472763	Panaeolus xiaolanii	ZRL20220039	LSU
+PP556800	Panaeolus xiaolanii	ZRL20220039	tef1
+PP850979	Panaeolus xiaolanii	ZRL20220039	rpb1
+PP852736	Panaeolus xiaolanii	ZRL20220039	rpb2
+PP472852	Panaeolus xiaolanii	ZRL20220039	SSU
+PP475244	Panaeolus xiaolanii	ZRL20220044	ITS
+PP472759	Panaeolus xiaolanii	ZRL20220044	LSU
+PP556801	Panaeolus xiaolanii	ZRL20220044	tef1
+PP850980	Panaeolus xiaolanii	ZRL20220044	rpb1
+PP852744	Panaeolus xiaolanii	ZRL20220044	rpb2
+PP472873	Panaeolus xiaolanii	ZRL20220044	SSU
+MK278427	Panaeolus nirimbii	PERTH7680368	LSU
+MH592651	Staktophyllus guttulatus	137	ITS
+LC458688	Staktophyllus guttulatus var. guttulatus	STA5	ITS
+KU725993	Staktophyllus guttulatus var. guttulatus	AMB n. 18101	ITS
+KU725994	Staktophyllus guttulatus var. merrisiani	AMB n. 18102	ITS
+MG773818	Staktophyllus sp.	PBM4141	ITS
+MT237467	Staktophyllus sp.	PBM4141	LSU
+KU685741	Hydnangium carneum	Trappe31123	ITS
+KU685892	Hydnangium carneum	Trappe31123	LSU
+KU686144	Hydnangium carneum	Trappe31123	tef1
+KU686038	Hydnangium carneum	Trappe31123	rpb2
+MG519561	Laccaria torosa	SFC20150902-17 (T)	ITS
+MG519598	Laccaria torosa	SFC20150902-17 (T)	LSU
+MG551664	Laccaria torosa	SFC20150902-17 (T)	tef1
+MG551631	Laccaria torosa	SFC20150902-17 (T)	rpb2
+KY073249	Podohydnangium australe	TM1026	ITS
+AF407163	Anamika indica	IB19971307 (T)	ITS
+AF407164	Anamika indica	IB19971307 (T)	LSU
+MH867673	Galerina vittiformis	CBS:161.46	LSU
+LT716034	Hebeloma cf. cavipes	ZRL20151612	ITS
+KY418849	Hebeloma cf. cavipes	ZRL20151612	LSU
+KY419053	Hebeloma cf. cavipes	ZRL20151612	tef1
+KY418997	Hebeloma cf. cavipes	ZRL20151612	rpb2
+AF325643	Hebeloma fastibile	IB19940036	ITS
+AY033139	Hebeloma fastibile	IB19940036	LSU
+AF388877	Hebeloma fastibile	IB19940036	tef1
+AJ585430	Naucoria escharioides	PBM 1719	ITS
+AY380405	Naucoria escharioides	PBM 1719	LSU
+AY351840	Naucoria escharioides	PBM 1719	rpb1
+AY337411	Naucoria escharioides	PBM 1719	rpb2
+JF908574	Phaeocollybia lugubris	14619	ITS
+NG059606	Psathyloma leucocarpum	PDD 105593 (T)	LSU
+HQ840659	Psathyloma leucocarpum	PBM3116	ITS
+HQ840660	Psathyloma leucocarpum	PBM3116	LSU
+HQ840662	Psathyloma leucocarpum	PBM3116	rpb2
+HQ840661	Psathyloma leucocarpum	PBM3116	SSU
+MH862763	Psilocybe semilanceata	CBS 101868	ITS
+HQ840663	Psathyloma catervatim	PBM3420	ITS
+HQ840664	Psathyloma catervatim	PBM3420	LSU
+HQ840666	Psathyloma catervatim	PBM3420	rpb2
+HQ840665	Psathyloma catervatim	PBM3420	SSU
+AY635765	Auritella aureoplumosa	PBM 2212	LSU
+AY635781	Auritella aureoplumosa	PBM 2212	rpb2
+NG075155	Auritella dolichocystis	Trappe 24838 (T)	LSU
+AY380381	Inocybe jarrahae	PBM 2207	LSU
+AY351806	Inocybe jarrahae	PBM 2207	rpb1
+AY337382	Inocybe jarrahae	PBM 2207	rpb2
+AY038324	Inocybe relicina	JV 10258	LSU
+AF389546	Inocybe relicina	JV 10258	rpb1
+AY333778	Inocybe relicina	JV 10258	rpb2
+JQ801386	Inosperma calamistratum	PBM1105	ITS
+JQ815409	Inosperma calamistratum	PBM1105	LSU
+MK426203	Inosperma calamistratum	PBM1105	tef1
+MK415438	Inosperma calamistratum	PBM1105	rpb1
+JQ846466	Inosperma calamistratum	PBM1105	rpb2
+MK429958	Inosperma calamistratum	PBM1105	SSU
+AM882864	Mallocybe terrigena	JV16431	ITS
+AY380401	Mallocybe terrigena	JV16431	LSU
+AY333301	Mallocybe terrigena	JV16431	rpb1
+AY333309	Mallocybe terrigena	JV16431	rpb2
+KX171343	Nothocybe distincta	ZT9250	ITS
+EU604546	Nothocybe distincta	ZT9250	LSU
+MK426212	Nothocybe distincta	ZT9250	tef1
+MK415444	Nothocybe distincta	ZT9250	rpb1
+EU600904	Nothocybe distincta	ZT9250	rpb2
+MK429965	Nothocybe distincta	ZT9250	SSU
+JQ408772	Pseudosperma sororium	PBM3901	ITS
+MH220278	Pseudosperma sororium	PBM3901	LSU
+MK426218	Pseudosperma sororium	PBM3901	tef1
+MK415447	Pseudosperma sororium	PBM3901	rpb1
+MH249810	Pseudosperma sororium	PBM3901	rpb2
+MK429971	Pseudosperma sororium	PBM3901	SSU
+GU907095	Tubariomyces inexpectatus	AH20390 (T)	ITS
+EU569855	Tubariomyces inexpectatus	AH20390 (T)	LSU
+GU907088	Tubariomyces inexpectatus	AH20390 (T)	rpb2
+MK429973	Tubariomyces inexpectatus	AH20390 (T)	SSU
+DQ404393	Mythicomyces corneipes	AFTOL-ID 972	ITS
+AY745707	Mythicomyces corneipes	AFTOL-ID 972	LSU
+DQ029197	Mythicomyces corneipes	AFTOL-ID 972	tef1
+DQ447929	Mythicomyces corneipes	AFTOL-ID 972	rpb1
+DQ408110	Mythicomyces corneipes	AFTOL-ID 972	rpb2
+DQ092917	Mythicomyces corneipes	AFTOL-ID 972	SSU
+MK351609	Stagnicola perplexa	AH 25260 (T)	ITS
+MK353793	Stagnicola perplexa	AH 25260 (T)	LSU
+MK359091	Stagnicola perplexa	AH 25260 (T)	rpb2
+MT444036	Crucibulum parvulum	FLAS-F-66522	ITS
+MW600344	Crucibulum parvulum	FLAS-F-66522	LSU
+MW763092	Crucibulum parvulum	FLAS-F-66522	tef1
+MW646476	Crucibulum parvulum	FLAS-F-66522	rpb2
+MT444060	Cyathus stercoreus	FLAS-F-66543	ITS
+MW766997	Cyathus stercoreus	FLAS-F-66543	LSU
+MW763088	Cyathus stercoreus	FLAS-F-66543	tef1
+MW646480	Cyathus stercoreus	FLAS-F-66543	rpb2
+MT444107	Mycocalia denudata	CBS-494.85	ITS
+MW600347	Mycocalia denudata	CBS-494.85	LSU
+MW763084	Mycocalia denudata	CBS-494.85	tef1
+MW646481	Mycocalia denudata	CBS-494.85	rpb2
+MT444079	Nidula emodensis	MES-3354	ITS
+MW600348	Nidula emodensis	MES-3354	LSU
+MW763093	Nidula emodensis	MES-3354	tef1
+MT444097	Nidularia pulvinata	FLAS-F-66545	ITS
+MW600354	Nidularia pulvinata	FLAS-F-66545	LSU
+MW763090	Nidularia pulvinata	FLAS-F-66545	tef1
+MW646486	Nidularia pulvinata	FLAS-F-66545	rpb2
+AY854065	Pluteus romellii	AFTOL-ID 625	ITS
+AY634279	Pluteus romellii	AFTOL-ID 625	LSU
+AY883433	Pluteus romellii	AFTOL-ID 625	tef1
+AY862187	Pluteus romellii	AFTOL-ID 625	rpb1
+AY786063	Pluteus romellii	AFTOL-ID 625	rpb2
+AY657014	Pluteus romellii	AFTOL-ID 625	SSU
+FM878016	Coprinellus curtus	SZMC-NL-2339	ITS
+FM876273	Coprinellus curtus	SZMC-NL-2339	LSU
+FM897246	Coprinellus curtus	SZMC-NL-2339	tef1
+DQ486694	Coprinopsis atramentaria	PBM992	ITS
+DQ457661	Coprinopsis atramentaria	PBM992	LSU
+DQ115781	Coprinopsis atramentaria	PBM992	SSU
+AY176347	Cystoagaricus strobilomyces	30-V-1997	ITS
+AY176348	Cystoagaricus strobilomyces	30-V-1997	LSU
+DQ490639	Lacrymaria lacrymabunda	AFTOL ID-478	ITS
+AY700198	Lacrymaria lacrymabunda	AFTOL ID-478	LSU
+DQ472733	Lacrymaria lacrymabunda	AFTOL ID-478	rpb2
+AY654885	Lacrymaria lacrymabunda	AFTOL ID-478	SSU
+LT716064	Parasola conopilus	ZRL20151990	ITS
+KY418880	Parasola conopilus	ZRL20151990	LSU
+KY419025	Parasola conopilus	ZRL20151990	rpb2
+KY418946	Parasola conopilus	ZRL20151990	SSU
+LT716063	Psathyrella candolleana	ZRL20151400	ITS
+KY418879	Psathyrella candolleana	ZRL20151400	LSU
+KY419075	Psathyrella candolleana	ZRL20151400	tef1
+KY418978	Psathyrella candolleana	ZRL20151400	rpb1
+KY419024	Psathyrella candolleana	ZRL20151400	rpb2
+KY418945	Psathyrella candolleana	ZRL20151400	SSU
+AY818348	Agrocybe praecox	AFTOL ID-728	ITS
+AY646101	Agrocybe praecox	AFTOL ID-728	LSU
+DQ516069	Agrocybe praecox	AFTOL ID-728	rpb1
+DQ385876	Agrocybe praecox	AFTOL ID-728	rpb2
+AY705956	Agrocybe praecox	AFTOL ID-728	SSU
+MK278210	Bogbodia uda	G0790	LSU
+KF830081	Deconica sp.	PBM3781	LSU
+KC669380	Deconica sp.	PBM3781	rpb1
+KF830064	Deconica sp.	PBM3781	rpb2
+KF830076	Deconica sp.	PBM3781	SSU
+AY818349	Hypholoma sublateritium	AFTOL-ID 597	ITS
+AY635774	Hypholoma sublateritium	AFTOL-ID 597	LSU
+AY787215	Hypholoma sublateritium	AFTOL-ID 597	SSU
+DQ490638	Kuehneromyces rostratus	AFTOL-ID 1676	ITS
+DQ457684	Kuehneromyces rostratus	AFTOL-ID 1676	LSU
+GU187712	Kuehneromyces rostratus	AFTOL-ID 1676	tef1
+DQ447918	Kuehneromyces rostratus	AFTOL-ID 1676	rpb1
+DQ472730	Kuehneromyces rostratus	AFTOL-ID 1676	rpb2
+DQ457624	Kuehneromyces rostratus	AFTOL-ID 1676	SSU
+MH043618	Leratiomyces tesquorum	SAV F-4052 (T)	ITS
+MH036177	Leratiomyces tesquorum	SAV F-4052 (T)	LSU
+MH861342	Melanotus hartii	CBS:273.81 (T)	ITS
+MH873101	Melanotus hartii	CBS:273.81 (T)	LSU
+MN209777	Pholiota squarrosa	HMJAU37515	ITS
+MN251160	Pholiota squarrosa	HMJAU37515	LSU
+MN329733	Pholiota squarrosa	HMJAU37515	rpb2
+OP297820	Protostropharia dorsipora	Mushroom Observer 488159	ITS
+MT187979	Pyrrhulomyces astragalinus	PBM4330	ITS
+MT228845	Pyrrhulomyces astragalinus	PBM4330	LSU
+AY818350	Stropharia ambigua	AFTOL-ID 726	ITS
+AY646102	Stropharia ambigua	AFTOL-ID 726	LSU
+GU187756	Stropharia ambigua	AFTOL-ID 726	tef1
+DQ447941	Stropharia ambigua	AFTOL-ID 726	rpb1
+DQ484054	Stropharia ambigua	AFTOL-ID 726	rpb2
+DQ092924	Stropharia ambigua	AFTOL-ID 726	SSU
+HQ827176	Flammulaster sp.	PBM3449	ITS
+HQ827177	Flammulaster sp.	PBM3449	LSU
+HQ827178	Flammulaster sp.	PBM3449	SSU
+MK278139	Hemistropharia albocrenulata	G0088	LSU
+NR170724	Pachylepyrium fulvidula	MICH 11636 (T)	ITS
+NG073595	Pachylepyrium fulvidula	MICH 11636 (T)	LSU
+KF830091	Pachylepyrium fulvidula	T1495	ITS
+KF830080	Pachylepyrium fulvidula	T1495	LSU
+KF830063	Pachylepyrium fulvidula	T1495	rpb2
+KF830072	Pachylepyrium fulvidula	T1495	SSU
+DQ404381	Phaeomarasmius proximans	AFTOL-ID 979	ITS
+DQ028592	Phaeomarasmius proximans	AFTOL-ID 979	tef1
+AY333314	Phaeomarasmius proximans	AFTOL-ID 979	rpb2
+AY752970	Phaeomarasmius proximans	AFTOL-ID 979	SSU
+DQ267126	Tubaria confragosa	AFTOL-ID 498	ITS
+AY700190	Tubaria confragosa	AFTOL-ID 498	LSU
+DQ447944	Tubaria confragosa	AFTOL-ID 498	rpb1
+DQ408113	Tubaria confragosa	AFTOL-ID 498	rpb2
+AY665776	Tubaria confragosa	AFTOL-ID 498	SSU

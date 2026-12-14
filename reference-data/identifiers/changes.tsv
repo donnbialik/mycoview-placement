@@ -122,3 +122,16 @@ date	person_id	field	old	new	by	reason
 2026-12-08	harte-singer	evidence		[donn_statement] Donn, 2026-12-08, after being told no publications were found: confirmed he is an expert (his own knowledge of the person)	Donn Bialik	Donn reconfirmed
 2026-12-13	alfredo-justo	evidence		"[donn_statement] Donn, 2026-12-13: Alfredo Justo should be considered an authority on Pluteus as he is writing the monograph (earlier, 2026-12-08: ""Always follow what Alfredo Justo did. He's the Plute"	Donn Bialik	evidence added
 2026-12-13	alfredo-justo	specialist_in		Pluteus	Donn Bialik	Donn: Justo is writing the Pluteus monograph; a special designation for a person who specializes in a genus
+2026-12-14	scott-ostuni	(all)		level=expert	Claude	first author of a Panaeolus species description (Mycologia 2025); Donn's rule: published amateurs count as experts
+2026-12-14	scott-ostuni	evidence		[publication] first author, Ostuni, Voto, Birkebak, Meyer, Geurin & Slot 2025, Panaeolus oligotrophus: a new species from central Florida, with notes on Panaeolus pumilus and Crucispora rhombisperma, 	Claude	evidence added
+2026-12-14	scott-ostuni	specialist_in		Panaeolus	Claude	described a Panaeolus species (Ostuni et al. 2025); co-author of Pietro Voto, whose names Donn chose to follow for Panaeolus (2026-12-14); pending Donn's review
+2026-12-14	pietro-voto	(all)		level=expert	Claude	author of Panaeolus revisions and new species (Voto & Angelini 2024; Ostuni, Voto et al. 2025); Donn chose to follow Voto's names for Panaeolus (2026-12-14)
+2026-12-14	pietro-voto	evidence		[publication] first author, Voto & Angelini 2024, Studies in the Panaeolus papilionaceus complex (Agaricales, Galeropsidaceae): two new species discovered in the Dominican Republic and Australia, Myco	Claude	evidence added
+2026-12-14	pietro-voto	evidence		[publication] co-author, Ostuni et al. 2025, Panaeolus oligotrophus, Mycologia 117: 1057-1066	Claude	evidence added
+2026-12-14	pietro-voto	evidence		[donn_statement] Donn chose (2026-12-14, card) to follow Voto's names for Panaeolus	Donn Bialik	evidence added
+2026-12-14	pietro-voto	specialist_in		Panaeolus	Claude	Panaeolus revisions (2024, 2025); the author whose names Donn chose to follow for Panaeolus; pending Donn's review
+2026-12-14	ewald-gerhardt	(all)		level=expert	Claude	monograph of Panaeolus and Panaeolina (Bibliotheca Botanica 147, 1996)
+2026-12-14	ewald-gerhardt	evidence		[publication] Gerhardt E 1996, Taxonomische Revision der Gattungen Panaeolus und Panaeolina (Fungi, Agaricales, Coprinaceae), Bibliotheca Botanica 147	Claude	evidence added
+2026-12-14	ewald-gerhardt	specialist_in		Panaeolus	Claude	author of the Panaeolus monograph (1996); pending Donn's review
+2026-12-14	ewald-gerhardt	background	professional	unknown	Claude	monograph is certain; employment not verified
+2026-12-14	ewald-gerhardt	summary	German mycologist (Botanic Garden and Botanical Museum Berlin, B); revised Panaeolus and Panaeolina (1996); identifier on 14 Panaeolus GenBank records (Gerhardt collections at B).	Revised Panaeolus and Panaeolina in a 1996 monograph (Bibliotheca Botanica 147); identifier on 14 Panaeolus GenBank records, several from collections at B (Berlin). Professional status not checked.	Claude	monograph is certain; employment not verified
