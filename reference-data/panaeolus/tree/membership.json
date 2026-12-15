@@ -1,6 +1,6 @@
 {
  "genus": "Panaeolus",
- "rules": "0.12.0",
+ "rules": "0.14.0",
  "built": "2026-12-15",
  "orientation_db": {
   "built": "2026-12-12T07:11:37Z",
@@ -9,32 +9,67 @@
  },
  "ingroup_references": 844,
  "distinct_sequences": 773,
- "rank": "order",
- "taxon": "Agaricales",
- "family": "",
+ "rank": "family",
+ "taxon": "Galeropsidaceae",
+ "family": "Galeropsidaceae",
  "order_votes": {
   "Agaricales": 843,
   "Russulales": 1
  },
  "family_votes": {
+  "Galeropsidaceae": 805,
   "Agrocybaceae": 2,
   "Agaricaceae": 1,
   "Stereaceae": 1,
   "Psathyrellaceae": 1
  },
  "not_named": {
-  "family": 839,
+  "family": 34,
   "order": 0
  },
  "misfiled": [
+  {
+   "tip": "AY194534.1",
+   "seq_id": "genbank:AY194534.1",
+   "name": "Panaeolus desertorum",
+   "family": "Agaricaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Agaricaceae",
+   "genus": "",
+   "best": {
+    "name": "Lepiota venenata",
+    "accession": "NR_160618.1",
+    "type_material": true
+   },
+   "best_identity": 0.9368,
+   "orientation": "Best match 93.68%; 1 match(es) within 1 point of it, 1 from type material. genus not named: the best match (93.7%) is below the genus threshold (94.3%); the closest matches are all in Lepiota; family Agaricaceae (1 record, 100% of the closest matches; nearest other family: Lycoperdaceae 87.4%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 79.7%)."
+  },
+  {
+   "tip": "MW183929.1",
+   "seq_id": "genbank:MW183929.1",
+   "name": "Panaeolopsis sp.",
+   "family": "Agrocybaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Agrocybaceae",
+   "genus": "Agrocybe",
+   "best": {
+    "name": "Agrocybe flexuosipes",
+    "accession": "NR_175636.1",
+    "type_material": true
+   },
+   "best_identity": 0.9746,
+   "orientation": "Best match 97.46%; 3 match(es) within 1 point of it, 3 from type material. genus Agrocybe (100% of the 3 closest matches agree; nearest other genus: Hebeloma 91.6%); family Agrocybaceae (100% of the 3 closest matches agree; nearest other family: Hymenogastraceae 91.6%); order Agaricales (100% of the 3 closest matches agree; nearest other order: Polyporales 80.4%)."
+  },
   {
    "tip": "MZ781515.1",
    "seq_id": "genbank:MZ781515.1",
    "name": "Panaeolus sp.",
    "family": "Stereaceae",
    "order": "Russulales",
-   "rank": "order",
-   "given": "Russulales",
+   "rank": "family",
+   "given": "Stereaceae",
    "genus": "Stereum",
    "best": {
     "name": "Stereum tropicum",
@@ -43,6 +78,40 @@
    },
    "best_identity": 0.9599,
    "orientation": "Best match 95.99%; 3 match(es) within 1 point of it, 3 from type material. genus Stereum (100% of the 3 closest matches agree; nearest other genus: Conferticium 93.0%); family Stereaceae (100% of the 3 closest matches agree; nearest other family: Hericiaceae 86.7%); order Russulales (100% of the 3 closest matches agree; nearest other order: Polyporales 84.3%)."
+  },
+  {
+   "tip": "PV595915.1",
+   "seq_id": "genbank:PV595915.1",
+   "name": "Panaeolus antillarum",
+   "family": "Psathyrellaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Psathyrellaceae",
+   "genus": "Psathyrella",
+   "best": {
+    "name": "Psathyrella stercoraria",
+    "accession": "NR_158876.1",
+    "type_material": true
+   },
+   "best_identity": 0.9859,
+   "orientation": "Best match 98.59%; 1 match(es) within 1 point of it, 1 from type material. genus Psathyrella (1 record, 100% of the closest matches; nearest other genus: Ephemerocybe 95.3%); family Psathyrellaceae (1 record, 100% of the closest matches; nearest other family: Bolbitiaceae 93.8%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 79.6%)."
+  },
+  {
+   "tip": "inat_387274740",
+   "seq_id": "inat:387274740",
+   "name": "Panaeolus semiovatus",
+   "family": "Agrocybaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Agrocybaceae",
+   "genus": "Agrocybe",
+   "best": {
+    "name": "Agrocybe flexuosipes",
+    "accession": "NR_175636.1",
+    "type_material": true
+   },
+   "best_identity": 0.9703,
+   "orientation": "Best match 97.03%; 1 match(es) within 1 point of it, 1 from type material. genus Agrocybe (1 record, 100% of the closest matches; nearest other genus: Hebeloma 91.5%); family Agrocybaceae (1 record, 100% of the closest matches; nearest other family: Hymenogastraceae 91.5%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 80.4%)."
   }
  ],
  "range_floor": 0.834,
@@ -63,20 +132,6 @@
    "identity": 0.8386,
    "nearest_tip": "OR258062.1",
    "nearest_name": "Galeropsis polytrichoides"
-  },
-  {
-   "tip": "AY194534.1",
-   "name": "Panaeolus desertorum",
-   "identity": 0.8481,
-   "nearest_tip": "inat_50857437",
-   "nearest_name": "Galeropsis polytrichoides"
-  },
-  {
-   "tip": "PV595915.1",
-   "name": "Panaeolus antillarum",
-   "identity": 0.8719,
-   "nearest_tip": "PV780678.1",
-   "nearest_name": "Galeropsis sp. 'polytrichoides-CA01'"
   },
   {
    "tip": "FJ755221.1",
@@ -119,6 +174,20 @@
    "identity": 0.9149,
    "nearest_tip": "UDB02992620",
    "nearest_name": "Panaeolus"
+  },
+  {
+   "tip": "QB354898.1",
+   "name": "Panaeolus fimbriatus",
+   "identity": 0.915,
+   "nearest_tip": "UDB02992620",
+   "nearest_name": "Panaeolus"
+  },
+  {
+   "tip": "PX868530.1",
+   "name": "Panaeolus bambusicola",
+   "identity": 0.9454,
+   "nearest_tip": "inat_330316175",
+   "nearest_name": "Panaeolina"
   }
  ],
  "method": "Each distinct ingroup sequence: orientation with NCBI's curated fungal ITS set (orient.py) and adjusted identity to its closest distinct ingroup sequence filed under another name (60 candidates by shared 8-base words). rank/taxon = the family the references are given (named for >= 50% of them, >= 80% agreeing), else the order by the same rule; misfiled = given another taxon at that rank (left out of the floor and of the genus check); range_floor = lowest nearest-other-species identity, rounded down to 0.1%."

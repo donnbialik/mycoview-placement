@@ -93,3 +93,29 @@ def test_chosen_genus_job_is_not_placed_on_a_tree_it_does_not_belong_to(tmp_path
     assert "Russulaceae" in mem["result"] and "not placed on the Megacollybia tree you chose" in mem["result"]
     assert mem["explanation_url"].endswith("#is-it-this-genus-at-all")
     assert any("not Megacollybia" in n for n in res["notes"])
+
+
+# ------------------------------------------------------------------ rules 0.14.0 (NCBI curated-set review)
+
+def test_renamed_genera_count_as_one():
+    assert M.same_genus("Candolleomyces", "Psathyrella") and M.same_genus("Calonarius", "Phlegmacium")
+    assert M.same_genus("Deconica", "Psilocybe") and not M.same_genus("Psilocybe", "Panaeolus")
+    assert not M.same_genus("", "Panaeolus")
+
+
+def test_family_corrections():
+    hyd = {"best_identity": 0.97, "ranks": {"genus": {"name": "Hydropus"}, "family": {"name": "Mycenaceae"}}}
+    pan = {"best_identity": 0.99, "ranks": {"genus": {"name": "Panaeolus"}, "family": {"name": ""}}}
+    assert M.family_of(hyd) == "Porotheleaceae" and M.family_of(pan) == "Galeropsidaceae"
+    assert M.family_of({"ranks": {"genus": {"name": ""}, "family": {"name": "Russulaceae"}}}) == "Russulaceae"
+    m = M.load("panaeolus")
+    assert (m["rank"], m["taxon"]) == ("family", "Galeropsidaceae")
+    # a Hydropus (a neighbour on the Clitocybula tree) is no longer thrown out by NCBI's Mycenaceae
+    assert not any("family" in r for r in M.check("clitocybula", 0.90, "x", hyd)["reasons"])
+
+
+def test_no_genus_named_never_counts_against():
+    """Real C. oculus is 93.6-94.2% to its closest NCBI record: no genus named, family Porotheleaceae."""
+    oculus = {"best_identity": 0.94, "ranks": {"genus": {"name": ""}, "family": {"name": "Porotheleaceae"}}}
+    assert M.check("clitocybula", 0.995, "Clitocybula oculus", oculus)["belongs"]
+    assert M.check("clitocybula", 0.80, "Clitocybula oculus", oculus)["belongs"]   # below range, family named
