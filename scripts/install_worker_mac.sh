@@ -1,7 +1,8 @@
 #!/bin/bash
 # Install the MycoView job worker on the Mac (after scripts/setup_mac.sh).
 # It asks for the Cloudflare service token, checks the connection, then sets the worker to start
-# by itself whenever you are logged in, and to restart if it ever stops (macOS launchd).
+# by itself whenever you are logged in, and to restart if it ever stops (macOS launchd). It also sets the worker
+# to update itself from GitHub every night at 4:10 (scripts/update_worker_mac.sh; log in ~/mycoview/logs/update.log).
 #
 #   bash ~/mycoview/mycoview-placement/scripts/install_worker_mac.sh            # install or update
 #   bash ~/mycoview/mycoview-placement/scripts/install_worker_mac.sh --status   # is it running? last log lines
@@ -15,6 +16,8 @@ ENV="$ROOT/mamba/envs/mycoview"
 CONF="$ROOT/worker.env"
 LABEL="com.mycoview.placement-worker"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+ULABEL="com.mycoview.placement-update"
+UPLIST="$HOME/Library/LaunchAgents/$ULABEL.plist"
 LOG="$ROOT/logs/worker.log"
 DOMAIN="gui/$(id -u)"
 
@@ -28,10 +31,13 @@ case "${1:-}" in
       echo "The worker is not installed."
     fi
     [[ -f "$LOG" ]] && { echo; echo "Last lines of $LOG:"; tail -n 20 "$LOG"; }
+    if launchctl print "$DOMAIN/$ULABEL" >/dev/null 2>&1; then echo; echo "Nightly self-update: on (4:10)."; else echo; echo "Nightly self-update: off."; fi
+    [[ -f "$ROOT/logs/update.log" ]] && { echo "Last lines of $ROOT/logs/update.log:"; tail -n 5 "$ROOT/logs/update.log"; }
     exit 0 ;;
   --stop)
     launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true
-    rm -f "$PLIST"
+    launchctl bootout "$DOMAIN/$ULABEL" 2>/dev/null || true
+    rm -f "$PLIST" "$UPLIST"
     echo "Stopped. Jobs will wait on the website until the worker is installed again."
     exit 0 ;;
 esac
@@ -108,8 +114,34 @@ if [ "$started" != yes ]; then
 fi
 sleep 3
 tail -n 3 "$LOG" || true
+
+say "4. Nightly self-update (4:10 every night; waits for a running job, goes back if the new version fails its check)"
+cat > "$UPLIST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$ULABEL</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>$ROOT/mycoview-placement/scripts/update_worker_mac.sh</string></array>
+  <key>EnvironmentVariables</key>
+  <dict><key>MYCOVIEW_HOME</key><string>$ROOT</string></dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>4</integer><key>Minute</key><integer>10</integer></dict>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>$ROOT/logs/update.log</string>
+  <key>StandardErrorPath</key><string>$ROOT/logs/update.log</string>
+</dict>
+</plist>
+EOF
+launchctl bootout "$DOMAIN/$ULABEL" 2>/dev/null || true
+for _ in 1 2 3 4 5; do launchctl print "$DOMAIN/$ULABEL" >/dev/null 2>&1 || break; sleep 1; done
+if ! launchctl bootstrap "$DOMAIN" "$UPLIST" 2>/dev/null; then
+  sleep 3
+  launchctl bootstrap "$DOMAIN" "$UPLIST" || echo "Could not turn on the nightly update; the worker itself is running. Run this script again later."
+fi
 echo
-echo "Done. The worker asks mycoview.com for jobs about once a minute."
+echo "Done. The worker asks mycoview.com for jobs about once a minute, and updates itself every night at 4:10."
 echo "  Status and log:  bash $0 --status"
 echo "  Stop it:         bash $0 --stop"
 echo "It runs while you are logged in to this Mac. After a power cut the Mac must log in again (turn on"

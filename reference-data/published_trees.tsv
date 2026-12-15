@@ -1,0 +1,6 @@
+series	data	folder	tree_dir	current_names	title	note
+pluteus	reference-data	pluteus	tree	no		Pluteus ITS reference tree
+clitocybula	reference-data	clitocybula	tree	no		Clitocybula ITS reference tree
+megacollybia	reference-data	megacollybia	tree	no		Megacollybia ITS reference tree
+panaeolus	reference-data	panaeolus	tree	yes		Panaeolus ITS tree, tips under curated names (checked against Voto)
+camarophyllopsis-va01	reference-data/genus-checks	camarophyllopsis-va01	tree	yes	Camarophyllopsis genus check for iNat 375587948 ('VA01'): Clavariaceae ITS tree (127 tips, built 2026-12-14)	one-sequence genus check

@@ -1,0 +1,55 @@
+# Publish the reviewer trees to mycoview.com whenever main changes (see scripts/publish_trees.py).
+#
+# Each tree in reference-data/published_trees.tsv is exported; if its content differs from the newest revision on the
+# website, it is uploaded as a new revision. Reviewers' links (/explorer/tree/?id=<series>) open the newest revision,
+# and their answers carry forward by tip. Nothing changes on the website when the trees did not change.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions): MYCOVIEW_PUBLISH_CLIENT_ID and
+# MYCOVIEW_PUBLISH_CLIENT_SECRET, a Cloudflare Access service token that the website knows as PUBLISHER_CLIENT_ID.
+# Without them the run only exports and checks the trees (a dry run), and says so.
+# Run it by hand any time: Actions tab -> "Publish reviewer trees" -> Run workflow.
+name: Publish reviewer trees
+on:
+  push:
+    branches: [main]
+    paths:
+      - "reference-data/**"
+      - "scripts/export_tree_review.py"
+      - "scripts/publish_trees.py"
+      - "src/mycoview_placement/**"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Publish only this series (e.g. pluteus); empty = all"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: publish-trees
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the package
+        run: python -m pip install -q -e .
+      - name: Publish (or dry run without the token)
+        env:
+          MYCOVIEW_PUBLISH_CLIENT_ID: ${{ secrets.MYCOVIEW_PUBLISH_CLIENT_ID }}
+          MYCOVIEW_PUBLISH_CLIENT_SECRET: ${{ secrets.MYCOVIEW_PUBLISH_CLIENT_SECRET }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          args=()
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          if [ -z "$MYCOVIEW_PUBLISH_CLIENT_ID" ] || [ -z "$MYCOVIEW_PUBLISH_CLIENT_SECRET" ]; then
+            echo "::notice::The publish token is not set up yet (secrets MYCOVIEW_PUBLISH_CLIENT_ID/SECRET), so this is a dry run: trees are exported and checked, nothing is uploaded."
+            args+=(--dry-run)
+          fi
+          python scripts/publish_trees.py "${args[@]}" | tee publish.log
+          { echo '### Reviewer trees'; echo; sed 's/^/- /' publish.log; } >> "$GITHUB_STEP_SUMMARY"

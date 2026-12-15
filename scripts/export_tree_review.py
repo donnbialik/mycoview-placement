@@ -20,6 +20,7 @@ Upload it on the Explorer's set-up page (owner), then send reviewers the link /e
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
 import gzip
 import hashlib
@@ -35,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement import __version__  # noqa: E402
 from mycoview_placement.provenance import EXPLANATION, Provenance  # noqa: E402
+from mycoview_placement.treepublish import content_sha256, revision_id  # noqa: E402
 
 CONTRACT = "mv-tree-review/1"
 # "Tree agrees": a GenBank tip the tree supports strongly enough to show pale green and confirm in batches. It is a hint
@@ -257,15 +259,17 @@ def assess(name: str, kind: str, ctx: dict, genus: str):
             f"Possibly misnamed: is it {top}?")
 
 
-def write_alignment(tdir: Path, out: Path, bundle: dict, tip_labels: list, gdir: Path) -> str:
-    """Write the tree's alignment beside the tree file (<id>.alignment.fasta.gz) and name it in the bundle, so the
-    website's alignment view can show the bases behind the tree. It is alignment.fasta as built (MAFFT, before trimAl),
+def add_alignment(tdir: Path, bundle: dict, tip_labels: list, gdir: Path, embed: bool = True) -> tuple[str, bytes | None]:
+    """Name the tree's alignment in the bundle and return it gzip-compressed (main() writes it beside the tree file as
+    <id>.alignment.fasta.gz once the id is final), so the website's alignment view can show the bases behind the tree.
+    With embed (the default) the compressed file also travels INSIDE the tree file (alignment.data_gz_base64), so a
+    tree is one upload; the separate file is kept for trees uploaded the old way. It is alignment.fasta as built (MAFFT, before trimAl),
     so every base of every reference is there; the tree itself was inferred from alignment.trimmed.fasta. Compressed
     with a fixed timestamp, so the same alignment always gives the same file and fingerprint. Trees with no
     alignment.fasta (the multi-locus viewer tree) get none."""
     src = tdir / "alignment.fasta"
     if not src.exists():
-        return "no alignment.fasta beside this tree: no alignment file written"
+        return "no alignment.fasta beside this tree: no alignment file written", None
     raw = src.read_bytes()
     names, cols = [], set()
     seq = []
@@ -280,23 +284,24 @@ def write_alignment(tdir: Path, out: Path, bundle: dict, tip_labels: list, gdir:
             seq.append(line.strip())
     missing = sorted(set(tip_labels) - set(names))
     if missing:
-        return f"alignment.fasta lacks {len(missing)} tips (e.g. {', '.join(missing[:3])}): no alignment file written"
+        return f"alignment.fasta lacks {len(missing)} tips (e.g. {', '.join(missing[:3])}): no alignment file written", None
     if len(cols) != 1:
-        return "alignment.fasta rows differ in length: no alignment file written"
+        return "alignment.fasta rows differ in length: no alignment file written", None
     buf = io.BytesIO()
     with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0, compresslevel=9) as gz:
         gz.write(raw)
     gzb = buf.getvalue()
-    name = f"{bundle['id']}.alignment.fasta.gz"
-    (out.parent / name).write_bytes(gzb)
     bundle["alignment"] = dict(
-        file=name, sha256=hashlib.sha256(gzb).hexdigest(), fasta_sha256=hashlib.sha256(raw).hexdigest(),
+        file=f"{bundle['id']}.alignment.fasta.gz", sha256=hashlib.sha256(gzb).hexdigest(), fasta_sha256=hashlib.sha256(raw).hexdigest(),
         sequences=len(names), columns=cols.pop(),
         source="https://github.com/donnbialik/mycoview-placement/tree/main/" + source_path(gdir) + "/" + tdir.name + "/alignment.fasta",
         about="The alignment the tree was built from: MAFFT output before trimAl, so every base of every reference is "
               "shown. The tree was inferred from the trimAl-trimmed columns (alignment.trimmed.fasta).")
+    if embed:
+        bundle["alignment"]["data_gz_base64"] = base64.b64encode(gzb).decode()
     bundle["credits"].append("Alignment view: Dikarya Alignment Viewer by Alan Rockefeller (MIT)")
-    return f"wrote {out.parent / name} ({len(gzb):,} bytes): {len(names)} sequences, {bundle['alignment']['columns']} columns"
+    return (f"alignment: {len(gzb):,} bytes compressed, {len(names)} sequences, {bundle['alignment']['columns']} columns"
+            + (", inside the tree file" if embed else "")), gzb
 
 
 def main() -> int:
@@ -317,6 +322,14 @@ def main() -> int:
                     help="folder under the genus holding tree.treefile, tips.tsv and build_info.json (default: tree, the "
                          "ITS reference tree). multilocus/viewer: the multi-locus tree, written by "
                          "scripts/multilocus_viewer_input.py, with gene and site concordance per branch")
+    ap.add_argument("--series",
+                    help="the tree's permanent name on the website (default: the genus folder, plus -multilocus for a "
+                         "multi-locus tree); /explorer/tree/?id=<series> always opens its newest revision")
+    ap.add_argument("--content-id", action="store_true",
+                    help="name this revision <series>-<build date>-<content fingerprint> (what scripts/publish_trees.py "
+                         "uses), instead of <genus>-<build date>[-r<N>]")
+    ap.add_argument("--no-embed-alignment", action="store_true",
+                    help="keep the alignment only in the separate .alignment.fasta.gz file, not inside the tree file")
     a = ap.parse_args()
 
     gdir = a.data / a.genus
@@ -529,6 +542,7 @@ def main() -> int:
     bundle = dict(
         contract=CONTRACT,
         id=f"{a.genus}-{'multilocus-' if multi else ''}{built}" + (f"-r{a.revision}" if a.revision > 1 else ""),
+        series=a.series or (a.genus + ("-multilocus" if multi else "")),
         genus=genus,
         title=a.title or (f"{genus} six-locus tree ({', '.join(build.get('loci', []))}; {build['tips']:,} specimens, "
                           f"built {built})" if multi else f"{genus} reference tree ({build['tips']:,} tips, built {built})"),
@@ -562,7 +576,15 @@ def main() -> int:
     )
     if multi:
         bundle.pop("clock")       # the ITS clock does not apply to a concatenated six-locus tree
-    aln_note = write_alignment(tdir, a.out, bundle, [t["tip_label"] for t in tips], gdir)
+    aln_note, gzb = add_alignment(tdir, bundle, [t["tip_label"] for t in tips], gdir, embed=not a.no_embed_alignment)
+    # What the tree says, without the export time or version: equal fingerprints mean nothing changed.
+    bundle["content_sha256"] = content_sha256(bundle)
+    if a.content_id:
+        bundle["id"] = revision_id(bundle["series"], built, bundle["content_sha256"])
+        if gzb is not None:
+            bundle["alignment"]["file"] = f"{bundle['id']}.alignment.fasta.gz"
+    if gzb is not None:
+        (a.out.parent / bundle["alignment"]["file"]).write_bytes(gzb)
     a.out.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")))
     if aln_note:
         print(aln_note)
