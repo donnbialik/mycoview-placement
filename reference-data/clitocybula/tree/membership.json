@@ -1,6 +1,6 @@
 {
  "genus": "Clitocybula",
- "rules": "0.14.0",
+ "rules": "0.15.0",
  "built": "2026-12-15",
  "orientation_db": {
   "built": "2026-12-12T07:11:37Z",
@@ -39,7 +39,7 @@
     "type_material": true
    },
    "best_identity": 1.0,
-   "orientation": "Best match 100.00%; 1 match(es) within 1 point of it, 1 from type material. genus Clitocybe (1 record, 100% of the closest matches; nearest other genus: Collybia 97.1%); family Clitocybaceae (1 record, 100% of the closest matches; nearest other family: Paralepistaceae 93.9%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Amylocorticiales 82.9%)."
+   "orientation": "Best match 100.00%; 1 match(es) within 1 point of it, 1 from type material. genus Clitocybe (1 record, 100% of the closest matches; nearest other genus: Collybia 97.1%); family Clitocybaceae (1 record, 100% of the closest matches; nearest other family: Paralepistaceae 93.9%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Amylocorticiales 82.9%). In NCBI's curated set, when the closest record was 99.0% to 100.0% identical, it was in the right genus 97% of the time (mushrooms of the order Agaricales, 724 records tested)."
   }
  ],
  "range_floor": 0.868,

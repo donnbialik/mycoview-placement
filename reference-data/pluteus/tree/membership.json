@@ -1,6 +1,6 @@
 {
  "genus": "Pluteus",
- "rules": "0.14.0",
+ "rules": "0.15.0",
  "built": "2026-12-15",
  "orientation_db": {
   "built": "2026-12-12T07:11:37Z",
@@ -19,7 +19,7 @@
   "Eurotiales": 1
  },
  "family_votes": {
-  "Pluteaceae": 3955,
+  "Pluteaceae": 3980,
   "Porotheleaceae": 2,
   "Irpicaceae": 1,
   "Cladosporiaceae": 1,
@@ -31,7 +31,7 @@
   "Entolomataceae": 1
  },
  "not_named": {
-  "family": 67,
+  "family": 42,
   "order": 1
  },
  "misfiled": [
@@ -50,7 +50,7 @@
     "type_material": true
    },
    "best_identity": 0.9374,
-   "orientation": "Best match 93.74%; 2 match(es) within 1 point of it, 2 from type material. genus not named: the best match (93.7%) is below the genus threshold (94.3%); the closest matches are all in Irpex; family Irpicaceae (100% of the 2 closest matches agree; nearest other family: Meruliaceae 89.3%); order Polyporales (100% of the 2 closest matches agree; nearest other order: Trechisporales 85.1%)."
+   "orientation": "Best match 93.74%; 2 match(es) within 1 point of it, 2 from type material. genus not named: the best match (93.7%) is below the genus threshold (94.3%); the closest matches are all in Irpex; family Irpicaceae (100% of the 2 closest matches agree; nearest other family: Meruliaceae 89.3%); order Polyporales (100% of the 2 closest matches agree; nearest other order: Agaricales 83.6%). In NCBI's curated set, when the closest record was 92.0% to 94.3% identical, it was in the right genus 72% of the time (all fungi in the set, 2188 records tested)."
   },
   {
    "tip": "KR673451.1",
@@ -67,7 +67,7 @@
     "type_material": true
    },
    "best_identity": 0.9855,
-   "orientation": "Best match 98.55%; 1 match(es) within 1 point of it, 1 from type material. genus Hydropodia (1 record, 100% of the closest matches; nearest other genus: Marasmiellomycena 85.8%); family Porotheleaceae (1 record, 100% of the closest matches; nearest other family: Marasmiaceae 82.4%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Russulales 79.2%)."
+   "orientation": "Best match 98.55%; 1 match(es) within 1 point of it, 1 from type material. genus Hydropodia (1 record, 100% of the closest matches; nearest other genus: Marasmiellomycena 85.8%); family Porotheleaceae (1 record, 100% of the closest matches; nearest other family: Marasmiaceae 82.4%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Russulales 79.2%). In NCBI's curated set, when the closest record was 98.0% to 99.0% identical, it was in the right genus 97% of the time (mushrooms of the order Agaricales, 572 records tested)."
   },
   {
    "tip": "PP382499.1",
@@ -84,7 +84,7 @@
     "type_material": true
    },
    "best_identity": 0.8969,
-   "orientation": "Best match 89.69%; 1 match(es) within 1 point of it, 1 from type material. genus not named: the best match (89.7%) is below the genus threshold (94.3%); family Porotheleaceae (1 record, 100% of the closest matches; nearest other family: Mycenaceae 85.6%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 81.4%)."
+   "orientation": "Best match 89.69%; 1 match(es) within 1 point of it, 1 from type material. genus not named: the best match (89.7%) is below the genus threshold (94.3%); family Porotheleaceae (1 record, 100% of the closest matches; nearest other family: Mycenaceae 85.6%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 81.4%). In NCBI's curated set, when the closest record was 88.5% to 90.0% identical, it was in the right genus 84% of the time (mushrooms of the order Agaricales, 118 records tested)."
   },
   {
    "tip": "PQ268869.1",
@@ -101,7 +101,7 @@
     "type_material": true
    },
    "best_identity": 1.0,
-   "orientation": "Best match 100.00%; 50 match(es) within 1 point of it, 50 from type material. genus Cladosporium (100% of the 50 closest matches agree; nearest other genus: Melanodothis 97.1%); family Cladosporiaceae (100% of the 50 closest matches agree; nearest other family: Teratosphaeriaceae 90.7%); order Cladosporiales (100% of the 50 closest matches agree; nearest other order: Mycosphaerellales 90.7%)."
+   "orientation": "Best match 100.00%; 50 match(es) within 1 point of it, 50 from type material. genus Cladosporium (100% of the 50 closest matches agree; nearest other genus: Melanodothis 97.1%); family Cladosporiaceae (100% of the 50 closest matches agree; nearest other family: Teratosphaeriaceae 90.7%); order Cladosporiales (100% of the 50 closest matches agree; nearest other order: Mycosphaerellales 90.7%). In NCBI's curated set, when the closest record was 99.0% to 100.0% identical, it was in the right genus 96% of the time (all fungi in the set, 5461 records tested)."
   },
   {
    "tip": "PV165808.1",
@@ -118,7 +118,7 @@
     "type_material": true
    },
    "best_identity": 1.0,
-   "orientation": "Best match 100.00%; 1 match(es) within 1 point of it, 1 from type material. genus Amanita (1 record, 100% of the closest matches; nearest other genus: Laccaria 82.9%); family Amanitaceae (1 record, 100% of the closest matches; nearest other family: Hydnangiaceae 82.9%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Amylocorticiales 81.4%)."
+   "orientation": "Best match 100.00%; 1 match(es) within 1 point of it, 1 from type material. genus Amanita (1 record, 100% of the closest matches; nearest other genus: Laccaria 82.9%); family Amanitaceae (1 record, 100% of the closest matches; nearest other family: Hydnangiaceae 82.9%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Amylocorticiales 81.4%). In NCBI's curated set, when the closest record was 99.0% to 100.0% identical, it was in the right genus 97% of the time (mushrooms of the order Agaricales, 724 records tested)."
   },
   {
    "tip": "inat_180098280",
@@ -135,7 +135,7 @@
     "type_material": true
    },
    "best_identity": 0.9726,
-   "orientation": "Best match 97.26%; 1 match(es) within 1 point of it, 1 from type material. genus Calonarius (1 record, 100% of the closest matches; nearest other genus: Cortinarius 94.8%); family Cortinariaceae (1 record, 100% of the closest matches); order Agaricales (1 record, 100% of the closest matches)."
+   "orientation": "Best match 97.26%; 1 match(es) within 1 point of it, 1 from type material. genus Calonarius (1 record, 100% of the closest matches; nearest other genus: Cortinarius 94.8%); family Cortinariaceae (1 record, 100% of the closest matches); order Agaricales (1 record, 100% of the closest matches). In NCBI's curated set, when the closest record was 97.0% to 98.0% identical, it was in the right genus 96% of the time (mushrooms of the order Agaricales, 473 records tested)."
   },
   {
    "tip": "inat_221231500_its-2",
@@ -152,7 +152,7 @@
     "type_material": true
    },
    "best_identity": 0.9178,
-   "orientation": "Best match 91.78%; 11 match(es) within 1 point of it, 11 from type material. genus not named: the best match (91.8%) is below the genus threshold (94.3%); family Marasmiaceae (100% of the 11 closest matches agree; nearest other family: Campanellaceae 85.4%); order Agaricales (100% of the 11 closest matches agree; nearest other order: Polyporales 80.9%)."
+   "orientation": "Best match 91.78%; 11 match(es) within 1 point of it, 11 from type material. genus not named: the best match (91.8%) is below the genus threshold (94.3%); family Marasmiaceae (100% of the 11 closest matches agree; nearest other family: Campanellaceae 85.4%); order Agaricales (100% of the 11 closest matches agree; nearest other order: Polyporales 80.9%). In NCBI's curated set, when the closest record was 90.0% to 92.0% identical, it was in the right genus 84% of the time (mushrooms of the order Agaricales, 239 records tested)."
   },
   {
    "tip": "inat_245494532",
@@ -169,7 +169,7 @@
     "type_material": true
    },
    "best_identity": 0.9209,
-   "orientation": "Best match 92.09%; 1 match(es) within 1 point of it, 1 from type material. genus not named: the best match (92.1%) is below the genus threshold (94.3%); family Mycenaceae (1 record, 100% of the closest matches; nearest other family: Hydnangiaceae 85.3%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 81.4%)."
+   "orientation": "Best match 92.09%; 1 match(es) within 1 point of it, 1 from type material. genus not named: the best match (92.1%) is below the genus threshold (94.3%); family Mycenaceae (1 record, 100% of the closest matches; nearest other family: Hydnangiaceae 85.3%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 81.4%). In NCBI's curated set, when the closest record was 92.0% to 94.3% identical, it was in the right genus 89% of the time (mushrooms of the order Agaricales, 377 records tested)."
   },
   {
    "tip": "inat_287375927",
@@ -181,12 +181,12 @@
    "given": "Aspergillaceae",
    "genus": "Penicillium",
    "best": {
-    "name": "Penicillium patris-mei",
-    "accession": "NR_138315.1",
+    "name": "Penicillium kongii",
+    "accession": "NR_138336.1",
     "type_material": true
    },
    "best_identity": 0.998,
-   "orientation": "Best match 99.80%; 4 match(es) within 1 point of it, 4 from type material. genus Penicillium (100% of the 4 closest matches agree; nearest other genus: Aspergillus 92.6%); family Aspergillaceae (100% of the 4 closest matches agree); order Eurotiales (100% of the 4 closest matches agree)."
+   "orientation": "Best match 99.80%; 4 match(es) within 1 point of it, 4 from type material. genus Penicillium (100% of the 4 closest matches agree; nearest other genus: Aspergillus 92.6%); family Aspergillaceae (100% of the 4 closest matches agree); order Eurotiales (100% of the 4 closest matches agree). In NCBI's curated set, when the closest record was 99.0% to 100.0% identical, it was in the right genus 96% of the time (all fungi in the set, 5461 records tested)."
   },
   {
    "tip": "inat_327313707",
@@ -203,7 +203,7 @@
     "type_material": true
    },
    "best_identity": 0.981,
-   "orientation": "Best match 98.10%; 2 match(es) within 1 point of it, 2 from type material. genus Entoloma (100% of the 2 closest matches agree; nearest other genus: Nolanea 93.1%); family Entolomataceae (100% of the 2 closest matches agree; nearest other family: Clitocybaceae 88.7%); order Agaricales (100% of the 2 closest matches agree; nearest other order: Polyporales 80.2%)."
+   "orientation": "Best match 98.10%; 2 match(es) within 1 point of it, 2 from type material. genus Entoloma (100% of the 2 closest matches agree; nearest other genus: Nolanea 93.1%); family Entolomataceae (100% of the 2 closest matches agree; nearest other family: Clitocybaceae 88.7%); order Agaricales (100% of the 2 closest matches agree; nearest other order: Polyporales 80.2%). In NCBI's curated set, when the closest record was 98.0% to 99.0% identical, it was in the right genus 97% of the time (mushrooms of the order Agaricales, 572 records tested)."
   }
  ],
  "range_floor": 0.743,

@@ -59,6 +59,26 @@ should not decide where a sequence goes.
 
 This step never names a species and never decides a verdict. It only says where to look.
 
+**How much to trust a genus call.** NCBI's set is rarely wrong, but it is far from complete: many
+species, and some whole genera, have no record in it. So "genus not named" means "don't know", never
+"not this genus". Each result says how often, in NCBI's own set, the closest record at your
+sequence's identity was in the right genus. For example: at 94.3% to 96%, 81% of the time for all
+fungi and 92% for mushrooms (Agaricales). The full table is
+reference-data/orientation/genus_reliability.tsv, and docs/ncbi-curated-set.md explains how it was
+measured.
+
+**Our own type sequences.** Where NCBI's set lacks a species whose type sequence is in one of our
+curated reference sets, the tool adds that sequence to this step (about 60 of them, mostly Pluteus
+and Panaeolus). Each one is labelled "MycoView type supplement" in the result, never passed off as NCBI's.
+
+**Records that don't vote.** A few NCBI records look mislabelled. For example, two types filed in
+different families are 99.1% identical. These are on reference-data/orientation/caution_list.tsv.
+They never count towards the family or genus, and the result names any that came close.
+
+**Per-family cut-offs (off unless asked for).** 94.3% is one number for all fungi. As an option, the
+tool can use a genus cut-off worked out for the leading family from NCBI's set itself, following the
+method of Vu, Nilsson & Verkley 2022 (dnabarcoder). The result says which cut-off was used.
+
 ## Choosing the tree
 
 The tool judges species only on a genus it has built (a curated reference tree with a benchmark).
