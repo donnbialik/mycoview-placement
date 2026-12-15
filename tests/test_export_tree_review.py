@@ -60,7 +60,10 @@ def test_megacollybia_export_is_complete_and_consistent(tmp_path):
     assert any(p["url"].startswith("https://doi.org/") for p in b["papers"].values() if "url" in p)
     # Sequence length per tip; the clock range brackets its middle value and names its source.
     F = b["tip_fields"]
-    assert F[-2:] == ["bp", "ambiguous"] and all(t[F.index("bp")] >= 0 for t in b["tips"])
+    assert F[7:9] == ["bp", "ambiguous"] and all(t[F.index("bp")] >= 0 for t in b["tips"])
+    # where each specimen was collected: most Megacollybia tips have a country
+    assert F[-3:] == ["country", "region", "year"]
+    assert sum(1 for t in b["tips"] if t[F.index("country")]) > 0.8 * len(b["tips"])
     c = b["clock"]
     assert 0 < c["rate_low"] <= c["rate_per_site_per_myr"] <= c["rate_high"] and c["url"].startswith("https://doi.org/")
     assert b["support"]["format"] == "SH-aLRT/UFBoot"

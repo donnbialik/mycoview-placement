@@ -8,13 +8,14 @@ clicks one, and reads why it was flagged, what the tree says about it, and links
 
 One JSON file holds everything the viewer needs, so the page never has to call back to this repository:
   newick       the tree exactly as built (tree/tree.treefile; tips are tip labels such as HM562195.1)
-  tips         one row per tip: label, name, provenance, role, specimen, identical copies sharing the tip
+  tips         one row per tip: label, name, provenance, role, specimen, identical copies sharing the tip, and where
+               the specimen was collected (country, region, year; src/mycoview_placement/origin.py)
   review       for each tip that needs review: why, what its part of the tree holds, a suggestion, links
   provenance   what each provenance means, in plain words (shown in the viewer's legend)
 
   python scripts/export_tree_review.py --genus pluteus --out /tmp/pluteus-tree-review.json
 
-The file contains nothing that is not already public in this repository (no iNat logins, no coordinates).
+The file contains nothing that is not already public in this repository (no iNat logins, no coordinates; places only to country and state/province).
 Upload it on the Explorer's set-up page (owner), then send reviewers the link /explorer/tree/?id=<id>.
 """
 from __future__ import annotations
@@ -36,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement import __version__  # noqa: E402
 from mycoview_placement.provenance import EXPLANATION, Provenance  # noqa: E402
+from mycoview_placement.origin import origin_of, origins_from_sources  # noqa: E402
 from mycoview_placement.treemethods import tree_methods  # noqa: E402
 from mycoview_placement.treepublish import content_sha256, revision_id  # noqa: E402
 
@@ -57,7 +59,7 @@ def tree_agrees(verdict: str, name: str, ctx: dict) -> bool:
 DOCUMENTED = {"type", "published", "expert_vouchered", "specialist_unvouchered", "expert_unvouchered"}
 # How far up the tree to look for documented neighbours: the smallest clade holding at least this many.
 CONTEXT_MIN_DOCUMENTED = 3
-TIP_FIELDS = ["id", "name", "provenance", "role", "specimen", "source", "copies", "bp", "ambiguous"]
+TIP_FIELDS = ["id", "name", "provenance", "role", "specimen", "source", "copies", "bp", "ambiguous", "country", "region", "year"]
 
 # Approximate ages in the viewer: tree distance (substitutions per site, from a node down to its tips) divided by an ITS
 # substitution rate. Ryberg & Matheny (2012) estimated ITS1-5.8S-ITS2 rates for six Agaricales lineages: means from 1.42
@@ -365,11 +367,18 @@ def main() -> int:
     tree_text = (tdir / "tree.treefile").read_text().strip()
     tips = read_tsv(tdir / "tips.tsv")
     refset = {r["seq_id"]: r for r in read_tsv(gdir / "refset.tsv")}
+    # Where each specimen was collected (country, region, year) from the raw source snapshots the refset was built from.
+    origins = {}
+    for f in sorted((gdir / "raw").glob("*sources_*.json.gz")):
+        origins.update(origins_from_sources(json.loads(gzip.decompress(f.read_bytes()))))
+    def origin(seq_id, records=""):
+        return origin_of(seq_id, origins, refset.get(seq_id, {}).get("note", ""), records)
     copies_file = tdir / "identical_copies.tsv"
     copies = {}
     if copies_file.exists():
         for r in read_tsv(copies_file):
-            copies.setdefault(r["copy_of_tip"], []).append([r["seq_id"], r["name"], r["provenance"]])
+            copies.setdefault(r["copy_of_tip"], []).append([r["seq_id"], r["name"], r["provenance"],
+                                                            origin(r["seq_id"]).get("country", "")])
 
     # The tree's tips.tsv keeps the provenance as it was when the tree was built; curation since then (identifier
     # registry, corrections) lives in refset.tsv. Review the current curation, and say how many tips it changed.
@@ -552,7 +561,8 @@ def main() -> int:
         seq = refset.get(t["seq_id"], {}).get("sequence", "").upper().replace("-", "")
         return len(seq), sum(c not in "ACGT" for c in seq)
     tip_rows = [[t["tip_label"], t["name"], t["provenance"], t["role"], t["specimen"], t["seq_id"].split(":")[0],
-                 len(copies.get(t["tip_label"], [])), *seq_stats(t)] for t in tips]
+                 len(copies.get(t["tip_label"], [])), *seq_stats(t),
+                 *(origin(t["seq_id"], t.get("records", "")).get(k, "") for k in ("country", "region", "year"))] for t in tips]
     extra = {}
     if multi:
         conc = json.loads((tdir / "concordance.json").read_text())
