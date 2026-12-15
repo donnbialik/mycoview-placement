@@ -63,21 +63,26 @@ GenBank sequences the tool cannot decide on: records whose name rests on nothing
 (provenance `unknown`). A reviewer clicks a red tip, reads why it was flagged, what the tree shows around
 it and links to check it, and answers: use it, the name is wrong (and what it is), or don't use it.
 
-1. Export the tree: `python scripts/export_tree_review.py --genus pluteus --out pluteus-tree-review.json`
-   (contract `mv-tree-review/1`; it holds only what is already public in this folder).
-   It also writes `<id>.alignment.fasta.gz` next to the tree file: the tree's `alignment.fasta` (MAFFT, before trimAl),
-   compressed with a fixed timestamp so the same alignment always gives the same file. The tree file names it with its
-   SHA-256 (`alignment`).
-2. Upload the file on the Explorer's set-up page (owner only), section "Reviewer trees". Then press *add alignment*
-   next to it and choose the `.alignment.fasta.gz` file: the viewer's alignment view (select tips, or right-click,
-   *Show alignment*) reads it.
-3. Send the reviewer the link `/explorer/tree/?id=<id>`; add `&tip=<tip label>` to open one tip.
+**Trees listed in `published_trees.tsv` publish themselves** (docs/publishing-trees.md): when a change reaches `main`,
+GitHub exports them and uploads each one whose content changed as a new revision. Send reviewers the permanent link
+`/explorer/tree/?id=<series>` (e.g. `?id=pluteus`; add `&tip=<tip label>` to open one tip). It always opens the newest
+revision, and answers given on older revisions carry forward by tip. The tree's alignment travels inside the file.
+
+For a tree that is not in the list, by hand:
+
+1. Export it: `python scripts/export_tree_review.py --genus pluteus --out pluteus-tree-review.json`
+   (contract `mv-tree-review/1`; it holds only what is already public in this folder). The tree's `alignment.fasta`
+   (MAFFT, before trimAl) goes inside the file, gzip-compressed with a fixed timestamp, and is also written beside it
+   as `<id>.alignment.fasta.gz`.
+2. Upload the file on the Explorer's set-up page (owner only), section "Reviewer trees".
+3. Send the reviewer the link `/explorer/tree/?id=<series>`.
 4. Download the answers from the same section (contract `mv-tree-answers/1`) to bring decisions back here.
 
-Tips the tree strongly agrees with (only documented name nearby is their own, at least 2 documented sequences of it, nearest within 0.01 substitutions per site) are shown light green: a hint so reviewers can confirm them in batches, never support (Donn decided 2026-12-11). Records GenBank still calls unpublished are counted as published when their reference title matches a paper listed in `published_titles.tsv` (checked by hand, with link), or when a paper's sequence table in `published_tables/` used them under the same name; a different name in the paper is shown to the reviewer as a suggestion. Documented records (not types) whose name the tree disagrees with are also sent for review (Donn, 2026-12-11: review published data only when errors or newer names are caught). The export uses the current provenance in refset.tsv, not the copy frozen in tree/tips.tsv. When re-exporting the same build with new notes, pass `--revision 2` (3, ...) so the id changes; the website refuses a second upload under the same id.
+Tips the tree strongly agrees with (only documented name nearby is their own, at least 2 documented sequences of it, nearest within 0.01 substitutions per site) are shown light green: a hint so reviewers can confirm them in batches, never support (Donn decided 2026-12-11). Records GenBank still calls unpublished are counted as published when their reference title matches a paper listed in `published_titles.tsv` (checked by hand, with link), or when a paper's sequence table in `published_tables/` used them under the same name; a different name in the paper is shown to the reviewer as a suggestion. Documented records (not types) whose name the tree disagrees with are also sent for review (Donn, 2026-12-11: review published data only when errors or newer names are caught). The export uses the current provenance in refset.tsv, not the copy frozen in tree/tips.tsv. By hand, when re-exporting the same build with new notes, pass `--revision 2` (3, ...) or `--content-id` so the id changes; the website refuses a second upload under the same id.
 
-Each answer records the tree's SHA-256, so it always says which build it was given on. After a rebuild,
-export and upload again; answers on the old build stay with the old build.
+Each answer records the revision and the tree file's SHA-256 it was given on. A newer revision of the same series
+shows it as that reviewer's current answer for the same tip (marked *moved* if the tip changed place), until they
+answer again or take it back.
 
 ### Reading aids in the viewer, and the files behind them
 
