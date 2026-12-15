@@ -10,6 +10,11 @@ How it talks to the website (protocol: mycoview-website, explorer/PLACEMENT.md):
   POST /api/explorer/worker/jobs/<id>/running    -> a progress note
   POST /api/explorer/worker/jobs/<id>/result     -> the mv-placement-result/1 object
   POST /api/explorer/worker/jobs/<id>/failed     -> a plain-words reason
+Rebuilds of a person's version of a reviewer tree (rebuild.py) have their own queue, asked when no job waits:
+  POST /api/explorer/worker/rebuilds/claim       -> 204 nothing waiting, or {id, sha256, job} (mv-rebuild-job/1);
+                                                    404 on a website without rebuilds (then not asked again)
+  GET  /api/explorer/worker/trees/<id>/file      -> the tree file the rebuild names (it carries the alignment)
+  POST /api/explorer/worker/rebuilds/<id>/running | result | failed
 Every request carries the Cloudflare Access service token (CF-Access-Client-Id and
 CF-Access-Client-Secret). The computer only calls out; nothing on the internet can reach in.
 
@@ -42,6 +47,7 @@ from pathlib import Path
 
 from . import __version__
 from .run import JobError, run_job
+from .rebuild import run_rebuild
 
 HOME = Path(os.environ.get("MYCOVIEW_HOME", Path.home() / "mycoview"))
 CONFIG = HOME / "worker.env"
@@ -252,16 +258,94 @@ def recover(http: Http, jobs: Path) -> None:
     cur = jobs / "current.json"
     if cur.exists():
         try:
-            jid = json.loads(cur.read_text())["id"]
-            fail(http, jid, "the analysis computer restarted while this job was running; please submit it again", jobs)
+            c = json.loads(cur.read_text())
+            if c.get("kind") == "rebuild":
+                http.post(f"/rebuilds/{c['id']}/failed", {"reason": "the analysis computer restarted while this rebuild was running; please ask for it again"})
+                cur.unlink(missing_ok=True)
+            else:
+                fail(http, c["id"], "the analysis computer restarted while this job was running; please submit it again", jobs)
         except (ValueError, KeyError):
             cur.unlink(missing_ok=True)
 
 
 def tidy(jobs: Path) -> None:
-    folders = sorted((p for p in jobs.glob("job-*") if p.is_dir()), key=lambda p: p.stat().st_mtime)
+    folders = sorted((p for p in [*jobs.glob("job-*"), *jobs.glob("rebuild-*")] if p.is_dir()), key=lambda p: p.stat().st_mtime)
     for p in folders[:-KEEP_JOB_FOLDERS]:
         shutil.rmtree(p, ignore_errors=True)
+
+
+# ----------------------------------------------------------------------------- rebuilds
+
+def handle_rebuild(http: Http, s: dict, claim: dict) -> str:
+    rid, job = claim["id"], claim["job"]
+    jobs = Path(s["MYCOVIEW_JOBS"])
+    folder = jobs / f"rebuild-{rid}"
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True)
+    (jobs / "current.json").write_text(json.dumps(dict(id=rid, kind="rebuild", started=time.time())))
+    (folder / "claim.json").write_text(json.dumps(claim, indent=1) + "\n")
+    host = socket.gethostname().split(".")[0]
+    t = job.get("tree") or {}
+    log(f"rebuild {rid}: version {job.get('version', {}).get('name')!r} of {t.get('id')}, {len(job.get('drop') or [])} tips left out")
+
+    def note(text):
+        st, b = http.post(f"/rebuilds/{rid}/running", {"note": text[:2000]})
+        if st != 200:
+            log(f"rebuild {rid}: progress note not stored ({explain(st, b)})")
+
+    def failed(reason: str) -> str:
+        log(f"rebuild {rid}: failed: {reason}")
+        st, b = http.post(f"/rebuilds/{rid}/failed", {"reason": reason[:4000]})
+        if st != 200:
+            log(f"rebuild {rid}: could not report the failure ({explain(st, b)})")
+        (jobs / "current.json").unlink(missing_ok=True)
+        return "failed"
+
+    try:
+        note(f"started on {host} (mycoview-placement {__version__})")
+        st, h, raw = http.call("GET", f"/trees/{t.get('id')}/file", timeout=300)
+        if st != 200:
+            return failed(f"the tree file could not be downloaded: {explain(st, _json(raw))}")
+        if hashlib.sha256(raw).hexdigest() != t.get("sha256"):
+            return failed("the tree file that arrived is not the one the rebuild names (its fingerprint differs)")
+        (folder / "tree.json").write_bytes(raw)
+        result = run_rebuild(job, json.loads(raw), folder, threads=int(s["MYCOVIEW_THREADS"]),
+                             bin_dir=s.get("MYCOVIEW_BIN", ""), progress=note)
+    except JobError as e:
+        return failed(str(e))
+    except Exception as e:
+        (folder / "error.txt").write_text(traceback.format_exc())
+        return failed(f"the analysis computer hit an unexpected error ({type(e).__name__}: {e}); "
+                      f"details are in {folder / 'error.txt'} on the Mac")
+    st, b = http.post(f"/rebuilds/{rid}/result", result)
+    (jobs / "current.json").unlink(missing_ok=True)
+    if st == 201:
+        log(f"rebuild {rid}: result stored ({result['tips']} tips, {result['model']}, {result['seconds']} s)")
+        return "done"
+    if st == 400:
+        (folder / "refused.json").write_text(json.dumps(b, indent=1) + "\n")
+        return failed("the website refused the result: " + "; ".join(map(str, (b or {}).get("detail") or []))[:3500])
+    log(f"rebuild {rid}: result not stored: {explain(st, b)}")
+    return "not stored"
+
+
+def claim_rebuild(http: Http, s: dict) -> str:
+    """Ask for a rebuild. A website without rebuilds answers 404 (or 503 before its database update): then
+    stay quiet and ask again only after the worker restarts (the nightly update restarts it)."""
+    if not getattr(http, "rebuilds_offered", True):
+        return "idle"
+    st, _h, b = http.call("POST", "/rebuilds/claim", {"engine": f"mycoview-placement {__version__}"})
+    if st == 204 or st == 409:
+        return "idle"
+    body = _json(b)
+    if st in (404, 503):
+        http.rebuilds_offered = False
+        log(f"rebuilds: not offered by the website ({explain(st, body)}); asking again after the next restart")
+        return "idle"
+    if st == 200 and isinstance(body, dict) and "job" in body:
+        return handle_rebuild(http, s, body)
+    raise RuntimeError(explain(st, body))
 
 
 # ----------------------------------------------------------------------------- loop
@@ -269,7 +353,7 @@ def tidy(jobs: Path) -> None:
 def claim_once(http: Http, s: dict) -> str:
     st, h, b = http.call("POST", "/jobs/claim", {"engine": f"mycoview-placement {__version__}"})
     if st == 204:
-        return "idle"
+        return claim_rebuild(http, s)
     body = _json(b)
     if st == 200 and isinstance(body, dict) and "job" in body:
         return handle(http, s, body)

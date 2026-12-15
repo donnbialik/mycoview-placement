@@ -46,12 +46,16 @@ def main(argv: list[str] | None = None) -> int:
     if argv[:1] == ["worker"]:
         from .worker import main as worker_main
         return worker_main(argv[1:])
+    if argv[:1] == ["rebuild"]:
+        from .rebuild import main as rebuild_main
+        return rebuild_main(argv[1:])
     ap = argparse.ArgumentParser(prog="mycoview-placement", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("version", help="package and rules versions")
     sub.add_parser("run", help="full verdict for sequences or a job file (see: run --help)")
     sub.add_parser("worker", help="collect and run jobs from mycoview.com (see: worker --help)")
+    sub.add_parser("rebuild", help="rebuild a person's version of a reviewer tree from its kept tips (see: rebuild --help)")
     p = sub.add_parser("identity", help="adjusted identity of a query to reference sequences")
     p.add_argument("query")
     p.add_argument("refs")

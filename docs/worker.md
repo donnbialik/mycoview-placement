@@ -99,6 +99,14 @@ yet" (a *Gerronema* sample, which lands among the neighbouring genera). The expe
   `~/mycoview/wanted_genera.tsv` (date, job, genus, number of sequences). It shows which genus to build next.
 - **Each job's files** (the job, every program's output, the result) are kept in
   `~/mycoview/jobs/job-<number>/`; the newest 100 are kept.
+- **Rebuilds** ("Rebuild my version" on the tree page): when no placement job is waiting, the worker asks for a
+  rebuild of someone's own version of a reviewer tree. It downloads the tree file (which carries the alignment), keeps
+  the rows of the tips the person kept, removes the columns that are now empty, trims ITS trees with trimAl
+  -gappyout as the master tree was, and runs IQ-TREE 3 (ModelFinder, 1000 UFBoot and SH-aLRT, the person's outgroup).
+  Nothing is aligned again. Files in `~/mycoview/jobs/rebuild-<number>/` (`rebuild.log`, `rebuild.iqtree`,
+  `result.json`). A few hundred ITS tips take minutes; a six-locus tree can take an hour or more. By hand:
+  `mycoview-placement rebuild --job job.json --tree tree.json --out folder`. A website without rebuilds answers
+  "no such endpoint" and the worker stops asking until it restarts.
 - **If a job fails**, the website shows the reason in plain words (for example "the tool has no
   reference tree for Pluteus yet"). Nothing is retried by itself: submit it again after fixing.
 - **If the Mac restarts in the middle of a job**, the worker marks that job as failed when it starts
@@ -117,6 +125,9 @@ yet" (a *Gerronema* sample, which lands among the neighbouring genera). The expe
 | `POST /api/explorer/worker/jobs/<id>/running` | progress notes, shown on the job page |
 | `POST /api/explorer/worker/jobs/<id>/result` | the verdicts (`mv-placement-result/1`); the website refuses any verdict without evidence, provenance and credits |
 | `POST /api/explorer/worker/jobs/<id>/failed` | the reason a job could not be finished |
+| `POST /api/explorer/worker/rebuilds/claim` | nothing waiting, or a rebuild (`mv-rebuild-job/1`: the tree, the tips left out, the outgroup) |
+| `GET /api/explorer/worker/trees/<id>/file` | the tree file the rebuild names, checked against its SHA-256 |
+| `POST /api/explorer/worker/rebuilds/<id>/running`, `/result`, `/failed` | as for jobs; the result (`mv-rebuild-result/1`) is refused without model, support, the alignment analysed, methods and credits |
 
 The website's side is described in mycoview-website `explorer/PLACEMENT.md`. Each result explains
 its numbers for learners: [reading-a-result.md](reading-a-result.md). Paper files are downloaded and
