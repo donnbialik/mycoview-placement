@@ -126,8 +126,9 @@ def test_full_run_with_programs(tmp_path):
 class FakeSite:
     """Answers the worker endpoints the way explorer/server/placementjobs.js does, and records the calls."""
 
-    def __init__(self, claim, result_status=201):
+    def __init__(self, claim, result_status=201, rebuild=None, tree=b""):
         self.claim, self.result_status, self.calls = claim, result_status, []
+        self.rebuild, self.tree = rebuild, tree      # rebuild: None = a website without rebuilds (404)
         site = self
 
         class H(BaseHTTPRequestHandler):
@@ -143,6 +144,10 @@ class FakeSite:
 
             def do_GET(self):
                 site.calls.append(("GET", self.path, None, dict(self.headers)))
+                if site.rebuild and self.path.endswith(f"/trees/{site.rebuild['job']['tree']['id']}/file"):
+                    self.send_response(200)
+                    self.end_headers()
+                    return self.wfile.write(site.tree)
                 self._reply(404, {"error": "no such endpoint"})
 
             def do_POST(self):
@@ -152,6 +157,11 @@ class FakeSite:
                 if p == "/jobs/claim":
                     c, site.claim = site.claim, None
                     return self._reply(200, c) if c else self._reply(204)
+                if p == "/rebuilds/claim":
+                    if site.rebuild is None:
+                        return self._reply(404, {"error": "no such endpoint"})
+                    c, site.rebuild_claimed = site.rebuild, True
+                    return self._reply(204) if getattr(site, "handed", False) else (setattr(site, "handed", True), self._reply(200, c))[1]
                 if p.endswith("/result"):
                     return self._reply(site.result_status, {"stored": True} if site.result_status == 201 else
                                        {"error": "the result was refused", "detail": ["queries[0]: verdict must be one of ..."]})
@@ -191,7 +201,11 @@ def test_worker_runs_a_job_and_posts_the_result(tmp_path, monkeypatch):
     assert h["cf-access-client-id"] == "id.access" and h["cf-access-client-secret"] == "secret"
     assert site.calls[0][2] == {"engine": f"mycoview-placement {W.__version__}"}
     assert not (tmp_path / "jobs" / "current.json").exists()
-    assert W.claim_once(W.Http(s), s) == "idle"          # 204: nothing waiting
+    http = W.Http(s)
+    assert W.claim_once(http, s) == "idle"          # 204: nothing waiting; this website has no rebuilds (404) ...
+    assert site.paths()[-2:] == [("POST", "/jobs/claim"), ("POST", "/rebuilds/claim")]
+    assert W.claim_once(http, s) == "idle"          # ... so it is not asked again until the worker restarts
+    assert site.paths()[-1] == ("POST", "/jobs/claim")
 
 
 def test_worker_reports_failures_in_plain_words(tmp_path, monkeypatch):
@@ -305,3 +319,29 @@ def test_run_attaches_tree_positions_by_label(tmp_path):
     (d / "tree_positions.json").write_text(_json.dumps({"Q_2": {"side_tips": ["A"]}}))
     (d / "results.tsv").write_text("set\tquery\tseq_id\nA\tQ_2\tquery:2\nB\tL_x\tgenbank:X\n")
     assert RUN.tree_positions([d, tmp_path / "missing"], ["first", "second"]) == {"second": {"side_tips": ["A"]}}
+
+
+def test_worker_runs_a_rebuild_after_the_placement_queue(tmp_path, monkeypatch):
+    import hashlib
+    tree = json.dumps({"id": "t-1", "tips": []}).encode()
+    rb = dict(id=3, sha256="y", job=dict(contract="mv-rebuild-job/1", tree=dict(id="t-1", sha256=hashlib.sha256(tree).hexdigest()),
+                                         version=dict(id=1, name="mine", state_sha256="s"), drop=["A"], outgroup=[]))
+    site = FakeSite(None, rebuild=rb, tree=tree)
+    seen = {}
+
+    def fake_rebuild(job, bundle, folder, **kw):
+        seen.update(job=job, bundle=bundle)
+        kw["progress"]("IQ-TREE started")
+        return {"tips": 4, "model": "K2P", "seconds": 1.0, "contract": "mv-rebuild-result/1"}
+    monkeypatch.setattr(W, "run_rebuild", fake_rebuild)
+    s = settings(site, tmp_path)
+    assert W.claim_once(W.Http(s), s) == "done"
+    assert site.paths() == [("POST", "/jobs/claim"), ("POST", "/rebuilds/claim"), ("POST", "/rebuilds/3/running"),
+                            ("GET", "/trees/t-1/file"), ("POST", "/rebuilds/3/running"), ("POST", "/rebuilds/3/result")]
+    assert seen["bundle"] == {"id": "t-1", "tips": []}
+    assert not (tmp_path / "jobs" / "current.json").exists()
+
+    site = FakeSite(None, rebuild=rb, tree=b"not the file")       # the wrong file: the rebuild fails, with why
+    s = settings(site, tmp_path)
+    assert W.claim_once(W.Http(s), s) == "failed"
+    assert site.calls[-1][1].endswith("/rebuilds/3/failed") and "fingerprint" in site.calls[-1][2]["reason"]
