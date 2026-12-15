@@ -26,5 +26,6 @@
     "IQ-TREE": "IQ-TREE 3.0.1 built Jul 9 2025"
   },
   "commands": "see README.md and tree/tree.log",
-  "raw": "raw/sources_2026-12-14.json.gz + reference-data/orientation (main 39a2a8a)"
+  "raw": "raw/sources_2026-12-14.json.gz + reference-data/orientation (main 39a2a8a)",
+  "mafft_strategy": "localpair"
 }
