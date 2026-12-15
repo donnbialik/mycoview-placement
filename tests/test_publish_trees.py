@@ -141,3 +141,11 @@ def test_publisher_needs_the_token_unless_dry_run(monkeypatch):
     with pytest.raises(SystemExit):
         P.main(["--only", "megacollybia"])
     assert P.main(["--only", "megacollybia", "--dry-run"]) == 0
+
+
+def test_upload_meta_flags_tip_records():
+    from mycoview_placement.treepublish import upload_meta
+    b = dict(contract="mv-tree-review/1", id="x-2026-12-01", genus="X", title="t", tree_sha256="a" * 64, tips=[["a"]] * 3,
+             review={}, series="x", content_sha256="b" * 64)
+    assert "tip_records" not in upload_meta(b, "c" * 64)
+    assert upload_meta({**b, "tip_records": {"a": [["ITS", "a", "https://x"]]}}, "c" * 64)["tip_records"] is True

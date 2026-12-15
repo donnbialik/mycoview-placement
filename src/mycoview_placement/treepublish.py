@@ -36,12 +36,15 @@ def revision_id(series: str, built: str, content: str) -> str:
 
 def upload_meta(bundle: dict, file_sha256: str) -> dict:
     """The summary the website stores with the tree (the same fields the set-up page sends, plus the series and the
-    content fingerprint). The website never parses the tree file itself (Workers have 10 ms of CPU per request)."""
+    content fingerprint). The website parses the tree file only when tip_records is set (multi-locus trees, which are
+    small), to read each specimen's other records; otherwise never (Workers have little CPU per request)."""
     meta = dict(contract=bundle["contract"], id=bundle["id"], genus=bundle["genus"], title=bundle["title"],
                 sha256=file_sha256, tree_sha256=bundle["tree_sha256"], tips=len(bundle["tips"]),
                 needs_review=len(bundle["review"]), built=bundle.get("built"), exporter=bundle.get("exporter"),
                 source=bundle.get("source"), counts=bundle.get("counts"), series=bundle.get("series"),
                 content_sha256=bundle.get("content_sha256"))
+    if bundle.get("tip_records"):
+        meta["tip_records"] = True     # the site reads the specimen's other records from the file, as aliases
     a = bundle.get("alignment")
     if isinstance(a, dict) and a.get("data_gz_base64"):
         meta["alignment"] = dict(embedded=True, sha256=a["sha256"], sequences=a["sequences"], columns=a["columns"])
