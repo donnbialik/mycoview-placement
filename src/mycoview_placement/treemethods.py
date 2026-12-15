@@ -152,10 +152,18 @@ def multilocus_methods(build: dict, cmds: list[str], script: str) -> list[dict]:
                   "ITSx: ITS = ITS1 + 5.8S + ITS2, LSU and SSU = what lies after and before it in the same record. "
                   "tef1, rpb1 and rpb2 are used whole.", cite=cites("ITSx")),
         dict(title="Join records into specimens",
-             text="Records with the same voucher, strain or culture number, or listed on the same row of a "
-                  "published table, are one specimen. Records of different names are never joined. One sequence per "
-                  "specimen and locus (fewest ambiguous bases, then longest). Specimens with at least two loci are "
-                  f"kept: {build.get('tips', 0):,}.", cite=[]),
+             text="A GenBank record usually holds one gene (sometimes ITS and LSU together), so the records that came from the same mushroom have to be "
+                  "found and put together. Two records are one specimen when (a) they carry the same collection "
+                  "number (voucher, strain, culture or isolate; spaces and dashes are ignored, and a number must have "
+                  "letters and digits and at least 4 characters, so short lab codes cannot match by chance; when both "
+                  "records give a herbarium or culture-collection number, only those are compared), or (b) a paper's "
+                  "sequence table lists them on the same row. Records with different species names are never joined, "
+                  "unless one is only '<genus> sp.'. When in doubt, records are left apart: some real pairs are "
+                  "missed, but wrong ones are rare. Each specimen keeps one sequence per gene (fewest ambiguous bases, "
+                  "then longest), and specimens with at least two genes are kept: "
+                  f"{build.get('tips', 0):,}. A tip is named after one of its records (usually the ITS); clicking it "
+                  "lists the record used for each gene. Reviewers' answers belong to the specimen: if a later build "
+                  "names it after another of its records, the answers follow it.", cite=[]),
         dict(title="Align each locus", program="MAFFT", version=version(build, "MAFFT"),
              text="Each locus on its own: " + mafft_text(cmds, build) + ".", cite=cites("MAFFT")),
         dict(title="Trim each locus", program="trimAl", version=version(build, "trimAl"),
