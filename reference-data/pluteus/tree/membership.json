@@ -1,0 +1,286 @@
+{
+ "genus": "Pluteus",
+ "rules": "0.12.0",
+ "built": "2026-12-15",
+ "orientation_db": {
+  "built": "2026-12-12T07:11:37Z",
+  "records": 20388,
+  "citation": "Schoch C.L. et al. 2014. Finding needles in haystacks: linking scientific names, reference specimens and molecular data for Fungi. Database 2014: bau061. doi:10.1093/database/bau061"
+ },
+ "ingroup_references": 4032,
+ "distinct_sequences": 3868,
+ "rank": "family",
+ "taxon": "Pluteaceae",
+ "family": "Pluteaceae",
+ "order_votes": {
+  "Agaricales": 4028,
+  "Polyporales": 1,
+  "Cladosporiales": 1,
+  "Eurotiales": 1
+ },
+ "family_votes": {
+  "Pluteaceae": 3955,
+  "Porotheleaceae": 2,
+  "Irpicaceae": 1,
+  "Cladosporiaceae": 1,
+  "Amanitaceae": 1,
+  "Cortinariaceae": 1,
+  "Marasmiaceae": 1,
+  "Mycenaceae": 1,
+  "Aspergillaceae": 1,
+  "Entolomataceae": 1
+ },
+ "not_named": {
+  "family": 67,
+  "order": 1
+ },
+ "misfiled": [
+  {
+   "tip": "KP004942.1",
+   "seq_id": "genbank:KP004942.1",
+   "name": "Pluteus leoninus",
+   "family": "Irpicaceae",
+   "order": "Polyporales",
+   "rank": "family",
+   "given": "Irpicaceae",
+   "genus": "",
+   "best": {
+    "name": "Irpex alboflavescens",
+    "accession": "NR_182911.1",
+    "type_material": true
+   },
+   "best_identity": 0.9374,
+   "orientation": "Best match 93.74%; 2 match(es) within 1 point of it, 2 from type material. genus not named: the best match (93.7%) is below the genus threshold (94.3%); the closest matches are all in Irpex; family Irpicaceae (100% of the 2 closest matches agree; nearest other family: Meruliaceae 89.3%); order Polyporales (100% of the 2 closest matches agree; nearest other order: Trechisporales 85.1%)."
+  },
+  {
+   "tip": "KR673451.1",
+   "seq_id": "genbank:KR673451.1",
+   "name": "Pluteus sp. KA12-0396",
+   "family": "Porotheleaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Porotheleaceae",
+   "genus": "Hydropodia",
+   "best": {
+    "name": "Hydropodia silvae-nipponicae",
+    "accession": "NR_190251.1",
+    "type_material": true
+   },
+   "best_identity": 0.9855,
+   "orientation": "Best match 98.55%; 1 match(es) within 1 point of it, 1 from type material. genus Hydropodia (1 record, 100% of the closest matches; nearest other genus: Marasmiellomycena 85.8%); family Porotheleaceae (1 record, 100% of the closest matches; nearest other family: Marasmiaceae 82.4%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Russulales 79.2%)."
+  },
+  {
+   "tip": "PP382499.1",
+   "seq_id": "genbank:PP382499.1",
+   "name": "Pluteus hongoi",
+   "family": "Porotheleaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Porotheleaceae",
+   "genus": "",
+   "best": {
+    "name": "Leucoinocybe danxiashanensis",
+    "accession": "NR_202265.1",
+    "type_material": true
+   },
+   "best_identity": 0.8969,
+   "orientation": "Best match 89.69%; 1 match(es) within 1 point of it, 1 from type material. genus not named: the best match (89.7%) is below the genus threshold (94.3%); family Porotheleaceae (1 record, 100% of the closest matches; nearest other family: Mycenaceae 85.6%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 81.4%)."
+  },
+  {
+   "tip": "PQ268869.1",
+   "seq_id": "genbank:PQ268869.1",
+   "name": "Pluteus sp.",
+   "family": "Cladosporiaceae",
+   "order": "Cladosporiales",
+   "rank": "family",
+   "given": "Cladosporiaceae",
+   "genus": "Cladosporium",
+   "best": {
+    "name": "Cladosporium colocasiae",
+    "accession": "NR_119840.1",
+    "type_material": true
+   },
+   "best_identity": 1.0,
+   "orientation": "Best match 100.00%; 50 match(es) within 1 point of it, 50 from type material. genus Cladosporium (100% of the 50 closest matches agree; nearest other genus: Melanodothis 97.1%); family Cladosporiaceae (100% of the 50 closest matches agree; nearest other family: Teratosphaeriaceae 90.7%); order Cladosporiales (100% of the 50 closest matches agree; nearest other order: Mycosphaerellales 90.7%)."
+  },
+  {
+   "tip": "PV165808.1",
+   "seq_id": "genbank:PV165808.1",
+   "name": "Pluteus sp.",
+   "family": "Amanitaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Amanitaceae",
+   "genus": "Amanita",
+   "best": {
+    "name": "Amanita citrinoannulata",
+    "accession": "NR_159574.1",
+    "type_material": true
+   },
+   "best_identity": 1.0,
+   "orientation": "Best match 100.00%; 1 match(es) within 1 point of it, 1 from type material. genus Amanita (1 record, 100% of the closest matches; nearest other genus: Laccaria 82.9%); family Amanitaceae (1 record, 100% of the closest matches; nearest other family: Hydnangiaceae 82.9%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Amylocorticiales 81.4%)."
+  },
+  {
+   "tip": "inat_180098280",
+   "seq_id": "inat:180098280",
+   "name": "Pluteus americanus",
+   "family": "Cortinariaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Cortinariaceae",
+   "genus": "Calonarius",
+   "best": {
+    "name": "Calonarius sannio",
+    "accession": "NR_130260.1",
+    "type_material": true
+   },
+   "best_identity": 0.9726,
+   "orientation": "Best match 97.26%; 1 match(es) within 1 point of it, 1 from type material. genus Calonarius (1 record, 100% of the closest matches; nearest other genus: Cortinarius 94.8%); family Cortinariaceae (1 record, 100% of the closest matches); order Agaricales (1 record, 100% of the closest matches)."
+  },
+  {
+   "tip": "inat_221231500_its-2",
+   "seq_id": "inat:221231500/its-2",
+   "name": "Pluteus cervinus",
+   "family": "Marasmiaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Marasmiaceae",
+   "genus": "",
+   "best": {
+    "name": "Marasmius tangerinus",
+    "accession": "NR_185638.1",
+    "type_material": true
+   },
+   "best_identity": 0.9178,
+   "orientation": "Best match 91.78%; 11 match(es) within 1 point of it, 11 from type material. genus not named: the best match (91.8%) is below the genus threshold (94.3%); family Marasmiaceae (100% of the 11 closest matches agree; nearest other family: Campanellaceae 85.4%); order Agaricales (100% of the 11 closest matches agree; nearest other order: Polyporales 80.9%)."
+  },
+  {
+   "tip": "inat_245494532",
+   "seq_id": "inat:245494532",
+   "name": "Pluteus chrysophlebius",
+   "family": "Mycenaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Mycenaceae",
+   "genus": "",
+   "best": {
+    "name": "Mycena juniperina",
+    "accession": "NR_173926.1",
+    "type_material": true
+   },
+   "best_identity": 0.9209,
+   "orientation": "Best match 92.09%; 1 match(es) within 1 point of it, 1 from type material. genus not named: the best match (92.1%) is below the genus threshold (94.3%); family Mycenaceae (1 record, 100% of the closest matches; nearest other family: Hydnangiaceae 85.3%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 81.4%)."
+  },
+  {
+   "tip": "inat_287375927",
+   "seq_id": "inat:287375927",
+   "name": "Pluteus nanus",
+   "family": "Aspergillaceae",
+   "order": "Eurotiales",
+   "rank": "family",
+   "given": "Aspergillaceae",
+   "genus": "Penicillium",
+   "best": {
+    "name": "Penicillium patris-mei",
+    "accession": "NR_138315.1",
+    "type_material": true
+   },
+   "best_identity": 0.998,
+   "orientation": "Best match 99.80%; 4 match(es) within 1 point of it, 4 from type material. genus Penicillium (100% of the 4 closest matches agree; nearest other genus: Aspergillus 92.6%); family Aspergillaceae (100% of the 4 closest matches agree); order Eurotiales (100% of the 4 closest matches agree)."
+  },
+  {
+   "tip": "inat_327313707",
+   "seq_id": "inat:327313707",
+   "name": "Pluteus longistriatus",
+   "family": "Entolomataceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Entolomataceae",
+   "genus": "Entoloma",
+   "best": {
+    "name": "Entoloma anodinum",
+    "accession": "NR_177635.1",
+    "type_material": true
+   },
+   "best_identity": 0.981,
+   "orientation": "Best match 98.10%; 2 match(es) within 1 point of it, 2 from type material. genus Entoloma (100% of the 2 closest matches agree; nearest other genus: Nolanea 93.1%); family Entolomataceae (100% of the 2 closest matches agree; nearest other family: Clitocybaceae 88.7%); order Agaricales (100% of the 2 closest matches agree; nearest other order: Polyporales 80.2%)."
+  }
+ ],
+ "range_floor": 0.743,
+ "floor_tip": "inat_64065004",
+ "floor_tip_name": "Pluteus",
+ "floor_nearest": "inat_306296896_its-2 Pluteus millsii",
+ "lowest_nearest": [
+  {
+   "tip": "inat_64065004",
+   "name": "Pluteus",
+   "identity": 0.7435,
+   "nearest_tip": "inat_306296896_its-2",
+   "nearest_name": "Pluteus millsii"
+  },
+  {
+   "tip": "KF937355.1",
+   "name": "Pluteus sp. NVE 516",
+   "identity": 0.8235,
+   "nearest_tip": "PV009854.1",
+   "nearest_name": "Pluteus sp. 'KMF76'"
+  },
+  {
+   "tip": "PZ134747.1",
+   "name": "Pluteus sp.",
+   "identity": 0.8844,
+   "nearest_tip": "MN250223.1",
+   "nearest_name": "Pluteus keselakii"
+  },
+  {
+   "tip": "JX857468.1",
+   "name": "Pluteus sp. UC 1861123",
+   "identity": 0.8891,
+   "nearest_tip": "OP101170.1",
+   "nearest_name": "Pluteus sp. SJ-2022a"
+  },
+  {
+   "tip": "MH059511.1",
+   "name": "Pluteus umbrosoides",
+   "identity": 0.8913,
+   "nearest_tip": "JF908622.1",
+   "nearest_name": "Pluteus umbrosus"
+  },
+  {
+   "tip": "KX216321.1",
+   "name": "Pluteus umbrosoides",
+   "identity": 0.8924,
+   "nearest_tip": "MN738675.1",
+   "nearest_name": "Pluteus sp."
+  },
+  {
+   "tip": "PQ998493.1",
+   "name": "Pluteus umbrosoides",
+   "identity": 0.8927,
+   "nearest_tip": "MN738675.1",
+   "nearest_name": "Pluteus sp."
+  },
+  {
+   "tip": "MG544907.1",
+   "name": "Pluteus umbrosoides",
+   "identity": 0.8928,
+   "nearest_tip": "JF908622.1",
+   "nearest_name": "Pluteus umbrosus"
+  },
+  {
+   "tip": "MK123354.1",
+   "name": "Pluteus umbrosoides",
+   "identity": 0.8939,
+   "nearest_tip": "MH212093.1",
+   "nearest_name": "Pluteus sp."
+  },
+  {
+   "tip": "KX216349.1",
+   "name": "Pluteus umbrosoides",
+   "identity": 0.894,
+   "nearest_tip": "MH212093.1",
+   "nearest_name": "Pluteus sp."
+  }
+ ],
+ "method": "Each distinct ingroup sequence: orientation with NCBI's curated fungal ITS set (orient.py) and adjusted identity to its closest distinct ingroup sequence filed under another name (60 candidates by shared 8-base words). rank/taxon = the family the references are given (named for >= 50% of them, >= 80% agreeing), else the order by the same rule; misfiled = given another taxon at that rank (left out of the floor and of the genus check); range_floor = lowest nearest-other-species identity, rounded down to 0.1%."
+}

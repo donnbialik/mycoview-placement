@@ -1,0 +1,123 @@
+{
+ "genus": "Megacollybia",
+ "rules": "0.12.0",
+ "built": "2026-12-15",
+ "orientation_db": {
+  "built": "2026-12-12T07:11:37Z",
+  "records": 20388,
+  "citation": "Schoch C.L. et al. 2014. Finding needles in haystacks: linking scientific names, reference specimens and molecular data for Fungi. Database 2014: bau061. doi:10.1093/database/bau061"
+ },
+ "ingroup_references": 354,
+ "distinct_sequences": 236,
+ "rank": "family",
+ "taxon": "Porotheleaceae",
+ "family": "Porotheleaceae",
+ "order_votes": {
+  "Agaricales": 353,
+  "Russulales": 1
+ },
+ "family_votes": {
+  "Porotheleaceae": 353,
+  "Russulaceae": 1
+ },
+ "not_named": {
+  "family": 0,
+  "order": 0
+ },
+ "misfiled": [
+  {
+   "tip": "MZ159693.1",
+   "seq_id": "genbank:MZ159693.1",
+   "name": "Megacollybia platyphylla",
+   "family": "Russulaceae",
+   "order": "Russulales",
+   "rank": "family",
+   "given": "Russulaceae",
+   "genus": "Russula",
+   "best": {
+    "name": "Russula recondita",
+    "accession": "NR_147635.1",
+    "type_material": true
+   },
+   "best_identity": 1.0,
+   "orientation": "Best match 100.00%; 1 match(es) within 1 point of it, 1 from type material. genus Russula (1 record, 100% of the closest matches; nearest other genus: Lactarius 87.2%); family Russulaceae (1 record, 100% of the closest matches; nearest other family: Stereaceae 81.2%); order Russulales (1 record, 100% of the closest matches; nearest other order: Agaricales 79.6%)."
+  }
+ ],
+ "range_floor": 0.952,
+ "floor_tip": "KM373244.1",
+ "floor_tip_name": "Megacollybia rodmanii",
+ "floor_nearest": "FM999663 Megacollybia",
+ "lowest_nearest": [
+  {
+   "tip": "KM373244.1",
+   "name": "Megacollybia rodmanii",
+   "identity": 0.9527,
+   "nearest_tip": "FM999663",
+   "nearest_name": "Megacollybia"
+  },
+  {
+   "tip": "EU623715.1",
+   "name": "Megacollybia fallax",
+   "identity": 0.9585,
+   "nearest_tip": "EU623683.1",
+   "nearest_name": "Megacollybia marginata"
+  },
+  {
+   "tip": "PZ356352.1",
+   "name": "Megacollybia fallax",
+   "identity": 0.9599,
+   "nearest_tip": "LC098739.1",
+   "nearest_name": "Megacollybia marginata"
+  },
+  {
+   "tip": "MN176984.1",
+   "name": "Megacollybia fallax",
+   "identity": 0.9608,
+   "nearest_tip": "QB287293.1",
+   "nearest_name": "Megacollybia platyphylla"
+  },
+  {
+   "tip": "PZ356350.1",
+   "name": "Megacollybia fallax",
+   "identity": 0.9614,
+   "nearest_tip": "LC098739.1",
+   "nearest_name": "Megacollybia marginata"
+  },
+  {
+   "tip": "PZ129865.1",
+   "name": "Megacollybia fallax",
+   "identity": 0.9617,
+   "nearest_tip": "OL616181.1",
+   "nearest_name": "Megacollybia marginata"
+  },
+  {
+   "tip": "EU218887",
+   "name": "Fungi",
+   "identity": 0.963,
+   "nearest_tip": "LC098739.1",
+   "nearest_name": "Megacollybia marginata"
+  },
+  {
+   "tip": "EU623723.1",
+   "name": "Megacollybia fallax",
+   "identity": 0.963,
+   "nearest_tip": "EU623683.1",
+   "nearest_name": "Megacollybia marginata"
+  },
+  {
+   "tip": "OP024284.1",
+   "name": "Megacollybia fallax",
+   "identity": 0.963,
+   "nearest_tip": "LC098739.1",
+   "nearest_name": "Megacollybia marginata"
+  },
+  {
+   "tip": "inat_295039598",
+   "name": "Megacollybia fallax",
+   "identity": 0.963,
+   "nearest_tip": "LC098739.1",
+   "nearest_name": "Megacollybia marginata"
+  }
+ ],
+ "method": "Each distinct ingroup sequence: orientation with NCBI's curated fungal ITS set (orient.py) and adjusted identity to its closest distinct ingroup sequence filed under another name (60 candidates by shared 8-base words). rank/taxon = the family the references are given (named for >= 50% of them, >= 80% agreeing), else the order by the same rule; misfiled = given another taxon at that rank (left out of the floor and of the genus check); range_floor = lowest nearest-other-species identity, rounded down to 0.1%."
+}

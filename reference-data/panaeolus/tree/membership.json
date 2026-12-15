@@ -1,0 +1,125 @@
+{
+ "genus": "Panaeolus",
+ "rules": "0.12.0",
+ "built": "2026-12-15",
+ "orientation_db": {
+  "built": "2026-12-12T07:11:37Z",
+  "records": 20388,
+  "citation": "Schoch C.L. et al. 2014. Finding needles in haystacks: linking scientific names, reference specimens and molecular data for Fungi. Database 2014: bau061. doi:10.1093/database/bau061"
+ },
+ "ingroup_references": 844,
+ "distinct_sequences": 773,
+ "rank": "order",
+ "taxon": "Agaricales",
+ "family": "",
+ "order_votes": {
+  "Agaricales": 843,
+  "Russulales": 1
+ },
+ "family_votes": {
+  "Agrocybaceae": 2,
+  "Agaricaceae": 1,
+  "Stereaceae": 1,
+  "Psathyrellaceae": 1
+ },
+ "not_named": {
+  "family": 839,
+  "order": 0
+ },
+ "misfiled": [
+  {
+   "tip": "MZ781515.1",
+   "seq_id": "genbank:MZ781515.1",
+   "name": "Panaeolus sp.",
+   "family": "Stereaceae",
+   "order": "Russulales",
+   "rank": "order",
+   "given": "Russulales",
+   "genus": "Stereum",
+   "best": {
+    "name": "Stereum tropicum",
+    "accession": "NR_202255.1",
+    "type_material": true
+   },
+   "best_identity": 0.9599,
+   "orientation": "Best match 95.99%; 3 match(es) within 1 point of it, 3 from type material. genus Stereum (100% of the 3 closest matches agree; nearest other genus: Conferticium 93.0%); family Stereaceae (100% of the 3 closest matches agree; nearest other family: Hericiaceae 86.7%); order Russulales (100% of the 3 closest matches agree; nearest other order: Polyporales 84.3%)."
+  }
+ ],
+ "range_floor": 0.834,
+ "floor_tip": "inat_4402713",
+ "floor_tip_name": "Crucispora naucorioides",
+ "floor_nearest": "QB354898.1 Panaeolus fimbriatus",
+ "lowest_nearest": [
+  {
+   "tip": "inat_4402713",
+   "name": "Crucispora naucorioides",
+   "identity": 0.8349,
+   "nearest_tip": "QB354898.1",
+   "nearest_name": "Panaeolus fimbriatus"
+  },
+  {
+   "tip": "PV491905.1",
+   "name": "Panaeolus antillarum",
+   "identity": 0.8386,
+   "nearest_tip": "OR258062.1",
+   "nearest_name": "Galeropsis polytrichoides"
+  },
+  {
+   "tip": "AY194534.1",
+   "name": "Panaeolus desertorum",
+   "identity": 0.8481,
+   "nearest_tip": "inat_50857437",
+   "nearest_name": "Galeropsis polytrichoides"
+  },
+  {
+   "tip": "PV595915.1",
+   "name": "Panaeolus antillarum",
+   "identity": 0.8719,
+   "nearest_tip": "PV780678.1",
+   "nearest_name": "Galeropsis sp. 'polytrichoides-CA01'"
+  },
+  {
+   "tip": "FJ755221.1",
+   "name": "Panaeolus sphinctrinus",
+   "identity": 0.8831,
+   "nearest_tip": "PZ924030.1",
+   "nearest_name": "Panaeolus semiovatus"
+  },
+  {
+   "tip": "PV299260.1",
+   "name": "Panaeolus sp. MA-2024b",
+   "identity": 0.892,
+   "nearest_tip": "PQ756939.1",
+   "nearest_name": "Panaeolus sp."
+  },
+  {
+   "tip": "PV299258.1",
+   "name": "Panaeolus sp. MA-2024a",
+   "identity": 0.9089,
+   "nearest_tip": "PP475281",
+   "nearest_name": "Agaricales"
+  },
+  {
+   "tip": "PX868531.1",
+   "name": "Crucispora rhombisperma",
+   "identity": 0.9126,
+   "nearest_tip": "inat_85556524",
+   "nearest_name": "Panaeolus foenisecii"
+  },
+  {
+   "tip": "MZ782082.1",
+   "name": "Crucispora rhombisperma",
+   "identity": 0.9145,
+   "nearest_tip": "PX868539.1",
+   "nearest_name": "Panaeolus foenisecii"
+  },
+  {
+   "tip": "inat_18992829",
+   "name": "Panaeolus fimbriatus",
+   "identity": 0.9149,
+   "nearest_tip": "UDB02992620",
+   "nearest_name": "Panaeolus"
+  }
+ ],
+ "method": "Each distinct ingroup sequence: orientation with NCBI's curated fungal ITS set (orient.py) and adjusted identity to its closest distinct ingroup sequence filed under another name (60 candidates by shared 8-base words). rank/taxon = the family the references are given (named for >= 50% of them, >= 80% agreeing), else the order by the same rule; misfiled = given another taxon at that rank (left out of the floor and of the genus check); range_floor = lowest nearest-other-species identity, rounded down to 0.1%."
+}
