@@ -35,6 +35,7 @@ from .genus import ROOT, list_genera, load_genus
 from . import orient as orient_mod
 from . import excerpt as excerpt_mod
 from . import ondemand
+from . import membership as membership_mod
 from . import trim as trim_mod
 from .result import (CITATIONS, JOB_CONTRACT, _link, build_result, check_result, dumps, merge_results,
                      walkthrough)
@@ -254,7 +255,8 @@ def choose_tree(screen_row: dict, orientation: dict | None, built: dict) -> tupl
        references (labelled neighbours don't count: they are other genera): no tree (the sequence belongs
        elsewhere; the genus is logged as wanted).
     3. Otherwise the built tree the genus check found (its labelled neighbours are there to judge
-       membership), if any reference in it is within the check's floor.
+       membership), if any reference in it is within the check's floor, and the membership check
+       (membership.py, rules 0.13.0) finds nothing that puts the sequence outside that genus.
     4. Otherwise no tree."""
     g = orient_mod.named_genus(orientation or {})
     best_orient = (orientation or {}).get("best_identity", 0.0)
@@ -265,6 +267,10 @@ def choose_tree(screen_row: dict, orientation: dict | None, built: dict) -> tupl
         return "", f"NCBI's curated set names the genus {g} ({best_orient:.1%}), which has no reference tree yet"
     if screen_row.get("tree"):
         name = load_genus(screen_row["tree"]).name
+        m = membership_check(screen_row["tree"], screen_row, orientation)
+        if not m["belongs"]:
+            return "", (f"the closest built tree is {name}, but the sequence is not in that genus: "
+                        + "; ".join(m["reasons"]))
         return screen_row["tree"], (f"closest built tree: {name} (genus check: {screen_row['candidate_genus'].split('; placing on the ')[0]})")
     return "", f"no built tree is close enough; NCBI's curated set places it in {_where(orientation or {})}"
 
@@ -277,6 +283,33 @@ def _where(o: dict) -> str:
             closer = "" if rk == "genus" else f" (no closer rank can be named: best match {o.get('best_identity', 0):.1%})"
             return f"the {rk} {n}{closer}"
     return "a group NCBI's curated set can't name"
+
+
+def best_in_genus(screen_row: dict, genus: str) -> tuple[float, str]:
+    """(identity, name) of the closest reference of the genus's own, from the genus check's by_genus text."""
+    for part in (screen_row.get("by_genus") or "").split(" | "):
+        m = re.match(rf"{re.escape(genus)} (\d+(?:\.\d+)?)% \((.*)\)$", part.strip())
+        if m:
+            return float(m.group(1)) / 100, m.group(2)
+    return 0.0, ""
+
+
+def membership_check(slug: str, screen_row: dict, orientation: dict | None) -> dict:
+    """Is the sequence in this curated genus at all (membership.py, rules 0.13.0)?"""
+    ident, name = best_in_genus(screen_row, load_genus(slug).name)
+    return membership_mod.check(slug, ident, name, orientation)
+
+
+def _membership_evidence(m: dict, ref: str, chosen: bool = False) -> dict:
+    if m["belongs"]:
+        res = m["text"]
+    elif chosen:
+        res = (m["text"] + f" So it was not placed on the {m['genus']} tree you chose (any sequence lands "
+               f"somewhere on a tree, so a verdict there would mean nothing); the tool looked for where it belongs instead.")
+    else:
+        res = m["text"] + f" So the {m['genus']} tree was not used."
+    return dict(method=f"Is it {m['genus']} at all? (membership check: family, genus named by NCBI's curated set, known range)",
+                result=res, explanation_url=_link(ref, "is-it-this-genus-at-all"))
 
 
 def _best_built_identity(screen_row: dict) -> float:
@@ -619,11 +652,26 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                            "computer; run scripts/setup_mac.sh to fetch the latest code, which includes it")
         notes.append("The orientation step was skipped: NCBI's curated fungal ITS set is not on the analysis computer.")
 
-    targets, whys = {}, {}
+    targets, whys, members = {}, {}, {}
     for k in seqs:
         if auto:
             targets[k], whys[k] = choose_tree(screen_by_key[k], orientation.get(k), built)
+            if screen_by_key[k].get("tree"):
+                members[k] = membership_check(screen_by_key[k]["tree"], screen_by_key[k], orientation.get(k))
         else:
+            # rules 0.13.0: a sequence outside the chosen genus is not placed on its tree (placement always lands
+            # somewhere, so the verdict would mean nothing); it is routed as in automatic mode instead
+            members[k] = membership_check(chosen, screen_by_key[k], orientation.get(k))
+            if not members[k]["belongs"]:
+                t, why = choose_tree(screen_by_key[k], orientation.get(k), built)
+                if t == chosen:
+                    t, why = "", why
+                targets[k] = t
+                whys[k] = (f"you chose {load_genus(chosen).name}, but the sequence is not in that genus (see "
+                           f"\"Is it {load_genus(chosen).name} at all?\"); instead: {why}")
+                notes.append(f"{labels[int(k) - 1]}: not {load_genus(chosen).name}, so it was not placed on that tree: "
+                             + members[k]["reasons"][0] + ".")
+                continue
             targets[k], whys[k] = chosen, f"the genus chosen for this job ({load_genus(chosen).name})"
             r = screen_by_key[k]
             if r["tree"] != chosen:
@@ -641,7 +689,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
     tools_missing = ""
     if any(by_tree):                 # the placement programs are needed only when some sequence gets a tree
         bin_dir, asap = find_tools(bin_dir, asap)
-    elif auto and by_tree.get(""):   # every sequence needs a tree built for it; without the programs, say so
+    elif by_tree.get(""):   # every sequence needs a tree built for it; without the programs, say so
         try:
             bin_dir, asap = find_tools(bin_dir, asap)
         except JobError as e:
@@ -655,10 +703,11 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
     # no curated tree fits: build a reference set and tree for the job from GenBank and iNaturalist (rules 0.6.0)
     fly, fly_skip = {}, {}
     blasted: dict[str, dict] = {}           # one NCBI BLAST search per distinct sequence (rules 0.9.0)
-    if auto and by_tree.get("") and tools_missing:
+    # (rules 0.13.0: also for a sequence that is not in the genus chosen for the job)
+    if by_tree.get("") and tools_missing:
         for k in by_tree[""]:
             fly_skip[k] = tools_missing
-    elif auto and by_tree.get(""):
+    elif by_tree.get(""):
         groups: dict[tuple, list] = {}
         cands: dict[tuple, dict] = {}
         net = ondemand.Net()
@@ -706,7 +755,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
     # still no tree: a broad tree from NCBI's curated set, which is on this computer (ondemand.build_broad).
     # It shows the lineage, never a species, so the verdict on it is always unresolved.
     broad, broad_skip = {}, {}
-    rest = [k for k in by_tree.get("", []) if k not in fly] if auto else []
+    rest = [k for k in by_tree.get("", []) if k not in fly]
     if rest and tools_missing:
         for k in rest:
             broad_skip[k] = tools_missing
@@ -791,6 +840,18 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
             by_label[lab] = q
     queries = [by_label[lab] for lab in labels]
     for k, q in zip(seqs, queries):
+        m = members.get(k)
+        tested_tree = chosen or screen_by_key[k].get("tree")
+        if not m or (m["belongs"] and targets[k] != tested_tree):
+            continue                 # automatic mode chose another tree for another reason: this check isn't the story
+        at = next((i for i, e in enumerate(q["evidence"]) if e.get("method") == "Choosing the tree"),
+                  min(1, len(q["evidence"])))
+        q["evidence"].insert(at, _membership_evidence(m, ref, chosen=bool(chosen)))
+        if not m["belongs"] and chosen:
+            q["verdict_reason"] = (f"Not {m['genus']}, the genus chosen for this job: " + m["reasons"][0]
+                                   + f" (all the reasons under \"Is it {m['genus']} at all?\"). Where it belongs instead: "
+                                   + q["verdict_reason"])
+    for k, q in zip(seqs, queries):
         q["evidence"].insert(0, dict(method="Preparing the sequence: ITS region cut out with ITSx",
                                      result=trim_mod.describe(trim_info[k]), explanation_url=_link(ref, "preparing-the-sequence")))
     if (job.get("options") or {}).get("learn_mode"):
@@ -800,6 +861,13 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
 
     result = merge_results(job, list(parts.values()), queries, orient_version, _edlib_version(), _commit(),
                            paper_files, notes, auto)
+    if members:
+        result["methods"].append(dict(
+            name="membership check", version=f"MycoView rules 0.13.0 (reference-data/<genus>/tree/membership.json)",
+            citation=("Vu D., Nilsson R.H. & Verkley G.J.M. 2022. Dnabarcoder: an open-source software package for "
+                      "analysing and predicting DNA sequence similarity cutoffs for fungal sequence identification. "
+                      "Mol. Ecol. Resour. 22: 2793-2809. doi:10.1111/1755-0998.13651 (why genus cutoffs are set per group)"),
+            used_for="deciding whether a sequence is in a curated genus before its tree is used"))
     used_blast = list(blasted.values())
     if used_blast:
         result["methods"].append(dict(

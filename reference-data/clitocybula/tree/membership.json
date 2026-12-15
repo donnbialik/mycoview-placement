@@ -1,0 +1,122 @@
+{
+ "genus": "Clitocybula",
+ "rules": "0.12.0",
+ "built": "2026-12-15",
+ "orientation_db": {
+  "built": "2026-12-12T07:11:37Z",
+  "records": 20388,
+  "citation": "Schoch C.L. et al. 2014. Finding needles in haystacks: linking scientific names, reference specimens and molecular data for Fungi. Database 2014: bau061. doi:10.1093/database/bau061"
+ },
+ "ingroup_references": 270,
+ "distinct_sequences": 187,
+ "rank": "family",
+ "taxon": "Porotheleaceae",
+ "family": "Porotheleaceae",
+ "order_votes": {
+  "Agaricales": 270
+ },
+ "family_votes": {
+  "Porotheleaceae": 269,
+  "Clitocybaceae": 1
+ },
+ "not_named": {
+  "family": 0,
+  "order": 0
+ },
+ "misfiled": [
+  {
+   "tip": "GU222309.1",
+   "seq_id": "genbank:GU222309.1",
+   "name": "Clitocybula sp. PDD 89839",
+   "family": "Clitocybaceae",
+   "order": "Agaricales",
+   "rank": "family",
+   "given": "Clitocybaceae",
+   "genus": "Clitocybe",
+   "best": {
+    "name": "Clitocybe brunneocaperata",
+    "accession": "NR_137868.1",
+    "type_material": true
+   },
+   "best_identity": 1.0,
+   "orientation": "Best match 100.00%; 1 match(es) within 1 point of it, 1 from type material. genus Clitocybe (1 record, 100% of the closest matches; nearest other genus: Collybia 97.1%); family Clitocybaceae (1 record, 100% of the closest matches; nearest other family: Paralepistaceae 93.9%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Amylocorticiales 82.9%)."
+  }
+ ],
+ "range_floor": 0.868,
+ "floor_tip": "UDB03869426",
+ "floor_tip_name": "Clitocybula",
+ "floor_nearest": "MZ425984.1 Clitocybula sp.",
+ "lowest_nearest": [
+  {
+   "tip": "UDB03869426",
+   "name": "Clitocybula",
+   "identity": 0.8687,
+   "nearest_tip": "MZ425984.1",
+   "nearest_name": "Clitocybula sp."
+  },
+  {
+   "tip": "UDB03869418",
+   "name": "Clitocybula",
+   "identity": 0.8707,
+   "nearest_tip": "MZ425984.1",
+   "nearest_name": "Clitocybula sp."
+  },
+  {
+   "tip": "UDB03869428",
+   "name": "Clitocybula",
+   "identity": 0.8707,
+   "nearest_tip": "MZ425984.1",
+   "nearest_name": "Clitocybula sp."
+  },
+  {
+   "tip": "KR673482.1",
+   "name": "Clitocybula sp. KA12-0435",
+   "identity": 0.8823,
+   "nearest_tip": "HM191745.1",
+   "nearest_name": "Clitocybula flavoaurantia"
+  },
+  {
+   "tip": "UDB03869858",
+   "name": "Clitocybula",
+   "identity": 0.8947,
+   "nearest_tip": "HM191745.1",
+   "nearest_name": "Clitocybula flavoaurantia"
+  },
+  {
+   "tip": "DQ672309",
+   "name": "Clitocybula",
+   "identity": 0.8951,
+   "nearest_tip": "HM191745.1",
+   "nearest_name": "Clitocybula flavoaurantia"
+  },
+  {
+   "tip": "HM191743.1",
+   "name": "Clitocybula flavoaurantia",
+   "identity": 0.8988,
+   "nearest_tip": "UDB03869140",
+   "nearest_name": "Clitocybula"
+  },
+  {
+   "tip": "HM191744.1",
+   "name": "Clitocybula flavoaurantia",
+   "identity": 0.9003,
+   "nearest_tip": "UDB03869140",
+   "nearest_name": "Clitocybula"
+  },
+  {
+   "tip": "HM191745.1",
+   "name": "Clitocybula flavoaurantia",
+   "identity": 0.9005,
+   "nearest_tip": "UDB03869140",
+   "nearest_name": "Clitocybula"
+  },
+  {
+   "tip": "UDB03869140",
+   "name": "Clitocybula",
+   "identity": 0.9005,
+   "nearest_tip": "HM191745.1",
+   "nearest_name": "Clitocybula flavoaurantia"
+  }
+ ],
+ "method": "Each distinct ingroup sequence: orientation with NCBI's curated fungal ITS set (orient.py) and adjusted identity to its closest distinct ingroup sequence filed under another name (60 candidates by shared 8-base words). rank/taxon = the family the references are given (named for >= 50% of them, >= 80% agreeing), else the order by the same rule; misfiled = given another taxon at that rank (left out of the floor and of the genus check); range_floor = lowest nearest-other-species identity, rounded down to 0.1%."
+}

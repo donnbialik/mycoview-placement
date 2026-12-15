@@ -70,11 +70,15 @@ If you leave the genus empty, it chooses for each sequence:
    where their names come from, and the genus is logged as wanted. That list decides which genus is
    built next.
 3. Otherwise, the built tree whose references are closest (see the genus check), because those
-   trees also hold the neighbouring genera, so they can tell whether a sequence belongs or not.
+   trees also hold the neighbouring genera, so they can tell whether a sequence belongs or not;
+   but only if the membership check ("Is it this genus at all?", below) finds nothing that puts the
+   sequence outside that genus.
 4. If no built tree fits, a tree is built for the job: the on-the-fly reference set (below), or,
    when even that can't be had, the broad tree (below). Every sequence ends up on some tree.
 
-If you choose a genus, that tree is used, and the result tells you if the evidence points elsewhere.
+If you choose a genus, that tree is used, unless the membership check says the sequence is not in that
+genus. Then it is not placed there (the result opens with "Not <genus>" and the reasons) and the tool
+looks for where it belongs, as above.
 A job can hold sequences from different genera; each goes to its own tree.
 
 ## On-the-fly reference set
@@ -152,7 +156,61 @@ references, the excerpt and this caption into a comment you can paste on the obs
 
 Before placing, the tool compares your sequence with every reference in every genus it has built,
 using adjusted identity (below). The genus with the closest reference of its own is the
-candidate. Below 85% to everything, the tool has no tree for that group yet.
+candidate. Below 85% to everything, the tool has no tree for that group yet. References a genus's
+membership check found to be misfiled (below) are left out.
+
+## Is it this genus at all?
+
+Placement always puts a sequence somewhere: give EPA-ng any tree and it finds the branch that fits best,
+even if nothing fits well. mPTP and ASAP then group the sequence with whatever is nearest. So a verdict on a
+genus's tree only means something if the sequence is in that genus. Since rules 0.13.0 the tool checks
+that first.
+
+**Why it was added.** On 15 December 2026 a *Russula* sequence (Synnemata: *Russula* sp. 'PA13', 99% to
+five iNaturalist records) came back "Cannot tell yet" on the *Megacollybia* tree. The *Megacollybia*
+references included MZ159693.1, filed in GenBank as "*Megacollybia platyphylla*" but identical to the
+type sequence of *Russula recondita* (NR_147635.1). The *Russula* was 86.5% to it, above the genus check's
+85%, so the tool went to the *Megacollybia* tree and never searched wider.
+
+**What each built genus carries** (reference-data/&lt;genus&gt;/tree/membership.json, made by
+scripts/build_membership.py). Every reference of the genus is run through the same "Finding the group"
+step a submitted sequence gets:
+
+- **Its family.** The family NCBI's curated set gives the genus's references (*Megacollybia* and
+  *Clitocybula*: Porotheleaceae). Where the set can name a family for fewer than half of them, the order
+  is used instead (*Panaeolus*: Agaricales).
+- **Misfiled references.** References the set puts in another family (or order): a record filed under
+  the wrong name. They are left out of the genus check and listed for a curator. Found so far:
+  MZ159693.1 in *Megacollybia* (a *Russula*), GU222309.1 in *Clitocybula* (identical to the type of
+  *Clitocybe brunneocaperata*), MZ781515.1 in *Panaeolus* (a *Stereum*), and 10 in *Pluteus* (among them
+  sequences identical to *Cladosporium*, *Penicillium* and *Amanita* types).
+- **Its known range.** For each reference, the adjusted identity to its closest reference filed under
+  another name. The lowest of these is how far the most isolated known species sits from its nearest
+  other species (*Megacollybia*: 95.2%; *Clitocybula*: 86.8%; *Panaeolus*: 83.4%; *Pluteus*: 74.3%, set by
+  one doubtful iNaturalist record, so in *Pluteus* the family rule does the work).
+
+**Why not one cutoff, such as 94%?** Published genus cutoffs for ITS differ a lot between groups. Vu et al.
+2019 (*Studies in Mycology* 92) found 94.3% the best single figure across about 9,000 fungal barcodes, but it
+sorted strains into the right genus only moderately well (F-measure 0.64). Vu, Nilsson & Verkley 2022
+(*Molecular Ecology Resources* 22: 2793-2809) worked out cutoffs group by group and found genus cutoffs from
+83% to 99% (median 93.5%); they say one fixed cutoff is unrealistic across fungi. Our own trees agree:
+*Megacollybia* species are all within 95.2% of a neighbouring species, while *Clitocybula*'s are as far as
+86.8% apart, so 94% would have thrown real *Clitocybula* out. The tool therefore uses each genus's own range,
+plus the family, and keeps the 94.3% figure for what it was measured for: naming a genus from NCBI's
+curated set. The genus check's 85% is now only a coarse first filter.
+
+**The check.** A sequence is *not* in the genus if any of these holds:
+
+1. NCBI's curated set puts it in another family (or order) than the genus's.
+2. NCBI's curated set names another genus, and that match is closer than any reference of the genus.
+3. It is further from every reference of the genus than the most isolated known species is from its
+   nearest other species, and NCBI's set names neither the genus nor its family. (If the set does put
+   it in the family, it may be an undescribed species of the genus, so it stays on the tree, where the
+   neighbouring genera are there to judge it.)
+
+The line shows what was tested and, for "not", each reason with its numbers. The *Russula* above now
+reads: not *Megacollybia*, because NCBI's curated set places it in Russulaceae (94.7%) and *Megacollybia*
+is in Porotheleaceae; the tool then searches for where it belongs.
 
 ## Query sequence
 

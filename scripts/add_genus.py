@@ -12,7 +12,8 @@ Steps (each can be re-run alone with --only, or resumed with --from):
   refset      build refset.tsv from the snapshot (one row per record, types flagged)
   provenance  set what each name rests on, by the written rules (assign_provenance.py)
   neighbours  borrow labelled neighbours and the outgroup row from a genus already built
-  tree        ITSx, filters, MAFFT, trimAl, IQ-TREE (build_tree.py)
+  tree        ITSx, filters, MAFFT, trimAl, IQ-TREE (build_tree.py), then the membership check's file
+              (build_membership.py: family, known range, misfiled references; rules 0.13.0)
   benchmark   leave one out over the truth set, uncalibrated; score it; calibrate;
               then the same again with the calibration, which is the run reported
   summary     print the benchmark outcome and where the files are
@@ -82,6 +83,7 @@ def main():
                 print("skipped: no --neighbours-from (using neighbour_lineages.tsv / outgroup_candidates.tsv as they are)")
         elif step == "tree":
             run(S / "build_tree.py", "--genus", a.genus, "--threads", a.threads)
+            run(S / "build_membership.py", "--genus", a.genus, "--workers", a.threads)
         elif step == "benchmark":
             bench = G.path("benchmark")
             extra = ["--asap", a.asap] if a.asap else []

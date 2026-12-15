@@ -14,6 +14,8 @@ place_queries.py --query, which gives the full verdict with its evidence (placem
 mPTP, ASAP, identity within the genus's calibrated range). Placement is what decides;
 the screen only chooses which tree to use. If the closest reference is a labelled
 neighbour from another genus, or nothing is within SCREEN_FLOOR, the screen says so.
+References a genus's membership file lists as misfiled (filed under the wrong name: NCBI's curated
+set puts them in another family; scripts/build_membership.py) are left out (rules 0.13.0).
 
 Run:
     python scripts/find_genus.py my_sequences.fasta --out results/run1 --asap /opt/asap-src/asap
@@ -31,10 +33,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from mycoview_placement import membership  # noqa: E402
 from mycoview_placement.genus import list_genera, load_genus  # noqa: E402
 from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
 
-SCREEN_FLOOR = 0.85   # below this to every built genus, the tool has no tree close enough to judge
+# A coarse pre-filter only, not a genus cutoff: below this to every built genus, no curated tree is considered.
+# Whether a sequence is in a genus is decided per genus by the membership check (membership.py, rules 0.13.0),
+# because published genus cutoffs for ITS vary too much between groups for one number to do it: Vu et al. 2019
+# (Stud. Mycol. 92: 135-154) found 94.3% best across ~9,000 fungal barcodes but with a low F-measure (0.64);
+# Vu, Nilsson & Verkley 2022 (Mol. Ecol. Resour. 22: 2793-2809, doi:10.1111/1755-0998.13651) found local genus
+# cutoffs from 83% to 99% (median 93.5%) and call a single universal cutoff unrealistic. Clitocybula's own
+# species sit as far as 86.8% from their nearest other species (tree/membership.json).
+SCREEN_FLOOR = 0.85
 
 
 def read_fasta(path):
@@ -61,8 +71,9 @@ def load_refs():
         if not G.path("tree", "tips.tsv").exists():
             continue
         its = read_fasta(G.path("tree", "its.fasta"))
+        misfiled = membership.misfiled_tips(slug)    # records filed under the wrong name (rules 0.13.0)
         for t in read_tsv(G.path("tree", "tips.tsv")):
-            if t["tip_label"] in its:
+            if t["tip_label"] in its and t["tip_label"] not in misfiled:
                 refs.append(dict(genus=G.name, slug=slug, role=t["role"], tip=t["tip_label"], name=t["name"],
                                  provenance=t["provenance"], seq=its[t["tip_label"]]))
     return refs
