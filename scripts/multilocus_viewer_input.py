@@ -7,13 +7,15 @@ reference-data/<genus>/multilocus/viewer/:
   tree.treefile      concat.treefile, tips renamed to an accession (the specimen's ITS record, else its first
                      record), node labels SH-aLRT/UFBoot as IQ-TREE wrote them
   tips.tsv           tip_label, seq_id, name, provenance, specimen, role, role_reason, source_url, bp, ambiguous,
-                     loci, other_records. Name: as curated (the multi-locus build applies name_corrections.tsv).
+                     loci, other_records, records (locus:accession the tree used for each locus). Name: as curated (the multi-locus build applies name_corrections.tsv).
                      Provenance: the specimen's ITS record in refset.tsv (curation applied), else "unknown".
                      bp / ambiguous: over all of the specimen's loci in the concatenated alignment.
   concordance.json   for each branch (key: the tips on its smaller side, sorted, joined by "|"), the gene concordance factor (gCF,
                      Minh et al. 2020) and site concordance factor (sCF, Mo et al. 2022, likelihood version)
                      from concord_gcf.cf.stat and concord_scf.cf.stat
   build_info.json    built, tips, model, outgroups, programs, loci, alignment lengths
+  alignment.fasta    concatenated.fasta (trimmed, loci end to end in the order of loci) under the tips' names, for
+                     the website's alignment view
 
 Then: python scripts/export_tree_review.py --genus panaeolus --tree-dir multilocus/viewer --current-names --out ...
 Run:  python scripts/multilocus_viewer_input.py --genus panaeolus
@@ -33,7 +35,7 @@ from Bio import Phylo  # noqa: E402
 from mycoview_placement.genus import load_genus  # noqa: E402
 
 TIP_COLUMNS = ["tip_label", "seq_id", "name", "provenance", "specimen", "role", "role_reason", "source_url",
-               "bp", "ambiguous", "loci", "other_records"]
+               "bp", "ambiguous", "loci", "other_records", "records"]
 
 
 def read_tsv(p: Path) -> list[dict]:
@@ -107,11 +109,17 @@ def main() -> None:
             source_url=(f"https://www.ncbi.nlm.nih.gov/nuccore/{acc}" if src == "genbank" else
                         f"https://www.inaturalist.org/observations/{acc.split('/')[0]}" if src == "inat" else ""),
             bp=len(seq), ambiguous=sum(c not in "ACGT" for c in seq), loci=",".join(loci),
-            other_records="; ".join(r for r in recs if r != main_rec)))
+            other_records="; ".join(r for r in recs if r != main_rec),
+            records="; ".join(f"{x}:{s[x]}" for x in loci)))
     with open(out / "tips.tsv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=TIP_COLUMNS, delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+
+    # the concatenated, trimmed alignment the tree was built from, under the viewer's tip names, for the alignment view
+    with open(out / "alignment.fasta", "w") as f:
+        for s in spec:
+            f.write(f">{ids[s['tip_label']]}\n{concat[s['tip_label']]}\n")
 
     tree = Phylo.read(ml / "concat.treefile", "newick")
     for t in tree.get_terminals():

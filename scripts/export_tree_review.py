@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from mycoview_placement import __version__  # noqa: E402
 from mycoview_placement.provenance import EXPLANATION, Provenance  # noqa: E402
+from mycoview_placement.treemethods import tree_methods  # noqa: E402
 from mycoview_placement.treepublish import content_sha256, revision_id  # noqa: E402
 
 CONTRACT = "mv-tree-review/1"
@@ -259,14 +260,35 @@ def assess(name: str, kind: str, ctx: dict, genus: str):
             f"Possibly misnamed: is it {top}?")
 
 
-def add_alignment(tdir: Path, bundle: dict, tip_labels: list, gdir: Path, embed: bool = True) -> tuple[str, bytes | None]:
+def record_link(locus: str, rec: str) -> list[str]:
+    """[locus, label, url] for one record a multi-locus specimen used: a GenBank accession or an iNat observation."""
+    if rec.startswith("inat:"):
+        obs = rec[5:].split("/")[0]
+        return [locus, f"iNat {obs}", f"https://www.inaturalist.org/observations/{obs}"]
+    acc = rec.split(":", 1)[-1]
+    return [locus, acc, f"https://www.ncbi.nlm.nih.gov/nuccore/{acc}"]
+
+
+def locus_ranges(bundle: dict):
+    """(locus, first column, last column) of each locus in the concatenation, 1-based."""
+    out, at = [], 1
+    for l in bundle.get("loci", []):
+        n = bundle.get("alignment_lengths", {}).get(l, 0)
+        out.append((l, at, at + n - 1))
+        at += n
+    return out
+
+
+def add_alignment(tdir: Path, bundle: dict, tip_labels: list, gdir: Path, embed: bool = True,
+                  multi: bool = False) -> tuple[str, bytes | None]:
     """Name the tree's alignment in the bundle and return it gzip-compressed (main() writes it beside the tree file as
     <id>.alignment.fasta.gz once the id is final), so the website's alignment view can show the bases behind the tree.
     With embed (the default) the compressed file also travels INSIDE the tree file (alignment.data_gz_base64), so a
     tree is one upload; the separate file is kept for trees uploaded the old way. It is alignment.fasta as built (MAFFT, before trimAl),
     so every base of every reference is there; the tree itself was inferred from alignment.trimmed.fasta. Compressed
     with a fixed timestamp, so the same alignment always gives the same file and fingerprint. Trees with no
-    alignment.fasta (the multi-locus viewer tree) get none."""
+    alignment.fasta get none. A multi-locus tree's alignment.fasta (scripts/multilocus_viewer_input.py) is the
+    trimmed concatenation the tree was inferred from, loci end to end."""
     src = tdir / "alignment.fasta"
     if not src.exists():
         return "no alignment.fasta beside this tree: no alignment file written", None
@@ -294,9 +316,12 @@ def add_alignment(tdir: Path, bundle: dict, tip_labels: list, gdir: Path, embed:
     bundle["alignment"] = dict(
         file=f"{bundle['id']}.alignment.fasta.gz", sha256=hashlib.sha256(gzb).hexdigest(), fasta_sha256=hashlib.sha256(raw).hexdigest(),
         sequences=len(names), columns=cols.pop(),
-        source="https://github.com/donnbialik/mycoview-placement/tree/main/" + source_path(gdir) + "/" + tdir.name + "/alignment.fasta",
-        about="The alignment the tree was built from: MAFFT output before trimAl, so every base of every reference is "
-              "shown. The tree was inferred from the trimAl-trimmed columns (alignment.trimmed.fasta).")
+        source="https://github.com/donnbialik/mycoview-placement/tree/main/" + source_path(gdir) + "/" + tdir.relative_to(gdir).as_posix() + "/alignment.fasta",
+        about=(("The alignment the tree was built from: each locus aligned with MAFFT and trimmed with trimAl, then joined end "
+                "to end in this order: " + "; ".join(f"{l} columns {a}-{b}" for l, a, b in locus_ranges(bundle)) +
+                ". A specimen without a locus has gaps there.") if multi else
+               "The alignment the tree was built from: MAFFT output before trimAl, so every base of every reference is "
+               "shown. The tree was inferred from the trimAl-trimmed columns (alignment.trimmed.fasta)."))
     if embed:
         bundle["alignment"]["data_gz_base64"] = base64.b64encode(gzb).decode()
     bundle["credits"].append("Alignment view: Dikarya Alignment Viewer by Alan Rockefeller (MIT)")
@@ -536,7 +561,15 @@ def main() -> int:
             concordance=dict(about=conc["about"], key="the tips on the branch's smaller side, sorted, joined by '|'",
                              branches=conc["branches"],
                              url="https://iqtree.github.io/doc/Concordance-Factor"),
-            tip_loci={t["tip_label"]: t["loci"] for t in tips if t.get("loci")})
+            tip_loci={t["tip_label"]: t["loci"] for t in tips if t.get("loci")},
+            # which record the tree used for each locus of a specimen, so a reviewer can check the pairing
+            tip_records={t["tip_label"]: [record_link(*r.split(":", 1)) for r in t["records"].split("; ") if ":" in r]
+                         for t in tips if t.get("records")},
+            specimen_rule=("Records are one specimen when their voucher, strain, culture or isolate numbers match "
+                           "(letters and digits compared; at least 4 characters with letters and digits; voucher and "
+                           "culture-collection numbers win when both records have one), or when a published table lists "
+                           "them on the same row. Records of different names are never joined unless one is only "
+                           "'<genus> sp.'. One sequence per locus: fewest ambiguous bases, then longest."))
     tree_sha = hashlib.sha256((tdir / "tree.treefile").read_bytes()).hexdigest()
     built = build["built"][:10]
     bundle = dict(
@@ -564,6 +597,7 @@ def main() -> int:
         tip_fields=TIP_FIELDS, tips=tip_rows, review=review, tip_notes=tip_notes, papers=papers,
         sections=sections, clock=CLOCK, support=SUPPORT_MULTI if multi else SUPPORT, newick=tree_text,
         **extra,
+        methods=tree_methods(tdir, build, multi, "https://github.com/donnbialik/mycoview-placement/tree/main/" + source_path(gdir)),
         credits=[
             ("Tree: six loci (ITS, LSU, SSU, tef1, rpb1, rpb2) concatenated and partitioned; ITSx 1.1.3, MAFFT, trimAl, "
              "IQ-TREE 3 with partition models (Chernomor et al. 2016), gCF (Minh et al. 2020) and sCF (Mo et al. 2022); "
@@ -576,7 +610,7 @@ def main() -> int:
     )
     if multi:
         bundle.pop("clock")       # the ITS clock does not apply to a concatenated six-locus tree
-    aln_note, gzb = add_alignment(tdir, bundle, [t["tip_label"] for t in tips], gdir, embed=not a.no_embed_alignment)
+    aln_note, gzb = add_alignment(tdir, bundle, [t["tip_label"] for t in tips], gdir, embed=not a.no_embed_alignment, multi=multi)
     # What the tree says, without the export time or version: equal fingerprints mean nothing changed.
     bundle["content_sha256"] = content_sha256(bundle)
     if a.content_id:
