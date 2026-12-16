@@ -149,7 +149,7 @@ def main():
                     help="most UFBoot rounds while support values settle (IQ-TREE -nm; default 1000)")
     ap.add_argument("--fast", action="store_true", help="exploratory: skip UFBoot/SH-aLRT")
     ap.add_argument("--itsx-cache", default="",
-                    help="folder of saved ITSx results, one per distinct sequence (on-the-fly sets, engine 0.18.0); "
+                    help="folder of saved ITSx results, one per distinct sequence (on-the-fly sets, engine 0.17.2); "
                          "only sequences not in it go to ITSx. ITSx cuts each sequence on its own, so the result "
                          "is the same as running ITSx on all of them")
     a = ap.parse_args()

@@ -380,7 +380,7 @@ def test_other_errors_keep_the_short_retries():
     assert net.slept == [2, 4, 6] and net.calls == 4
 
 
-# ----------------------------------------------------------------------------- saved copies (engine 0.18.0)
+# ----------------------------------------------------------------------------- saved copies (engine 0.17.2)
 
 class _ChangingNet:
     """A genus whose records change between jobs: GenBank accessions -> (version, modified day), iNat ids ->

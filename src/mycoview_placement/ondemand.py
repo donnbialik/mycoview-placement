@@ -565,7 +565,7 @@ def _retry_after(value: str | None) -> float | None:
 def fetch_genbank(genus: str, net: Net, report: dict | None = None, since: str = "") -> list[dict]:
     """Every ITS record of the genus: type records first, then the rest through the E-utilities history server
     (esearch alone stops at 10,000 ids). report, if given, gets {total, fetched, complete}.
-    since ("YYYY/MM/DD"): only records added or changed from that day on (the saved-copy refresh, engine 0.18.0);
+    since ("YYYY/MM/DD"): only records added or changed from that day on (the saved-copy refresh, engine 0.17.2);
     type records are always read again."""
     # SLEN: ITS records (with SSU/LSU flanks or the whole rDNA operon) are well under 10,000 bases; the "ITS"
     # term also matches genome and chromosome records (Botrytis has many), which are not wanted and once broke
@@ -672,7 +672,7 @@ def fetch_inat(taxon_id: int, net: Net, field: str = "DNA Barcode ITS", report: 
     return out
 
 
-# ----------------------------------------------------------------------------- saved copies (engine 0.18.0)
+# ----------------------------------------------------------------------------- saved copies (engine 0.17.2)
 # Every on-the-fly job used to download its genus again (Russula, 16 Dec 2026: 17,444 GenBank and 11,158 iNat
 # records, 8.6 of the job's 42 minutes; the same download had been made the day before). Each genus's download is
 # now kept on the analysis computer and refreshed with only the records added or changed since. The records used are

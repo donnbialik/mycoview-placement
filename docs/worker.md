@@ -97,6 +97,12 @@ yet" (a *Gerronema* sample, which lands among the neighbouring genera). The expe
   `bash ~/mycoview/mycoview-placement/scripts/update_worker_mac.sh`. To check less often, reinstall with
   `MYCOVIEW_UPDATE_MINUTES=60 bash ~/mycoview/mycoview-placement/scripts/install_worker_mac.sh` (until 16 Dec 2026 it
   checked once a night, at 4:10).
+- **Saved downloads (engine 0.17.2):** when no curated tree fits, the worker downloads the genus from GenBank and
+  iNaturalist. It now keeps each genus's download in `~/mycoview/cache/fetch/` and the ITSx cut of each sequence in
+  `~/mycoview/cache/itsx/`. The next job in that genus fetches only the records added or changed since, and runs ITSx
+  only on sequences it hasn't cut before. If the counts don't add up (records withdrawn) or the copy is more than 14
+  days old, it downloads the whole genus again. Each result says when its saved copy was first downloaded. Deleting the
+  folder is always safe (the next job downloads again); `MYCOVIEW_FETCH_CACHE=off` in worker.env switches it off.
 - **Wanted genera:** when a job has sequences from a genus with no reference tree, the worker adds a line to
   `~/mycoview/wanted_genera.tsv` (date, job, genus, number of sequences). It shows which genus to build next.
 - **Each job's files** (the job, every program's output, the result) are kept in
