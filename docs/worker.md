@@ -88,13 +88,15 @@ yet" (a *Gerronema* sample, which lands among the neighbouring genera). The expe
 
 - **Status and recent log:** `bash ~/mycoview/mycoview-placement/scripts/install_worker_mac.sh --status`
 - **Stop it:** `... install_worker_mac.sh --stop` (jobs wait on the website until it's started again)
-- **Updates happen by themselves:** every night at 4:10 the Mac fetches `main` from GitHub and, if there is anything
+- **Updates happen by themselves:** every 15 minutes the Mac fetches `main` from GitHub and, if there is anything
   new, waits for a running job to finish, updates, checks the worker (sign-in and programs) and restarts it
   (`scripts/update_worker_mac.sh`; log in `~/mycoview/logs/update.log`). If the new version fails its check it goes
   back to the old one. It does not update itself when the new version changes the bioinformatics programs
   (`docker/environment-macos.yml`) or when someone changed files in `~/mycoview/mycoview-placement`: the log says
   so, and then you run `setup_mac.sh` and `install_worker_mac.sh` by hand, as before. To update right away:
-  `bash ~/mycoview/mycoview-placement/scripts/update_worker_mac.sh`.
+  `bash ~/mycoview/mycoview-placement/scripts/update_worker_mac.sh`. To check less often, reinstall with
+  `MYCOVIEW_UPDATE_MINUTES=60 bash ~/mycoview/mycoview-placement/scripts/install_worker_mac.sh` (until 16 Dec 2026 it
+  checked once a night, at 4:10).
 - **Wanted genera:** when a job has sequences from a genus with no reference tree, the worker adds a line to
   `~/mycoview/wanted_genera.tsv` (date, job, genus, number of sequences). It shows which genus to build next.
 - **Each job's files** (the job, every program's output, the result) are kept in
