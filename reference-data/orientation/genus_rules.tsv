@@ -1,0 +1,13 @@
+kind	genus	value	decided_by	reason
+same_genus	Calonarius	Cortinarius	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	genus split from Cortinarius (Liimatainen et al. 2022); NCBI's set files the types under the new genera; from the NCBI curated-set review
+same_genus	Phlegmacium	Cortinarius	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	genus split from Cortinarius (Liimatainen et al. 2022); from the NCBI curated-set review
+same_genus	Thaxterogaster	Cortinarius	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	genus split from Cortinarius (Liimatainen et al. 2022); from the NCBI curated-set review
+same_genus	Aureonarius	Cortinarius	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	genus split from Cortinarius (Liimatainen et al. 2022); from the NCBI curated-set review
+same_genus	Candolleomyces	Psathyrella	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	genus split from Psathyrella; names in use for the same fungi; from the NCBI curated-set review (spec: "How far to trust NCBI's curated set")
+same_genus	Prunulus	Mycena	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	renamed genus; names in use for the same fungi; from the NCBI curated-set review (spec: "How far to trust NCBI's curated set")
+same_genus	Hydnangium	Laccaria	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	sequestrate genus nested in Laccaria; from the NCBI curated-set review (spec: "How far to trust NCBI's curated set")
+same_genus	Deconica	Psilocybe	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	split from Psilocybe; names in use for the same fungi; from the NCBI curated-set review (spec: "How far to trust NCBI's curated set")
+same_genus	Leucocoprinus	Leucoagaricus	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	the two genera are intermixed in ITS; from the NCBI curated-set review (spec: "How far to trust NCBI's curated set")
+same_genus	Nolanea	Entoloma	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	Nolanea is treated within Entoloma; from the NCBI curated-set review (spec: "How far to trust NCBI's curated set")
+family	Panaeolus	Galeropsidaceae	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	NCBI's set gives Panaeolus no family; from the NCBI curated-set review (spec: "How far to trust NCBI's curated set")
+family	Hydropus	Porotheleaceae	Donn Bialik (2026-12-15, card: NCBI curated-set review, "Yes, all nine")	NCBI's set has Mycenaceae; Hydropus belongs in Porotheleaceae; from the NCBI curated-set review (spec: "How far to trust NCBI's curated set")

@@ -8,7 +8,8 @@ For each distinct sequence among the genus's own (ingroup) references in tree/ti
   2. The genus's family is the family the references are given, when NCBI's set can name a family for at least
      half of them and at least 80% of those agree; otherwise the same for the order (Panaeolus: NCBI's set names
      a family for almost none). A reference given another family (or order) is "misfiled" (a record filed under
-     the wrong name) and is listed with the evidence.
+     the wrong name) and is listed with the evidence. Family corrections in reference-data/orientation/
+     genus_rules.tsv apply first (rules 0.14.0: Panaeolus is in Galeropsidaceae, Hydropus in Porotheleaceae).
   3. Nearest other species: adjusted identity (identity.py, MycoBLAST/adjusted-identity rules) to the closest
      distinct sequence of the genus filed under another name (prefilter: the 60 sharing the most 8-base words).
      The lowest of these, misfiled records left out, is the floor of the genus's known range: the most isolated
@@ -34,7 +35,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from mycoview_placement import RULES_VERSION, orient  # noqa: E402
+from mycoview_placement import RULES_VERSION, membership, orient  # noqa: E402
 from mycoview_placement.genus import list_genera, load_genus  # noqa: E402
 from mycoview_placement.identity import IdentityParams, align_and_score  # noqa: E402
 
@@ -60,7 +61,7 @@ def _orient(s):
         _DB = orient.load_db()
     o = orient.orient_one(_DB, s)
     best = (o.get("top") or [{}])[0]
-    return dict(family=(o["ranks"].get("family") or {}).get("name", "") if o.get("ranks") else "",
+    return dict(family=membership.family_of(o),
                 order=(o["ranks"].get("order") or {}).get("name", "") if o.get("ranks") else "",
                 genus=(o["ranks"].get("genus") or {}).get("name", "") if o.get("ranks") else "",
                 best_identity=round(o.get("best_identity", 0.0), 4),
@@ -119,6 +120,9 @@ def build(slug, workers=4, log=print):
         named = sum(c.values())
         if not rank and c and named >= 0.5 * len(ing) and c.most_common(1)[0][1] >= 0.8 * named:
             rank, taxon = rk, c.most_common(1)[0][0]
+    corrected = membership._rules()[1].get(G.name)
+    if corrected:            # a family correction for the genus itself (Panaeolus: Galeropsidaceae; rules 0.14.0)
+        rank, taxon = "family", corrected
     bad = {i for i, o in enumerate(ors) if taxon and o[rank] and o[rank] != taxon}
     misfiled = []
     for i in sorted(bad):

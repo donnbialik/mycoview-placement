@@ -34,7 +34,7 @@ from pathlib import Path
 from .genus import ROOT, list_genera, load_genus
 from . import orient as orient_mod
 from . import excerpt as excerpt_mod
-from . import ondemand
+from . import RULES_VERSION, ondemand
 from . import membership as membership_mod
 from . import trim as trim_mod
 from .result import (CITATIONS, JOB_CONTRACT, _link, build_result, check_result, dumps, merge_results,
@@ -863,7 +863,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                            paper_files, notes, auto)
     if members:
         result["methods"].append(dict(
-            name="membership check", version=f"MycoView rules 0.13.0 (reference-data/<genus>/tree/membership.json)",
+            name="membership check", version=f"MycoView rules {RULES_VERSION} (reference-data/<genus>/tree/membership.json, orientation/genus_rules.tsv)",
             citation=("Vu D., Nilsson R.H. & Verkley G.J.M. 2022. Dnabarcoder: an open-source software package for "
                       "analysing and predicting DNA sequence similarity cutoffs for fungal sequence identification. "
                       "Mol. Ecol. Resour. 22: 2793-2809. doi:10.1111/1755-0998.13651 (why genus cutoffs are set per group)"),

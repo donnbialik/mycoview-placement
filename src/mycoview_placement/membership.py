@@ -37,16 +37,53 @@ species sit as far as 86.8% from their nearest other species; Megacollybia's no 
 rule uses each genus's own references, in the spirit of Vu et al. 2022's local cutoffs, and the 94.3% figure
 stays where it is used (orient.py: naming a genus from NCBI's curated set).
 
+Rules 0.14.0 (NCBI curated-set review, approved by Donn 15 Dec 2026; reference-data/orientation/genus_rules.tsv):
+renamed genera count as one genus (Cortinarius with Calonarius, Phlegmacium, Thaxterogaster, Aureonarius;
+Psathyrella with Candolleomyces; Mycena with Prunulus; Laccaria with Hydnangium; Psilocybe with Deconica;
+Leucoagaricus with Leucocoprinus; Entoloma with Nolanea), two family corrections (Panaeolus: Galeropsidaceae;
+Hydropus: Porotheleaceae), and a genus NCBI's set doesn't name never counts against a genus (rule 2 needs a
+named genus; rule 3 rests on the genus's own references, not on NCBI's silence).
+
 Adjusted identity is the same everywhere in the tool (identity.py: MycoBLAST/adjusted-identity rules).
 """
 from __future__ import annotations
 
+import csv
 import json
+from functools import lru_cache
 from pathlib import Path
 
-from .genus import load_genus
+from .genus import DATA_ROOT, load_genus
 
 FILE = ("tree", "membership.json")
+RULES_FILE = DATA_ROOT / "orientation" / "genus_rules.tsv"
+
+
+@lru_cache(maxsize=1)
+def _rules() -> tuple[dict, dict]:
+    """(genus -> the genus it is treated as, genus -> its family) from reference-data/orientation/genus_rules.tsv,
+    rules Donn approved after the NCBI curated-set review (15 Dec 2026): renamed genera count as one genus
+    (Calonarius etc. as Cortinarius, Candolleomyces as Psathyrella, ...), and two family corrections
+    (Panaeolus: Galeropsidaceae, which NCBI's set leaves blank; Hydropus: Porotheleaceae, not Mycenaceae)."""
+    same, fam = {}, {}
+    if RULES_FILE.exists():
+        for r in csv.DictReader(open(RULES_FILE, newline=""), delimiter="\t"):
+            (same if r["kind"] == "same_genus" else fam)[r["genus"]] = r["value"]
+    return same, fam
+
+
+def same_genus(a: str, b: str) -> bool:
+    """True if a and b are one genus for this check (a renamed genus and the genus it was split from)."""
+    same = _rules()[0]
+    return bool(a) and bool(b) and same.get(a, a) == same.get(b, b)
+
+
+def family_of(orientation: dict | None) -> str:
+    """The family NCBI's curated set gives, corrected where its genus has a family correction (rules 0.14.0).
+    No family named (and no correction for the named genus) is "don't know": ''."""
+    fam = _rules()[1]
+    g = _named(orientation or {}, "genus")
+    return fam.get(g) or _named(orientation or {}, "family")
 
 
 def load(slug: str) -> dict:
@@ -76,7 +113,8 @@ def check(slug: str, best_identity: float, best_name: str, orientation: dict | N
     o = orientation or {}
     reasons, tested = [], []
     rank, taxon = m.get("rank", ""), m.get("taxon", "")
-    oname, ogen = (_named(o, rank) if rank else ""), _named(o, "genus")
+    ogen = _named(o, "genus")
+    oname = family_of(o) if rank == "family" else (_named(o, rank) if rank else "")
     obest = o.get("best_identity", 0.0) or 0.0
     if taxon:
         tested.append(f"{rank} ({G.name} is in the {rank} {taxon})")
@@ -84,13 +122,15 @@ def check(slug: str, best_identity: float, best_name: str, orientation: dict | N
             reasons.append(f"NCBI's curated fungal ITS set places it in the {rank} {oname} (best match {obest:.1%}), "
                            f"and {G.name} is in the {rank} {taxon}")
     tested.append("genus named by NCBI's curated set")
-    if ogen and ogen != G.name and obest > best_identity:
+    # a genus NCBI's set doesn't name is "don't know" and never counts against (rules 0.14.0); a renamed genus
+    # counts as the genus it was split from
+    if ogen and not same_genus(ogen, G.name) and obest > best_identity:
         reasons.append(f"NCBI's curated set names the genus {ogen} ({obest:.1%}), closer than any {G.name} "
                        f"reference ({best_identity:.1%})")
     floor = m.get("range_floor")
     if floor:
         tested.append(f"known range (the most isolated {G.name} reference is {floor:.1%} to its nearest other species)")
-        if best_identity < floor and ogen != G.name and not (taxon and oname == taxon):
+        if best_identity < floor and not same_genus(ogen, G.name) and not (taxon and oname == taxon):
             reasons.append(f"its closest {G.name} reference ({best_name or '?'}) is only {best_identity:.1%}, further "
                            f"than the most isolated known {G.name} is from its nearest other species ({floor:.1%})")
     belongs = not reasons
