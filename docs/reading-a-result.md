@@ -178,11 +178,11 @@ step a submitted sequence gets:
 
 - **Its family.** The family NCBI's curated set gives the genus's references (*Megacollybia* and
   *Clitocybula*: Porotheleaceae). Where the set can name a family for fewer than half of them, the order
-  is used instead (*Panaeolus*: Agaricales).
+  is used instead. Family corrections (below) come first: *Panaeolus* is in Galeropsidaceae.
 - **Misfiled references.** References the set puts in another family (or order): a record filed under
   the wrong name. They are left out of the genus check and listed for a curator. Found so far:
   MZ159693.1 in *Megacollybia* (a *Russula*), GU222309.1 in *Clitocybula* (identical to the type of
-  *Clitocybe brunneocaperata*), MZ781515.1 in *Panaeolus* (a *Stereum*), and 10 in *Pluteus* (among them
+  *Clitocybe brunneocaperata*), 5 in *Panaeolus* (among them MZ781515.1, a *Stereum*, and PV595915.1, 98.6% to a *Psathyrella* type), and 10 in *Pluteus* (among them
   sequences identical to *Cladosporium*, *Penicillium* and *Amanita* types).
 - **Its known range.** For each reference, the adjusted identity to its closest reference filed under
   another name. The lowest of these is how far the most isolated known species sits from its nearest
@@ -207,6 +207,19 @@ curated set. The genus check's 85% is now only a coarse first filter.
    nearest other species, and NCBI's set names neither the genus nor its family. (If the set does put
    it in the family, it may be an undescribed species of the genus, so it stays on the tree, where the
    neighbouring genera are there to judge it.)
+
+**What NCBI's curated set can and can't say** (rules 0.14.0, from a review of the whole set):
+
+- If the set names no genus, that means "don't know", never "not this genus". Real *Clitocybula oculus*
+  sequences are 93.6–94.2% to their closest record, often just under the 94.3% needed to name a genus.
+- Some genera were split or renamed, and the set files their types under the new names. These count as
+  one genus here: *Cortinarius* with *Calonarius*, *Phlegmacium*, *Thaxterogaster* and *Aureonarius*;
+  *Psathyrella* with *Candolleomyces*; *Mycena* with *Prunulus*; *Laccaria* with *Hydnangium*;
+  *Psilocybe* with *Deconica*; *Leucoagaricus* with *Leucocoprinus*; *Entoloma* with *Nolanea*.
+- Two family corrections: *Panaeolus* is in Galeropsidaceae (the set gives it no family), and *Hydropus*
+  is in Porotheleaceae (the set has Mycenaceae).
+
+The list is in reference-data/orientation/genus_rules.tsv, each line with who decided it.
 
 The line shows what was tested and, for "not", each reason with its numbers. The *Russula* above now
 reads: not *Megacollybia*, because NCBI's curated set places it in Russulaceae (94.7%) and *Megacollybia*
