@@ -49,6 +49,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -497,27 +498,68 @@ def _support(label: str) -> tuple:
 # ----------------------------------------------------------------------------- fetch (as fetch_sources.js)
 
 class Net:
-    def __init__(self, gap: dict | None = None):
+    # A server that says "too many requests" (HTTP 429) or "busy" (503) is waited out, as long as it asks
+    # (Retry-After) or else 30 s, 60 s, 120 s, 240 s, 300 s: about 12.5 minutes in all before the job gives up.
+    # Before this (16 Dec 2026, job 21), one "normal_throttling" reply from iNaturalist ended the on-the-fly tree
+    # after three short waits of 2-6 s, and a Russula sequence fell back to the broad tree.
+    THROTTLE_WAITS = (30, 60, 120, 240, 300)
+    MAX_RETRY_AFTER = 600
+
+    def __init__(self, gap: dict | None = None, sleep=time.sleep):
         self.next = {}
         self.gap = gap or {"eutils.ncbi.nlm.nih.gov": 0.4, "api.inaturalist.org": 1.1,
                            "blast.ncbi.nlm.nih.gov": 10.0}   # NCBI BLAST: at most one request every 10 s
+        self.sleep = sleep
+        self.throttled = 0                                   # how many "slow down" replies were waited out
+
+    def _open(self, req):
+        return urllib.request.urlopen(req, timeout=120)
 
     def get(self, url: str, tries: int = 4) -> bytes:
         host = urllib.parse.urlparse(url).netloc
-        for i in range(tries):
+        failures = throttles = 0
+        while True:
             wait = self.next.get(host, 0) - time.time()
             if wait > 0:
-                time.sleep(wait)
+                self.sleep(wait)
             self.next[host] = time.time() + self.gap.get(host, 0.5)
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "mycoview-placement (on-the-fly reference set)"})
-                with urllib.request.urlopen(req, timeout=120) as r:
+                with self._open(req) as r:
                     return r.read()
-            except Exception:
-                if i == tries - 1:
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 503):
+                    if throttles == len(self.THROTTLE_WAITS):
+                        raise
+                    pause = _retry_after(e.headers.get("Retry-After") if e.headers else None)
+                    pause = min(pause, self.MAX_RETRY_AFTER) if pause is not None else self.THROTTLE_WAITS[throttles]
+                    throttles += 1
+                    self.throttled += 1
+                    self.sleep(pause)
+                    continue
+                failures += 1
+                if failures == tries:
                     raise
-                time.sleep(2 * (i + 1))
-        raise RuntimeError("unreachable")
+                self.sleep(2 * failures)
+            except Exception:
+                failures += 1
+                if failures == tries:
+                    raise
+                self.sleep(2 * failures)
+
+
+def _retry_after(value: str | None) -> float | None:
+    """Seconds asked for by a Retry-After header (a number of seconds or an HTTP date), or None."""
+    if not value:
+        return None
+    value = value.strip()
+    if value.isdigit():
+        return float(value)
+    try:
+        from email.utils import parsedate_to_datetime
+        return max(0.0, (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError):
+        return None
 
 
 def fetch_genbank(genus: str, net: Net, report: dict | None = None) -> list[dict]:

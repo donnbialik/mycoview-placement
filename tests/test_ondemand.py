@@ -327,3 +327,54 @@ def test_copies_past_the_cap_are_listed_not_built(monkeypatch, tmp_path):
     assert ondemand.add_overflow_copies(tmp_path, over) == 3
     lines = (tmp_path / "identical_copies.tsv").read_text().strip().splitlines()
     assert len(lines) == 5 and all(l.endswith("\tB0") for l in lines[1:])
+
+
+# --- rate limits (16 Dec 2026, job 21: one iNaturalist "normal_throttling" reply ended a Russula tree) ---------
+
+class _ThrottlingNet(ondemand.Net):
+    """Answers HTTP 429 (or another error) for the first replies, then the body."""
+    def __init__(self, errors, retry_after=None):
+        self.slept = []
+        super().__init__(gap={"api.inaturalist.org": 0}, sleep=self.slept.append)
+        self.errors, self.retry_after, self.calls = list(errors), retry_after, 0
+
+    def _open(self, req):
+        import io, urllib.error
+        from email.message import Message
+        self.calls += 1
+        if self.errors:
+            code = self.errors.pop(0)
+            h = Message()
+            if self.retry_after is not None:
+                h["Retry-After"] = self.retry_after
+            raise urllib.error.HTTPError(req.full_url, code, "normal_throttling", h, io.BytesIO(b"{}"))
+        return io.BytesIO(b"ok")
+
+
+def test_throttling_is_waited_out_not_fatal():
+    net = _ThrottlingNet([429, 429, 429])
+    assert net.get("https://api.inaturalist.org/v1/observations") == b"ok"
+    assert net.slept == [30, 60, 120] and net.throttled == 3
+
+
+def test_retry_after_is_honoured_and_capped():
+    net = _ThrottlingNet([429], retry_after="45")
+    assert net.get("https://api.inaturalist.org/v1/x") == b"ok" and net.slept == [45]
+    net = _ThrottlingNet([503], retry_after="99999")
+    assert net.get("https://api.inaturalist.org/v1/x") == b"ok" and net.slept == [ondemand.Net.MAX_RETRY_AFTER]
+
+
+def test_throttling_gives_up_after_the_last_wait():
+    import urllib.error
+    net = _ThrottlingNet([429] * 6)
+    with pytest.raises(urllib.error.HTTPError):
+        net.get("https://api.inaturalist.org/v1/x")
+    assert net.slept == list(ondemand.Net.THROTTLE_WAITS)
+
+
+def test_other_errors_keep_the_short_retries():
+    import urllib.error
+    net = _ThrottlingNet([500, 500, 500, 500])
+    with pytest.raises(urllib.error.HTTPError):
+        net.get("https://api.inaturalist.org/v1/x")
+    assert net.slept == [2, 4, 6] and net.calls == 4
