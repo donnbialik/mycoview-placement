@@ -83,6 +83,8 @@ def load_settings(path: Path = CONFIG) -> dict:
     s.setdefault("MYCOVIEW_THREADS", "4")
     s.setdefault("MYCOVIEW_JOBS", str(HOME / "jobs"))
     s.setdefault("MYCOVIEW_POLL_SECONDS", "60")
+    if s.get("MYCOVIEW_FETCH_CACHE"):          # saved downloads (ondemand.cache_dir); "off" switches them off
+        os.environ.setdefault("MYCOVIEW_FETCH_CACHE", s["MYCOVIEW_FETCH_CACHE"])
     return s
 
 

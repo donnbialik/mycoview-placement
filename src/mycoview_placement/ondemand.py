@@ -53,7 +53,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import orient as orient_mod
@@ -562,9 +562,11 @@ def _retry_after(value: str | None) -> float | None:
         return None
 
 
-def fetch_genbank(genus: str, net: Net, report: dict | None = None) -> list[dict]:
+def fetch_genbank(genus: str, net: Net, report: dict | None = None, since: str = "") -> list[dict]:
     """Every ITS record of the genus: type records first, then the rest through the E-utilities history server
-    (esearch alone stops at 10,000 ids). report, if given, gets {total, fetched, complete}."""
+    (esearch alone stops at 10,000 ids). report, if given, gets {total, fetched, complete}.
+    since ("YYYY/MM/DD"): only records added or changed from that day on (the saved-copy refresh, engine 0.17.2);
+    type records are always read again."""
     # SLEN: ITS records (with SSU/LSU flanks or the whole rDNA operon) are well under 10,000 bases; the "ITS"
     # term also matches genome and chromosome records (Botrytis has many), which are not wanted and once broke
     # the reference-set step (a field over 131,072 characters; 12 Dec 2026)
@@ -572,7 +574,7 @@ def fetch_genbank(genus: str, net: Net, report: dict | None = None) -> list[dict
     search = lambda t, n, **kw: json.loads(net.get(EUTILS + "esearch.fcgi?" + urllib.parse.urlencode(
         dict(db="nucleotide", retmode="json", retmax=n, term=t, **kw))))["esearchresult"]
     type_ids = search(f"({term}) AND sequence_from_type[Filter]", 10000)["idlist"]
-    hist = search(term, 0, usehistory="y")
+    hist = search(f"({term}) AND {since}:3000[MDAT]" if since else term, 0, usehistory="y")
     total = int(hist.get("count", 0))
     batches = [dict(id=",".join(type_ids[i:i + GENBANK_BATCH])) for i in range(0, len(type_ids), GENBANK_BATCH)]
     batches += [dict(WebEnv=hist["webenv"], query_key=hist["querykey"], retstart=i, retmax=GENBANK_BATCH)
@@ -624,14 +626,18 @@ def inat_taxon_id(genus: str, net: Net) -> int | None:
     return None
 
 
-def fetch_inat(taxon_id: int, net: Net, field: str = "DNA Barcode ITS", report: dict | None = None) -> list[dict]:
+def fetch_inat(taxon_id: int, net: Net, field: str = "DNA Barcode ITS", report: dict | None = None,
+               since: str = "") -> list[dict]:
     """Every observation of the taxon with the ITS field, oldest first, read to the last page.
-    report, if given, gets {total, fetched, complete} (fetched counts observations read, usable or not)."""
-    out, above, read, total, complete = [], 0, 0, None, False
+    report, if given, gets {total, fetched, complete} (fetched counts observations read, usable or not), and their
+    ids if it holds an "ids" key. since (ISO date): only observations updated from then on (the saved-copy refresh)."""
+    out, above, read, total, complete, ids = [], 0, 0, None, False, []
     while read < MAX_INAT_PER_GENUS:
-        page = json.loads(net.get(INAT + "observations?" + urllib.parse.urlencode(
-            {"taxon_id": taxon_id, f"field:{field}": "", "per_page": 200, "order_by": "id", "order": "asc",
-             "id_above": above})))
+        params = {"taxon_id": taxon_id, f"field:{field}": "", "per_page": 200, "order_by": "id", "order": "asc",
+                  "id_above": above}
+        if since:
+            params["updated_since"] = since
+        page = json.loads(net.get(INAT + "observations?" + urllib.parse.urlencode(params)))
         if total is None:
             total = int(page.get("total_results") or 0)
         res = page.get("results", [])
@@ -639,6 +645,7 @@ def fetch_inat(taxon_id: int, net: Net, field: str = "DNA Barcode ITS", report: 
             complete = True
             break
         read += len(res)
+        ids += [o["id"] for o in res]
         for o in res:
             fields = {}
             for ofv in o.get("ofvs", []):
@@ -660,7 +667,117 @@ def fetch_inat(taxon_id: int, net: Net, field: str = "DNA Barcode ITS", report: 
         complete = read >= (total or 0)
     if report is not None:
         report.update(total=max(total or 0, read), fetched=read, complete=complete)
+        if "ids" in report:              # asked for by fetch_genus, to square a saved copy with the current count
+            report["ids"] = ids
     return out
+
+
+# ----------------------------------------------------------------------------- saved copies (engine 0.17.2)
+# Every on-the-fly job used to download its genus again (Russula, 16 Dec 2026: 17,444 GenBank and 11,158 iNat
+# records, 8.6 of the job's 42 minutes; the same download had been made the day before). Each genus's download is
+# now kept on the analysis computer and refreshed with only the records added or changed since. The records used are
+# the same as a full download; only when the saved copy can't be squared with the current counts (records withdrawn,
+# a fetch cut short) is the whole genus read again. A copy older than CACHE_MAX_DAYS is never used.
+
+CACHE_MAX_DAYS = 14
+CACHE_OVERLAP_DAYS = 2          # refresh from a little before the saved copy's date (clock and indexing lag)
+
+
+def _itsx_cache_args() -> list:
+    """build_tree.py's --itsx-cache next to the saved downloads: ITSx results kept per distinct sequence."""
+    d = cache_dir()
+    return ["--itsx-cache", str(d.parent / "itsx")] if d else []
+
+
+def cache_dir() -> Path | None:
+    v = os.environ.get("MYCOVIEW_FETCH_CACHE", "")
+    if v.lower() in ("off", "0", "no"):
+        return None
+    return Path(v) if v else Path.home() / "mycoview" / "cache" / "fetch"
+
+
+def _gb_count(genus: str, net: Net) -> int:
+    term = f'{genus}[Organism] AND (ITS OR "internal transcribed spacer" OR 5.8S) AND {MIN_SLEN}:{MAX_SLEN}[SLEN]'
+    j = json.loads(net.get(EUTILS + "esearch.fcgi?" + urllib.parse.urlencode(
+        dict(db="nucleotide", retmode="json", retmax=0, term=term))))
+    return int(j["esearchresult"].get("count", 0))
+
+
+def _base(acc: str) -> str:
+    return acc.split(".")[0]
+
+
+def fetch_genus(genus: str, net: Net, coverage: dict, *, now: datetime | None = None,
+                where: Path | None = None) -> tuple[list, int | None, list]:
+    """(GenBank records, iNat taxon id, iNat records) of one genus, from the saved copy refreshed with what changed
+    since, or downloaded whole. coverage gets {genbank: report, inat: report}; each report also says how it was read
+    (mode: "full" or "saved copy", saved: the copy's first download, new_or_changed)."""
+    now = now or datetime.now(timezone.utc)
+    where = cache_dir() if where is None else where
+    path = (where / f"{re.sub(r'[^A-Za-z0-9]+', '_', genus)}.json.gz") if where else None
+    saved = None
+    if path and path.exists():
+        try:
+            saved = json.loads(gzip.decompress(path.read_bytes()))
+            age = (now - datetime.fromisoformat(saved["refreshed"].replace("Z", "+00:00"))).days
+            if age > CACHE_MAX_DAYS or saved.get("version") != 1:
+                saved = None
+        except (OSError, ValueError, KeyError):
+            saved = None
+    tid = inat_taxon_id(genus, net)
+    gb_rep, in_rep = coverage.setdefault("genbank", {}), coverage.setdefault("inat", {})
+    result = None
+    if saved and saved.get("taxon_id") == tid:
+        since = datetime.fromisoformat(saved["refreshed"].replace("Z", "+00:00")) - timedelta(days=CACHE_OVERLAP_DAYS)
+        new_gb = fetch_genbank(genus, net, {}, since=since.strftime("%Y/%m/%d"))
+        gb = {_base(g["acc"]): g for g in saved["genbank"]}
+        types = {_base(g["acc"]) for g in new_gb if g.get("ncbi_type_filter")}
+        for g in gb.values():               # the type filter is read again in full each time
+            if g.get("ncbi_type_filter") and _base(g["acc"]) not in types:
+                g["ncbi_type_filter"] = ""
+        for g in new_gb:
+            gb[_base(g["acc"])] = g
+        gb_total = _gb_count(genus, net)
+        ina, ids, in_total, r = dict((o["id"], o) for o in saved["inat"]), set(saved["inat_ids"]), None, {"ids": []}
+        if tid:
+            new_in = fetch_inat(tid, net, report=r, since=since.strftime("%Y-%m-%d"))
+            for i in r.get("ids", []):
+                ina.pop(i, None)            # read again: kept only if it still has a usable ITS
+            for o in new_in:
+                ina[o["id"]] = o
+            ids |= set(r.get("ids", []))
+            count = json.loads(net.get(INAT + "observations?" + urllib.parse.urlencode(
+                {"taxon_id": tid, "field:DNA Barcode ITS": "", "per_page": 0})))
+            in_total = int(count.get("total_results") or 0)
+        squares = len(gb) == gb_total and (not tid or len(ids) == in_total)
+        if squares:
+            changed = len(new_gb) + len(r.get("ids", []))
+            result = (sorted(gb.values(), key=lambda g: (not g.get("ncbi_type_filter"), g["acc"])), tid,
+                      sorted(ina.values(), key=lambda o: o["id"]), ids)
+            mode = dict(mode="saved copy", saved=saved["first"], new_or_changed=changed)
+            gb_rep.update(total=gb_total, fetched=len(gb), complete=True, **mode)
+            in_rep.update(total=in_total or 0, fetched=len(ids), complete=True, **mode)
+    if result is None:
+        gb_list = fetch_genbank(genus, net, gb_rep)
+        in_rep["ids"] = []
+        ina_list = fetch_inat(tid, net, report=in_rep) if tid else []
+        result = (gb_list, tid, ina_list, set(in_rep.get("ids", [])))
+        gb_rep["mode"] = in_rep["mode"] = "full"
+        saved = None
+    in_rep.pop("ids", None)
+    gb_list, tid, ina_list, ids = result
+    if path and gb_rep.get("complete") and (not tid or in_rep.get("complete")):
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+            tmp = path.with_suffix(".tmp")
+            tmp.write_bytes(gzip.compress(json.dumps(dict(
+                version=1, genus=genus, taxon_id=tid, first=(saved or {}).get("first", stamp), refreshed=stamp,
+                genbank=gb_list, inat=ina_list, inat_ids=sorted(ids)), separators=(",", ":")).encode(), mtime=0))
+            tmp.replace(path)
+        except OSError:
+            pass                            # a copy that can't be saved only costs the next job a full download
+    return gb_list, tid, ina_list
 
 
 def pack(genbank: list, inat: list, genera: list, taxon_ids: dict, fetched: str) -> dict:
@@ -886,17 +1003,14 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     for g in genera:
         progress(f"fetching {g} records from GenBank and iNaturalist")
         coverage[g] = dict(genbank={}, inat={})
-        gb = fetch_genbank(g, net, coverage[g]["genbank"])
+        gb, tid, ina = fetch_genus(g, net, coverage[g])
         genbank += gb
         for x in gb:
             home.setdefault(f"genbank:{x['acc']}", []).append(g)
-        tid = inat_taxon_id(g, net)
         taxa[g] = tid
-        if tid:
-            ina = fetch_inat(tid, net, report=coverage[g]["inat"])
-            inat += ina
-            for x in ina:
-                home.setdefault(f"inat:{x['id']}", []).append(g)
+        inat += ina
+        for x in ina:
+            home.setdefault(f"inat:{x['id']}", []).append(g)
     fetched = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     (gdir / "raw" / "sources.json.gz").write_bytes(gzip.compress(json.dumps(pack(genbank, inat, genera, taxa, fetched),
                                                                              separators=(",", ":")).encode(), mtime=0))
@@ -944,7 +1058,8 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     cfg.update(genus=name, neighbour_files=["neighbour_lineages.tsv"] if outer else [])
     (gdir / "genus.json").write_text(json.dumps(cfg, indent=1))
     progress(f"building the tree ({len(keep)} references, outgroup {outgroup['name']})")
-    _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", SLUG, "--threads", str(threads)], env, log)
+    _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", SLUG, "--threads", str(threads)]
+         + _itsx_cache_args(), env, log)
     try:
         bi = json.loads((gdir / "tree" / "build_info.json").read_text())
         stats.update(tips=bi.get("tips"), identical_copies=bi.get("identical_copies_sharing_a_tip", 0))
@@ -1115,7 +1230,8 @@ def build_broad(queries: list[str], workdir: Path, *, threads: int = 4, bin_path
     log = gdir / "build.log"
     progress(f"no genus-level tree: building a broad tree of the {len(recs)} nearest NCBI RefSeq records "
              f"({rank} {lineage}), outgroup {og['name']}")
-    _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", BROAD_SLUG, "--threads", str(threads)], env, log)
+    _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", BROAD_SLUG, "--threads", str(threads)]
+         + _itsx_cache_args(), env, log)
     (gdir / "benchmark").mkdir(exist_ok=True)
     (gdir / "benchmark" / "calibration.json").write_text(json.dumps(dict(
         genus=name, source="general",

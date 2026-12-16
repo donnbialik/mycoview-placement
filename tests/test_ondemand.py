@@ -378,3 +378,120 @@ def test_other_errors_keep_the_short_retries():
     with pytest.raises(urllib.error.HTTPError):
         net.get("https://api.inaturalist.org/v1/x")
     assert net.slept == [2, 4, 6] and net.calls == 4
+
+
+# ----------------------------------------------------------------------------- saved copies (engine 0.17.2)
+
+class _ChangingNet:
+    """A genus whose records change between jobs: GenBank accessions -> (version, modified day), iNat ids ->
+    (updated day, has a usable ITS). Answers full and since-filtered reads and counts."""
+    def __init__(self):
+        self.gb = {f"A{i}": (1, "2026/12/01") for i in range(500)}
+        self.inat = {i: ("2026-12-01", True) for i in range(1, 451)}
+        self.urls = []
+
+    def get(self, url):
+        import json
+        import urllib.parse
+        self.urls.append(url)
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+        if "taxa?" in url:
+            return json.dumps({"results": [{"name": "Russula", "id": 47}]}).encode()
+        if "observations" in url:
+            since = q.get("updated_since", "")
+            pool = sorted(i for i, (d, _u) in self.inat.items() if d >= since)
+            if q["per_page"] == "0":
+                return json.dumps({"total_results": len(self.inat), "results": []}).encode()
+            ids = [i for i in pool if i > int(q["id_above"])][:int(q["per_page"])]
+            return json.dumps({"total_results": len(pool), "results": [dict(
+                id=i, taxon=dict(name="Russula sp.", rank="species"),
+                ofvs=[dict(name="DNA Barcode ITS", value=_seq(300, i) if self.inat[i][1] else "see notes")])
+                for i in ids]}).encode()
+        if "esearch" in url:
+            if "sequence_from_type" in q["term"]:
+                return json.dumps({"esearchresult": {"idlist": [], "count": "0"}}).encode()
+            since = q["term"].split(" AND ")[-1].split(":")[0] if "[MDAT]" in q["term"] else ""
+            self.pool = sorted(a for a, (_v, d) in self.gb.items() if d >= since)
+            return json.dumps({"esearchresult": {"idlist": [], "count": str(len(self.pool)), "webenv": "W",
+                                                 "querykey": "1"}}).encode()
+        if "efetch" in url:
+            start = int(q["retstart"])
+            accs = self.pool[start:start + int(q["retmax"])]
+            body = "".join(f"<GBSeq><GBSeq_accession-version>{a}.{self.gb[a][0]}</GBSeq_accession-version>"
+                           f"<GBSeq_sequence>{_seq(300, 7)}</GBSeq_sequence></GBSeq>" for a in accs)
+            return f"<GBSet>{body}</GBSet>".encode()
+        raise AssertionError(url)
+
+
+def test_saved_copy_is_refreshed_with_changes_only(tmp_path):
+    from datetime import datetime, timezone
+    net = _ChangingNet()
+    cov = {}
+    gb, tid, ina = ondemand.fetch_genus("Russula", net, cov, now=datetime(2026, 12, 10, tzinfo=timezone.utc),
+                                        where=tmp_path)
+    assert len(gb) == 500 and len(ina) == 450 and cov["genbank"]["mode"] == "full"
+    # between jobs: one record re-versioned, one added; one iNat record gains an ITS, one loses it, one is new
+    net.gb["A3"] = (2, "2026/12/12")
+    net.gb["A900"] = (1, "2026/12/12")
+    net.inat[460] = ("2026-12-12", True)
+    net.inat[5] = ("2026-12-12", False)
+    net.urls.clear()
+    cov = {}
+    gb, tid, ina = ondemand.fetch_genus("Russula", net, cov, now=datetime(2026, 12, 14, tzinfo=timezone.utc),
+                                        where=tmp_path)
+    accs = {g["acc"] for g in gb}
+    assert len(gb) == 501 and "A3.2" in accs and "A3.1" not in accs and "A900.1" in accs
+    assert {o["id"] for o in ina} == set(range(1, 451)) - {5} | {460}
+    assert cov["genbank"]["mode"] == "saved copy" and cov["genbank"]["saved"].startswith("2026-12-10")
+    assert sum("efetch" in u for u in net.urls) == 1          # 2 changed records, not 3 batches of 200
+    from mycoview_placement import run
+    assert "saved copy (first downloaded 2026-12-10)" in run._fetch_coverage_text(dict(coverage={"Russula": cov}))
+
+
+def test_saved_copy_is_dropped_when_counts_do_not_add_up(tmp_path):
+    from datetime import datetime, timezone
+    net = _ChangingNet()
+    ondemand.fetch_genus("Russula", net, {}, now=datetime(2026, 12, 10, tzinfo=timezone.utc), where=tmp_path)
+    del net.gb["A7"]                                  # withdrawn: only a full read can notice
+    cov = {}
+    gb, _t, _i = ondemand.fetch_genus("Russula", net, cov, now=datetime(2026, 12, 11, tzinfo=timezone.utc),
+                                      where=tmp_path)
+    assert cov["genbank"]["mode"] == "full" and len(gb) == 499
+
+
+def test_old_saved_copy_is_not_used(tmp_path):
+    from datetime import datetime, timezone
+    net = _ChangingNet()
+    ondemand.fetch_genus("Russula", net, {}, now=datetime(2026, 11, 1, tzinfo=timezone.utc), where=tmp_path)
+    cov = {}
+    ondemand.fetch_genus("Russula", net, cov, now=datetime(2026, 12, 1, tzinfo=timezone.utc), where=tmp_path)
+    assert cov["genbank"]["mode"] == "full"
+
+
+def test_itsx_results_are_reused_per_sequence(tmp_path, monkeypatch):
+    """build_tree --itsx-cache: only sequences not seen before go to ITSx (a stand-in here that counts them)."""
+    import argparse
+    import importlib.util
+    import os
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("bt", Path(ondemand.ROOT) / "scripts" / "build_tree.py")
+    bt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bt)
+    fake = tmp_path / "bin" / "ITSx"
+    fake.parent.mkdir()
+    fake.write_text("#!/bin/sh\nif [ \"$1\" = --help ]; then echo 'Version: 9.9'; exit 0; fi\n"
+                    "cp \"$2\" \"$4.full_and_partial.fasta\"; cp \"$2\" \"$4.full.fasta\"; "
+                    "grep -c '>' \"$2\" >> " + str(tmp_path / "count") + "\n")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake.parent}{os.pathsep}{os.environ['PATH']}")
+    a = argparse.Namespace(itsx_cache=str(tmp_path / "cache"), threads="1")
+    work = tmp_path / "w"
+    work.mkdir()
+    log = open(work / "log", "w")
+    rows = {f"S{i}": dict(sequence=_seq(200, i)) for i in range(5)}
+    its, full = bt.itsx_cut(rows, work / "input.fasta", work, ["-t", "F"], a, log)
+    assert set(its) == set(rows)
+    rows["S9"] = dict(sequence=_seq(200, 9))
+    its2, _ = bt.itsx_cut(rows, work / "input.fasta", work, ["-t", "F"], a, log)
+    assert its2["S3"] == its["S3"] and "S9" in its2
+    assert (tmp_path / "count").read_text().split() == ["5", "1"]       # the second run sent only S9

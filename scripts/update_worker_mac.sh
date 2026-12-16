@@ -1,6 +1,6 @@
 #!/bin/bash
-# Keep the Mac's job worker up to date with main, by itself. install_worker_mac.sh runs this every night at 4:10
-# (launchd com.mycoview.placement-update); run it by hand any time:
+# Keep the Mac's job worker up to date with main, by itself. install_worker_mac.sh runs this every 15 minutes
+# (launchd com.mycoview.placement-update; MYCOVIEW_UPDATE_MINUTES changes it); run it by hand any time:
 #
 #   bash ~/mycoview/mycoview-placement/scripts/update_worker_mac.sh
 #
@@ -27,10 +27,14 @@ export PATH="$ENV/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 say() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"; }
 
 cd "$REPO" || { say "no copy of the repository at $REPO; run setup_mac.sh"; exit 1; }
-git fetch -q origin main || { say "could not reach GitHub; will try again tomorrow"; exit 0; }
+git fetch -q origin main || { say "could not reach GitHub; will try again at the next check"; exit 0; }
 OLD=$(git rev-parse HEAD)
 NEW=$(git rev-parse origin/main)
-if [ "$OLD" = "$NEW" ]; then say "up to date ($(git log -1 --format='%h %s' | cut -c1-80))"; exit 0; fi
+if [ "$OLD" = "$NEW" ]; then
+  # checked every few minutes, so "nothing new" is only written when a person runs this (keeps the log short)
+  [ -t 1 ] && say "up to date ($(git log -1 --format='%h %s' | cut -c1-80))"
+  exit 0
+fi
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   say "NOT updated: this copy has local changes (git status in $REPO); commit or discard them, then run this again"; exit 1
 fi
@@ -49,7 +53,7 @@ while [ -f "$BUSY" ] && [ $waited -lt 10800 ]; do
   [ $waited -eq 0 ] && say "a job is running; waiting for it to finish"
   sleep 60; waited=$((waited + 60))
 done
-[ -f "$BUSY" ] && { say "NOT updated: a job has been running for 3 hours; will try again tomorrow"; exit 0; }
+[ -f "$BUSY" ] && { say "NOT updated: a job has been running for 3 hours; will try again at the next check"; exit 0; }
 
 restart() {
   launchctl kickstart -k "$DOMAIN/$LABEL" >/dev/null 2>&1 || say "note: the worker is not installed as a background job here (install_worker_mac.sh)"

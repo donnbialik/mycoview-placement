@@ -25,6 +25,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
+import hashlib
 import json
 import os
 import re
@@ -79,6 +81,53 @@ def version(cmd):
         return "not found"
 
 
+def itsx_cut(by_label, raw, work, itsx_args, a, log):
+    """ITSx's full_and_partial and full regions, by label. With --itsx-cache, results are kept per distinct
+    sequence (keyed by the sequence, the ITSx version and its settings) and only new sequences are run."""
+    seq_of = {lab: r["sequence"].upper().replace("U", "T") for lab, r in by_label.items()}
+    cache = Path(a.itsx_cache) if a.itsx_cache else None
+    store = {}
+    if cache:
+        ver = version(["ITSx", "--help"]).replace("Version:", "").strip()
+        key = hashlib.sha256(json.dumps([ver, itsx_args]).encode()).hexdigest()[:12]
+        cfile = cache / f"itsx_{key}.json.gz"
+        if cfile.exists():
+            try:
+                store = json.loads(gzip.decompress(cfile.read_bytes()))
+            except (OSError, ValueError):
+                store = {}
+    h = {lab: hashlib.sha256(sq.encode()).hexdigest() for lab, sq in seq_of.items()}
+    todo = [lab for lab in by_label if h[lab] not in store]
+    its, full = {}, {}
+    if todo:
+        raw = work / "itsx_input.fasta" if cache else raw     # input.fasta keeps every sequence
+        with open(raw, "w") as fh:
+            for lab in todo:
+                fh.write(f">{lab}\n{seq_of[lab]}\n")
+        run(["ITSx", "-i", raw, "-o", work / "itsx", "--cpu", a.threads] + itsx_args, log)
+        fp = read_fasta(work / "itsx.full_and_partial.fasta") if (work / "itsx.full_and_partial.fasta").exists() else {}
+        fu = read_fasta(work / "itsx.full.fasta") if (work / "itsx.full.fasta").exists() else {}
+        for lab in todo:
+            store[h[lab]] = [fp.get(lab), fu.get(lab)]
+    for lab in by_label:
+        p, f = store[h[lab]]
+        if p is not None:
+            its[lab] = p
+        if f is not None:
+            full[lab] = f
+    log.write(f"ITSx: {len(todo)} of {len(by_label)} sequences run"
+              + (f"; {len(by_label) - len(todo)} from the saved results in {cache}" if cache else "") + "\n")
+    if cache:
+        try:
+            cache.mkdir(parents=True, exist_ok=True)
+            tmp = cfile.with_suffix(".tmp")
+            tmp.write_bytes(gzip.compress(json.dumps(store, separators=(",", ":")).encode(), mtime=0))
+            tmp.replace(cfile)
+        except OSError:
+            pass
+    return its, full
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--genus", default="clitocybula", help="folder under reference-data (default clitocybula)")
@@ -99,6 +148,10 @@ def main():
     ap.add_argument("--ufboot-max", type=int, default=1000,
                     help="most UFBoot rounds while support values settle (IQ-TREE -nm; default 1000)")
     ap.add_argument("--fast", action="store_true", help="exploratory: skip UFBoot/SH-aLRT")
+    ap.add_argument("--itsx-cache", default="",
+                    help="folder of saved ITSx results, one per distinct sequence (on-the-fly sets, engine 0.17.2); "
+                         "only sequences not in it go to ITSx. ITSx cuts each sequence on its own, so the result "
+                         "is the same as running ITSx on all of them")
     a = ap.parse_args()
     G = load_genus(a.genus)
     DATA = G.dir
@@ -144,10 +197,8 @@ def main():
     with open(raw, "w") as fh:
         for lab, r in by_label.items():
             fh.write(f">{lab}\n{r['sequence'].upper().replace('U', 'T')}\n")
-    run(["ITSx", "-i", raw, "-o", work / "itsx", "-t", "F", "--cpu", a.threads,
-         "--preserve", "T", "--partial", "50", "--save_regions", "all"], log)
-    its = read_fasta(work / "itsx.full_and_partial.fasta")
-    full = read_fasta(work / "itsx.full.fasta")
+    itsx_args = ["-t", "F", "--preserve", "T", "--partial", "50", "--save_regions", "all"]
+    its, full = itsx_cut(by_label, raw, work, itsx_args, a, log)
     region_len = statistics.median(len(s) for k, s in full.items() if by_label[k]["seq_id"] not in outgroups)
 
     # 2. coverage and ambiguity
