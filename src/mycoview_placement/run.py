@@ -368,9 +368,13 @@ def _fetch_coverage_text(info: dict) -> str:
             r = c.get(src) or {}
             if r and not r.get("complete", True):
                 short.append(f"only {r['fetched']} of {r['total']} {label} records of {g} (the rest were not read)")
+    saved = sorted({(g, (c.get("genbank") or {}).get("saved", ""), (c.get("genbank") or {}).get("new_or_changed", 0)
+                     + 0) for g, c in cov.items() if (c.get("genbank") or {}).get("mode") == "saved copy"})
+    copy = "".join(f"; {g} read from the analysis computer's saved copy (first downloaded {d[:10]}) and brought up "
+                   f"to date with the records added or changed since" for g, d, _n in saved)
     if short:
-        return "; ".join(short)
-    return "every record found was read" if cov else "how complete the fetch was was not recorded"
+        return "; ".join(short) + copy
+    return ("every record found was read" + copy) if cov else "how complete the fetch was was not recorded"
 
 
 def _broad_query(q: dict, info: dict, o: dict | None, why: str, fly_skip: str, ref: str) -> dict:
