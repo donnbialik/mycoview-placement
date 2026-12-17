@@ -11,7 +11,9 @@ tool's own files:
   * support at each branch is the reference tree's UFBoot (IQ-TREE, 1,000 replicates), shown when >= 70;
     branches of (near) zero length are drawn as one fork, since the tree search could not order them;
   * the excerpt is the smallest clade round the query holding at least 6 references, plus one level more if
-    that adds no more than 6; groups away from the query with more than 3 records are folded into one line;
+    that adds no more than 6, then on up the tree until it also holds 2 other species (rules 0.15.0; at most
+    200 references); groups away from the query with more than 3 records, or more than 3 records of one
+    species, are folded into one line;
   * "=" joins records that are identical where they overlap (ambiguity codes compatible), by adjusted identity;
   * the tree is rooted on its outgroup (curated genera) and the drawing is not to scale.
 """
@@ -24,6 +26,8 @@ from .identity import IdentityParams, align_and_score
 
 MIN_REFS = 6
 MORE_REFS = 6
+NEIGHBOUR_NAMES = 2     # rules 0.15.0: climb until the excerpt shows this many species besides the query's own
+NEIGHBOUR_MAX_REFS = 200    # ... but never past a clade this big (folding keeps the drawing short)
 FOLD_OVER = 3
 SHOW_SUPPORT = 70.0
 ZERO = 2e-6
@@ -142,6 +146,19 @@ def tip_text(tip: str, info: dict) -> str:
     return f"{name} · {src}" + (f" [{tag}]" if tag else "") + role
 
 
+def species_of(info: dict, tip: str) -> str:
+    """The species a record is filed under, for choosing and folding the excerpt: genus and epithet (a variety or
+    form counts with its species), or a quoted provisional name; "" for a genus alone or an uncoded sp."""
+    nm = ((info.get(tip) or {}).get("name") or "").strip()
+    m = re.match(r"(\S+ sp\. '[^']+')", nm)
+    if m:
+        return m.group(1)
+    w = nm.split()
+    if len(w) < 2 or w[1] in ("sp.", "cf.", "aff.", "sp"):
+        return ""
+    return " ".join(w[:2])
+
+
 def draw(grafted_text: str, ref_text: str, query: str, info: dict, seqs: dict, query_text: str,
          queries: set | None = None) -> dict:
     """The excerpt for one query tip. info: tip -> {name, seq_id, provenance, role}; seqs: tip -> sequence
@@ -165,6 +182,15 @@ def draw(grafted_text: str, ref_text: str, query: str, info: dict, seqs: dict, q
         clade = clade.parent
     if clade.parent is not None and len(refs(clade.parent)) - len(refs(clade)) <= MORE_REFS:
         clade = clade.parent
+    # Rules 0.15.0 (Donn Bialik, 16 Dec 2026: "I like seeing a bit more of the neighboring taxa"): inside a big
+    # species (iNat 395630179: 49 Lactarius cinereus) the smallest clade held only that species, so no sister was
+    # shown. Climb until the excerpt holds NEIGHBOUR_NAMES species besides the query's own, folding groups of one name.
+    own = Counter(n for n in (species_of(info, t) for t in refs(clade)) if n).most_common(1)
+    own = own[0][0] if own else ""
+    others = lambda n: {x for x in (species_of(info, t) for t in refs(n)) if x and x != own}
+    while (clade.parent is not None and len(others(clade)) < NEIGHBOUR_NAMES
+           and len(refs(clade.parent)) <= NEIGHBOUR_MAX_REFS):
+        clade = clade.parent
     path = set()
     n = q
     while n is not None:
@@ -180,7 +206,8 @@ def draw(grafted_text: str, ref_text: str, query: str, info: dict, seqs: dict, q
                 return [["LEAF", depth, f"◀ {query_text}"]], 0
             shown.append(n.name)
             return [["LEAF", depth, tip_text(n.name, info)]], 0
-        if id(n) not in path and len(n.tips()) > FOLD_OVER and away >= 2:
+        one_name = len({species_of(info, t) or t for t in n.tips()}) == 1
+        if id(n) not in path and len(n.tips()) > FOLD_OVER and (away >= 2 or one_name):
             names = Counter((info.get(t) or {}).get("name") or t for t in n.tips())
             s = ", ".join(f"{k} ({v})" if v > 1 else k for k, v in names.most_common(3))
             more = len(names) - 3

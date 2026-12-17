@@ -309,6 +309,36 @@ Rerun of 417378280 with the missed records added and these rules: placement next
 PNW10 99.8% and AZ02 99.0% at 100% coverage, "Unresolved ... Closest is *Ramaria* sp. 'PNW10'".
 
 
+## Rules 0.15.0 (engine 0.18.0): a clear gap can name the species on an on-the-fly tree
+
+On-the-fly sets have no benchmark, so a name is "within range" at the general 98.41% (Vu et al. 2019), and
+close sister species often are. Until 0.15.0 any second name inside it blocked "Same as". Donn Bialik chose
+(17 Dec 2026, after iNat 395630179: 100% to *Lactarius cinereus*, Unresolved because *L. blennius* was 98.6%) to
+name the species when a clear gap separates it. `place_queries.gap_check`, on on-the-fly sets only (calibration
+source "general") and only for full-length queries:
+
+- X is the closest name, a documented name both mPTP and ASAP put in the query's group, strictly closer than
+  every other name inside the threshold, with at least 3 references holding ITS.
+- X's spread: the largest distance (1 − adjusted identity, same scoring as the identity column) from any X
+  reference to its nearest fellow X reference, over up to 60 X references nearest the query.
+- For each other name R inside the threshold: R is separated if the smallest X-to-R reference distance is larger
+  than X's spread and the query's distance to R is larger than X's spread.
+- The query must be no farther from X than X's spread. Then the verdict is "Same as X" with the numbers; else it
+  stays Unresolved and says which test failed.
+
+This is the barcode gap of Meyer & Paulay (2005, *PLoS Biol* 3:e422), taken between nearest neighbours (as in
+Meier, Shiyang, Vaidya & Ng 2006, *Syst Biol* 55:715). On iNat 395630179: X spread 0.5% (49 references), nearest
+*L. blennius* 1.2% from an *L. cinereus*, *L.* sp. 'SE102' 1.5%. A strict max-intra vs min-inter gap over every
+pair would fail here (the farthest two *L. cinereus* records differ by 1.4%), so the nearest-neighbour form is a
+choice, made because a species' records need only be closer to each other than to another species'.
+
+**Species Name Override** (`build_refset.inat_label`, on-the-fly sets only): an iNat reference is named by its
+Species Name Override when it has one with genus and epithet; the community taxon goes in the note. The override is
+"sequence_derived" (assign_provenance.py), so it is never support; it only stops a record checked against its
+sequence from standing as a rival under an older photo-based name (iNat 239839799: taxon *L. griseus*, override
+*L. cinereus*, ITS identical to *L. cinereus* records; it alone blocked the gap above). Curated genera keep the
+names they were built with.
+
 ## Rules 0.10.0 (engine 0.10.0): one tip per distinct sequence on on-the-fly trees
 
 Prompted by Donn's question (14 Dec 2026) whether adding more iNat records would raise support values. More

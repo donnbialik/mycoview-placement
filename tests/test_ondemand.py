@@ -103,6 +103,23 @@ def test_excerpt_draws_query_with_support_and_identical_records():
     assert "= Sp B" in t or "= Sp A" in t or "Sp B" in t
 
 
+def test_excerpt_climbs_to_show_neighbouring_species():
+    """Rules 0.15.0: a query inside a big species (8 records of Sp alpha) still sees two sister species."""
+    a = [f"A{i}" for i in range(8)]
+    inner = "(" + ",".join(f"{t}:0.01" for t in a[:4]) + ",Q_1_x:0.01):0.01"
+    big = f"({inner}," + ",".join(f"{t}:0.01" for t in a[4:]) + "):0.02"
+    grafted = f"(OG:0.3,(({big},(B1:0.01,B2:0.01):0.02):0.03,(C1:0.01,C2:0.01):0.04):0.1);"
+    ref = grafted.replace(",Q_1_x:0.01", "")
+    names = {t: "Lact alpha" for t in a} | {"B1": "Lact beta", "B2": "Lact beta", "C1": "Lact gamma",
+                                            "C2": "Lact gamma var. x", "OG": "Other og"}
+    info = {t: dict(name=n, seq_id=f"genbank:{t}.1", provenance="unknown",
+                    role="outgroup" if t == "OG" else "ingroup") for t, n in names.items()}
+    seqs = {t: _seq(300, i + 10) for i, t in enumerate(names)}
+    t = excerpt.draw(grafted, ref, "Q_1_x", info, seqs, "this sequence")["text"]
+    assert "Lact beta" in t and "Lact gamma" in t and "Other og" not in t
+    assert excerpt.species_of(info, "C2") == "Lact gamma"
+
+
 class _FakeNet:
     """Answers the iNat and E-utilities calls of fetch_inat / fetch_genbank from made-up pages."""
     def __init__(self, n_inat=0, n_gb=0):

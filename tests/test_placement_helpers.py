@@ -357,3 +357,57 @@ def test_tree_position_names_the_branch_by_its_smaller_side():
     jp2 = {**jp, "tree": "(A:1{0},(B:1{1},(C:1{2},(D:1{3},E:1{4}):1{5}):1{6}):1{7}){8};"}
     p2 = place.tree_positions(jp2, by_name, ["Q_1"], ["A", "B", "C", "D", "E"], "a" * 64, "b" * 64, {})["Q_1"]
     assert p2["side_tips"] == ["A", "B"] and p2["side_distance"] == 0.75
+
+
+def _mutate(seq, positions):
+    swap = {"A": "C", "C": "G", "G": "T", "T": "A"}
+    s = list(seq)
+    for i in positions:
+        s[i] = swap[s[i]]
+    return "".join(s)
+
+
+def _gap_case(monkeypatch, rival_copies_x=False):
+    """Rules 0.15.0 (iNat 395630179, Lactarius): the query is identical to a documented X; X's references differ
+    from each other by at most 1 base in 600, and the rival R (inside the 98.41% threshold) is 8 bases away."""
+    import random
+    rnd = random.Random(7)
+    base = "".join(rnd.choice("ACGT") for _ in range(600))
+    seqs = {"x1": base, "x2": _mutate(base, [10]), "x3": _mutate(base, [20]), "x4": _mutate(base, [20, 30]),
+            "r1": _mutate(base, range(100, 580, 60)), "r2": _mutate(base, list(range(100, 580, 60)) + [5])}
+    if rival_copies_x:
+        seqs["r3"] = seqs["x2"]                 # a record filed under R with an X sequence (a mislabel)
+    monkeypatch.setattr(place, "ITS_SEQS", seqs)
+    monkeypatch.setattr(place, "GAP_CHECK", True)
+    place._dist.__defaults__[0].clear()
+    info = {t: dict(name="Lactarius cinereus" if t.startswith("x") else "Lactarius blennius",
+                    provenance="published", role="ingroup", specimen="") for t in seqs}
+    hits = sorted(((place.align_and_score(base, s).identity, 1.0, t, None) for t, s in seqs.items()), reverse=True)
+    ident = place.name_identity(hits, info)
+    mates = sorted(seqs)
+    return place.leaning_with_identity(mates, mates, info, ident, 0.9841)
+
+
+def test_clear_gap_names_the_species_on_the_fly(monkeypatch):
+    out = _gap_case(monkeypatch)
+    assert out.startswith("Same as Lactarius cinereus:"), out
+    assert "clear gap separates them" in out and "Lactarius blennius" in out
+
+
+def test_no_gap_when_a_rival_record_matches_the_species(monkeypatch):
+    out = _gap_case(monkeypatch, rival_copies_x=True)
+    assert out.startswith("Unresolved:") and "No clear gap" in out, out
+
+
+def test_gap_check_is_off_for_curated_genera(monkeypatch):
+    real = place.leaning_with_identity
+    out = _gap_case(monkeypatch)
+    assert out.startswith("Same as")          # _gap_case switches it on; now check the switch itself
+    monkeypatch.setattr(place, "GAP_CHECK", False)
+    seqs = place.ITS_SEQS
+    info = {t: dict(name="Lactarius cinereus" if t.startswith("x") else "Lactarius blennius",
+                    provenance="published", role="ingroup", specimen="") for t in seqs}
+    hits = sorted(((place.align_and_score(seqs["x1"], s).identity, 1.0, t, None) for t, s in seqs.items()),
+                  reverse=True)
+    out = real(sorted(seqs), sorted(seqs), info, place.name_identity(hits, info), 0.9841)
+    assert out.startswith("Unresolved:") and "No clear gap" not in out
