@@ -115,6 +115,14 @@ round the sequence holding 6 references, which inside a big species showed only 
 until it also holds two other species (up to 200 references), and folds a group of one species into one line
 ("▸ 36 records: *Lactarius cinereus* (36)"), so sister species are in view.
 
+**Closest documented species** (rules 0.16.0). Every reading names the three closest described species whose
+names are backed by a type, a publication or an expert identification, even when the nearest records are all
+provisional or undocumented. Example: a *Pluteus* sp. 'plautus-PNW09' sequence is 100% identical to about twenty
+provisional and misfiled records, and the reading now adds "Closest documented species: *P. longistriatus* 96.4%,
+*P. heteromarginatus* 96.1%, *P. minor* 95.7%". A gap like that (about 4% from any documented species) is a hint
+that the provisional may be a species of its own, not a verdict. The tree excerpt likewise climbs until at least
+one documented species besides the sequence's own is in view.
+
 **When NCBI's curated set can't name the genus** (rules 0.9.0). NCBI's curated set holds mostly records from
 type specimens, so a whole genus can be missing from it. *Camarophyllopsis* is: iNat 375587948
 (*Camarophyllopsis* sp. 'VA01') was about 80% to everything in that set, yet 100% to two GenBank records.

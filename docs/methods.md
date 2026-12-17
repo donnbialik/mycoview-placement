@@ -424,3 +424,33 @@ From the *Camarophyllopsis* check of iNat 375587948 (Donn Bialik asked for all t
 
 Curated trees are unchanged: no curated genus holds a listed record, and the genus check only adds an evidence
 line; no verdict depends on it.
+
+
+## Rules 0.16.0 (engine 0.19.0): every reading names its closest documented species
+
+Donn Bialik (17 Dec 2026), on a *Pluteus* reading: "our placement check got bogged down with the provisionals
+and failed to include closest anchored type species." The query (*Pluteus* sp. 'plautus-PNW09') was 100%
+identical to about twenty records, every one provisional or undocumented, including two misfiled ones
+(KF306033 "*P. plautus*", KF306034 "*P. romellii*"). The closest-references list showed only those, the tree
+excerpt counted those two misfiled names as its "two other species", and nothing said which species anchored by
+a type, a publication or an expert was nearest. Three changes, wording and display only (verdicts unchanged):
+
+- **Closest documented species.** `place_queries.detail` records the 3 closest described species names
+  (genus + epithet, no provisional or aff./cf./sp. names, not set aside in doubtful_names.tsv) that have at least
+  one ingroup record that counts as support, each with its best record and adjusted identity
+  (`closest_documented`). They are always added to the result's closest references (`why_listed`: "closest
+  documented species").
+- **In the reason.** Unless the verdict is "Same as" a described species, or already names the closest documented
+  species, the reason ends "Closest documented species (a type, publication or expert identification backs the
+  name): …" (`result.closest_documented_note`).
+- **In the tree excerpt.** After climbing until two other species are shown (rules 0.15.0), the excerpt keeps
+  climbing until at least one of the species shown besides the query's own is documented
+  (`excerpt.NEIGHBOUR_DOCUMENTED`), still never past a clade of 200 references.
+
+On the curated *Pluteus* tree, with KC147677 (PNW09) as the query: closest documented species *P. longistriatus*
+96.4% (ON006965), *P. heteromarginatus* 96.1% (HM562058), *P. minor* 95.7% (MN738655); the excerpt now shows
+PNW09's sister group on the tree (folded: *P. velutinus*, *P. readiarum*; *P. longistriatus*,
+*P. heteromarginatus*). A wider name hunt outside the tree found *P. svetlanae* (Malysheva 2025, holotype
+PV037629) at 96.6%; it is not in the *Pluteus* reference set built on 8 Dec 2026, so the tool cannot name it
+until the set is refreshed.
+
