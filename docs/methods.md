@@ -454,3 +454,8 @@ PNW09's sister group on the tree (folded: *P. velutinus*, *P. readiarum*; *P. lo
 PV037629) at 96.6%; it is not in the *Pluteus* reference set built on 8 Dec 2026, so the tool cannot name it
 until the set is refreshed.
 
+**Rules 0.16.1 (wording only).** When the only name inside the range comes from a record filed under a described
+name without independent evidence (KF306033, filed as *P. plautus*), the reason no longer calls it the "closest
+described species". It says "its closest name is *Pluteus plautus* (100.0%), but only from a record filed as
+*Pluteus plautus* without independent evidence for the name (KF306033.1). The closest documented *Pluteus plautus*
+is 89.9%, outside its group, so nothing anchors the name". Verdicts are unchanged.

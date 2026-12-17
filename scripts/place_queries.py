@@ -827,7 +827,19 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
                         + "), but a " + gap_text(facts, lambda n: CODED_SP.sub(r"sp. '\1'", n)))
             gap_note = f". No clear gap: {facts['reason']}"
         if len(close) == 1:
-            return (f"Unresolved: its closest described species is {listed}, but no documented {close[0]} reference "
+            # Rules 0.16.1 (Donn Bialik, 17 Dec 2026, Pluteus 'plautus-PNW09'): the name may come only from records
+            # filed under it without independent evidence (KF306033 "plautus"), so say that, not "described species"
+            x = close[0]
+            tip = ident.get("tips", {}).get(x)
+            rec = (tipinfo.get(tip) or {}).get("seq_id", tip or "").split(":", 1)[-1]
+            if tip and not counts_as_support(Provenance(tipinfo[tip]["provenance"])):
+                doc = ident["doc"].get(x)
+                return (f"Unresolved: its closest name is {x} ({_pct(ident['any'].get(x, 0.0))}), but only from a "
+                        f"record filed as {x} without independent evidence for the name ({rec}). "
+                        + (f"The closest documented {x} is {_pct(doc)}, outside its group"
+                           if doc is not None else f"No documented {x} record is in this tree")
+                        + ", so nothing anchors the name")
+            return (f"Unresolved: its closest described species is {listed}, but no documented {x} reference "
                     f"is left in its group to anchor the name")
         return ("Unresolved: within the calibrated identity range of more than one species (" + listed + ")"
                 + closest_note(close, ident) + gap_note)
