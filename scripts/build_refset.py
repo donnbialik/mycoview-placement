@@ -81,8 +81,26 @@ def clean(s: str) -> str:
     return " ".join(str(s).replace("\t", " ").split())
 
 
+OVERRIDE = "Species Name Override"
+ON_THE_FLY = ("onthefly",)   # sets built for one job (ondemand.py SLUG); curated genera keep their names as built
+
+
+def inat_label(o, use_override: bool) -> tuple[str, str]:
+    """(name, note) for an iNat row. Rules 0.15.0, on-the-fly sets only (Donn Bialik, 17 Dec 2026): the name is the
+    observation's Species Name Override when it has one, since that is the name its sequence was checked against
+    (iNat 239839799 is filed as Lactarius griseus, override L. cinereus, and its ITS is identical to L. cinereus
+    records). The override is never support (assign_provenance.py: sequence_derived); the community taxon is noted."""
+    taxon = clean(o["taxon"])
+    v = o["fields"].get(OVERRIDE, "")
+    v = clean(v) if isinstance(v, str) else ""
+    if not use_override or not v or v == taxon or len(v.split()) < 2:
+        return taxon, ""
+    return v, f"named by its {OVERRIDE}; iNat community taxon {taxon or 'none'}"
+
+
 def main(genus: str = "clitocybula") -> dict:
     g_ = load_genus(genus)
+    use_override = genus in ON_THE_FLY
     RAW, OUT, SUMMARY = g_.raw_path(), g_.path("refset.tsv"), g_.path("build_summary.json")
     d = json.loads(gzip.decompress(RAW.read_bytes()))
     S = d["seqs"]
@@ -258,10 +276,13 @@ def main(genus: str = "clitocybula") -> dict:
                 notes.append("sequence identical to a GenBank record in this set (not cited by either side)")
             if len(S[idx]) < 300:
                 notes.append(f"short ({len(S[idx])} bp)")
+            name, why = inat_label(o, use_override)
+            if why:
+                notes.append(why)
             if tag:
                 notes.append(f"extra sequence on the observation ({tag})"
                              + (f"; main sequence is {gb_row_for_inat[o['id']]['seq_id']}" if linked else ""))
-            rows.append({"seq_id": f"inat:{o['id']}" + (f"/{tag}" if tag else ""), "name": clean(o["taxon"]),
+            rows.append({"seq_id": f"inat:{o['id']}" + (f"/{tag}" if tag else ""), "name": name,
                          "provenance": "unknown", "specimen": spec,
                          "source_url": f"https://www.inaturalist.org/observations/{o['id']}",
                          "curator": "", "note": "; ".join(notes), "sequence": S[idx]})

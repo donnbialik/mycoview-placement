@@ -91,10 +91,24 @@ documented species the tree would otherwise lack (up to 40), roots the tree on t
 record of another family, and then runs the same steps as on a curated tree. Three things are weaker than on
 a curated tree, and every such result says so: the names are as filed, not checked by a curator; there is
 no benchmark; and the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one
-measured for these genera. Records with the same name and the same ITS sequence share one tip on the tree
+measured for these genera. Close sister species often fall inside that general threshold, so when they do,
+the closest documented name is still given if a clear gap separates it from every other name inside the
+threshold (rules 0.15.0, below). iNaturalist references are named by their Species Name Override when they have
+one (the community taxon is noted); an override is never support. Records with the same name and the same ITS sequence share one tip on the tree
 (listed as identical copies under it, never dropped), so a common sequence filed many times doesn't crowd the
 tree or split the placement weight. Treat the verdict as a lead to check. The reference list, alignment and tree are
 kept with the job on the analysis computer.
+
+**A clear gap on an on-the-fly tree** (rules 0.15.0). Example: iNat 395630179 is 100% identical to
+*Lactarius cinereus*, but *L. blennius* (98.6%) and *L.* sp. 'SE102' (98.4%) are inside the general 98.41%
+too. A barcode gap means the records of one species are closer to each other than to any record of the other.
+Here no *L. cinereus* reference is more than 0.5% from its nearest fellow *L. cinereus*, while the nearest
+*L. blennius* reference is 1.2% from any *L. cinereus*, and the query (0.0% from *L. cinereus*) lies 1.4% from
+*L. blennius*. So the verdict is "Same as *L. cinereus*", and the result shows these numbers. If any record
+filed under another name sits as close to the species as its own records do (a mislabel, or a species ITS
+can't split), there is no gap and the verdict stays Unresolved, saying which name failed the test. The check
+needs at least 3 references of the closest name, is not used on partial sequences, and is not used on curated
+genera, whose range comes from their own benchmark.
 
 **When NCBI's curated set can't name the genus** (rules 0.9.0). NCBI's curated set holds mostly records from
 type specimens, so a whole genus can be missing from it. *Camarophyllopsis* is: iNat 375587948
