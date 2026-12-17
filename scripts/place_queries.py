@@ -445,8 +445,9 @@ def load_calibration(path):
     FAR_PENDANT = c["pendant"]["cutoff"]
     CAL.update(cut=c["identity"]["range_lower_bound"], far=FAR_PENDANT, file=str(Path(path).name))
     if c.get("source") == "general":         # on-the-fly sets: a general threshold, not a benchmark
-        global RANGE
+        global RANGE, GAP_CHECK
         RANGE = "general species threshold"
+        GAP_CHECK = True                      # rules 0.15.0: a clear gap can still name the species
     return CAL
 
 
@@ -607,10 +608,12 @@ def _say(method, mates, tipinfo):
 
 def name_identity(hits, tipinfo):
     """Best adjusted identity per species name: to documented references, and to any reference."""
-    doc, anyp, diffs, tips, dbt = {}, {}, {}, {}, {}
+    doc, anyp, diffs, tips, dbt, every = {}, {}, {}, {}, {}, {}
     for ident, _cov, tip, r in hits:
         t = tipinfo[tip]
         nm = t["name"]
+        if t.get("role", "ingroup") == "ingroup" and not t.get("name_doubtful"):
+            every.setdefault(nm, []).append((ident, tip))    # every reference of the name, for the gap check
         if t.get("name_doubtful"):
             # doubtful_names.tsv: the documented records contradict this record's name, so it is not a rival
             # (and never support); the verdict lists it (doubtful_note)
@@ -624,7 +627,7 @@ def name_identity(hits, tipinfo):
         anyp[nm] = max(anyp.get(nm, 0.0), ident)
         if counts_as_support(Provenance(t["provenance"])):
             doc[nm] = max(doc.get(nm, 0.0), ident)
-    return dict(doc=doc, any=anyp, diffs=diffs, tips=tips, doubtful=dbt)
+    return dict(doc=doc, any=anyp, diffs=diffs, tips=tips, doubtful=dbt, every=every)
 
 
 def doubtful_note(ident, cut):
@@ -653,6 +656,65 @@ def closest_note(names, ident, show=lambda n: n):
     rest = ", ".join(f"{show(n)} {diffs[n][0]}" for n in have[1:])
     return (f". Closest is {show(x)}: {e} adjusted difference{'s' if e != 1 else ''} over {sc} compared bases "
             f"(differences to the others: {rest}); the range alone can't separate them, so a curator should judge")
+
+
+# ----------------------------------------------------------------------------- gap check (rules 0.15.0)
+# On-the-fly sets have no benchmark, so the same-species range is the general 98.41% (Vu et al. 2019), and close
+# sister species often sit inside it (iNat 395630179, 16 Dec 2026: 100% to Lactarius cinereus, yet "Unresolved"
+# because L. blennius was 98.6%). Donn Bialik chose (17 Dec 2026, decision card) to name the species when a clear
+# gap separates it. The test is the barcode gap of Meyer & Paulay (2005, PLoS Biol 3:e422) taken between the
+# nearest neighbours (as in Meier et al. 2006, Syst Biol 55:715): the largest distance from any reference of the
+# closest name X to its nearest fellow X reference must be smaller than the smallest distance from an X reference
+# to a reference of the rival name, and the query must sit inside X's spread and outside it for the rival.
+GAP_CHECK = False        # set by load_calibration for on-the-fly sets (calibration source "general") only
+GAP_MIN_REFS = 3         # X needs this many references to show its spread
+GAP_MAX_REFS = 60        # references of each name compared, the nearest to the query first (time: pairs grow fast)
+
+
+def _dist(a, b, _memo={}):
+    k = (a, b) if a < b else (b, a)
+    if k not in _memo:
+        _memo[k] = 1.0 - align_and_score(ITS_SEQS[a], ITS_SEQS[b], IDENTITY_PARAMS).identity
+    return _memo[k]
+
+
+def gap_check(x, others, ident):
+    """Is the closest name x separated from each name in others by a clear gap? Returns (ok, facts):
+    facts has x's spread, and per rival the nearest x-to-rival distance and the query's distance to it."""
+    every = ident.get("every") or {}
+    xs = [t for _v, t in sorted(every.get(x, []), reverse=True) if t in ITS_SEQS][:GAP_MAX_REFS]
+    if len(xs) < GAP_MIN_REFS:
+        return False, dict(reason=f"only {len(xs)} {x} reference{'s' if len(xs) != 1 else ''} with ITS, too few "
+                                  f"to show how far apart {x} records can be (needs {GAP_MIN_REFS})")
+    spread = max(min(_dist(a, b) for b in xs if b != a) for a in xs)
+    q_x = 1.0 - ident["any"].get(x, 0.0)
+    facts = dict(x=x, n_x=len(xs), spread=spread, query_to_x=q_x, rivals=[])
+    ok = q_x <= spread
+    if not ok:
+        facts["reason"] = (f"the query is {_pct(q_x)} from its nearest {x}, farther than {x} references are from "
+                           f"their nearest fellow ({_pct(spread)})")
+    for r in others:
+        rs = [t for _v, t in sorted(every.get(r, []), reverse=True) if t in ITS_SEQS][:GAP_MAX_REFS]
+        if not rs:
+            return False, dict(facts, reason=f"no {r} reference with ITS to measure")
+        between = min(_dist(a, b) for a in xs for b in rs)
+        q_r = 1.0 - ident["any"].get(r, 0.0)
+        sep = spread < between and q_r > spread
+        facts["rivals"].append(dict(name=r, nearest_between=between, query_to=q_r, separated=sep))
+        if not sep and "reason" not in facts:
+            facts["reason"] = (f"{r} is not separated: its nearest reference is {_pct(between)} from a {x} "
+                               f"reference, while {x} references can be {_pct(spread)} from their nearest fellow")
+        ok = ok and sep
+    return ok, facts
+
+
+def gap_text(facts, show=lambda n: n):
+    x = facts["x"]
+    rv = "; ".join(f"nearest {show(r['name'])} {_pct(r['nearest_between'])} from a {x} reference "
+                   f"(query {_pct(r['query_to'])})" for r in facts["rivals"])
+    return (f"clear gap separates them: no {x} reference (of {facts['n_x']} compared) is more than {_pct(facts['spread'])} from its "
+            f"nearest fellow {x}, the query is {_pct(facts['query_to_x'])} from its nearest {x}, and every other "
+            f"name in range lies beyond that ({rv})")
 
 
 def _pct(x):
@@ -751,11 +813,24 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
     if len(within) > 1 or rivals:
         close = sorted(set(within) | set(rivals), key=lambda n: (-ident["any"].get(n, 0.0), n))
         listed = ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in close)
+        gap_note = ""
+        # the closest name must be a documented one of its group and strictly closer than every other name
+        if (GAP_CHECK and not partial and len(close) > 1 and close[0] in within
+                and ident["any"].get(close[0], 0.0) > ident["any"].get(close[1], 0.0)):
+            x = close[0]
+            ok, facts = gap_check(x, close[1:], ident)
+            if ok:
+                return (f"Same as {x}: mPTP and ASAP both group it with documented {x}, and it is "
+                        f"{_pct(ident['doc'][x])} identical to a documented {x} ({RANGE} >= {_pct(cut)}). "
+                        "Other names are inside that threshold too ("
+                        + ", ".join(f"{n} {_pct(ident['any'].get(n, 0.0))}" for n in close[1:])
+                        + "), but a " + gap_text(facts, lambda n: CODED_SP.sub(r"sp. '\1'", n)))
+            gap_note = f". No clear gap: {facts['reason']}"
         if len(close) == 1:
             return (f"Unresolved: its closest described species is {listed}, but no documented {close[0]} reference "
                     f"is left in its group to anchor the name")
         return ("Unresolved: within the calibrated identity range of more than one species (" + listed + ")"
-                + closest_note(close, ident))
+                + closest_note(close, ident) + gap_note)
     # Same as provisional when the numbers back it (Donn Bialik, 2026-12-08): both methods group it with a
     # provisional species, it is inside the calibrated range of that provisional's references, and no named
     # species in its group is inside the range. The methods can lump close sisters (C. intervenosa,
