@@ -1038,6 +1038,9 @@ def identity_hits(qseq, refs, tipinfo, skip_specimen=None, k=3):
     return out, hits[0] if hits else None, hits
 
 
+CLOSEST_DOCUMENTED = 3   # rules 0.16.0: how many of the closest documented species every reading names
+
+
 def detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial, k=10):
     """What the job runner needs beyond results.tsv: the closest references with their seq_id,
     name, provenance and role, and the best identity to each documented name."""
@@ -1057,8 +1060,18 @@ def detail(row, allhits, m_mates, a_mates, a2, tipinfo, partial, k=10):
         t = tipinfo[tip]
         if t["role"] == "ingroup" and counts_as_support(Provenance(t["provenance"])) and t["name"] not in best_doc:
             best_doc[t["name"]] = ref(tip, ident, cov)
+    # Rules 0.16.0 (Donn Bialik, 17 Dec 2026): always name the closest species anchored by a documented record
+    # (type, publication, expert), whatever the verdict, so a reading crowded by provisional or undocumented
+    # records (Pluteus 'plautus-PNW09') still says which described species it is nearest to and how far away
+    closest_doc = []
+    for name, d in best_doc.items():
+        if firm_name(name) and not tipinfo[d["tip"]].get("name_doubtful"):
+            closest_doc.append(d)
+        if len(closest_doc) == CLOSEST_DOCUMENTED:
+            break
     return dict(
         leaning=row["leaning"],
+        closest_documented=closest_doc,
         identity_range_lower_bound=CAL.get("cut"),
         pendant_cutoff=FAR_PENDANT,
         partial=dict(query_bases=partial[0], median_reference_bases=partial[1]) if partial else None,

@@ -54,6 +54,30 @@ def test_neighbours_and_undocumented_names_never_count():
     assert got == {"A1": False, "A2": False, "A3": True, "inat:9": False}
 
 
+def test_closest_documented_species_always_named():
+    """Rules 0.16.0 (Pluteus 'plautus-PNW09'): the nearest records are all provisional or undocumented, so the
+    closest documented species is added to the closest references and to the reason."""
+    near = [dict(seq_id=f"genbank:KR02201{i}.1", name="Pluteus sp. AJ-2015l", provenance="unknown", role="ingroup",
+                 identity=1.0, query_covered=1.0) for i in range(6)]
+    docs = [dict(seq_id="genbank:ON006965.1", name="Pluteus longistriatus", provenance="expert_unvouchered",
+                 role="ingroup", identity=0.9641, query_covered=0.98),
+            dict(seq_id="genbank:PP516619.1", name="Pluteus spaniophyllus", provenance="type",
+                 role="ingroup", identity=0.9547, query_covered=1.0)]
+    lean = ("Unresolved: its closest described species is Pluteus plautus 100.0%, but no documented "
+            "Pluteus plautus reference is left in its group to anchor the name")
+    det = dict(leaning=lean, nearest=near, best_documented_per_name={}, closest_documented=docs)
+    got = R.nearest(det)
+    assert [n["accession"] for n in got][-2:] == ["ON006965.1", "PP516619.1"]
+    assert got[-1]["why_listed"] == "closest documented species" and got[-1]["counts_as_support"]
+    note = R.closest_documented_note(lean, det)
+    assert "Pluteus longistriatus 96.4% (ON006965.1)" in note and "Pluteus spaniophyllus 95.5% (PP516619.1, type)" in note
+    assert R._with_note(lean, note).startswith(lean + ". Closest documented species")
+    # not when the verdict already rests on a described species, or already names the closest one
+    assert R.closest_documented_note("Same as Pluteus longistriatus: ...", det) == ""
+    assert R.closest_documented_note("Sister but distinct: ... Pluteus longistriatus 96.4%", det) == ""
+    assert R.closest_documented_note(lean, dict(det, closest_documented=[])) == ""
+
+
 # ----------------------------------------------------------------------------- the website's own checks
 
 def job_for(result):

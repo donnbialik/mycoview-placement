@@ -314,6 +314,8 @@ def nearest(det: dict, k: int = 5) -> list[dict]:
 
     for n in det.get("nearest", [])[:k]:
         add(n, "closest by identity")
+    for n in det.get("closest_documented", []):     # rules 0.16.0: always, whatever the verdict
+        add(n, "closest documented species")
     lean = det.get("leaning", "")
     for name, n in det.get("best_documented_per_name", {}).items():
         if name in lean:
@@ -322,6 +324,27 @@ def nearest(det: dict, k: int = 5) -> list[dict]:
 
 
 # ----------------------------------------------------------------------------- learn mode
+
+def closest_documented_note(leaning: str, det: dict) -> str:
+    """Rules 0.16.0: the closest species anchored by a documented record (type, publication, expert), added to
+    the reason when the verdict does not already rest on it. A reading crowded by provisional or undocumented
+    records (Pluteus 'plautus-PNW09': its closest names were two misfiled records and many provisionals) then
+    still says which described species it is nearest to, and how far away."""
+    docs = det.get("closest_documented") or []
+    if not docs or verdict_code(leaning) == "matches_known" or docs[0]["name"] in leaning:
+        return ""
+    tag = {"type": ", type", "type_material": ", type"}
+    listed = ", ".join(f"{d['name']} {100 * float(d.get('identity') or 0):.1f}% ({d['seq_id'].split(':', 1)[-1]}"
+                       f"{tag.get(d['provenance'], '')})" for d in docs)
+    return (f" Closest documented species (a type, publication or expert identification backs the name): {listed}.")
+
+
+def _with_note(text: str, note: str) -> str:
+    if not note:
+        return text
+    t = (text or "").rstrip()
+    return t + ("" if t.endswith(".") else ".") + note
+
 
 def walkthrough(q: dict) -> list[dict]:
     """Learn mode: the same evidence as a short guided walk, a question before each answer."""
@@ -371,7 +394,7 @@ def build_result(job: dict, labels: list[str], results_rows: list[dict], details
         q = dict(
             label=label,
             verdict=verdict_code(row["leaning"]),
-            verdict_reason=row["leaning"],
+            verdict_reason=_with_note(row["leaning"], closest_documented_note(row["leaning"], det)),
             evidence=ev,
             nearest=nearest(det),
         )

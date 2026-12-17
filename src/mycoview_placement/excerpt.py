@@ -12,7 +12,7 @@ tool's own files:
     branches of (near) zero length are drawn as one fork, since the tree search could not order them;
   * the excerpt is the smallest clade round the query holding at least 6 references, plus one level more if
     that adds no more than 6, then on up the tree until it also holds 2 other species (rules 0.15.0; at most
-    200 references); groups away from the query with more than 3 records, or more than 3 records of one
+    200 references) and at least 1 of them is a documented species (rules 0.16.0); groups away from the query with more than 3 records, or more than 3 records of one
     species, are folded into one line;
   * "=" joins records that are identical where they overlap (ambiguity codes compatible), by adjusted identity;
   * the tree is rooted on its outgroup (curated genera) and the drawing is not to scale.
@@ -23,11 +23,13 @@ import re
 from collections import Counter
 
 from .identity import IdentityParams, align_and_score
+from .provenance import Provenance, counts_as_support
 
 MIN_REFS = 6
 MORE_REFS = 6
 NEIGHBOUR_NAMES = 2     # rules 0.15.0: climb until the excerpt shows this many species besides the query's own
 NEIGHBOUR_MAX_REFS = 200    # ... but never past a clade this big (folding keeps the drawing short)
+NEIGHBOUR_DOCUMENTED = 1    # rules 0.16.0: ... and until at least this many of them are documented species
 FOLD_OVER = 3
 SHOW_SUPPORT = 70.0
 ZERO = 2e-6
@@ -159,6 +161,19 @@ def species_of(info: dict, tip: str) -> str:
     return " ".join(w[:2])
 
 
+def documented(info: dict, tip: str) -> bool:
+    """A record of a described species whose name has independent evidence (type, publication, expert), in the
+    group being judged: the kind of record that can anchor a name."""
+    i = info.get(tip) or {}
+    nm = species_of(info, tip)
+    if not nm or "'" in nm or i.get("role", "ingroup") != "ingroup":
+        return False
+    try:
+        return counts_as_support(Provenance(i.get("provenance", "unknown")))
+    except ValueError:
+        return False
+
+
 def draw(grafted_text: str, ref_text: str, query: str, info: dict, seqs: dict, query_text: str,
          queries: set | None = None) -> dict:
     """The excerpt for one query tip. info: tip -> {name, seq_id, provenance, role}; seqs: tip -> sequence
@@ -188,7 +203,15 @@ def draw(grafted_text: str, ref_text: str, query: str, info: dict, seqs: dict, q
     own = Counter(n for n in (species_of(info, t) for t in refs(clade)) if n).most_common(1)
     own = own[0][0] if own else ""
     others = lambda n: {x for x in (species_of(info, t) for t in refs(n)) if x and x != own}
-    while (clade.parent is not None and len(others(clade)) < NEIGHBOUR_NAMES
+    # Rules 0.16.0 (Donn Bialik, 17 Dec 2026: "got bogged down with the provisionals and failed to include closest
+    # anchored type species"): in Pluteus 'plautus-PNW09' the two other names shown were undocumented records
+    # (KF306033 'plautus', KF306034 'romellii'), so no species anchored by a type, publication or expert was in
+    # view. Keep climbing until at least NEIGHBOUR_DOCUMENTED of the other species shown is a documented one.
+    # (A tree with no other documented species, as some on-the-fly trees, keeps the 0.15.0 rule.)
+    anchored = lambda n: {species_of(info, t) for t in refs(n) if documented(info, t)} - {own, ""}
+    need = NEIGHBOUR_DOCUMENTED if len(anchored(root)) >= NEIGHBOUR_DOCUMENTED else 0
+    while (clade.parent is not None
+           and (len(others(clade)) < NEIGHBOUR_NAMES or len(anchored(clade)) < need)
            and len(refs(clade.parent)) <= NEIGHBOUR_MAX_REFS):
         clade = clade.parent
     path = set()
