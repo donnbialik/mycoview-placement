@@ -110,6 +110,11 @@ can't split), there is no gap and the verdict stays Unresolved, saying which nam
 needs at least 3 references of the closest name, is not used on partial sequences, and is not used on curated
 genera, whose range comes from their own benchmark.
 
+**The tree excerpt shows neighbouring species** (rules 0.15.0). The excerpt used to be the smallest group
+round the sequence holding 6 references, which inside a big species showed only that species. It now climbs
+until it also holds two other species (up to 200 references), and folds a group of one species into one line
+("▸ 36 records: *Lactarius cinereus* (36)"), so sister species are in view.
+
 **When NCBI's curated set can't name the genus** (rules 0.9.0). NCBI's curated set holds mostly records from
 type specimens, so a whole genus can be missing from it. *Camarophyllopsis* is: iNat 375587948
 (*Camarophyllopsis* sp. 'VA01') was about 80% to everything in that set, yet 100% to two GenBank records.
