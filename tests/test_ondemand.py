@@ -120,6 +120,28 @@ def test_excerpt_climbs_to_show_neighbouring_species():
     assert excerpt.species_of(info, "C2") == "Lact gamma"
 
 
+def test_excerpt_climbs_to_a_documented_species():
+    """Rules 0.16.0 (Pluteus 'plautus-PNW09'): the two other names next to the query are undocumented records, so
+    the excerpt keeps climbing until a documented species is in view."""
+    p = [f"P{i}" for i in range(6)]
+    e = [f"E{i}" for i in range(8)]
+    grafted = ("(OG:0.3,((((" + ",".join(f"{t}:0.01" for t in p) + ",Q_1_x:0.01):0.01,(U1:0.01,U2:0.01):0.01):0.02,"
+               "(D1:0.01,D2:0.01):0.03):0.03,(" + ",".join(f"{t}:0.01" for t in e) + "):0.04):0.1);")
+    ref = grafted.replace(",Q_1_x:0.01", "")
+    names = ({t: "Plu sp. 'PNW09'" for t in p} | {"U1": "Plu plautus", "U2": "Plu romellii",
+             "D1": "Plu longistriatus", "D2": "Plu longistriatus", "OG": "Vol og"} | {t: "Plu far" for t in e})
+    prov = {"D1": "type", "E1": "published"}
+    info = {t: dict(name=n, seq_id=f"genbank:{t}.1", provenance=prov.get(t, "unknown"),
+                    role="outgroup" if t == "OG" else "ingroup") for t, n in names.items()}
+    seqs = {t: _seq(300, i + 20) for i, t in enumerate(names)}
+    t = excerpt.draw(grafted, ref, "Q_1_x", info, seqs, "this sequence")["text"]
+    assert "Plu plautus" in t and "Plu longistriatus" in t and "Plu far" not in t
+    # with no documented species anywhere, the 0.15.0 rule stands (two other species, no further)
+    info2 = {t: dict(v, provenance="unknown") for t, v in info.items()}
+    t2 = excerpt.draw(grafted, ref, "Q_1_x", info2, seqs, "this sequence")["text"]
+    assert "Plu plautus" in t2 and "Plu longistriatus" not in t2
+
+
 class _FakeNet:
     """Answers the iNat and E-utilities calls of fetch_inat / fetch_genbank from made-up pages."""
     def __init__(self, n_inat=0, n_gb=0):

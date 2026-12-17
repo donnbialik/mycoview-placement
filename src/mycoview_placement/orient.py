@@ -17,7 +17,7 @@ How (rules 0.5.0):
      three Hebeloma was called "genus Agrocybe, 100% agree"). Otherwise the result says which names
      are too close to separate, or that the sequence is too far from every reference to name that rank.
 
-Since rules 0.16.0 (NCBI curated-set review, 15 Dec 2026, approved by Donn):
+Since rules 0.17.0 (NCBI curated-set review, 15 Dec 2026, approved by Donn):
   - MycoView's type supplement (type_supplement.*, scripts/build_type_supplement.py) is read beside NCBI's set: our
     type sequences for names NCBI lacks, always labelled as ours, never as NCBI's.
   - Records on the caution list (caution_list.tsv) never vote; the summary names any that were close.
