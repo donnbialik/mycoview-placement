@@ -166,6 +166,7 @@ def main(argv=None) -> int:
     rows.sort(key=lambda r: r["accession"])
 
     fasta_path, tsv_path = out / "refseq_its_fungi.fasta.gz", out / "refseq_its_fungi.tsv.gz"
+    old = read_previous(out)
     with gzip.GzipFile(fasta_path, "wb", mtime=0) as fh:
         fh.write("".join(f">{r['accession']}\n{seqs[r['accession']]}\n" for r in rows).encode())
     buf = io.StringIO()
@@ -184,8 +185,63 @@ def main(argv=None) -> int:
         files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (fasta_path, tsv_path, src_path)},
     )
     (out / "build_info.json").write_text(json.dumps(info, indent=1) + "\n")
+    if old is not None:
+        record_changes(out, old, rows, seqs, info["built"])
     print(json.dumps(info, indent=1))
     return 0
+
+
+def read_previous(out: Path):
+    """The set as it stood before this rebuild: {accession: (name, genus, family, sequence)}, or None."""
+    tsv, fa = out / "refseq_its_fungi.tsv.gz", out / "refseq_its_fungi.fasta.gz"
+    if not (tsv.exists() and fa.exists()):
+        return None
+    seqs, key = {}, None
+    with gzip.open(fa, "rt") as fh:
+        for line in fh:
+            line = line.strip()
+            if line.startswith(">"):
+                key = line[1:].split()[0]
+                seqs[key] = []
+            elif key:
+                seqs[key].append(line)
+    with gzip.open(tsv, "rt") as fh:
+        return {r["accession"]: (r["name"], r["genus"], r["family"], "".join(seqs.get(r["accession"], [])))
+                for r in csv.DictReader(fh, delimiter="\t")}
+
+
+def record_changes(out: Path, old: dict, rows: list, seqs: dict, built: str) -> None:
+    """Rule 7 of the NCBI curated-set review: say what each rebuild added, removed, renamed or changed, newest first,
+    in reference-data/orientation/CHANGES.md (NCBI does withdraw and rename records)."""
+    new = {r["accession"]: (r["name"], r["genus"], r["family"], seqs[r["accession"]]) for r in rows}
+    base = lambda a: a.split(".")[0]
+    old_b, new_b = {base(a): a for a in old}, {base(a): a for a in new}
+    added = sorted(set(new_b) - set(old_b))
+    removed = sorted(set(old_b) - set(new_b))
+    renamed, changed = [], []
+    for b in sorted(set(old_b) & set(new_b)):
+        o, n = old[old_b[b]], new[new_b[b]]
+        if o[:3] != n[:3]:
+            renamed.append(f"{new_b[b]}: {o[0]} ({o[2] or 'no family'}) -> {n[0]} ({n[2] or 'no family'})")
+        if o[3] != n[3] or old_b[b] != new_b[b]:
+            changed.append(f"{old_b[b]} -> {new_b[b]}")
+    lst = lambda xs, f: "\n".join(f"- {f(x)}" for x in xs[:200]) + (f"\n- ... and {len(xs) - 200} more" if len(xs) > 200 else "")
+    sec = [f"## Rebuild of {built[:10]}", "",
+           f"{len(new)} records (was {len(old)}): {len(added)} added, {len(removed)} removed, {len(renamed)} renamed or "
+           f"moved to another genus or family, {len(changed)} with a new version or sequence.", ""]
+    if removed:
+        sec += ["Removed (withdrawn or suppressed by NCBI):", lst(removed, lambda b: f"{old_b[b]} {old[old_b[b]][0]}"), ""]
+    if renamed:
+        sec += ["Renamed or moved:", lst(renamed, str), ""]
+    if added:
+        sec += ["Added:", lst(added, lambda b: f"{new_b[b]} {new[new_b[b]][0]}"), ""]
+    if changed:
+        sec += ["New version or sequence:", lst(changed, str), ""]
+    path = out / "CHANGES.md"
+    head = ("# Changes to our copy of NCBI's curated fungal ITS set\n\nWritten by scripts/build_orientation_db.py "
+            "at each rebuild, newest first (NCBI curated-set review, rule 7).\n\n")
+    prev = path.read_text().split("\n\n", 2)[2] if path.exists() and path.read_text().startswith("# Changes") else ""
+    path.write_text(head + "\n".join(sec) + "\n" + prev)
 
 
 if __name__ == "__main__":
