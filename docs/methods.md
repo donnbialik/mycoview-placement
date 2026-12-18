@@ -454,8 +454,40 @@ PNW09's sister group on the tree (folded: *P. velutinus*, *P. readiarum*; *P. lo
 PV037629) at 96.6%; it is not in the *Pluteus* reference set built on 8 Dec 2026, so the tool cannot name it
 until the set is refreshed.
 
+## Tree excerpt shows the closest relatives (rules 0.17.0)
 
-## Rules 0.17.0 (engine 0.20.0): the gap check runs on curated genera too
+Donn Bialik (18 Dec 2026), on *Umbelopsis* iNat 416486756 (Mac job 30): "Shouldn't things be arranged in such a
+way to communicate closest relative?" The excerpt drew the sequence on EPA-ng's single best spot, beside
+PX928741 ("*U. ramanniana*", about 5 adjusted differences away) with 40% of the placement weight, and showed
+*U. satunensis* (type OP856533, 26 adjusted differences away) as the next branch out, through a branch with UFBoot 3.
+The 13 records with 0 adjusted differences, the *U. macrospora* ex-holotype among them, sat one fork further off.
+Three changes, display only (verdicts unchanged):
+
+- **Drawn with its identical records.** When references have adjusted identity 100% to the query (the "="
+  test), the query is taken off EPA-ng's fork, which has no support of its own, and drawn at the fork holding
+  most of them (a fork of nothing but identical records is opened into the one above it; on a tie, the fork with
+  a documented record). Those records are listed under it as "=" lines. If EPA-ng's best spot was elsewhere, the
+  caption says where. Without identical references the EPA-ng fork stays, as before.
+- **Unsupported branches merged.** Every branch whose reference clade has UFBoot below 70
+  (`excerpt.COLLAPSE_BELOW`) is merged into the fork above it, so no record looks closer to the query than the
+  tree search supports. Supports are read from the reference tree with references left out of placement
+  (`--hide`, e.g. the submitted record itself) dropped from each clade first; without that, a clade holding the
+  hidden record was never matched, and its weak support never applied.
+- **Differences on every record.** Each record carries its adjusted differences from the query (`· 3 diffs`, the
+  numerator of adjusted identity, so homopolymer-length differences are forgiven as in the identity figures; the
+  overlap is added when the query is less than 80% covered). Branches at a fork are listed closest first; a fork
+  with more than 10 branches (`excerpt.MAX_KIDS`) folds the farthest into one line that gives their range of
+  differences and names up to 3 closest documented species among them. Folded groups give their range too.
+- **Climbing.** Merging makes wide forks, so the fork above the 0.15.0/0.16.0 climb can exceed 200 references
+  while no documented neighbour is in view. The excerpt then takes that one fork anyway; its far branches fold.
+
+On job 30 the excerpt now opens with the query and its 14 identical records (*U. macrospora* type KM017730,
+"*U. isabellina*" JN943033, "*U. ramanniana*" AB193533 and others), then the 1-2 difference records, with
+PX928741 at 5 differences further down; the caption names EPA-ng's best spot. Lactarius jobs 27 and 28 and the
+*Pluteus* 'plautus-PNW09' job 29 were redrawn to check the layout.
+
+
+## Rules 0.18.0 (engine 0.21.0): the gap check runs on curated genera too
 
 Donn Bialik chose (18 Dec 2026, decision card "Gap check on curated trees") to extend the rules 0.15.0
 nearest-neighbour barcode gap from on-the-fly sets to curated genera, rather than letting only documented names

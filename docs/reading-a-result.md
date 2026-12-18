@@ -107,7 +107,7 @@ Here no *L. cinereus* reference is more than 0.5% from its nearest fellow *L. ci
 *L. blennius*. So the verdict is "Same as *L. cinereus*", and the result shows these numbers. If any record
 filed under another name sits as close to the species as its own records do (a mislabel, or a species ITS
 can't split), there is no gap and the verdict stays Unresolved, saying which name failed the test. The check
-needs at least 3 references of the closest name and is not used on partial sequences. Since rules 0.17.0 it is
+needs at least 3 references of the closest name and is not used on partial sequences. Since rules 0.18.0 it is
 used on curated genera too (Donn Bialik's choice, 18 Dec 2026), inside the range their own benchmark learned.
 
 **The tree excerpt shows neighbouring species** (rules 0.15.0). The excerpt used to be the smallest group
@@ -173,9 +173,13 @@ proper tree for the genera the sequence lands beside.
 The part of the tree around your sequence, drawn in text, the same idea as the excerpts Synnemata (Harte
 Singer and Joshua Walker) posts with its identifications. Read it from your sequence (◀) outwards: the records
 on the fork next to it are its closest relatives on the tree. Numbers are UFBoot support (out of 100) for the
-branch to their right, shown when 70 or more; your sequence was added after the tree was built (EPA-ng), so
-its own fork has no number: its placement weight is in the caption. "=" joins records identical where they
-overlap. ▸ folds a group further away into one line. [type], [published] and [expert] mark names backed by
+branch to their right; branches with less than 70 are merged into the fork above them, so a fork can hold many
+records at once: the tree cannot tell which of them is closest. Your sequence was added after the tree was built
+(EPA-ng), so its own fork has no number: its placement weight is in the caption. When references are identical
+to your sequence, it is drawn with them and they are listed under it with "="; "=" also joins other records
+identical where they overlap. Every record shows its differences from your sequence ("· 3 diffs", counted as in
+the identity figures), and records at a fork are listed closest first. ▸ folds a group further away into one
+line, with its range of differences and the closest documented species in it. [type], [published] and [expert] mark names backed by
 independent evidence. Branch lengths are not drawn. "Copy for iNaturalist" puts the verdict, the closest
 references, the excerpt and this caption into a comment you can paste on the observation.
 
