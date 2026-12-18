@@ -107,8 +107,8 @@ Here no *L. cinereus* reference is more than 0.5% from its nearest fellow *L. ci
 *L. blennius*. So the verdict is "Same as *L. cinereus*", and the result shows these numbers. If any record
 filed under another name sits as close to the species as its own records do (a mislabel, or a species ITS
 can't split), there is no gap and the verdict stays Unresolved, saying which name failed the test. The check
-needs at least 3 references of the closest name, is not used on partial sequences, and is not used on curated
-genera, whose range comes from their own benchmark.
+needs at least 3 references of the closest name and is not used on partial sequences. Since rules 0.17.0 it is
+used on curated genera too (Donn Bialik's choice, 18 Dec 2026), inside the range their own benchmark learned.
 
 **The tree excerpt shows neighbouring species** (rules 0.15.0). The excerpt used to be the smallest group
 round the sequence holding 6 references, which inside a big species showed only that species. It now climbs

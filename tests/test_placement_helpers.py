@@ -399,7 +399,9 @@ def test_no_gap_when_a_rival_record_matches_the_species(monkeypatch):
     assert out.startswith("Unresolved:") and "No clear gap" in out, out
 
 
-def test_gap_check_is_off_for_curated_genera(monkeypatch):
+def test_gap_check_can_be_switched_off(monkeypatch):
+    """Rules 0.17.0: on for every genus by default; the switch still turns it off."""
+    assert place.GAP_CHECK
     real = place.leaning_with_identity
     out = _gap_case(monkeypatch)
     assert out.startswith("Same as")          # _gap_case switches it on; now check the switch itself

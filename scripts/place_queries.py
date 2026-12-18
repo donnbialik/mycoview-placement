@@ -445,9 +445,8 @@ def load_calibration(path):
     FAR_PENDANT = c["pendant"]["cutoff"]
     CAL.update(cut=c["identity"]["range_lower_bound"], far=FAR_PENDANT, file=str(Path(path).name))
     if c.get("source") == "general":         # on-the-fly sets: a general threshold, not a benchmark
-        global RANGE, GAP_CHECK
+        global RANGE
         RANGE = "general species threshold"
-        GAP_CHECK = True                      # rules 0.15.0: a clear gap can still name the species
     return CAL
 
 
@@ -666,7 +665,9 @@ def closest_note(names, ident, show=lambda n: n):
 # nearest neighbours (as in Meier et al. 2006, Syst Biol 55:715): the largest distance from any reference of the
 # closest name X to its nearest fellow X reference must be smaller than the smallest distance from an X reference
 # to a reference of the rival name, and the query must sit inside X's spread and outside it for the rival.
-GAP_CHECK = False        # set by load_calibration for on-the-fly sets (calibration source "general") only
+# Rules 0.17.0 (Donn Bialik, 18 Dec 2026, decision card "Gap check on curated trees"): on curated genera too, where
+# the range comes from the genus's own benchmark; undocumented and provisional names still never count as support.
+GAP_CHECK = True
 GAP_MIN_REFS = 3         # X needs this many references to show its spread
 GAP_MAX_REFS = 60        # references of each name compared, the nearest to the query first (time: pairs grow fast)
 

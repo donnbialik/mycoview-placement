@@ -454,3 +454,12 @@ PNW09's sister group on the tree (folded: *P. velutinus*, *P. readiarum*; *P. lo
 PV037629) at 96.6%; it is not in the *Pluteus* reference set built on 8 Dec 2026, so the tool cannot name it
 until the set is refreshed.
 
+
+## Rules 0.17.0 (engine 0.20.0): the gap check runs on curated genera too
+
+Donn Bialik chose (18 Dec 2026, decision card "Gap check on curated trees") to extend the rules 0.15.0
+nearest-neighbour barcode gap from on-the-fly sets to curated genera, rather than letting only documented names
+block a verdict. Same test as 0.15.0, inside the curated genus's own benchmark range (e.g. *Pluteus* ≥ 99.84%):
+the closest name must be documented, in both the mPTP and ASAP groups, strictly closest, with ≥ 3 references;
+every other name inside the range must be separated by a gap. Undocumented and provisional names still never count
+as support. Benchmarks before and after are in the pull request.
