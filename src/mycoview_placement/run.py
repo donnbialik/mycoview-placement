@@ -495,6 +495,17 @@ def _read_fasta(p: Path) -> dict:
     return {k: "".join(v).upper() for k, v in out.items()}
 
 
+def _best_spot(tips_at: list | None, info: dict) -> str | None:
+    """'beside Umbelopsis ramanniana PX928741.1' or 'below a group of 5 records' for the caption."""
+    if not tips_at:
+        return None
+    if len(tips_at) == 1:
+        t = tips_at[0]
+        i = info.get(t) or {}
+        return f"beside {i.get('name') or t} {(i.get('seq_id') or t).split(':', 1)[-1]}"
+    return f"below a group of {len(tips_at)} records"
+
+
 def tree_excerpts(G, pdirs: list, labels: list, tree_kind: str, rooted_on: str) -> dict:
     """label -> {text, caption, records} for every query placed in these placement folders."""
     tips = {r["tip_label"]: r for r in read_tsv(G.path("tree", "tips.tsv"))}
@@ -507,6 +518,7 @@ def tree_excerpts(G, pdirs: list, labels: list, tree_kind: str, rooted_on: str) 
         if not gf.exists():
             continue
         grafted = gf.read_text()
+        qseqs = _read_fasta(pdir / "queries.raw.fasta")     # as identity scored them (rules 0.17.0: differences)
         rows = [r for r in read_tsv(pdir / "results.tsv") if r.get("set") in ("A", "query")]
         qtips = {r["query"] for r in rows}
         for r in rows:
@@ -515,7 +527,8 @@ def tree_excerpts(G, pdirs: list, labels: list, tree_kind: str, rooted_on: str) 
                 continue
             lab = labels[int(k) - 1]
             try:
-                d = excerpt_mod.draw(grafted, ref_text, r["query"], tips, its, f"this sequence ({lab})", qtips)
+                d = excerpt_mod.draw(grafted, ref_text, r["query"], tips, its, f"this sequence ({lab})", qtips,
+                                     query_seq=qseqs.get(r["query"], ""))
             except Exception as e:            # a drawing problem must never stop a result
                 out[lab] = dict(text="", caption=f"The tree excerpt could not be drawn ({type(e).__name__}).")
                 continue
@@ -529,7 +542,10 @@ def tree_excerpts(G, pdirs: list, labels: list, tree_kind: str, rooted_on: str) 
                             caption=excerpt_mod.caption(tree_kind=tree_kind, placement_weight=w,
                                                         rooted_on=rooted_on, rules=RULES_VERSION,
                                                         identical_weight=_float(r.get("identical_refs_weight")),
-                                                        identical_refs=int(r["identical_refs"]) if str(r.get("identical_refs") or "").isdigit() else None))
+                                                        identical_refs=int(r["identical_refs"]) if str(r.get("identical_refs") or "").isdigit() else None,
+                                                        moved_from=_best_spot(d.get("moved_from"), tips),
+                                                        drawn_with=d.get("identical_refs"),
+                                                        differences=bool(d.get("differences"))))
     return out
 
 

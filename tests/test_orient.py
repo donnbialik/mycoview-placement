@@ -122,7 +122,7 @@ def test_refseq_copy_is_recognised_as_its_genbank_original():
     assert "NR_119695" in R.refseq_aliases()["EU623761"]
 
 
-# ---- NCBI curated-set review rules 4-8 (rules 0.17.0) ------------------------------------------------------------
+# ---- NCBI curated-set review rules 4-8 (rules 0.18.0) ------------------------------------------------------------
 
 def _add_review_files(d, supplement=True, caution=(), reliability=True, cutoffs=None):
     if supplement:

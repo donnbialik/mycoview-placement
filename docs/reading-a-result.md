@@ -193,9 +193,13 @@ proper tree for the genera the sequence lands beside.
 The part of the tree around your sequence, drawn in text, the same idea as the excerpts Synnemata (Harte
 Singer and Joshua Walker) posts with its identifications. Read it from your sequence (◀) outwards: the records
 on the fork next to it are its closest relatives on the tree. Numbers are UFBoot support (out of 100) for the
-branch to their right, shown when 70 or more; your sequence was added after the tree was built (EPA-ng), so
-its own fork has no number: its placement weight is in the caption. "=" joins records identical where they
-overlap. ▸ folds a group further away into one line. [type], [published] and [expert] mark names backed by
+branch to their right; branches with less than 70 are merged into the fork above them, so a fork can hold many
+records at once: the tree cannot tell which of them is closest. Your sequence was added after the tree was built
+(EPA-ng), so its own fork has no number: its placement weight is in the caption. When references are identical
+to your sequence, it is drawn with them and they are listed under it with "="; "=" also joins other records
+identical where they overlap. Every record shows its differences from your sequence ("· 3 diffs", counted as in
+the identity figures), and records at a fork are listed closest first. ▸ folds a group further away into one
+line, with its range of differences and the closest documented species in it. [type], [published] and [expert] mark names backed by
 independent evidence. Branch lengths are not drawn. "Copy for iNaturalist" puts the verdict, the closest
 references, the excerpt and this caption into a comment you can paste on the observation.
 
