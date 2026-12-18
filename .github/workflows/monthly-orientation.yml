@@ -1,0 +1,60 @@
+# Monthly rebuild of our copy of NCBI's curated fungal ITS set (NCBI curated-set review, rule 7; docs/ncbi-curated-set.md).
+#
+# On the 2nd of each month:
+#   1. Download the set again (scripts/build_orientation_db.py). What NCBI added, removed, renamed or changed is
+#      written to reference-data/orientation/CHANGES.md.
+#   2. Rebuild MycoView's type supplement (names NCBI now has drop out of it) and every genus's membership file.
+#   3. If anything changed, push branch orientation-update-YYYY-MM and open a pull request for review. Nothing
+#      reaches main without someone merging it, because a new set can change results.
+# Opening the pull request needs the repository setting "Allow GitHub Actions to create and approve pull requests"
+# (Settings -> Actions -> General). Without it, the branch is still pushed and the run says so.
+# Run it by hand any time: Actions tab -> "Monthly NCBI set rebuild" -> Run workflow.
+name: Monthly NCBI set rebuild
+on:
+  schedule:
+    - cron: "41 7 2 * *"   # 07:41 UTC on the 2nd
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: monthly-orientation
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the engine
+        run: pip install -e .
+      - name: Rebuild the set, the type supplement and the membership files
+        run: |
+          set -euo pipefail
+          python scripts/build_orientation_db.py
+          python scripts/build_type_supplement.py
+          python scripts/build_membership.py --all
+      - name: Open a pull request if anything changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- reference-data; then echo "NCBI's set has not changed: nothing to do."; exit 0; fi
+          branch="orientation-update-$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add reference-data
+          git commit -q -m "Monthly rebuild of NCBI's curated fungal ITS set ($(date -u +%F))"
+          git push -q -f origin "$branch"
+          head -40 reference-data/orientation/CHANGES.md > "$RUNNER_TEMP/body.md"
+          printf '\n\nMade by the monthly workflow (.github/workflows/monthly-orientation.yml). A new set can change results: check CHANGES.md before merging, and rerun the benchmarks if many records changed.\n' >> "$RUNNER_TEMP/body.md"
+          if ! gh api "repos/$REPO/pulls" -f title="Monthly rebuild of NCBI's curated ITS set ($(date -u +%Y-%m))" \
+               -f head="$branch" -f base=main -F body=@"$RUNNER_TEMP/body.md" --jq .html_url; then
+            echo "::warning::Branch $branch is pushed, but the pull request could not be opened. Turn on 'Allow GitHub Actions to create and approve pull requests' or open it by hand."
+          fi

@@ -827,7 +827,7 @@ def leaning_with_identity(m_mates, a_mates, tipinfo, ident, cut, partial=None):
                         + "), but a " + gap_text(facts, lambda n: CODED_SP.sub(r"sp. '\1'", n)))
             gap_note = f". No clear gap: {facts['reason']}"
         if len(close) == 1:
-            # Rules 0.17.1 (Donn Bialik, 17 Dec 2026, Pluteus 'plautus-PNW09'): the name may come only from records
+            # Rules 0.18.1 (Donn Bialik, 17 Dec 2026, Pluteus 'plautus-PNW09'): the name may come only from records
             # filed under it without independent evidence (KF306033 "plautus"), so say that, not "described species"
             x = close[0]
             tip = ident.get("tips", {}).get(x)

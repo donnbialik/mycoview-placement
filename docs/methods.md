@@ -486,7 +486,7 @@ On job 30 the excerpt now opens with the query and its 14 identical records (*U.
 PX928741 at 5 differences further down; the caption names EPA-ng's best spot. Lactarius jobs 27 and 28 and the
 *Pluteus* 'plautus-PNW09' job 29 were redrawn to check the layout.
 
-**Rules 0.17.1 (wording only).** When the only name inside the range comes from a record filed under a described
+**Rules 0.18.1 (wording only).** When the only name inside the range comes from a record filed under a described
 name without independent evidence (KF306033, filed as *P. plautus*), the reason no longer calls it the "closest
 described species". It says "its closest name is *Pluteus plautus* (100.0%), but only from a record filed as
 *Pluteus plautus* without independent evidence for the name (KF306033.1). The closest documented *Pluteus plautus*

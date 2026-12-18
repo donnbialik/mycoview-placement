@@ -1,6 +1,6 @@
 {
  "genus": "Panaeolus",
- "rules": "0.14.0",
+ "rules": "0.18.0",
  "built": "2026-12-15",
  "orientation_db": {
   "built": "2026-12-12T07:11:37Z",
@@ -17,14 +17,14 @@
   "Russulales": 1
  },
  "family_votes": {
-  "Galeropsidaceae": 805,
+  "Galeropsidaceae": 810,
   "Agrocybaceae": 2,
   "Agaricaceae": 1,
   "Stereaceae": 1,
   "Psathyrellaceae": 1
  },
  "not_named": {
-  "family": 34,
+  "family": 29,
   "order": 0
  },
  "misfiled": [
@@ -43,7 +43,7 @@
     "type_material": true
    },
    "best_identity": 0.9368,
-   "orientation": "Best match 93.68%; 1 match(es) within 1 point of it, 1 from type material. genus not named: the best match (93.7%) is below the genus threshold (94.3%); the closest matches are all in Lepiota; family Agaricaceae (1 record, 100% of the closest matches; nearest other family: Lycoperdaceae 87.4%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 79.7%)."
+   "orientation": "Best match 93.68%; 1 match(es) within 1 point of it, 1 from type material. genus not named: the best match (93.7%) is below the genus threshold (94.3%); the closest matches are all in Lepiota; family Agaricaceae (1 record, 100% of the closest matches; nearest other family: Lycoperdaceae 87.4%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 79.7%). In NCBI's curated set, when the closest record was 92.0% to 94.3% identical, it was in the right genus 89% of the time (mushrooms of the order Agaricales, 377 records tested)."
   },
   {
    "tip": "MW183929.1",
@@ -60,7 +60,7 @@
     "type_material": true
    },
    "best_identity": 0.9746,
-   "orientation": "Best match 97.46%; 3 match(es) within 1 point of it, 3 from type material. genus Agrocybe (100% of the 3 closest matches agree; nearest other genus: Hebeloma 91.6%); family Agrocybaceae (100% of the 3 closest matches agree; nearest other family: Hymenogastraceae 91.6%); order Agaricales (100% of the 3 closest matches agree; nearest other order: Polyporales 80.4%)."
+   "orientation": "Best match 97.46%; 3 match(es) within 1 point of it, 3 from type material. genus Agrocybe (100% of the 3 closest matches agree; nearest other genus: Hebeloma 91.6%); family Agrocybaceae (100% of the 3 closest matches agree; nearest other family: Hymenogastraceae 91.6%); order Agaricales (100% of the 3 closest matches agree; nearest other order: Polyporales 80.4%). In NCBI's curated set, when the closest record was 97.0% to 98.0% identical, it was in the right genus 96% of the time (mushrooms of the order Agaricales, 473 records tested)."
   },
   {
    "tip": "MZ781515.1",
@@ -77,7 +77,7 @@
     "type_material": true
    },
    "best_identity": 0.9599,
-   "orientation": "Best match 95.99%; 3 match(es) within 1 point of it, 3 from type material. genus Stereum (100% of the 3 closest matches agree; nearest other genus: Conferticium 93.0%); family Stereaceae (100% of the 3 closest matches agree; nearest other family: Hericiaceae 86.7%); order Russulales (100% of the 3 closest matches agree; nearest other order: Polyporales 84.3%)."
+   "orientation": "Best match 95.99%; 3 match(es) within 1 point of it, 3 from type material. genus Stereum (100% of the 3 closest matches agree; nearest other genus: Conferticium 93.0%); family Stereaceae (100% of the 3 closest matches agree; nearest other family: Hericiaceae 86.7%); order Russulales (100% of the 3 closest matches agree; nearest other order: Polyporales 84.3%). In NCBI's curated set, when the closest record was 94.3% to 96.0% identical, it was in the right genus 81% of the time (all fungi in the set, 2199 records tested)."
   },
   {
    "tip": "PV595915.1",
@@ -94,7 +94,7 @@
     "type_material": true
    },
    "best_identity": 0.9859,
-   "orientation": "Best match 98.59%; 1 match(es) within 1 point of it, 1 from type material. genus Psathyrella (1 record, 100% of the closest matches; nearest other genus: Ephemerocybe 95.3%); family Psathyrellaceae (1 record, 100% of the closest matches; nearest other family: Bolbitiaceae 93.8%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 79.6%)."
+   "orientation": "Best match 98.59%; 1 match(es) within 1 point of it, 1 from type material. genus Psathyrella (1 record, 100% of the closest matches; nearest other genus: Ephemerocybe 95.3%); family Psathyrellaceae (1 record, 100% of the closest matches; nearest other family: Hydnangiaceae 87.4%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 79.6%). In NCBI's curated set, when the closest record was 98.0% to 99.0% identical, it was in the right genus 97% of the time (mushrooms of the order Agaricales, 572 records tested)."
   },
   {
    "tip": "inat_387274740",
@@ -111,7 +111,7 @@
     "type_material": true
    },
    "best_identity": 0.9703,
-   "orientation": "Best match 97.03%; 1 match(es) within 1 point of it, 1 from type material. genus Agrocybe (1 record, 100% of the closest matches; nearest other genus: Hebeloma 91.5%); family Agrocybaceae (1 record, 100% of the closest matches; nearest other family: Hymenogastraceae 91.5%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 80.4%)."
+   "orientation": "Best match 97.03%; 1 match(es) within 1 point of it, 1 from type material. genus Agrocybe (1 record, 100% of the closest matches; nearest other genus: Hebeloma 91.5%); family Agrocybaceae (1 record, 100% of the closest matches; nearest other family: Hymenogastraceae 91.5%); order Agaricales (1 record, 100% of the closest matches; nearest other order: Polyporales 80.4%). In NCBI's curated set, when the closest record was 97.0% to 98.0% identical, it was in the right genus 96% of the time (mushrooms of the order Agaricales, 473 records tested)."
   }
  ],
  "range_floor": 0.834,

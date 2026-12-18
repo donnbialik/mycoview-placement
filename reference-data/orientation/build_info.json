@@ -9,5 +9,24 @@
   "refseq_its_fungi.fasta.gz": "29e3ee1274b8264cf30f2e495323eeec0fb426eb054ded235c48c2c0fa948881",
   "refseq_its_fungi.tsv.gz": "f5fe6c1879278d898d7b1096025a152aaeed8804d12b830da466104bc728acbd",
   "refseq_sources.tsv.gz": "33b345a3ea0dfbaa5ff25467fa073b71e14a1256aca64291dfa78ec2a32bf052"
+ },
+ "type_supplement": {
+  "records": 63,
+  "built": "2026-12-15T17:25:35Z",
+  "rule": "MycoView type sequences for names NCBI's curated set lacks (NCBI curated-set review, 15 Dec 2026)",
+  "files": {
+   "type_supplement.fasta.gz": "39f181b3d15af883186da84fa88bda74360937f3d1cdd6a117e68cf21abec977",
+   "type_supplement.tsv.gz": "146a742eb1d3795f6135f5caf42b1864669c76c9c14c8c17e35158cc14622b89"
+  },
+  "by_genus": {
+   "Camarophyllopsis": 1,
+   "Clitocybula": 2,
+   "Panaeolus": 15,
+   "Pluteus": 45
+  },
+  "skipped": {
+   "shorter than 450 bases": 8,
+   "name already in NCBI's set": 148
+  }
  }
 }

@@ -120,3 +120,64 @@ def test_refseq_copy_is_recognised_as_its_genbank_original():
     tip, how = out[label]
     assert "EU623761" in tip and "copy of EU623761" in how
     assert "NR_119695" in R.refseq_aliases()["EU623761"]
+
+
+# ---- NCBI curated-set review rules 4-8 (rules 0.18.0) ------------------------------------------------------------
+
+def _add_review_files(d, supplement=True, caution=(), reliability=True, cutoffs=None):
+    if supplement:
+        with gzip.open(d / "type_supplement.fasta.gz", "wt") as fh:
+            fh.write(f">MV1\n{mutate(BACK_B, 1, 41)}\n")
+        with gzip.open(d / "type_supplement.tsv.gz", "wt") as fh:
+            fh.write("accession\tname\ttaxid\tkingdom\tphylum\tclass\torder\tfamily\tgenus\ttype_material\ttitle\tsource\t"
+                     "evidence\tlineage_source\n")
+            fh.write("MV1\tBeta three\t\tFungi\tBasidiomycota\tAgaricomycetes\tAgaricales\tBetaceae\tBeta\tyes\tBeta three ITS"
+                     "\tMycoView type supplement\ttest\ttest\n")
+    if caution:
+        (d / "caution_list.tsv").write_text("accession\tname\tproblem\n" + "".join(f"{a}\tx\tsuspect\n" for a in caution))
+    if reliability:
+        (d / "genus_reliability.tsv").write_text(
+            "low\thigh\tall_pct\tall_n\tagaricales_pct\tagaricales_n\tsource\n"
+            "0\t0.943\t70.0\t100\t88.0\t50\tt\n0.943\t1.001\t90.0\t100\t95.0\t50\tt\n")
+    if cutoffs:
+        (d / "genus_cutoffs_by_family.tsv").write_text(
+            "family\trecords\tgenera\tpairs\tsame_genus_pairs\tcutoff\tf_measure\tusable\n" + cutoffs)
+
+
+def test_type_supplement_is_read_and_labelled(db, tmp_path):
+    _add_review_files(tmp_path)
+    d2 = O.load_db(tmp_path)
+    assert len(d2.seqs) == len(db.seqs) + 1 and "MycoView type supplement" in d2.version
+    o = O.orient_one(d2, mutate(BACK_B, 1, 41))
+    assert o["top"][0]["accession"] == "MV1" and o["top"][0]["source"] == O.SUPPLEMENT_SOURCE
+    assert "MycoView's type supplement" in o["summary"] and "not from NCBI" in o["summary"]
+    assert len(O.load_db(tmp_path, supplement=False).seqs) == len(db.seqs)
+
+
+def test_caution_list_records_do_not_vote(tmp_path, db):
+    _add_review_files(tmp_path, supplement=False, caution=("NR_1",))
+    d2 = O.load_db(tmp_path)
+    o = O.orient_one(d2, mutate(BACK_A, 1))          # identical to NR_1, which is on the caution list
+    assert all(h["accession"] != "NR_1.1" for h in o["pool"])
+    assert "caution list" in o["summary"] and "NR_1.1" in o["summary"]
+
+
+def test_reliability_sentence(tmp_path, db):
+    _add_review_files(tmp_path, supplement=False)
+    o = O.orient_one(O.load_db(tmp_path), BACK_A)
+    assert o["reliability"]["percent"] == 95.0              # Agaricales row, top band
+    assert "in the right genus 95% of the time" in o["summary"]
+
+
+def test_per_family_cutoffs_only_when_asked_and_usable(tmp_path, db):
+    far = mutate(BACK_A, 21, 3, 9)                           # ~90%: below 94.3%
+    _add_review_files(tmp_path, supplement=False, cutoffs="Alphaceae\t3\t2\t3\t2\t0.880\t0.900\tyes\n")
+    d2 = O.load_db(tmp_path)
+    assert O.named_genus(O.orient_one(d2, far)) == ""      # default: Vu et al. 2019
+    o = O.orient_one(d2, far, genus_cutoffs="per_family")
+    assert O.named_genus(o) == "Alpha" and "per-family" in o["ranks"]["genus"]["threshold_source"]
+    (tmp_path / "genus_cutoffs_by_family.tsv").write_text(
+        "family\trecords\tgenera\tpairs\tsame_genus_pairs\tcutoff\tf_measure\tusable\nAlphaceae\t3\t2\t3\t2\t0.880\t0.600\tno\n")
+    assert O.named_genus(O.orient_one(O.load_db(tmp_path), far, genus_cutoffs="per_family")) == ""
+    with pytest.raises(ValueError):
+        O.orient_one(d2, far, genus_cutoffs="nonsense")

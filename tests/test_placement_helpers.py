@@ -414,7 +414,7 @@ def test_gap_check_is_off_for_curated_genera(monkeypatch):
 
 
 def test_name_only_from_an_undocumented_record_says_so():
-    """Rules 0.17.1 (Pluteus 'plautus-PNW09'): 100% to KF306033 filed as P. plautus without evidence for the name;
+    """Rules 0.18.1 (Pluteus 'plautus-PNW09'): 100% to KF306033 filed as P. plautus without evidence for the name;
     the documented P. plautus is 89.9%. The reason says the name comes from that record, not 'described species'."""
     info = {"U1": dict(name="Pluteus plautus", provenance="unknown", role="ingroup", specimen="",
                        seq_id="genbank:KF306033.1"),

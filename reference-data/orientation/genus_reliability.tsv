@@ -1,0 +1,11 @@
+low	high	all_pct	all_n	agaricales_pct	agaricales_n	source
+0	0.85	29.7	582	39.0	82	NCBI curated-set review 2026-12-15 (scripts/refseq_review)
+0.85	0.885	48.6	984	63.5	148	NCBI curated-set review 2026-12-15 (scripts/refseq_review)
+0.885	0.9	59.7	683	83.9	118	NCBI curated-set review 2026-12-15 (scripts/refseq_review)
+0.9	0.92	68.6	1318	84.1	239	NCBI curated-set review 2026-12-15 (scripts/refseq_review)
+0.92	0.943	72.1	2188	89.1	377	NCBI curated-set review 2026-12-15 (scripts/refseq_review)
+0.943	0.96	80.7	2199	92.0	375	NCBI curated-set review 2026-12-15 (scripts/refseq_review)
+0.96	0.97	86.7	1708	92.6	325	NCBI curated-set review 2026-12-15 (scripts/refseq_review)
+0.97	0.98	89.9	2283	95.8	473	NCBI curated-set review 2026-12-15 (scripts/refseq_review)
+0.98	0.99	93.1	2982	96.7	572	NCBI curated-set review 2026-12-15 (scripts/refseq_review)
+0.99	1.001	95.5	5461	96.7	724	NCBI curated-set review 2026-12-15 (scripts/refseq_review)

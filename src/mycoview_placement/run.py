@@ -327,13 +327,17 @@ def _orientation_evidence(o: dict, ref: str) -> dict:
 def _orientation_nearest(o: dict, k: int = 5) -> list[dict]:
     out = []
     for h in o.get("top", [])[:k]:
+        ours = h.get("source") == orient_mod.SUPPLEMENT_SOURCE
         out.append(dict(name=h["name"], accession=h["accession"],
                         provenance="type_material" if h["type_material"] else "unknown",
                         counts_as_support=bool(h["type_material"]), identity=h["identity"],
-                        query_covered=h["query_covered"], role="orientation reference (NCBI RefSeq ITS)",
+                        query_covered=h["query_covered"],
+                        role=("orientation reference (MycoView type supplement, not NCBI)" if ours
+                              else "orientation reference (NCBI RefSeq ITS)"),
                         source_url=f"https://www.ncbi.nlm.nih.gov/nuccore/{h['accession']}",
                         lineage="; ".join(x for x in (h.get("order"), h.get("family"), h.get("genus")) if x),
-                        why_listed="closest in NCBI's curated fungal ITS set"))
+                        why_listed=("closest among MycoView's own type sequences for names NCBI's curated set lacks"
+                                    if ours else "closest in NCBI's curated fungal ITS set")))
     return out
 
 

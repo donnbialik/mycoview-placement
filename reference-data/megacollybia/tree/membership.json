@@ -1,6 +1,6 @@
 {
  "genus": "Megacollybia",
- "rules": "0.14.0",
+ "rules": "0.18.0",
  "built": "2026-12-15",
  "orientation_db": {
   "built": "2026-12-12T07:11:37Z",
@@ -40,7 +40,7 @@
     "type_material": true
    },
    "best_identity": 1.0,
-   "orientation": "Best match 100.00%; 1 match(es) within 1 point of it, 1 from type material. genus Russula (1 record, 100% of the closest matches; nearest other genus: Lactarius 87.2%); family Russulaceae (1 record, 100% of the closest matches; nearest other family: Stereaceae 81.2%); order Russulales (1 record, 100% of the closest matches; nearest other order: Agaricales 79.6%)."
+   "orientation": "Best match 100.00%; 1 match(es) within 1 point of it, 1 from type material. genus Russula (1 record, 100% of the closest matches; nearest other genus: Lactarius 87.2%); family Russulaceae (1 record, 100% of the closest matches; nearest other family: Stereaceae 81.2%); order Russulales (1 record, 100% of the closest matches; nearest other order: Agaricales 79.6%). In NCBI's curated set, when the closest record was 99.0% to 100.0% identical, it was in the right genus 96% of the time (all fungi in the set, 5461 records tested)."
   }
  ],
  "range_floor": 0.952,

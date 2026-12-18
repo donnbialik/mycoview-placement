@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -145,6 +146,14 @@ CITATIONS = {
     "rank thresholds": ("Vu D. et al. 2019. Large-scale generation and analysis of filamentous fungal DNA barcodes "
                         "boosts coverage for kingdom fungi and reveals thresholds for fungal species and higher taxon "
                         "delimitation. Stud. Mycol. 92: 135-154. doi:10.1016/j.simyco.2018.05.001"),
+    "MycoView type supplement": ("MycoView's own type sequences for names NCBI's curated set lacks, from the curated "
+                                 "reference sets (scripts/build_type_supplement.py; NCBI curated-set review, 15 Dec 2026)"),
+    "genus reliability table": ("NCBI curated-set review, 15 Dec 2026 (scripts/refseq_review): every record of NCBI's "
+                                "set tested with its own species left out, using the tool's own rules"),
+    "per-family genus cut-offs": ("Vu D., Nilsson R.H., Verkley G.J.M. 2022. dnabarcoder: an open-source software "
+                                  "package for analysing and predicting DNA sequence similarity cutoffs for fungal "
+                                  "sequence identification. Mol. Ecol. Resour. 22: 2793-2809. doi:10.1111/1755-0998.13651 "
+                                  "(their method; MycoView's own simpler implementation, scripts/refseq_review/family_cutoffs.py)"),
     ENGINE_NAME: "MycoView placement engine, https://github.com/donnbialik/mycoview-placement (BSD 3-Clause)",
 }
 ASAP_SOURCE = "command-line C source, iTaxoTools ASAPy commit 7cd38ba"
@@ -444,10 +453,20 @@ def merge_results(job: dict, parts: list[dict], queries: list[dict], orient_vers
             ("adjusted identity", f"MycoView identity rules {RULES_VERSION}", "identity to every reference"),
             ("edlib", edlib_version, "identity alignment"))]
     if orient_version:
-        ms += [dict(name="NCBI RefSeq fungal ITS", version=orient_version[:100], citation=CITATIONS["NCBI RefSeq fungal ITS"],
+        ms += [dict(name="NCBI RefSeq fungal ITS", version=orient_version.split("; +")[0][:100], citation=CITATIONS["NCBI RefSeq fungal ITS"],
                     used_for="finding the family and genus (orientation)"),
                dict(name="rank thresholds", version="Vu et al. 2019 (genus 94.3%, family 88.5%, order 81.2%)",
-                    citation=CITATIONS["rank thresholds"], used_for="naming a rank only when the best match reaches it")]
+                    citation=CITATIONS["rank thresholds"], used_for="naming a rank only when the best match reaches it"),
+               dict(name="genus reliability table", version="2026-12-15", citation=CITATIONS["genus reliability table"],
+                    used_for="saying how often a genus call at that identity is right")]
+        if "MycoView type supplement" in orient_version:
+            ms.append(dict(name="MycoView type supplement", version=orient_version.split("MycoView type supplement, ")[-1][:80],
+                           citation=CITATIONS["MycoView type supplement"],
+                           used_for="finding the family and genus, beside NCBI's set (always labelled as ours)"))
+        if os.environ.get("MYCOVIEW_GENUS_CUTOFFS") == "per_family":
+            ms.append(dict(name="per-family genus cut-offs", version="option on (genus_cutoffs_by_family.tsv)",
+                           citation=CITATIONS["per-family genus cut-offs"],
+                           used_for="the genus cut-off for the leading family, in place of 94.3%"))
     if len(parts) == 1:
         rs = dict(parts[0]["reference_set"])
     elif parts:
