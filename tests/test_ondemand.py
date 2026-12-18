@@ -142,6 +142,59 @@ def test_excerpt_climbs_to_a_documented_species():
     assert "Plu plautus" in t2 and "Plu longistriatus" not in t2
 
 
+def test_excerpt_shows_closest_relatives_first():
+    """Rules 0.17.0 (Umbelopsis iNat 416486756): EPA-ng's best spot was beside a record 5 differences away, with an
+    unsupported branch to a far species as the nearest neighbour, while the records identical to the query sat one
+    fork off. The query is drawn with its identical records, the unsupported branch is merged into the fork above,
+    and every record carries its differences from the query."""
+    base = _seq(300, 40)
+    near5 = "".join(("A" if c != "A" else "C") if i in (50, 70, 90, 110, 130) else c for i, c in enumerate(base))
+    far = _seq(300, 41)
+    grafted = "(OG:0.3,(((Q_1_x:0.01,P:0.01):0.01,F:0.2):0.01,(I1:0.0,I2:0.0,T:0.0):0.01):0.1);"
+    ref = "(OG:0.3,((P:0.01,F:0.2)20/30:0.01,(I1:0.0,I2:0.0,T:0.0)90/95:0.01)99/100:0.1);"
+    names = {"OG": "Out og", "P": "Umb ram", "F": "Umb far", "I1": "Umb ram", "I2": "Umb isa", "T": "Umb mac"}
+    info = {t: dict(name=n, seq_id=f"genbank:{t}.1", provenance="type" if t in ("T", "F") else "unknown",
+                    role="outgroup" if t == "OG" else "ingroup") for t, n in names.items()}
+    seqs = {"OG": _seq(300, 42), "P": near5, "F": far, "I1": base, "I2": base, "T": base}
+    d = excerpt.draw(grafted, ref, "Q_1_x", info, seqs, "this sequence", query_seq=base)
+    t = d["text"]
+    lines = t.splitlines()
+    qi = next(i for i, ln in enumerate(lines) if "◀ this sequence" in ln)
+    # the identical records hang under the query, the type first
+    assert all("= " in lines[qi + k] and "0 diffs" in lines[qi + k] for k in (1, 2, 3))
+    assert "Umb mac · T.1 [type] · 0 diffs" in lines[qi + 1]
+    assert "Umb ram · P.1 · 5 diffs" in t
+    assert d["moved_from"] == ["P"] and d["identical_refs"] == 3
+    # the 20% branch joining P and F is gone: P is no longer drawn as F's sister
+    assert d["collapsed"] >= 1
+    assert t.index("P.1") < t.index("F.1")                     # closest first
+    cap = excerpt.caption(tree_kind="t", placement_weight=0.4, rooted_on="OG", rules="0.17.0",
+                          moved_from="beside Umb ram P.1", drawn_with=3, differences=True)
+    assert "drawn with the 3 references identical to it" in cap and "diffs" in cap
+    # without the query's sequence the excerpt keeps EPA-ng's spot (but still merges unsupported branches)
+    t2 = excerpt.draw(grafted, ref, "Q_1_x", info, seqs, "this sequence")["text"]
+    assert "diffs" not in t2
+
+
+def test_excerpt_folds_a_wide_fork_and_names_documented_species():
+    """A fork with more than MAX_KIDS branches shows the closest ones and folds the rest, naming the closest
+    documented species among them."""
+    base = _seq(300, 50)
+    k = excerpt.MAX_KIDS + 5
+    tips = [f"R{i}" for i in range(k)]
+    seqs = {t: "".join(("G" if c != "G" else "T") if j % 15 == 7 and j < 15 * (i + 1) else c for j, c in enumerate(base))
+            for i, t in enumerate(tips)}
+    grafted = "(OG:0.3,(Q_1_x:0.01," + ",".join(f"{t}:0.01" for t in tips) + "):0.1);"
+    ref = "(OG:0.3,(" + ",".join(f"{t}:0.01" for t in tips) + ")99/100:0.1);"
+    info = {t: dict(name=f"Gen sp{i}", seq_id=f"genbank:{t}.1", provenance="type" if t == tips[-1] else "unknown",
+                    role="ingroup") for i, t in enumerate(tips)}
+    info["OG"] = dict(name="Out og", seq_id="genbank:OG.1", provenance="unknown", role="outgroup")
+    seqs["OG"] = _seq(300, 51)
+    t = excerpt.draw(grafted, ref, "Q_1_x", info, seqs, "this sequence", query_seq=base)["text"]
+    assert "R0.1 · 1 diff" in t and "R14.1" not in t
+    assert "more records" in t and f"closest documented: Gen sp{k - 1}" in t
+
+
 class _FakeNet:
     """Answers the iNat and E-utilities calls of fetch_inat / fetch_genbank from made-up pages."""
     def __init__(self, n_inat=0, n_gb=0):
