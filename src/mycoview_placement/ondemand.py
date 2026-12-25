@@ -698,7 +698,7 @@ def cache_dir() -> Path | None:
     return Path(v) if v else Path.home() / "mycoview" / "cache" / "fetch"
 
 
-# ----------------------------------------------------------------------------- saved trees (engine 0.21.1)
+# ----------------------------------------------------------------------------- saved trees (engine 0.21.2)
 #
 # A tree is reused only when everything that goes into it is the same: the reference files byte for byte (refset,
 # neighbours, outgroup, genus.json, any exclusions), the tree-building code, the thread count and the version of

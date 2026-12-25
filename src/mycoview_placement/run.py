@@ -364,7 +364,7 @@ def _no_tree_query(label: str, o: dict | None, screen_row: dict, why: str, built
 
 
 def _tree_reused_text(info: dict) -> str:
-    """Engine 0.21.1: say when the tree was the one saved from an earlier job with exactly the same inputs."""
+    """Engine 0.21.2: say when the tree was the one saved from an earlier job with exactly the same inputs."""
     r = info.get("tree_reused")
     if not r:
         return ""
