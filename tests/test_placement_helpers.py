@@ -411,3 +411,21 @@ def test_gap_check_is_off_for_curated_genera(monkeypatch):
                   reverse=True)
     out = real(sorted(seqs), sorted(seqs), info, place.name_identity(hits, info), 0.9841)
     assert out.startswith("Unresolved:") and "No clear gap" not in out
+
+
+def test_name_only_from_an_undocumented_record_says_so():
+    """Rules 0.18.1 (Pluteus 'plautus-PNW09'): 100% to KF306033 filed as P. plautus without evidence for the name;
+    the documented P. plautus is 89.9%. The reason says the name comes from that record, not 'described species'."""
+    info = {"U1": dict(name="Pluteus plautus", provenance="unknown", role="ingroup", specimen="",
+                       seq_id="genbank:KF306033.1"),
+            "P1": dict(name="Pluteus sp. 'PNW09'", provenance="sequence_derived", role="ingroup", specimen="",
+                       seq_id="genbank:PV469500.1"),
+            "D1": dict(name="Pluteus plautus", provenance="published", role="ingroup", specimen="",
+                       seq_id="genbank:FJ774076.1")}
+    ident = dict(doc={"Pluteus plautus": 0.899}, any={"Pluteus plautus": 1.0, "Pluteus sp. 'PNW09'": 1.0},
+                 diffs={}, tips={"Pluteus plautus": "U1", "Pluteus sp. 'PNW09'": "P1"})
+    out = place.leaning_with_identity(["U1", "P1"], ["U1", "P1"], info, ident, 0.9841)
+    assert out.startswith("Unresolved")
+    assert "closest described species" not in out
+    assert "record filed as Pluteus plautus without independent evidence for the name (KF306033.1)" in out
+    assert "closest documented Pluteus plautus is 89.9%, outside its group" in out
