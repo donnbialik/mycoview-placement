@@ -103,6 +103,13 @@ yet" (a *Gerronema* sample, which lands among the neighbouring genera). The expe
   only on sequences it hasn't cut before. If the counts don't add up (records withdrawn) or the copy is more than 14
   days old, it downloads the whole genus again. Each result says when its saved copy was first downloaded. Deleting the
   folder is always safe (the next job downloads again); `MYCOVIEW_FETCH_CACHE=off` in worker.env switches it off.
+- **Saved trees** (engine 0.21.2): each on-the-fly or broad tree is also saved in `~/mycoview/cache/trees/`, under a
+  fingerprint of everything that goes into it (the reference files byte for byte, the outgroup, genus.json, the
+  tree-building code, the thread count and every program's version). A later job whose fingerprint matches copies
+  that tree in instead of building it again (about 20 minutes saved); IQ-TREE runs with a fixed seed, so it is the
+  tree a new build would make, and the result says it was reused. This mostly helps a job run again ("Run this
+  again" on the website) before new records reach the references. The newest 100 are kept; deleting the folder is
+  always safe, and `MYCOVIEW_FETCH_CACHE=off` switches this off too.
 - **Wanted genera:** when a job has sequences from a genus with no reference tree, the worker adds a line to
   `~/mycoview/wanted_genera.tsv` (date, job, genus, number of sequences). It shows which genus to build next.
 - **Each job's files** (the job, every program's output, the result) are kept in

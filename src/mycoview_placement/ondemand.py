@@ -43,9 +43,11 @@ reference-data/. With MYCOVIEW_NO_FETCH=1 (tests, or no network) no set is built
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -696,6 +698,93 @@ def cache_dir() -> Path | None:
     return Path(v) if v else Path.home() / "mycoview" / "cache" / "fetch"
 
 
+# ----------------------------------------------------------------------------- saved trees (engine 0.21.2)
+#
+# A tree is reused only when everything that goes into it is the same: the reference files byte for byte (refset,
+# neighbours, outgroup, genus.json, any exclusions), the tree-building code, the thread count and the version of
+# every program. build_tree.py runs IQ-TREE with a fixed seed, so the saved tree is the tree a new build would
+# make, and nothing in the result changes. It saves time mainly when a sequence is run again (a rerun after a rule
+# change) before new records reach the references; two different sequences almost never pick the same set.
+# The folder sits next to the saved downloads and follows the same switch (MYCOVIEW_FETCH_CACHE=off: nothing saved).
+
+TREE_CACHE_KEEP = 100           # newest saved trees kept (a tree folder is a few MB)
+TREE_INPUTS = ("genus.json", "refset.tsv", "neighbour_lineages.tsv", "outgroup_candidates.tsv",
+               "tree_exclusions.tsv", "outside_genus.tsv")
+TREE_PROGRAMS = (["ITSx", "--help"], ["hmmscan", "-h"], ["mafft", "--version"], ["trimal", "--version"],
+                 ["iqtree3", "--version"])
+
+
+def tree_cache_dir() -> Path | None:
+    d = cache_dir()
+    return d.parent / "trees" if d else None
+
+
+def _program_version(cmd: list, env: dict) -> str:
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return "missing"
+    out = (p.stdout + p.stderr).strip().splitlines()
+    hit = [l.strip() for l in out if l.strip().startswith("Version:") or re.search(r"\d+\.\d+", l)]
+    return hit[0] if hit else "?"
+
+
+def tree_key(gdir: Path, threads: int, env: dict) -> str:
+    """Fingerprint of everything that decides the tree build_tree.py makes in gdir/tree."""
+    h = hashlib.sha256()
+    parts = [("threads", str(threads).encode())]
+    for name in TREE_INPUTS:
+        f = gdir / name
+        parts.append((name, f.read_bytes() if f.exists() else b"(none)"))
+    for f in (ROOT / "scripts" / "build_tree.py", ROOT / "src" / "mycoview_placement" / "genus.py"):
+        parts.append((f.name, f.read_bytes()))
+    for cmd in TREE_PROGRAMS:
+        parts.append((cmd[0], _program_version(cmd, env).encode()))
+    for name, data in parts:
+        h.update(name.encode() + b"\0" + hashlib.sha256(data).digest())
+    return h.hexdigest()
+
+
+def build_tree_cached(slug: str, gdir: Path, threads: int, env: dict, log: Path,
+                      where: Path | None = None) -> dict | None:
+    """Run build_tree.py for gdir, or copy in the tree saved from an earlier job with the same fingerprint.
+    Returns {key, built} when a saved tree was used, else None. A tree is saved right after it is built, before
+    anything later in the job adds to its folder."""
+    where = tree_cache_dir() if where is None else where
+    out = gdir / "tree"
+    key = tree_key(gdir, threads, env) if where else ""
+    saved = where / key if where else None
+    if saved and (saved / "COMPLETE").exists():
+        if out.exists():
+            shutil.rmtree(out)
+        shutil.copytree(saved / "tree", out)
+        os.utime(saved)
+        built = (saved / "COMPLETE").read_text().strip()
+        with open(log, "a") as fh:
+            fh.write(f"# tree reused: saved tree {key[:16]} (built {built}) has exactly the same inputs\n")
+        return dict(key=key, built=built)
+    _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", slug, "--threads", str(threads)]
+         + _itsx_cache_args(), env, log)
+    if saved:
+        try:
+            tmp = where / f".{key}.tmp"
+            if tmp.exists():
+                shutil.rmtree(tmp)
+            shutil.copytree(out, tmp / "tree")
+            (tmp / "COMPLETE").write_text(datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") + "\n")
+            if saved.exists():
+                shutil.rmtree(saved)
+            tmp.rename(saved)
+            old = sorted((p for p in where.iterdir() if p.is_dir() and not p.name.startswith(".")),
+                         key=lambda p: p.stat().st_mtime)
+            for p in old[:-TREE_CACHE_KEEP]:
+                shutil.rmtree(p, ignore_errors=True)
+        except OSError as e:     # saving is a convenience: never let it stop the job
+            with open(log, "a") as fh:
+                fh.write(f"# tree not saved for reuse: {e}\n")
+    return None
+
+
 def _gb_count(genus: str, net: Net) -> int:
     term = f'{genus}[Organism] AND (ITS OR "internal transcribed spacer" OR 5.8S) AND {MIN_SLEN}:{MAX_SLEN}[SLEN]'
     j = json.loads(net.get(EUTILS + "esearch.fcgi?" + urllib.parse.urlencode(
@@ -1058,8 +1147,7 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     cfg.update(genus=name, neighbour_files=["neighbour_lineages.tsv"] if outer else [])
     (gdir / "genus.json").write_text(json.dumps(cfg, indent=1))
     progress(f"building the tree ({len(keep)} references, outgroup {outgroup['name']})")
-    _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", SLUG, "--threads", str(threads)]
-         + _itsx_cache_args(), env, log)
+    reused = build_tree_cached(SLUG, gdir, threads, env, log)
     try:
         bi = json.loads((gdir / "tree" / "build_info.json").read_text())
         stats.update(tips=bi.get("tips"), identical_copies=bi.get("identical_copies_sharing_a_tip", 0))
@@ -1104,7 +1192,7 @@ def build(queries: list[str], o: dict, workdir: Path, *, threads: int = 4, bin_p
     info = dict(root=str(root), slug=SLUG, name=name, genera=genera, stats=stats, outgroup=outgroup["name"],
                 outgroup_accession=outgroup["seq_id"], fetched=fetched, genbank=len(genbank), inat=len(inat),
                 inat_taxa=taxa, coverage=coverage, candidates=cand.get("text", ""), blast=cand.get("blast"),
-                leads=cand.get("leads", []))
+                leads=cand.get("leads", []), tree_reused=reused)
     (gdir / "onthefly.json").write_text(json.dumps(info, indent=1))
     return info
 
@@ -1230,8 +1318,7 @@ def build_broad(queries: list[str], workdir: Path, *, threads: int = 4, bin_path
     log = gdir / "build.log"
     progress(f"no genus-level tree: building a broad tree of the {len(recs)} nearest NCBI RefSeq records "
              f"({rank} {lineage}), outgroup {og['name']}")
-    _run([sys.executable, ROOT / "scripts" / "build_tree.py", "--genus", BROAD_SLUG, "--threads", str(threads)]
-         + _itsx_cache_args(), env, log)
+    reused = build_tree_cached(BROAD_SLUG, gdir, threads, env, log)
     (gdir / "benchmark").mkdir(exist_ok=True)
     (gdir / "benchmark" / "calibration.json").write_text(json.dumps(dict(
         genus=name, source="general",
@@ -1244,6 +1331,6 @@ def build_broad(queries: list[str], workdir: Path, *, threads: int = 4, bin_path
     info = dict(root=str(root), slug=BROAD_SLUG, name=name, kind="broad", rank=rank, lineage=lineage,
                 records=len(recs), types=sum(r["provenance"] == "type" for r in recs), genera=genera,
                 nearest=max(ids), farthest=min(ids), outgroup=og["name"], outgroup_accession=og["seq_id"],
-                orientation_db=getattr(db, "version", ""))
+                orientation_db=getattr(db, "version", ""), tree_reused=reused)
     (gdir / "broad.json").write_text(json.dumps(info, indent=1))
     return info

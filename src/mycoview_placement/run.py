@@ -363,6 +363,16 @@ def _no_tree_query(label: str, o: dict | None, screen_row: dict, why: str, built
                 nearest=_orientation_nearest(o), tree=None, wanted_genus=g or None)
 
 
+def _tree_reused_text(info: dict) -> str:
+    """Engine 0.21.2: say when the tree was the one saved from an earlier job with exactly the same inputs."""
+    r = info.get("tree_reused")
+    if not r:
+        return ""
+    return (f" The tree itself was not rebuilt: an earlier job built it on {str(r.get('built', ''))[:10]} from exactly "
+            "the same references, settings and program versions (same random seed), so it is the tree a new build "
+            "would make.")
+
+
 def _fetch_coverage_text(info: dict) -> str:
     """Whether every record was fetched (engine 0.8.0). Older on-the-fly sets carry no coverage: say nothing new."""
     cov = info.get("coverage") or {}
@@ -398,7 +408,7 @@ def _broad_query(q: dict, info: dict, o: dict | None, why: str, fly_skip: str, r
                 f"neighbourhood, rooted on {info['outgroup']} (the nearest type record outside the {info['rank']} "
                 f"{info['lineage']}). It shows which named lineages the sequence sits nearest. It is not a tree to "
                 "judge species on: each genus has only a few records, so the species groups that mPTP and ASAP "
-                "draw on it, and the verdict they would give, are not used."),
+                "draw on it, and the verdict they would give, are not used." + _tree_reused_text(info)),
         explanation_url=_link(ref, "broad-tree")))
     q["evidence"].insert(0, dict(
         method="Choosing the tree",
@@ -831,7 +841,7 @@ def run_job(job: dict, out: Path, *, threads: int = 4, bin_dir: str = "", asap: 
                         f"{st.get('ingroup', '?')}, the genus of the nearest record ({st.get('ingroup_records', '?')} records); "
                         f"the other genera stay on the tree as neighbours. {_neighbour_text(st)}{_mptp_mode_text(info)}Names are as filed, not curated, and "
                         f"the identity range is the general fungal threshold (98.41%, Vu et al. 2019), not one "
-                        f"calibrated for these genera."),
+                        f"calibrated for these genera.{_tree_reused_text(info)}"),
                 explanation_url=_link(ref, "on-the-fly-reference-set")))
             q["evidence"].insert(0, dict(
                 method="Choosing the tree",
